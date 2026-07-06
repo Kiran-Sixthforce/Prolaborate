@@ -1,0 +1,826 @@
+package org.test.prolaborate.stepDefinitions.common;
+
+import io.cucumber.java.ParameterType;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.jspecify.annotations.NonNull;
+import org.openqa.selenium.*;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.test.prolaborate.base.BaseSteps;
+import prolaborate.core.driver.DriverFactory;
+import prolaborate.pages.components.Card;
+import prolaborate.pages.components.Dropdown;
+import prolaborate.pages.components.RadioButton;
+import prolaborate.pages.components.Toggle;
+import prolaborate.utils.ConfigReader;
+import prolaborate.utils.MailUtil;
+import prolaborate.utils.TableUtil;
+import prolaborate.utils.WaitUtils;
+
+import java.awt.*;
+import java.awt.datatransfer.DataFlavor;
+import java.awt.datatransfer.UnsupportedFlavorException;
+import java.io.IOException;
+import java.time.Duration;
+import java.util.*;
+import java.util.List;
+
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertTrue;
+import static prolaborate.base.BaseClass.getTitle;
+import static prolaborate.base.BaseClass.getUrl;
+import static prolaborate.core.driver.DriverManager.getDriver;
+import static prolaborate.utils.ActionUtils.mouseHover;
+import static prolaborate.utils.ActionUtils.scroll;
+import static prolaborate.utils.ClickUtils.*;
+import static prolaborate.utils.ClickUtils.isDisabled;
+import static prolaborate.utils.WaitUtils.*;
+
+public class CommonUiSteps extends BaseSteps {
+    public static String selectedArtifactText;
+    public static String copiedURl;
+
+    @ParameterType(".+")
+    public Dropdown dropdown(String value) {
+        return Arrays.stream(Dropdown.values())
+                .filter(type -> type.getUiValue().equalsIgnoreCase(value.trim()))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Invalid dropdown name: " + value));
+    }
+
+    @And("User open {dropdown} dropdown")
+    public void userOpenDropdown(Dropdown type) {
+
+        waitForAppReady();
+
+        if (type == Dropdown.MFA ||
+                type == Dropdown.CHANGE_STATUS || type == Dropdown.SHARE ||
+                type == Dropdown.CHART_SETTINGS) {
+
+            String uiLabel = type.getUiValue();
+            waitForClickable(By.xpath("//a[.//span[normalize-space()='" + uiLabel + "']]")).click();
+            return;
+        }
+
+        if (type == Dropdown.WIDGET_FILTER) {
+
+            waitForClickable(By.xpath("(//div[text()=' View ']/following-sibling::div//ng-select//span[@class='ng-arrow-wrapper'])[1]")).click();
+            return;
+        }
+
+        if (type == Dropdown.DASHBOARD_FILTER) {
+
+            waitForClickable(By.xpath("//div[contains(@class,'dashboard-common-filter')]//span[@class='ng-arrow-wrapper']")).click();
+            return;
+        }
+
+        if (type == Dropdown.SHARE_LINK_TYPE) {
+
+            List<WebElement> shareTypeDropdown = new WebDriverWait(getDriver(), Duration.ofSeconds(10))
+                    .until(driver -> driver.findElements(By.xpath("//app-share-form//ng-select")));
+
+            WebElement visibleDropdown = shareTypeDropdown.stream()
+                    .filter(WebElement::isDisplayed)
+                    .findFirst()
+                    .orElseThrow(() -> new RuntimeException("No visible 'share link type dropdown' found"));
+
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({block:'center'});", visibleDropdown);
+
+            visibleDropdown.click();
+            return;
+        }
+
+        String uiLabel = type.getUiValue();
+        System.out.println("Dropdown - " + uiLabel);
+        By dropdown = By.xpath("//label[.//span[normalize-space()='" + uiLabel + "'] or normalize-space()='" + uiLabel + "']" +
+                "//following::span[@class='ng-arrow-wrapper'][1]");
+
+        scroll(waitUntilVisible(dropdown));
+        waitForClickable(dropdown).click();
+    }
+
+    @And("User click the {string} card")
+    public void userClickTheCard(String cardName) {
+        Card card = Card.fromDisplayName(cardName);
+        waitForClickable(By.cssSelector("[data-test='" + card.getDataTest() + "']")).click();
+    }
+
+    private void selectFromNgSelect(String optionText) {
+        Duration defaultWait = Duration.ofSeconds(10);
+        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(0));
+
+        try {
+            JavascriptExecutor js = (JavascriptExecutor) getDriver();
+
+            WebElement panel = waitUntilVisible(By.cssSelector("ng-dropdown-panel.ng-dropdown-panel"));
+            WebElement container = panel.findElement(By.cssSelector(".scroll-host, .scrollable-content"));
+
+            long lastScrollTop = -1;
+
+            for (int i = 0; i < 12; i++) {
+                List<WebElement> options = panel.findElements(By.cssSelector(".ng-option"));
+                for (WebElement opt : options) {
+                    if (opt.getText().trim().equalsIgnoreCase(optionText.trim())) {
+                        js.executeScript("arguments[0].scrollIntoView({block:'center'});", opt);
+                        js.executeScript("arguments[0].click();", opt);
+                        return;
+                    }
+                }
+
+                js.executeScript("arguments[0].scrollTop += 220;", container);
+                Thread.sleep(70);
+
+                long newScrollTop = ((Number) js.executeScript("return arguments[0].scrollTop;", container)).longValue();
+                if (newScrollTop == lastScrollTop) {
+                    break;
+                }
+                lastScrollTop = newScrollTop;
+            }
+
+            throw new NoSuchElementException("Option not found: " + optionText);
+        } catch (InterruptedException ignored) {
+        } finally {
+            getDriver().manage().timeouts().implicitlyWait(defaultWait);
+        }
+    }
+
+    private void selectFromBootstrapDropdown(String optionText) {
+
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
+
+        WebElement option = wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        By.xpath("//div[contains(@class,'dropdown-menu') and contains(@class,'show')]//div[normalize-space(.)='"
+                                + optionText + "']")
+                )
+        );
+
+        option.click();
+    }
+
+    private boolean isNgSelectDropdownPresent() {
+        return !getDriver().findElements(
+                By.cssSelector("ng-dropdown-panel.ng-dropdown-panel")
+        ).isEmpty();
+    }
+
+    private boolean isBootstrapDropdownPresent() {
+        return !getDriver().findElements(
+                By.cssSelector(".dropdown-menu.show")
+        ).isEmpty();
+    }
+
+    @And("User (select|unselect) from dropdown \"([^\"]*)\"$")
+    public void userSelectFromDropdown(String action, String optionText) {
+
+        System.out.println(action + " - " + optionText);
+        if (isNgSelectDropdownPresent()) {
+            selectFromNgSelect(optionText);
+        } else if (isBootstrapDropdownPresent()) {
+            selectFromBootstrapDropdown(optionText);
+        } else {
+            throw new IllegalStateException("No supported dropdown is open");
+        }
+    }
+
+    @And("User click {string} link")
+    public void userClickLink(String linkName) {
+        waitForAppReady();
+        By locator = By.linkText(linkName);
+        WaitUtils.waitForClickable(locator).click();
+    }
+
+    @And("^User click \"([^\"]*)\" (button|icon)$")
+    public void userClickButton(String buttonName, String action) {
+
+        int retry = 0;
+
+        while (retry < 3) {
+            try {
+                waitForAppReady();
+                waitForCommonLoader();
+
+                // ---------- Special cases ----------
+                if (buttonName.equalsIgnoreCase("Copy")) {
+                    clickFirstVisible(By.xpath("//*[@aria-label='Copy Link' or @id='copyCode']"), buttonName);
+                    return;
+                }
+                if (buttonName.equalsIgnoreCase("Add New")) {
+                    clickFirstVisible(
+                            By.xpath("//a[contains(@class,'dropdown-item')]//span[normalize-space()='Add New']"),
+                            buttonName
+                    );
+                    return;
+                }
+                if (buttonName.equalsIgnoreCase("Add Widget")) {
+                    clickFirstVisible(By.xpath("//a[@class='dropdown-toggle cursor-pointer btn btn-theme' or @class='dropdown-toggle btn btn-theme']"),
+                            buttonName
+                    );
+                    return;
+                }
+
+                // ---------- Generic locator ----------
+                By locator = buildLocator(buttonName, action);
+
+                WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
+                List<WebElement> elements =
+                        wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(locator));
+
+                WebElement target = elements.stream()
+                        .filter(WebElement::isDisplayed)
+                        .findFirst()
+                        .orElseThrow(() ->
+                                new RuntimeException("No visible element found for: " + buttonName)
+                        );
+
+                scrollToCenter(target);
+
+                // ---------- HARD STOP: disabled ----------
+                if (isDisabled(target)) {
+                    throw new RuntimeException(
+                            "Attempted to click disabled control: " + buttonName
+                    );
+                }
+
+                wait.until(ExpectedConditions.elementToBeClickable(target));
+
+                try {
+
+                    target.click();
+
+                } catch (ElementClickInterceptedException e) {
+
+                    System.out.println("Click intercepted for: " + buttonName);
+
+                    JavascriptExecutor js = (JavascriptExecutor) getDriver();
+
+                    js.executeScript("arguments[0].click();", target);
+                }
+
+                System.out.println("Clicked button: " + buttonName);
+
+                waitForAppReady();
+                return;
+
+            } catch (StaleElementReferenceException e) {
+                retry++;
+                System.out.println(
+                        "Stale element detected for '" + buttonName + "', retrying... (" + retry + ")"
+                );
+            }
+        }
+
+        throw new RuntimeException("Failed to click button after retries: " + buttonName);
+    }
+
+    @And("User do keyboard action {string}")
+    public void userDoKeyboardAction(@NonNull String actionType) {
+
+        Actions act = new Actions(getDriver());
+
+        Map<String, Keys> keyMap = new HashMap<>();
+        keyMap.put("SPACE", Keys.SPACE);
+        keyMap.put("ENTER", Keys.ENTER);
+        keyMap.put("F5", Keys.F5);
+        keyMap.put("TAB", Keys.TAB);
+        keyMap.put("ESC", Keys.ESCAPE);
+        keyMap.put("BACKSPACE", Keys.BACK_SPACE);
+        keyMap.put("DELETE", Keys.DELETE);
+        keyMap.put("ARROW_DOWN", Keys.ARROW_DOWN);
+        keyMap.put("ARROW_UP", Keys.ARROW_UP);
+
+        Keys key = keyMap.get(actionType.toUpperCase());
+
+        if (key == null) {
+            throw new IllegalArgumentException("Unsupported key action: " + actionType);
+        }
+
+        act.sendKeys(key).perform();
+        System.out.println(actionType + " key pressed");
+    }
+
+    @And("User click on {string} in model window")
+    public void userClickOnInModelWindow(String elementText) {
+        waitForAppReady();
+        waitForCommonLoader();
+        getDriver().findElement(By.xpath("//ngb-modal-window//span[text()='" + elementText + "']")).click();
+    }
+
+    @And("User click on dashboard {string} name")
+    public void userClickOnDashboardName(String dashboardName) {
+        sleep();
+        getDriver().findElement(By.xpath("//table//span[text()='" + dashboardName + "']")).click();
+    }
+
+    @And("User click {string} in breadcrumbs")
+    public void userClickInBreadcrumbs(String buttonName) {
+        waitForAppReady();
+        waitForCommonLoader();
+        By xpath = By.xpath("//app-breadcrumbs//a[normalize-space()='" + buttonName + "']");
+        By pbAlert = By.xpath("//ngb-alert");
+        waitForInvisibility(pbAlert);
+        waitForClickable(xpath).click();
+    }
+
+    @And("^User performs browser action (Refresh|Back|Forward)$")
+    public void userPerformsBrowserAction(@NonNull String action) {
+
+        switch (action.toLowerCase()) {
+
+            case "refresh":
+                getDriver().navigate().refresh();
+                break;
+
+            case "back":
+                getDriver().navigate().back();
+                break;
+
+            case "forward":
+                getDriver().navigate().forward();
+                break;
+
+            default:
+                throw new IllegalArgumentException("Unsupported browser action: " + action);
+        }
+
+        waitForAppReady();
+        waitForCommonLoader();
+    }
+
+    @When("User enter {string} into {string}")
+    public void userEnterInto(String inputText, String fieldName) {
+
+        waitForAppReady();
+
+        By locator = By.xpath("//label[normalize-space(.)='" + fieldName + "']//following::input[1]");
+
+        waitUntilVisible(locator);
+
+        WebElement inputField = waitForClickable(locator);
+        inputField.clear(); // Input field based on label Name
+        inputField.sendKeys(inputText); //Send Text
+        inputField.sendKeys(Keys.TAB);
+    }
+
+    @And("Close Configure window")
+    public void closeConfigureWindow() {
+        waitUntilVisible(By.xpath("//ngb-modal-window//button[contains(@class,'btn-close')]")).click();
+    }
+
+    @And("User select {string} from repository browser")
+    public void userSelectFromRepositoryBrowser(String artifactName) {
+        sleep();
+        if (getTitle().equals("Dashboard - Prolaborate - Start Here | Prolaborate") || getTitle().equals("My Diagrams | Prolaborate")) {
+            String repositoryBrowserContainer = getDriver().findElement(By.xpath("//div[contains(@class,'browser-container')]")).getAttribute("class");
+            if (repositoryBrowserContainer.contains("invisible")) {
+                getDriver().findElement(By.xpath("//button[@aria-label='Toggle Repository Browser']")).click();
+            }
+        }
+        selectedArtifactText = artifactName;
+        getDriver().findElement(By.xpath("//div[contains(@class,'repo-browser-body')]//li[@aria-label='" + artifactName + "']/div | //li[@aria-label='" + artifactName + "']/div")).click();
+    }
+
+    @When("User click on Header Profile icon")
+    public void user_click_on_Profile_icon() {
+        By userIcon = By.xpath("//img[contains(@class,'user-icon')]");
+        waitForClickable(userIcon).click();
+    }
+
+    @And("Invite user via email")
+    public void inviteUserViaEmail() throws IOException {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        MailUtil.deleteAllMails();
+
+        waitForClickable(By.xpath("//span[text()='Share']")).click();
+
+        waitUntilVisible(By.xpath("//label[text()='Enter Email ID(s) *']/following::input[1]"))
+                .sendKeys("test@prolaborate.local", Keys.ENTER);
+
+        getDriver().findElement(By.xpath("//span[text()='Invite']")).click();
+    }
+
+    @And("Get the invite link from mail")
+    public void getTheInviteLinkFromMail() throws Exception {
+        sleep(3000);
+
+        String inviteLink = MailUtil.getInviteLink();
+
+        if (inviteLink == null || inviteLink.isEmpty()) {
+            throw new RuntimeException("CRITICAL ERROR: invite link was not found in Mailpit. " +
+                    "Check if the email was actually sent and if Mailpit is running at http://localhost:8025");
+        }
+        System.out.println("Invite Link: " + inviteLink);
+        getDriver().get(inviteLink);
+
+    }
+
+    @And("Fill the porlaborate registration")
+    public void fillThePorlaborateRegistration() {
+
+        By registrationFormHeader = By.xpath("//h4[contains(text(),'Prolaborate Registration')]");
+
+        waitUntilVisible(registrationFormHeader);
+
+        List<WebElement> inputs = getDriver().findElements(
+                By.xpath("//h4[contains(text(),'Prolaborate Registration')]/following::input")
+        );
+
+        inputs.get(0).sendKeys("Signup");
+        inputs.get(1).sendKeys("user");
+        inputs.get(2).sendKeys("Welcome@1234");
+        inputs.get(3).sendKeys("Welcome@1234");
+
+        getDriver().findElement(By.xpath("//span[text()='Update']")).click();
+        waitForCommonLoader();
+    }
+
+    @And("User navigate get {string}")
+    public void userNavigateGet(String url) {
+        getDriver().get(url);
+        sleep();
+    }
+
+    @And("Copy current URL")
+    public void copyCurrentURL() {
+        sleep();
+        copiedURl = getUrl();
+        System.out.println(copiedURl);
+    }
+
+    @And("User navigate to copied URL")
+    public void userNavigateToCopiedURL() {
+        if (copiedURl == null || copiedURl.isBlank()) {
+            throw new IllegalStateException("Copied URL is empty. Ensure 'Copy current URL' step ran successfully.");
+        }
+        getDriver().get(copiedURl);
+    }
+
+    @And("Get copy url link")
+    public void getCopyUrlLink() throws IOException, UnsupportedFlavorException {
+
+        waitForAppReady();
+
+        String url = (String) Toolkit.getDefaultToolkit()
+                .getSystemClipboard()
+                .getData(DataFlavor.stringFlavor);
+        System.out.println("Copied text - " + url);
+        getDriver().get(url);
+        waitForAppReady();
+        waitForCommonLoader();
+    }
+
+    @And("^User select checkbox of \"([^\"]*)\" in table$")
+    public void userSelectCheckboxOf(String string) {
+        sleep();
+        String text = string.equals("testuser") ? ConfigReader.get("user.firstname") + " " + ConfigReader.get("user.lastname") : string;
+        WebElement pagintor = getDriver().findElement(By.xpath("//span[@aria-label='Rows per page']"));
+        String numberOfUserShown = pagintor.getText();
+        if (numberOfUserShown.equals("10")) {
+            pagintor.click();
+            waitUntilVisible(By.xpath("//p-selectitem[normalize-space()='50']")).click();
+        }
+        waitForAppReady();
+        getDriver().findElement(By.xpath("//span[text()='" + text + "']/ancestor::td/preceding-sibling::td//p-tablecheckbox")).click();
+    }
+
+    @And("User close Pop Up model window")
+    public void userClosePopUpModelWindow() {
+        getDriver().findElement(By.xpath("//ngb-modal-window//button[contains(@class,'close')]")).click();
+    }
+
+    @And("User click filter icon of (Status|Group Name|Associated Repositories) column$")
+    public void userClickFilterIconOfColumn(String action) {
+        getDriver().findElement(By.xpath("//th//span[text()='" + action + "']/following-sibling::div")).click();
+    }
+
+    @And("^User click (AssociatedRepositories|RepositoryMembership) (edit|view) icon of \"([^\"]*)\" (Group|User)$")
+    public void userClickEditIconOf(String columnHeader, String buttonName, String entityName, String action2) {
+        sleep();
+        waitForCommonLoader();
+        String uiLabel = columnHeader.replaceAll("([a-z])([A-Z])", "$1 $2");
+        System.out.println("Clicking " + uiLabel + " " + buttonName + " of " + entityName + " " + action2);
+
+        int columnIndex = TableUtil.getColumnIndex(uiLabel);
+
+        WebElement row = waitUntilVisible(By.xpath("//tbody//tr[td//span[normalize-space()='" + entityName + "']]"));
+
+        row.findElement(By.xpath("./td[" + columnIndex + "]//fa-icon")).click();
+    }
+
+    @And("^User (enable|disable) the \"([^\"]*)\" toggle$")
+    public void updateToggle(String action, String toggleName) {
+
+        waitForAppReady();
+
+        String toggleId = Toggle.fromDisplayName(toggleName).getId();
+        boolean shouldEnable = action.equalsIgnoreCase("enable");
+
+        WebElement toggle = waitUntilVisible(By.id(toggleId));
+
+        boolean isSelected = toggle.isSelected();
+
+        if (shouldEnable != isSelected) {
+            waitForClickable(By.id(toggleId)).click();
+        }
+    }
+
+    @And("User select {string} radio button")
+    public void updateRadioButton(String radioButtonName) {
+        waitForCommonLoader();
+        String radioButtonId = RadioButton.fromDisplayName(radioButtonName).getId();
+        WebElement radioButton = getDriver().findElement(By.id(radioButtonId));
+        radioButton.click();
+    }
+
+    @And("User select start date {string}")
+    public void userSelectStartDate(String date) {
+        sleep();
+        getDriver().findElement(By.xpath("//input[@placeholder='Start Date']")).click();
+        String[] split = date.split("/");
+        String day = split[0];
+        String month = split[1];
+        String year = split[2];
+        Select yearSelect = new Select(getDriver().findElement(By.xpath("//select[@title='Select year']"))); // year select
+        yearSelect.selectByVisibleText(year);
+        Select monthSelect = new Select(getDriver().findElement(By.xpath("//select[@title='Select month']"))); // month select
+        monthSelect.selectByVisibleText(month);
+        getDriver().findElement(By.xpath("//div[contains(@aria-label,'" + month + "')]/div[text()='" + day + "']")).click();
+    }
+
+    @And("User select end date {string}")
+    public void userSelectEndDate(String date) {
+        sleep();
+        getDriver().findElement(By.xpath("//input[@placeholder='End Date']")).click();
+        String[] split = date.split("/");
+        String day = split[0];
+        String month = split[1];
+        String year = split[2];
+        Select yearSelect = new Select(getDriver().findElement(By.xpath("//select[@title='Select year']"))); // year select
+        yearSelect.selectByVisibleText(year);
+        Select monthSelect = new Select(getDriver().findElement(By.xpath("//select[@title='Select month']"))); // month select
+        monthSelect.selectByVisibleText(month);
+        getDriver().findElement(By.xpath("//div[contains(@aria-label,'" + month + "')]/div[text()='" + day + "']")).click();
+    }
+
+    @And("User open top menu {string}")
+    public void userOpenTopMenu(String menuName) {
+        waitForAppReady();
+        waitForCommonLoader();
+        topNavigationBar().openTopMenu(menuName);
+    }
+
+    /**
+     * @param string  Dashboard/user/userGroup Name
+     * @param action1 button name in Actions column
+     * @param action2 in which table
+     */
+    @And("^User click (Edit|Delete|Copy|More|Remove) on action column of \"([^\"]*)\" (User|Group|ACP|Repository|MDG|Profile|ReportConfiguration|Dashboards)$")
+    public void userClickOnActionColumnOf(String action1, @NonNull String string, @NonNull String action2) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        String text = string.equals("testuser")
+                ? ConfigReader.get("user.firstname") + " " + ConfigReader.get("user.lastname")
+                : string;
+
+        int actions = TableUtil.getColumnIndex("Actions");
+
+        int headerIndexForName = -1;
+        switch (action2) {
+            case "User" -> headerIndexForName = TableUtil.getColumnIndex("User Name");
+            case "Group" -> headerIndexForName = TableUtil.getColumnIndex("Group Name");
+            case "ACP", "Profile" -> headerIndexForName = TableUtil.getColumnIndex("Profile Name");
+            case "Repository" -> headerIndexForName = TableUtil.getColumnIndex("Repository Name");
+            case "MDG" -> headerIndexForName = TableUtil.getColumnIndex("Modeling Language Name");
+            case "ReportConfiguration" -> headerIndexForName = TableUtil.getColumnIndex("Name");
+            case "Dashboards" -> headerIndexForName = TableUtil.getColumnIndex("Dashboard Name");
+        }
+        if (headerIndexForName <= 0) {
+            throw new IllegalStateException("Name column is not available for table type: " + action2);
+        }
+
+        if (clickActionForMatchingRow(text, action1, headerIndexForName, actions)) {
+            return;
+        }
+
+        // If item is not in the first page, navigate through paginator pages and search.
+        int guard = 0;
+        while (goToNextTablePage() && guard++ < 100) {
+            if (clickActionForMatchingRow(text, action1, headerIndexForName, actions)) {
+                return;
+            }
+        }
+
+        throw new NoSuchElementException(
+                "Expected name '" + text + "' is not available in table '" + action2 + "' across paginated pages."
+        );
+    }
+
+    private boolean clickActionForMatchingRow(String expectedName, String actionName, int nameColumnIndex, int actionColumnIndex) {
+
+        List<WebElement> rows = getDriver().findElements(By.xpath("//tbody//tr"));
+        for (int row = 1; row <= rows.size(); row++) {
+            List<WebElement> nameCells = getDriver().findElements(By.xpath("//tbody//tr[" + row + "]//td[" + nameColumnIndex + "]"));
+            if (nameCells.isEmpty()) {
+                continue;
+            }
+
+            String actualName = nameCells.get(0).getText().trim();
+            if (!actualName.equalsIgnoreCase(expectedName.trim())) {
+                continue;
+            }
+
+            By actionLocator = By.xpath(
+                    "//tbody//tr[" + row + "]//td[" + actionColumnIndex + "]" +
+                            "//*[self::span or self::a or self::button][normalize-space()='" + actionName + "']"
+            );
+            waitForClickable(actionLocator).click();
+            return true;
+        }
+        return false;
+    }
+
+    private boolean goToNextTablePage() {
+        List<WebElement> nextButtons = getDriver().findElements(By.xpath(
+                "//p-paginator//button[contains(@class,'p-paginator-next')] | " +
+                        "//button[@aria-label='Next Page']"
+        ));
+
+        WebElement next = null;
+        for (WebElement button : nextButtons) {
+            if (button.isDisplayed()) {
+                next = button;
+                break;
+            }
+        }
+
+        if (next == null) {
+            return false;
+        }
+
+        String classes = next.getAttribute("class");
+        boolean disabled = !next.isEnabled() || (classes != null && classes.contains("p-disabled"));
+        if (disabled) {
+            return false;
+        }
+
+        next.click();
+        waitForCommonLoader();
+        return true;
+    }
+
+    @And("User click {string} in data table")
+    public void userClickInDataTable(String tableValue) {
+        waitForCommonLoader();
+        getDriver().findElement(By.xpath("//app-datatables-name//a[.='" + tableValue + "']")).click();
+    }
+
+    @And("Sign out the user")
+    public void signOutTheUser() {
+        waitForCommonLoader();
+        By userIcon = By.xpath("//img[contains(@class,'user-icon')]");
+        By signOut = By.xpath("//a[normalize-space()='Sign Out' or @id='logout-btn']");
+        By loginButton = By.xpath("//button[normalize-space()='SIGN IN']");
+
+        waitForClickable(userIcon).click();
+        waitUntilVisible(signOut);
+        waitForCommonLoader();
+        waitForClickable(signOut).click();
+        waitUntilVisible(loginButton);
+        assertTrue(getDriver().findElement(loginButton).isDisplayed(), "Logout failed: Login button not visible");
+
+        System.out.println("User successfully logged out");
+    }
+
+    /**
+     * @param getURL Copied URL or any url want
+     */
+    @And("User navigate to incognito browser and get {string}")
+    public void userNavigateToIncognitoBrowserAndGet(String getURL) throws IOException, UnsupportedFlavorException {
+        String url = getURL.equals("CopiedURL") ? (String) Toolkit.getDefaultToolkit().getSystemClipboard().getData(DataFlavor.stringFlavor) : getURL;
+
+        DriverFactory.launchIncognito("chrome", url);
+
+        waitForAppReady();
+        System.out.println("Incognito URL loaded: " + getDriver().getCurrentUrl());
+    }
+
+    @And("User click application back button")
+    public void userClickApplicationBackButton() {
+        waitForCommonLoader();
+        topNavigationBar().clickTopNavigationBarBackButton();
+    }
+
+    @And("^Switch to (incognito|normal) window$")
+    public void switchToIncognitoWindow(String type) {
+        DriverFactory.switchTo(type);
+        WebDriver driver = getDriver();
+        waitForAppReady();
+        initPage();
+        waitForCommonLoader();
+        System.out.println("Context switched to " + type + ". Current URL: " + driver.getCurrentUrl());
+
+    }
+
+    @And("Switch to window {int}")
+    public void switchToWindow(int windowNumber) {
+        WebDriver driver = getDriver();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        // 1. Wait until the expected number of windows actually exists
+        wait.until(d -> d.getWindowHandles().size() >= windowNumber);
+
+        ArrayList<String> windows = new ArrayList<>(driver.getWindowHandles());
+        int index = windowNumber - 1;
+
+        // 2. Perform the switch
+        driver.switchTo().window(windows.get(index));
+
+        // 3. CRITICAL: Re-initialize the DOM state for the new window context
+        waitForAppReady();
+        WaitUtils.waitForCommonLoader();
+
+        System.out.println("Switched to window index: " + index + " | Title: " + driver.getTitle());
+    }
+
+    @When("User click prolaborate header")
+    public void user_click_prolaborate_header() {
+        waitForAppReady();
+        topNavigationBar().clickHeaderLogo();
+    }
+
+    @When("User click Home Button")
+    public void user_click_home_button() {
+        WaitUtils.waitForCommonLoader();
+        topNavigationBar().clickHomeButton();
+    }
+
+    @And("Login as {string}")
+    public void loginAs(String user) {
+
+        switch (user) {
+            case "Admin" -> loginPage().login("admin@prolaborate.com", "Welcome@1234");
+            case "inviteUser" -> loginPage().login("test@prolaborate.local", "Welcome@1234");
+            case "AD user" -> loginPage().login("Autotestuser", "Welcome@123");
+            case "AD groupuser" -> loginPage().login("Autotestgroupuser", "Welcome@123");
+            case "testuser" -> loginPage().login("testuser@mail.com", "Welcome@1234");
+            case "SAML User" -> {
+                getDriver().findElement(By.xpath("//a[text()='LOG IN WITH SSO']")).click();
+                sleep();
+                getDriver().findElement(By.name("identifier")).clear();
+                getDriver().findElement(By.name("identifier")).sendKeys("kiran.elangovan@6thforce.com");
+                getDriver().findElement(By.xpath("//input[@type='submit']")).click();
+                sleep();
+                waitForAppReady();
+                waitForCommonLoader();
+                getDriver().findElement(By.xpath("//input[@type='password']")).sendKeys("Welcome@1234");
+                getDriver().findElement(By.xpath("//input[@type='submit']")).click();
+
+            }
+            default -> loginPage().login(user, "Welcome@1234");
+
+        }
+    }
+
+    @And("User close {string} window")
+    public void userCloseWindow(String windowName) {
+        getDriver().findElement(By.xpath("//*[text()='" + windowName + "']/following-sibling::button[contains(@class,'close')]")).click();
+    }
+
+    @And("Set password to the user")
+    public void setPasswordToTheUser() {
+        sleep();
+        getDriver().findElement(By.id("Password")).sendKeys(ConfigReader.get("user.password"));// new passwaord
+        getDriver().findElement(By.id("ConfirmPassword")).sendKeys(ConfigReader.get("user.password"));// confirm password
+        getDriver().findElement(By.xpath("//button[text()='Save Password']")).click();
+
+    }
+
+    @And("User selects checkbox for {string} in the table")
+    public void userSelectsCheckboxForInTheTable(String name) {
+        waitForAppReady();
+//        By xpath = By.xpath("//tr[.//a[normalize-space()='" + name + "']]//div[contains(@class,'p-checkbox-box')]");
+        By xpath = By.xpath("//tr[.//a[normalize-space()='" + name + "']]//p-checkbox");
+        waitForClickable(xpath).click();
+    }
+
+    @And("User click in top menu {string}")
+    public void userClickInTopMenu(String ariaLabel) {
+        WaitUtils.waitForClickable(By.xpath("//a[@aria-label='" + ariaLabel + "']")).click();
+    }
+
+    @Then("PB Alert message {string} should be displayed")
+    public void pb_alert_message_should_be_displayed(String expectedMessage) {
+
+        String alert = waitUntilVisible(By.xpath("//ngb-alert")).getText().trim();
+
+        assertEquals(alert, expectedMessage, "Unexpected alert message");
+    }
+}

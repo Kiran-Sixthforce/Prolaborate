@@ -1,0 +1,38 @@
+package prolaborate.pages.components;
+
+public enum Dropdown {
+    SYMBOL("Symbol"),
+    PREFIX_SUFFIX("Prefix/Suffix"),
+    DEFAULT_DASHBOARD("Default Dashboard"),
+    USER_GROUPS("User Groups *"),
+    SELECT_PROFILE("Select Profile"),
+    LEGEND_POSITION("Legend Position"),
+    FONT_FAMILY("Font Family"),
+    DISPLAY_DATE_FORMAT("Display Date Format"),
+    POSITION("Position"),
+    SHARE_LINK_TYPE("Share Link Type"),
+    DASHBOARD_FILTER("Dashboard Filter"),
+    WIDGET_FILTER("Widget Filter"),
+    CHART_SETTINGS("Chart Settings"),
+    SHARE("Share"),
+    CHANGE_STATUS("Change Status"),
+    MFA("MFA"),
+    STEREOTYPE("Stereotype*"),
+    PROPERTY("PROPERTY"),
+    CONDITION("CONDITION"),
+    VALUE("VALUE"),
+    TEMPLATE("Template (recommended)"),
+    EA_DATE_FORMAT("EA Date Format");
+
+
+
+    private final String uiValue;
+
+    Dropdown(String uiValue) {
+        this.uiValue = uiValue;
+    }
+
+    public String getUiValue() {
+        return uiValue;
+    }
+}

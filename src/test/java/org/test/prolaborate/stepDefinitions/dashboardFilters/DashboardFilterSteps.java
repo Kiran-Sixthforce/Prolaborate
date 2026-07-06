@@ -1,0 +1,953 @@
+package org.test.prolaborate.stepDefinitions.dashboardFilters;
+
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.Then;
+import org.apache.commons.lang3.StringUtils;
+import org.jspecify.annotations.NonNull;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.test.prolaborate.base.BaseSteps;
+import org.test.prolaborate.stepDefinitions.common.ChartSteps;
+import prolaborate.utils.WaitUtils;
+
+import java.time.Duration;
+import java.util.*;
+import java.util.List;
+import java.util.stream.Collectors;
+
+import static java.util.Collections.sort;
+import static org.testng.Assert.*;
+import static prolaborate.core.driver.DriverManager.getDriver;
+import static prolaborate.utils.ActionUtils.*;
+import static prolaborate.utils.WaitUtils.*;
+
+public class DashboardFilterSteps extends BaseSteps {
+
+    By panelLocator = By.xpath("//app-dashboard-filter-panel");
+
+    private static final Map<String, List<String>> TAGGED_VALUES = Map.of(
+
+            "Module", List.of(
+                    "äöüandß",
+                    "boolean",
+                    "Date",
+                    "demo",
+                    "أهلًاسهلًا",
+                    "Добропожаловать",
+                    "Started Date",
+                    "Integer",
+                    "End Date",
+                    "Iteration",
+                    "Prol Priority",
+                    "Prol Status",
+                    "Release Versions",
+                    "String",
+                    "Float",
+                    "Decimal",
+                    "Double"
+            ),
+
+            "ProlTask", List.of(
+                    "Activity Type",
+                    "Assigned To",
+                    "Assignee",
+                    "Component",
+                    "Started Date",
+                    "End Date",
+                    "Iteration",
+                    "Prol Priority",
+                    "Prol Status",
+                    "Release Versions",
+                    "demo",
+                    "Date",
+                    "String",
+                    "Estimate"
+            ),
+
+            "ArchiMate_ApplicationComponent", List.of(
+                    "boolean",
+                    "demo",
+                    "أهلًاسهلًا",
+                    "äöüandß",
+                    "Добропожаловать",
+                    "Date",
+                    "Started Date",
+                    "End Date",
+                    "String",
+                    "Integer",
+                    "Float",
+                    "Decimal",
+                    "Double"
+            ),
+
+            "ArchiMate_ApplicationCollaboration", List.of(
+                    "boolean",
+                    "demo",
+                    "أهلًاسهلًا",
+                    "äöüandß",
+                    "Добропожаловать",
+                    "Date",
+                    "Started Date",
+                    "End Date",
+                    "Active",
+                    "Go live",
+                    "Sun set",
+                    "End of Life",
+                    "String",
+                    "Integer",
+                    "Float",
+                    "Decimal",
+                    "Double"
+            )
+    );
+
+    private String[] getAxisLabels(String widgetTitle) {
+
+        String xpath;
+
+        if (widgetTitle == null || widgetTitle.isBlank()) {
+            xpath = "//*[contains(@data-test,'-xaxis-label')]/*";
+        } else {
+            xpath =
+                    "//span[normalize-space()='" + widgetTitle + "']" +
+                            "/ancestor::div[contains(@class,'widget-header')]" +
+                            "/following-sibling::div[contains(@class,'widget-content')]" +
+                            "//*[contains(@data-test,'-xaxis-label')]/*";
+        }
+
+        List<WebElement> chartParts = getDriver().findElements(By.xpath(xpath));
+
+        String[] actual = new String[chartParts.size()];
+
+        for (int i = 0; i < chartParts.size(); i++) {
+            actual[i] = chartParts.get(i)
+                    .getText()
+                    .trim()
+                    .toLowerCase();
+        }
+
+        return actual;
+    }
+
+    private String[] getBubbleLabels(String widgetTitle) {
+
+        String chartNodeLocator;
+        String tooltipLocator;
+
+        if (widgetTitle == null || widgetTitle.isBlank()) {
+            chartNodeLocator = "//*[@data-test='chart-node']";
+            tooltipLocator = "//*[contains(@class,'highcharts-tooltip')]//h4";
+        } else {
+            chartNodeLocator =
+                    "//span[normalize-space()='" + widgetTitle + "']" +
+                            "/ancestor::div[contains(@class,'widget-header')]" +
+                            "/following-sibling::div[contains(@class,'widget-content')]" +
+                            "//*[@data-test='chart-node']";
+            tooltipLocator =
+                    "//span[normalize-space()='" + widgetTitle + "']" +
+                            "/ancestor::div[contains(@class,'widget-header')]" +
+                            "/following-sibling::div[contains(@class,'widget-content')]" +
+                            "//*[contains(@class,'highcharts-tooltip')]//h4";
+        }
+
+        List<WebElement> chartParts = getDriver().findElements(
+                By.xpath(chartNodeLocator)
+        );
+
+        String[] actual = new String[chartParts.size()];
+
+        int i = 0;
+
+        for (WebElement chartPart : chartParts) {
+            mouseHover(chartPart);
+
+            WebElement tooltip = waitUntilVisible(
+                    By.xpath(tooltipLocator)
+            );
+
+            actual[i++] = tooltip.getText()
+                    .split("\n")[0]
+                    .replace("●", "")
+                    .trim()
+                    .toLowerCase();
+        }
+
+        return actual;
+    }
+
+    private String[] getLifecycleLabels(String widgetTitle) {
+
+        String YAxisLabelLocator;
+
+        if (widgetTitle == null || widgetTitle.isBlank()) {
+            YAxisLabelLocator = "//*[@data-test='advanced-road-map-yaxis-labels-0']/*";
+        } else {
+            YAxisLabelLocator =
+                    "//span[normalize-space()='" + widgetTitle + "']" +
+                            "/ancestor::div[contains(@class,'widget-header')]" +
+                            "/following-sibling::div[contains(@class,'widget-content')]" +
+                            "//*[@data-test='advanced-road-map-yaxis-labels-0']/*";
+        }
+
+        List<WebElement> chartParts = getDriver().findElements(
+                By.xpath(YAxisLabelLocator)
+        );
+
+        String[] actual = new String[chartParts.size()];
+
+        for (int i = 0; i < chartParts.size(); i++) {
+            actual[i] = chartParts.get(i)
+                    .getText()
+                    .trim()
+                    .toLowerCase();
+        }
+
+        return actual;
+    }
+
+    private boolean isElementDisplayed(By locator) {
+        List<WebElement> elements = getDriver().findElements(locator);
+        return !elements.isEmpty() && elements.get(0).isDisplayed();
+    }
+
+    private String[] getNestedPieLabels() {
+
+        List<WebElement> chartParts = getDriver().findElements(
+                By.xpath("//*[starts-with(@class,'highcharts-label highcharts-data-label')]//*[local-name()='textPath']")
+        );
+
+        String[] actual = new String[chartParts.size()];
+
+        for (int i = 0; i < chartParts.size(); i++) {
+            actual[i] = chartParts.get(i)
+                    .getText()
+                    .trim()
+                    .toLowerCase();
+        }
+
+        return actual;
+    }
+
+    private String[] getDefaultChartLabels(String widgetTitle) {
+
+        String labelLocator;
+        String tooltipLocator;
+
+        if (widgetTitle == null || widgetTitle.isBlank()) {
+            labelLocator = "//*[@data-test='chart-label']";
+            tooltipLocator = "//*[contains(@class,'highcharts-tooltip')]/*/*[1]";
+        } else {
+            labelLocator =
+                    "//span[normalize-space()='" + widgetTitle + "']" +
+                            "/ancestor::div[contains(@class,'widget-header')]" +
+                            "/following-sibling::div[contains(@class,'widget-content')]" +
+                            "//*[@data-test='chart-label']";
+            tooltipLocator =
+                    "//span[normalize-space()='" + widgetTitle + "']" +
+                            "/ancestor::div[contains(@class,'widget-header')]" +
+                            "/following-sibling::div[contains(@class,'widget-content')]" +
+                            "//*[contains(@class,'highcharts-tooltip')]/*/*[1]";
+        }
+        waitUntilVisible(By.xpath(labelLocator));
+
+        List<WebElement> chartParts = getDriver().findElements(
+                By.xpath(labelLocator)
+        );
+
+        String[] actual = new String[chartParts.size()];
+
+        for (int i = 0; i < chartParts.size(); i++) {
+            mouseHover(chartParts.get(i));
+            WebElement elementName = getDriver().findElement(By.xpath(tooltipLocator));
+            actual[i] = elementName.getText().toLowerCase();
+        }
+
+        return actual;
+    }
+
+    private String[] getChartLabels() {
+
+        return switch (ChartSteps.ChartType.toLowerCase()) {
+            case "bar", "stacked bar", "column", "stacked column" -> getAxisLabels(null);
+            case "bubble" -> getBubbleLabels(null);
+            case "lifecycle road map" -> getLifecycleLabels(null);
+            case "nested pie" -> getNestedPieLabels();
+            default -> getDefaultChartLabels(null);
+        };
+    }
+
+    @Then("Chart should render based on following {string}")
+    public void chartShouldRenderBasedOnFollowing(@NonNull String expectedValue) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        String[] expected = Arrays.stream(expectedValue.split(","))
+                .map(String::trim)
+                .map(String::toLowerCase)
+                .toArray(String[]::new);
+
+        String[] actual = getChartLabels();
+
+        Arrays.sort(expected);
+        Arrays.sort(actual);
+
+        System.out.println("Actual   : " + Arrays.toString(actual));
+        System.out.println("Expected : " + Arrays.toString(expected));
+
+        assertEquals(actual.length, expected.length,
+                "Chart rendered with unexpected number of items");
+
+        assertTrue(Arrays.equals(expected, actual),
+                "Chart not rendered based on applied filter");
+    }
+
+    @Then("{string} Chart in {string} widget should render based on following {string}")
+    public void chartInWidgetShouldRenderBasedOnFollowing(String chart, String widgetTitle,
+                                                          String expectedValue) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        String[] expected = Arrays.stream(expectedValue.split(","))
+                .map(String::trim)
+                .map(String::toLowerCase)
+                .toArray(String[]::new);
+
+        String[] actual = new String[0];
+        switch (chart.toLowerCase()) {
+            case "bar", "stacked bar", "column", "stacked column" -> actual = getAxisLabels(widgetTitle);
+            case "bubble" -> actual = getBubbleLabels(widgetTitle);
+            case "lifecycle road map" -> actual = getLifecycleLabels(widgetTitle);
+            case "nested pie" -> getNestedPieLabels();
+            default -> actual = getDefaultChartLabels(widgetTitle);
+        }
+
+        Arrays.sort(expected);
+        Arrays.sort(actual);
+
+        System.out.println("Actual   : " + Arrays.toString(actual));
+        System.out.println("Expected : " + Arrays.toString(expected));
+
+        assertEquals(actual.length, expected.length,
+                "Chart rendered with unexpected number of items");
+
+        assertTrue(Arrays.equals(expected, actual),
+                "Chart not rendered based on applied filter");
+
+    }
+
+    @Then("Filter button should be visible")
+    public void filterButtonShouldBeVisible() {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='Filters']"));
+        assertTrue(addFilterDropdown.isDisplayed(), "DropDown is Not Displayed \n ---> TestCase Fail");
+    }
+
+    @Then("Filter panel should be visible")
+    public void filterPanelShouldBeVisible() {
+        WebElement filterPanel = getDriver().findElement(panelLocator);
+        waitForCommonLoader();
+        assert filterPanel.isDisplayed() : "Modal window is Not Displayed \n ---> TestCase Fail";
+    }
+
+    @Then("Filter panel should have all the appropriate fields")
+    public void filterPanelShouldHaveAllTheAppropriateFields() {
+
+        WebElement panel = waitUntilVisible(panelLocator);
+
+        // Header
+        WebElement header = panel.findElement(By.xpath(".//div[contains(@class,'header')]//*[text()='FILTERS']"));
+
+        // Clear All button
+        WebElement clearAllBtn = panel.findElement(By.xpath(".//button[normalize-space()='Clear All']"));
+
+        // Close button (chevron)
+        WebElement closeBtn = panel.findElement(By.xpath(".//button[@aria-label='Close']"));
+
+        WebElement stereotypeField = panel.findElement(
+                By.xpath(".//label[contains(.,'Stereotype*')]/following::ng-select[1]"));
+
+        WebElement addFilterButton = panel.findElement(By.xpath(".//button[normalize-space()='Add Filter (0/15)']"));
+
+        // Footer buttons
+        WebElement applyBtn = panel.findElement(By.xpath(".//button[normalize-space()='Apply']"));
+        WebElement cancelBtn = panel.findElement(By.xpath(".//button[normalize-space()='Cancel']"));
+
+        assertTrue(header.isDisplayed(), "Header 'FILTERS' not visible");
+        assertTrue(clearAllBtn.isDisplayed(), "Clear All button missing");
+        assertTrue(closeBtn.isDisplayed(), "Close button missing");
+        assertTrue(addFilterButton.isDisplayed(), "Add Filter button missing");
+        assertTrue(addFilterButton.getText().contains("0/15"), "Add Filter count incorrect");
+        assertTrue(applyBtn.isDisplayed(), "Apply button missing");
+        assertTrue(cancelBtn.isDisplayed(), "Cancel button missing");
+        assertTrue(stereotypeField.isDisplayed(), "Stereotype field not available\n--->TestCase Fail<---");
+        assertTrue(addFilterButton.isDisplayed(), "Add Filter Button not available\n--->TestCase Fail<---");
+    }
+
+    @Then("Validate tooltip should be displayed on {string} info icon")
+    public void validateTooltipShouldBeDisplayedOnInfoIcon(@NonNull String field) {
+        waitForAppReady();
+
+        WebElement helpIcon = getDriver().findElement(By.xpath("//label/span[text()='" + field + "']/following-sibling::*//button"));
+        mouseHover(helpIcon);
+        WebElement filterByConditionsInfoIconTooltipText = getDriver().findElement(By.xpath("//ngb-tooltip-window"));
+        System.out.println("Tooltip Text : " + filterByConditionsInfoIconTooltipText.getText());
+        switch (field) {
+            case "Filter by Property", "Filter by Conditions" ->
+                    assertEquals(filterByConditionsInfoIconTooltipText.getText(), "Filter the elements further based on their properties and values.", "ToolTip Text not shown properly\n--->TextCase Fail");
+            case "Display Result Based On" ->
+                    assertEquals(filterByConditionsInfoIconTooltipText.getText(), "The output is shown based on the below selection", "ToolTip Text not shown properly\n--->TextCase Fail");
+            case "Symbol" ->
+                    assertEquals(filterByConditionsInfoIconTooltipText.getText(), "Choose a symbol associated with output", "ToolTip Text not shown properly\n--->TextCase Fail");
+            case "Prefix/Suffix" ->
+                    assertEquals(filterByConditionsInfoIconTooltipText.getText(), "Specify the position of symbol", "ToolTip Text not shown properly\n--->TextCase Fail");
+            default -> assertEquals("Test", "Automation", "Undefined Filed \n Testcase Fail");
+        }
+
+    }
+
+    @Then("Basic properties should contain following values {string}")
+    public void basicPropertiesShouldContainFollowingValues(@NonNull String Values) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<String> expected = new ArrayList<>(List.of(Values.split(",")));
+        List<String> actual = new ArrayList<>();
+
+        List<WebElement> basicProperties = getDriver().findElements(By.xpath("//ng-dropdown-panel//div[normalize-space()='Basic Properties']//following-sibling::div"));
+        assertEquals(basicProperties.size(), 2, "Properties Count is incorrect\n--->TestCase Fail<---");
+        for (int i = 0; i < expected.size(); i++) {
+            actual.add(basicProperties.get(i).getText().trim());
+        }
+        sort(expected);
+        sort(actual);
+        assertEquals(actual, expected);
+    }
+
+    @Then("Tagged values should list based on {string} stereotype")
+    public void taggedValuesShouldListBasedOnStereotype(String stereotype) {
+
+        waitForAppReady();
+
+        List<String> actualTaggedValues = new ArrayList<>();
+
+        List<WebElement> taggedValues = getDriver().findElements(
+                By.xpath("//ng-dropdown-panel//div[@role='group'][1]//following-sibling::div")
+        );
+
+        for (WebElement taggedValue : taggedValues) {
+
+            if ("group".equals(taggedValue.getAttribute("role"))) {
+                break;
+            }
+
+            actualTaggedValues.add(taggedValue.getText().trim());
+        }
+
+        List<String> expectedTaggedValues = new ArrayList<>(
+                TAGGED_VALUES.getOrDefault(stereotype, Collections.emptyList())
+        );
+
+        sort(expectedTaggedValues);
+        sort(actualTaggedValues);
+
+        assertEquals(actualTaggedValues, expectedTaggedValues,
+                "Tagged values are not displayed properly for stereotype : "
+                        + stereotype + "\n--->TestCase Fail<---"
+        );
+    }
+
+    @Then("Dropdown search should be properly work")
+    public void dropdownSearchShouldBeProperlyWork() {
+        waitForAppReady();
+
+        List<String> expectedTaggedValueNames = new ArrayList<>(
+                TAGGED_VALUES.getOrDefault("ArchiMate_ApplicationCollaboration", Collections.emptyList()));
+        List<String> matchedOptionCount = new ArrayList<>();
+        for (String value : expectedTaggedValueNames) {
+            matchedOptionCount.clear();
+            WebElement filterPanel = getDriver().findElement(panelLocator);
+            WebElement searchField = filterPanel.findElement(By.xpath(".//label[normalize-space()='PROPERTY']/following-sibling::ng-select//input"));
+            searchField.sendKeys(value);
+            System.out.println("Input value " + value);
+            sleep();
+            List<WebElement> listAfterSearch = getDriver().findElements(By.xpath("//ng-dropdown-panel//div[@role='option']"));
+            for (WebElement text : listAfterSearch) {
+                if (text.getText().contains(value)) {
+                    matchedOptionCount.add(text.getText());
+                }
+            }
+            int dropdownOptionsCount = getDriver().findElements(By.xpath("//ng-dropdown-panel//div[@role='option']")).size();
+            assertEquals(dropdownOptionsCount, matchedOptionCount.size(), "Search result not shown properly\n--->TestCase Fail<---");
+            searchField.clear();
+        }
+    }
+
+    @Then("Selected property should be displayed in dropdown field {string}")
+    public void selectedPropertyShouldBeDisplayedInDropdownField(String expectedText) {
+        waitForCommonLoader();
+
+        WebElement filterPanel = getDriver().findElement(panelLocator);
+        String selectedValue = filterPanel.findElement(By.xpath(".//label[normalize-space()='PROPERTY']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]")).getText();
+        assertEquals(selectedValue, expectedText, "selected property not shown\n--->TestCase Fail<---");
+    }
+
+    @Then("Condition dropdown should contain following {string}")
+    public void conditionDropdownShouldContainFollowing(@NonNull String expectedValues) {
+
+        List<String> expected = new ArrayList<>(List.of(expectedValues.split(",")));
+
+        waitForCommonLoader();
+        List<WebElement> matchTypes = getDriver().findElements(By.xpath("//ng-dropdown-panel//div[@role='option']"));
+//        assertEquals(matchTypes.size(), 2, "Types Count is incorrect\n--->TestCase Fail<---");
+        for (int i = 0; i < expected.size(); i++) {
+            assertEquals(matchTypes.get(i).getText().trim().toLowerCase(), expected.get(i).toLowerCase(), "Match Type mismatch at index " + i + " ---> TestCase Fail <---");
+        }
+    }
+
+    @Then("Selected condition should be displayed in dropdown field {string}")
+    public void selectedConditionShouldBeDisplayedInDropdownField(String expectedText) {
+
+        WebElement filterPanel = getDriver().findElement(panelLocator);
+        String selectedValue = filterPanel.findElement(By.xpath(".//label[normalize-space()='CONDITION']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]")).getText();
+        assertTrue(selectedValue.equalsIgnoreCase(expectedText), "selected Type not shown\n--->TestCase Fail<---");
+    }
+
+    @Then("Filter Value field should be as a text input field")
+    public void filterValueFieldShouldBeAsATextInputField() {
+        waitForAppReady();
+
+        WebElement panel = waitUntilVisible(panelLocator);
+        WebElement valueField = panel.findElement(By.xpath(".//label[normalize-space()='VALUE']/following-sibling::ng-select"));
+        String classAttr = valueField.getAttribute("class");
+
+        assert classAttr != null;
+        assertTrue(classAttr.contains("ng-select-tag"), "Expected is Input but its Dropdown");
+    }
+
+    @Then("selected filter values {string} should be displayed as tags")
+    public void selectedFilterValuesShouldBeDisplayedAsTags(String expectedTagValues) {
+
+        WebElement panel = waitUntilVisible(panelLocator);
+
+        WebElement valueField = panel.findElement(By.xpath(".//label[normalize-space()='VALUE']/following-sibling::ng-select"));
+
+        List<WebElement> taggedItems = valueField.findElements(By.cssSelector("span.ng-value-label"));
+        List<WebElement> removeIcons = valueField.findElements(By.cssSelector("span.ng-value-icon"));
+
+        List<String> actualValues = taggedItems.stream()
+                .map(e -> e.getText().trim())
+                .toList();
+
+        List<String> expectedValues = Arrays.stream(expectedTagValues.split(","))
+                .map(String::trim)
+                .toList();
+
+        assertEquals(actualValues, expectedValues,
+                "Selected tag values are not displayed correctly\n--->TestCase Fail<---");
+        assertEquals(removeIcons.size(), expectedValues.size(),
+                "Remove icon count mismatch\n--->TestCase Fail<---");
+    }
+
+    @Then("Filter Value field should be as a dropdown field")
+    public void filterValueFieldShouldBeAsADropdownField() {
+
+        WebElement panel = waitUntilVisible(panelLocator);
+
+        WebElement valueField = panel.findElement(By.xpath(".//label[normalize-space()='VALUE']/following-sibling::ng-select"));
+        String classAttr = valueField.getAttribute("class");
+
+        assert classAttr != null;
+        assertFalse(classAttr.contains("ng-select-tag"), "Expected is Dropdown but its Input");
+    }
+
+    @Then("Value dropdown should contain following {string}")
+    public void valueDropdownShouldContainFollowing(@NonNull String expectedValues) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<String> expected = new ArrayList<>(List.of(expectedValues.split(",")));
+        List<String> actualList = new ArrayList<>();
+        getDriver().findElement(By.xpath("//label[normalize-space()='VALUE']//following-sibling::ng-select")).click();
+        List<WebElement> dropdownList = getDriver().findElements(By.xpath("//div[contains(@class,'ng-dropdown-panel')]//div[contains(@class,'ng-option')]"));
+        for (WebElement taggedValue : dropdownList) {
+            actualList.add(taggedValue.getText());
+        }
+        System.out.println("Actual - " + actualList);
+        assertEquals(actualList, expected, "Togged values not displayed properly\n--->TestCase Fail<---");
+    }
+
+    @Then("Filter Value field should be removed after click remove icon")
+    public void filterValueFieldShouldBeRemovedAfterClickRemoveIcon() {
+
+        WebElement removeIcon = getDriver().findElement(By.xpath("//label[normalize-space()='VALUE']//following-sibling::ng-select//div[contains(@class,'ng-value')]/span[contains(@class,'g-value-icon')]"));
+        removeIcon.click();
+        sleep();
+        List<WebElement> taggedItems = getDriver().findElements(By.xpath("//label[normalize-space()='VALUE']//following-sibling::ng-select//div[contains(@class,'ng-value')]//span[@class='ng-value-label']"));
+        assertEquals(taggedItems.size(), 0, "Item not Removed \n--->TestCase Fail<---");
+    }
+
+    @Then("Filter block should be contains cancel icon")
+    public void filterBlockShouldBeContainsCancelIcon() {
+        waitForAppReady();
+        WebElement panel = waitUntilVisible(panelLocator);
+        WebElement cancelIcon = panel.findElement(By.xpath(".//button[@aria-label='Remove']/fa-icon"));
+        assertTrue(cancelIcon.isDisplayed(), "Cancel icon not shown \n--->TestCase Fail<---");
+    }
+
+    @Then("Filter block should be closed")
+    public void filterBlockShouldBeClosed() {
+        waitForAppReady();
+
+        WebElement panel = waitUntilVisible(panelLocator);
+        panel.findElement(By.xpath(".//button[@aria-label='Remove']/fa-icon")).click();
+        waitForCommonLoader();
+        List<WebElement> filterBlocks = getDriver().findElements(By.xpath("//div[@class='filter-panel-rows']/div"));
+
+        assertEquals(filterBlocks.size(), 0, "Filter Block is Not Closed \n--->TestCase Fail<---");
+    }
+
+    @Then("apply button should be enable in filters panel")
+    public void applyButtonShouldBeEnableInFiltersPanel() {
+        waitForAppReady();
+
+        WebElement panel = waitUntilVisible(panelLocator);
+        String aClass = panel.findElement(By.xpath(".//button[normalize-space()='Apply']")).getAttribute("class");
+        assert aClass != null;
+        assertFalse(aClass.contains("disabled"), "Apply Button is Disable\n--->TestCase Fail<---");
+    }
+
+    @Then("Filter panel should be Closed")
+    public void filterPanelShouldBeClosed() {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        WebElement panel = getDriver().findElement(panelLocator);
+        assertFalse(panel.isDisplayed(), "Filter Panel is still shown \n ---> TestCase Fail");
+    }
+
+    @Then("Selected filter should shown in filter block property {string} and value {string}")
+    public void selectedFilterShouldShownInFilterBlockPropertyAndValue(String expectedPropertyName, String value) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        WebElement panel = waitUntilVisible(panelLocator);
+
+        String propertyName = panel.findElement(By.xpath(".//label[normalize-space()='PROPERTY']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]")).getText();
+        assertEquals(propertyName, expectedPropertyName, "selected property not shown\n--->TestCase Fail<---");
+
+        List<WebElement> taggedItems = getDriver().findElements(By.xpath("//label[normalize-space()='VALUE']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]"));
+        assertEquals(taggedItems.size(), 1, "Item not Tag \n--->TestCase Fail<---");
+
+        assertEquals(taggedItems.get(0).getText(), value, "Proper Item not Tag \n--->TestCase Fail<---");
+    }
+
+    @Then("Multiple Date picker field should be shown")
+    public void multipleDatePickerFieldShouldBeShown() {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<WebElement> datePickers = getDriver().findElements(By.xpath("//app-date-picker"));
+        assertEquals(datePickers.size(), 2, "Date Picker not shown\n--->TestCase Fail<---");
+    }
+
+    @Then("Single Date picker field should be shown")
+    public void singleDatePickerFieldShouldBeShown() {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<WebElement> datePickers = getDriver().findElements(By.xpath("//app-date-picker"));
+        assertEquals(datePickers.size(), 1, "Date Picker not shown\n--->TestCase Fail<---");
+    }
+
+    @Then("Dates before selected date should be disabled in To date picker")
+    public void datesBeforeSelectedDateShouldBeDisabledInToDatePicker() {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        getDriver().findElement(By.xpath("(//app-date-picker)[1]")).click();//From date picker
+
+        getDriver().findElement(By.xpath("//div[contains(@class,'day')]/div[text()='17']")).click();//From date picker
+
+        getDriver().findElement(By.xpath("//input[@placeholder='To']")).click();//To date picker
+        WebElement beforeDateLocator = getDriver().findElement(By.xpath("//div[contains(@class,'day')]/div[text()='16']"));//To date picker
+        WebElement selectedDateLocator = getDriver().findElement(By.xpath("//div[contains(@class,'day')]/div[text()='17']"));//To date picker
+        WebElement afterDateLocator = getDriver().findElement(By.xpath("//div[contains(@class,'day')]/div[text()='18']"));//To date picker
+
+        assertTrue(Objects.requireNonNull(beforeDateLocator.getAttribute("class")).contains("muted"), "The date before Selected Date is enabled in To date picker\n--->TestCase Fail<---");
+        assertFalse(Objects.requireNonNull(selectedDateLocator.getAttribute("class")).contains("muted"), "Selected Date is enabled in To date picker\n--->TestCase Fail<---");
+        assertFalse(Objects.requireNonNull(afterDateLocator.getAttribute("class")).contains("muted"), "The date after Selected Date is disabled in To date picker\n--->TestCase Fail<---");
+    }
+
+    @Then("Applied filter chips should show label name")
+    public void appliedFilterChipsShouldShowLabelName() {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        String labelName = getDriver().findElement(By.xpath("//app-dashboard-filter-chips//span[contains(@class,'label')]")).getText();
+        assertEquals(labelName, "Applied Filters:", "Label Name not displayed\n--->TestCase Fail<---");
+    }
+
+    @Then("Applied filter chips should show stereotype {string}")
+    public void appliedFilterChipsShouldShowStereotype(String selectedStereotype) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        String labelName = getDriver().findElement(By.xpath("//app-dashboard-filter-chips//span[contains(@class,'stereotype')]")).getText().replace("\n", " ").trim();
+        assertEquals(labelName, selectedStereotype, "Stereotype not shown\n--->TestCase Fail<---");
+    }
+
+    @Then("Applied filter chips should show filters {string}")
+    public void appliedFilterChipsShouldShowFilters(String expected) {
+        waitForAppReady();
+        waitForCommonLoader();
+        String filterValue = getDriver().findElement(By.xpath("//app-dashboard-filter-chips//span[contains(@class,'filter')]")).getText().replace("\n", " ").trim();
+        System.out.println("Displayed filter Value Field Text : " + filterValue);
+        assertEquals(filterValue.trim(), expected, "Filtered values not shown\n--->TestCase Fail<---");
+    }
+
+    @Then("Applied filter chips should be empty")
+    public void appliedFilterChipsShouldBeEmpty() {
+        waitForAppReady();
+        waitForCommonLoader();
+        List<WebElement> appliedValues = getDriver().findElements(By.xpath("//app-dashboard-filter-chips/*"));
+        assertEquals(appliedValues.size(), 0, "Filter values is shown when filter by property assigned configuring chart \n--->TestCase Fail<---");
+    }
+
+    @Then("Filter block should not contain any selected values")
+    public void filterBlockShouldNotContainAnySelectedValues() {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        WebElement panel = waitUntilVisible(panelLocator);
+
+        List<WebElement> selectedValue = panel.findElements(By.xpath(".//label[normalize-space()='PROPERTY']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]"));
+        assertEquals(selectedValue.size(), 0, "Filter values not in default state\n--->TestCase Fail<---");
+
+        List<WebElement> taggedItems = getDriver().findElements(By.xpath("//label[normalize-space()='VALUE']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]"));
+        assertEquals(taggedItems.size(), 0, "Filter values not in default state \n--->TestCase Fail<---");
+
+    }
+
+    @Then("Report table should contain following artifacts {string}")
+    public void reportTableShouldContainFollowingArtifacts(@NonNull String expectedValue) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        String[] expected = expectedValue.split(",");
+
+        waitUntilVisible(By.xpath("//app-datatables-name/div/span//span"));
+
+        List<WebElement> dateTableNames = getDriver().findElements(By.xpath("//app-datatables-name/div/span//span"));
+        assertEquals(dateTableNames.size(), expected.length, "Report Table not shown properly\n--->TestCase Fail<---");
+
+        String[] actual = new String[dateTableNames.size()];
+        int i = 0;
+        for (WebElement dateTableName : dateTableNames) {
+            actual[i++] = dateTableName.getText();
+        }
+        Arrays.sort(expected);
+        Arrays.sort(actual);
+
+        assertTrue(Arrays.equals(expected, actual), "Report Table not shown properly\n--->TestCase Fail<---");
+    }
+
+    @Then("Widget should display no data message {string}")
+    public void widgetShouldDisplayNoDataMessage(String expectedMessage) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<WebElement> error = getDriver().findElements(By.xpath("//app-nodata"));
+        assert !error.isEmpty();
+        assertEquals(error.get(0).getText().trim(), expectedMessage);
+    }
+
+    @Then("Chart {string} should display no data message {string}")
+    public void chartShouldDisplayNoDataMessage(String widgetTitle, String expectedMessage) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        String xpath =
+                "//span[normalize-space()='" + widgetTitle + "']" +
+                        "/ancestor::div[contains(@class,'widget-header')]" +
+                        "/following-sibling::div[contains(@class,'widget-content')]" +
+                        "//app-nodata";
+
+        String error = getDriver().findElement(By.xpath(xpath)).getText();
+        assert !error.isEmpty();
+        assertEquals(error.trim(), expectedMessage);
+    }
+
+    @Then("Message should be shown in Filters panel")
+    public void messageShouldBeShownInFiltersPanel() {
+        waitForAppReady();
+
+        WebElement panel = waitUntilVisible(panelLocator);
+        WebElement messageField = panel.findElement(By.xpath(".//i/following-sibling::span"));
+        boolean expected = messageField.getText().trim().equals("Matches records where this property has no value.");
+        assertTrue(expected, "Information message is not shown");
+    }
+
+    private Map<Integer, Map<String, List<String>>> buildHierarchy() {
+
+        Map<Integer, Map<String, List<String>>> hierarchy =
+                new HashMap<>();
+
+        List<WebElement> nodes =
+                getDriver().findElements(
+                        By.xpath("//*[@data-test-name]"));
+
+        Map<String, String> nodePaths =
+                new HashMap<>();
+
+        for (WebElement node : nodes) {
+
+            String name =
+                    node.getAttribute("data-test-name")
+                            .trim();
+
+            int level =
+                    Integer.parseInt(
+                            node.getAttribute("data-test-level"));
+
+            String parent =
+                    node.getAttribute("data-test-parent");
+
+            if (parent == null) {
+                parent = "";
+            }
+
+            parent = parent.trim();
+
+            String path;
+
+            if (level == 1 || parent.isEmpty()) {
+                path = name;
+            } else {
+
+                String parentPath =
+                        nodePaths.getOrDefault(
+                                parent,
+                                parent);
+
+                path =
+                        parentPath
+                                + ">"
+                                + name;
+
+                hierarchy
+                        .computeIfAbsent(
+                                level,
+                                k -> new HashMap<>())
+                        .computeIfAbsent(
+                                parentPath,
+                                k -> new ArrayList<>())
+                        .add(name);
+            }
+
+            nodePaths.put(path, path);
+            nodePaths.put(name, path);
+        }
+
+        return hierarchy;
+    }
+
+    private void verifyHierarchy(String parentPath, int level, String children,
+                                 Map<Integer,
+                                         Map<String,
+                                                 List<String>>> hierarchy) {
+
+        List<String> actualChildren =
+                hierarchy
+                        .getOrDefault(
+                                level,
+                                Collections.emptyMap())
+                        .getOrDefault(
+                                parentPath,
+                                Collections.emptyList());
+
+        actualChildren =
+                actualChildren.stream()
+                        .map(String::trim)
+                        .distinct()
+                        .toList();
+
+        System.out.println(
+                "Parent Path : " + parentPath);
+
+        System.out.println(
+                "Level : " + level);
+
+        System.out.println(
+                "Actual : " + actualChildren);
+
+        if (StringUtils.isBlank(children)
+                || "null".equalsIgnoreCase(children)
+                || "N/A".equalsIgnoreCase(children)
+                || "-".equals(children)) {
+
+            assertTrue(
+                    actualChildren.isEmpty(),
+                    parentPath
+                            + " should not have any level "
+                            + level
+                            + " children. Found : "
+                            + actualChildren);
+
+            return;
+        }
+
+        List<String> expectedChildren =
+                Arrays.stream(
+                                children.split(","))
+                        .map(String::trim)
+                        .distinct()
+                        .toList();
+
+        assertEqualsNoOrder(
+                actualChildren.toArray(),
+                expectedChildren.toArray(),
+                "Child nodes mismatch for parent path: "
+                        + parentPath
+                        + " at level "
+                        + level
+                        + ". Expected: "
+                        + expectedChildren
+                        + ", Actual: "
+                        + actualChildren);
+    }
+
+    @Then("Nested chart render based on following")
+    public void nestedChartRenderBasedOnFollowing(
+            DataTable table) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+        waitUntilVisible(
+                By.xpath("//*[@data-test='chart-label']"));
+
+        Map<Integer,
+                Map<String,
+                        List<String>>> hierarchy =
+                buildHierarchy();
+
+        table.asMaps().forEach(row ->
+
+                verifyHierarchy(
+                        row.get("parentPath"),
+                        Integer.parseInt(
+                                row.get("level")),
+                        row.get("children"),
+                        hierarchy)
+        );
+    }
+}

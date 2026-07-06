@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extentreports>
+    <configuration>
+        <theme>dark</theme>
+        <timelineEnabled>true</timelineEnabled>
+        <documentTitle>Prolaborate Angular 20 Update Build</documentTitle>
+        <reportName>Execution Summary</reportName>
+    </configuration>
+</extentreports>

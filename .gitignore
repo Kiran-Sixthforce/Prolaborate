@@ -1,0 +1,12 @@
+target/
+/test-output/
+/ScreenShots/
+/TestResults/
+/.project/
+/.idea/
+/.classpath/
+/.settings/
+/.metadata/
+/build/
+*.iml
+TestData/
