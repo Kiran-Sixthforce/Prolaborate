@@ -25,10 +25,10 @@ public class UserSteps extends BaseSteps {
     @And("User enter the user credentials")
     public void userEnterTheUserCredentials() {
         waitForCommonLoader();
-        baseAddUserPage().enterEmail(ConfigReader.get("user.email"));
-        baseAddUserPage().enterFirstName(ConfigReader.get("user.firstname"));
-        baseAddUserPage().enterLastName(ConfigReader.get("user.lastname"));
-        baseAddUserPage().enterPassword(ConfigReader.get("user.password"));
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter Email of an user']")).sendKeys(ConfigReader.get("user.email"));
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter the First Name of the user']")).sendKeys(ConfigReader.get("user.firstname"));
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter the Last Name of the user']")).sendKeys(ConfigReader.get("user.lastname"));
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter a Password']")).sendKeys(ConfigReader.get("user.password"));
     }
 
     @And("User enter the user credentials userNo {int}")
@@ -41,10 +41,10 @@ public class UserSteps extends BaseSteps {
 
         String email = firstName + lastName + userNo + "@mail.com";
 
-        baseAddUserPage().enterEmail(email);
-        baseAddUserPage().enterFirstName(firstName);
-        baseAddUserPage().enterLastName(lastName + userNo);
-        baseAddUserPage().enterPassword(password);
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter Email of an user']")).sendKeys(email);
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter the First Name of the user']")).sendKeys(firstName);
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter the Last Name of the user']")).sendKeys(lastName + userNo);
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter a Password']")).sendKeys(password);
 
         System.out.println("[USER CREATED] " + email);
     }

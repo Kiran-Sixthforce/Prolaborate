@@ -127,7 +127,7 @@ public class WidgetConfigurationSteps extends BaseSteps {
                 if (dropdownName.contains("START DATE") || dropdownName.contains("END DATE")) {
                     locator = By.xpath("//label[text()='" + dropdownName + "']//following::span[@class='ng-arrow-wrapper'][" + dropdownIndex + "]");
                 } else {
-                    locator = By.xpath("//label/span[text()='" + dropdownName + "']//following::span[@class='ng-arrow-wrapper'][" + dropdownIndex + "]");
+                    locator = By.xpath("//label[contains(.,'"+dropdownName+"')]//following::span[@class='ng-arrow-wrapper'][" + dropdownIndex + "]");
                 }
             }
             case 1, 2, 3, 4, 5, 6, 7 ->

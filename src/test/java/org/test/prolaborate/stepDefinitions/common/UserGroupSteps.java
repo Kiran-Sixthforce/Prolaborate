@@ -30,34 +30,36 @@ public class UserGroupSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-        System.out.println(userGroupManagementPage().isUserSelected(userName));
-        boolean isUnSelected = userGroupManagementPage().isUserSelected(userName);
-        System.out.println(isUnSelected);
+        WebElement checkboxButton = WaitUtils.waitForClickable(
+                By.xpath("//div[contains(@class,'user-groups-user-list')]//ul//span[normalize-space()='"
+                        + userName + "']/following-sibling::span/button")
+        );
+
+        boolean isUnchecked = checkboxButton.getAttribute("aria-label").toLowerCase()
+                .contains("unchecked");
+
         if ("Add".equals(action)) {
-            assertTrue(isUnSelected,
-                    "User '" + userName + "' is already selected. Cannot ADD again.");
-            WaitUtils.waitForClickable(userGroupManagementPage().userCheckbox(userName)).click();
+            assertTrue(isUnchecked, "User '" + userName + "' is already selected. Cannot ADD again.");
+        } else {
+            assertFalse(isUnchecked, "User '" + userName + "' is not selected. Cannot REMOVE.");
         }
 
-        if ("Remove".equals(action)) {
-            assertFalse(isUnSelected,
-                    "User '" + userName + "' is not selected. Cannot REMOVE.");
-            WaitUtils.waitForClickable(userGroupManagementPage().userCheckbox(userName)).click();
-        }
-
+        checkboxButton.click();
     }
 
     @And("^(Give|Revoke) Admin access to group$")
     public void AdminAccessToGroup(@NonNull String action) {
         sleep();
-        WebElement adminAccess = userGroupManagementPage().getAdminAccessCheckbox();
+        WebElement adminAccess = getDriver().findElement(By.id("FeatureSetGroup"));
         scroll(adminAccess);
         if (action.equals("Give")) {
-            userGroupManagementPage().setAdminAccess(true);
-            System.out.println("Admin access to group - " + userGroupManagementPage().isAdminAccessEnabled());
+            if (!adminAccess.isSelected()) {
+                adminAccess.click();
+            }
         } else if (action.equals("Revoke")) {
-            userGroupManagementPage().setAdminAccess(false);
-            System.out.println("Admin access to group - " + userGroupManagementPage().isAdminAccessEnabled());
+            if (adminAccess.isSelected()) {
+                adminAccess.click();
+            }
         } else {
             System.out.println("Undefined Action");
         }

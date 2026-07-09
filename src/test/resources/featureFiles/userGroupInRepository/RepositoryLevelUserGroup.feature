@@ -30,13 +30,13 @@ Feature: UserGroup - Repository level TestCase
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate user should not have all repository menu access ""
+		Then User should not have all repository menu access
 		And  Sign out the user
 		And  Login as "testuser2@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate user should have all repository menu access ""
+		Then User should have all repository menu access
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User click on burger menu
@@ -178,7 +178,7 @@ Feature: UserGroup - Repository level TestCase
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate user should have all repository menu access "Verify All Access Menus Are Available to Group Users if 'Administrative Access' Is Selected"
+		Then User should have all repository menu access
 
 	@TC13
 	Scenario: Verify Discard Modal Window Appears on Clicking 'Cancel'
@@ -218,13 +218,13 @@ Feature: UserGroup - Repository level TestCase
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate user should have all repository menu access "Verify Only Selected Users in a Group Have Access to the Chosen Prolaborate FEATURE Menu"
+		Then User should have all repository menu access
 		And  Sign out the user
 		And  Login as "testuser2@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate user should not have all repository menu access "Verify Only Selected Users in a Group Have Access to the Chosen Prolaborate FEATURE Menu"
+		Then User should not have all repository menu access
 
 	@TC15
 	Scenario: Verify Admin Has Access to All Menus Under the Repository
@@ -245,7 +245,7 @@ Feature: UserGroup - Repository level TestCase
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate user should have all repository menu access "TC15 Verify Admin Has Access to All Menus Under the Repository"
+		Then User should have all repository menu access
 
 	@TC16
 	Scenario: Verify Users from a User Group Can Be Created with Administrative Access
@@ -269,7 +269,7 @@ Feature: UserGroup - Repository level TestCase
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate user should have all repository menu access "TC16 Verify Users from a User Group Can Be Created with Administrative Access"
+		Then User should have all repository menu access
 
 	@TC17
 	Scenario: Verify New Users Can Be Added to a User Group
@@ -565,7 +565,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add User Group" button
 		And  User click "Add New User Group" button
 		And  Give Admin access to group
-		Then Validate all check box in administrative access should be checked and disabled "Verify all other check box in Administrative Access  When Admin Access Checkbox is Checked"
+		Then All check box in administrative access should be checked and disabled
 		Then Validate tooltip message should be shown in all check box when admin access checked "Verify Tooltip Visibility for Disabled Options when admin access Checkbox is Checked"
 		And  Revoke Admin access to group
 		Then All check box in administrative access should be Unchecked
@@ -651,7 +651,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add New User Group" button
 		And  User enter "testUserGroup" into "Name *"
 		And  User click "Save" button
-		Then Validate "testUserGroup" user group status column should be shown "Active" "Verify that a user group can be created with an 'Active' status."
+		Then Validate "testUserGroup" user group status column should be shown "Active"
 
 	@TC60 @TC61
 	Scenario: Validating Register User get access based on group Status
@@ -686,7 +686,7 @@ Feature: UserGroup - Repository level TestCase
 		And  Sign out the user
 		And  Login as "testuser1@mail.com"
 		And  User click on burger menu
-		Then Validate user should not have all repository menu access "Verify If User group is Inactive, the User Loses Repository Access what are all selected"
+		Then User should not have all repository menu access
 
 	@TC63
 	Scenario: Validating Status Toggle in Create and Edit User Group Page
@@ -697,10 +697,10 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add User Group" button
 		And  User click "Add New User Group" button
 		And  User enter "testUserGroup" into "Name *"
-		Then Status toggle should Available "Check if status toggle button shown in create & edit user group page or not"
+		Then Status toggle should Available
 		And  User click "Save" button
 		And  User click Edit on action column of "testUserGroup" Group
-		Then Status toggle should Available "Check if status toggle button shown in create & edit user group page or not"
+		Then Status toggle should Available
 
 	@TC65  @TC66  @TC67
 	Scenario: Verify that the 'Create User Group' page opens when click Copy button
@@ -924,13 +924,13 @@ Feature: UserGroup - Repository level TestCase
 		And  User selects checkbox for "testUserGroup" in the table
 		And  User click "Add" button
 		And  User click Edit on action column of "testUserGroup" Group
-		Then Validate all check box in administrative access should be checked and disabled ""
+		Then All check box in administrative access should be checked and disabled
 		And  Sign out the user
 		And  Login as "testuser1@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate user should have all repository menu access ""
+		Then User should have all repository menu access
 
 	@TC106
 	Scenario: Validating Group Name column filter

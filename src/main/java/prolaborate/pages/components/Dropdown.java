@@ -22,7 +22,9 @@ public enum Dropdown {
     CONDITION("CONDITION"),
     VALUE("VALUE"),
     TEMPLATE("Template (recommended)"),
-    EA_DATE_FORMAT("EA Date Format");
+    EA_DATE_FORMAT("EA Date Format"),
+    SELECT_USER_GROUPS("Select User Groups"),
+    USER_GROUP_MEMBERSHIP("User Group Membership");
 
 
 

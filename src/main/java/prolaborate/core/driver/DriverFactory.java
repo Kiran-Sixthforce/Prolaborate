@@ -12,7 +12,6 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 import prolaborate.utils.ConfigReader;
 
 import java.io.File;
-import java.time.Duration;
 import java.util.HashMap;
 
 public class DriverFactory {
@@ -23,17 +22,11 @@ public class DriverFactory {
 
         WebDriver driver;
 
-        if (browser.equalsIgnoreCase("chrome")) {
-            driver = new ChromeDriver(getChromeOptions());
-        }
-        else if (browser.equalsIgnoreCase("firefox")) {
-            driver = new FirefoxDriver(getFirefoxOptions());
-        }
-        else if (browser.equalsIgnoreCase("edge")) {
-            driver = new EdgeDriver(getEdgeOptions());
-        }
-        else {
-            throw new RuntimeException("Browser not supported: " + browser);
+        switch (browser.toLowerCase()) {
+            case "chrome" -> driver = new ChromeDriver(getChromeOptions());
+            case "firefox" -> driver = new FirefoxDriver(getFirefoxOptions());
+            case "edge" -> driver = new EdgeDriver(getEdgeOptions());
+            default -> throw new IllegalArgumentException("Browser not supported: " + browser);
         }
 
         configureDriver(driver);
@@ -62,7 +55,6 @@ public class DriverFactory {
         System.out.println("Driver pointer moved to: " + type);
     }
 
-
     public static void quitAll() {
         DriverManager.quitAllDrivers();
         cleanupProfiles();
@@ -86,7 +78,8 @@ public class DriverFactory {
         ChromeOptions options = new ChromeOptions();
 
         // -------- Fresh Chrome Profile (NO INCOGNITO) --------
-        String profilePath = ConfigReader.get("chrome.profile.dir") + "/Automation_Run_" + System.currentTimeMillis();
+//        String profilePath = ConfigReader.get("chrome.profile.dir") + "/Automation_Run_" + System.currentTimeMillis();
+        String profilePath = ConfigReader.get("chrome.profile.dir") + "/Automation_Run_" + java.util.UUID.randomUUID().toString();
         options.addArguments("user-data-dir=" + profilePath);
 
         // -------- Download & Browser Preferences --------

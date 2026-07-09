@@ -35,7 +35,6 @@ import static org.testng.Assert.assertTrue;
 import static prolaborate.base.BaseClass.getTitle;
 import static prolaborate.base.BaseClass.getUrl;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.ActionUtils.mouseHover;
 import static prolaborate.utils.ActionUtils.scroll;
 import static prolaborate.utils.ClickUtils.*;
 import static prolaborate.utils.ClickUtils.isDisabled;
@@ -51,6 +50,11 @@ public class CommonUiSteps extends BaseSteps {
                 .filter(type -> type.getUiValue().equalsIgnoreCase(value.trim()))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Invalid dropdown name: " + value));
+    }
+
+    @ParameterType(".+")
+    public RadioButton radioButton(String name) {
+        return RadioButton.fromDisplayName(name);
     }
 
     @And("User open {dropdown} dropdown")
@@ -102,6 +106,13 @@ public class CommonUiSteps extends BaseSteps {
 
         scroll(waitUntilVisible(dropdown));
         waitForClickable(dropdown).click();
+    }
+
+    @And("User select {radioButton} radio button")
+    public void updateRadioButton(@NonNull RadioButton radioButton) {
+        waitForCommonLoader();
+        waitForClickable(By.id(radioButton.getId()))
+                .click();
     }
 
     @And("User click the {string} card")
@@ -529,14 +540,6 @@ public class CommonUiSteps extends BaseSteps {
         if (shouldEnable != isSelected) {
             waitForClickable(By.id(toggleId)).click();
         }
-    }
-
-    @And("User select {string} radio button")
-    public void updateRadioButton(String radioButtonName) {
-        waitForCommonLoader();
-        String radioButtonId = RadioButton.fromDisplayName(radioButtonName).getId();
-        WebElement radioButton = getDriver().findElement(By.id(radioButtonId));
-        radioButton.click();
     }
 
     @And("User select start date {string}")

@@ -14,7 +14,7 @@ public class BurgerMenuSteps extends BaseSteps {
     @When("User click on burger menu")
     public void user_click_on_burger_menu() {
         waitForAppReady();
-        burgerMenuPage().clickMenuButton();
+        waitForClickable(By.xpath("//*[@id='dropdownManual']")).click();
     }
 
     /**

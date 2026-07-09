@@ -14,7 +14,7 @@ Feature: Users in Repository - Delete Repository User
     And  User click "Add User" button
     And  User enter the user credentials
     And  User click "Save" button
-		And  User click More on action column of "testuser" User
+		And  User click More on action column of "test user" User
 		And  User click "Remove" link
     Then Confirmation PopUp window should be displayed for Remove user from Repository
 		And  User click on "Remove" in model window
@@ -22,7 +22,7 @@ Feature: Users in Repository - Delete Repository User
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
 		And  User select "Enterprise Architecture Model" from repository browser
-		Then Removed user should not listed in user and user group dropdown in access permissions page
+		Then User and UserGroup dropdown in access permissions page should not list "test user" User
 
   @TC04
   Scenario: TC04 Check if the removed users access permissions are removed

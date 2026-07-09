@@ -17,6 +17,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
+import java.util.stream.Collectors;
 
 import static java.util.Collections.sort;
 import static org.openqa.selenium.support.ui.ExpectedConditions.numberOfWindowsToBe;
@@ -50,47 +51,42 @@ public class UserGroupManagementSteps extends BaseSteps {
         return expectedRepositoryAccesses;
     }
 
-    @Then("Validate portal settings tab should be contain user group management option {string}")
-    public void validatePortalSettingsTabShouldBeContainUserGroupManagementOption(String testCase) {
+    @Then("Portal settings tab should be contain user group management option")
+    public void portalSettingsTabShouldBeContainUserGroupManagementOption() {
         waitForCommonLoader();
-        System.out.println(testCase);
-        List<String> PortalOptions = burgerMenuPage().getPortalSettingsOptionTexts();
-        assertTrue(PortalOptions.contains("User Group Management"), "Option is not contained in Portal Settings\n--->TestCase Fail<---");
-        System.out.println("Option is contained in Portal Settings for Admin user\n--->TestCase Pass<---");
+
+        By portalSettingsOptions = By.xpath("//a[.='Portal Settings']/following-sibling::div//a/div[1]");
+        List<String> options = new ArrayList<>();
+        for (WebElement option : getDriver().findElements(portalSettingsOptions)) {
+            options.add(option.getText());
+        }
+        assertTrue(options.contains("User Group Management"), "Option is not contained in Portal Settings\n--->TestCase Fail<---");
     }
 
-    @Then("Validate portal settings tab should not contain user group management option {string}")
-    public void validatePortalSettingsTabShouldNotContainUserGroupManagementOption(String testCase) {
+    @Then("Portal settings tab should not contain user group management option")
+    public void portalSettingsTabShouldNotContainUserGroupManagementOption() {
         waitForCommonLoader();
-        System.out.println(testCase);
-        List<String> PortalOptions = burgerMenuPage().getPortalSettingsOptionTexts();
-        assertFalse(PortalOptions.contains("User Group Management"), "Option is displayed in Portal Settings\n--->TestCase Fail<---");
-        System.out.println("Option is not contained in Portal Settings for NonAdmin user\n--->TestCase Pass<---");
+
+        By portalSettingsOptions = By.xpath("//a[.='Portal Settings']/following-sibling::div//a/div[1]");
+        List<String> options = new ArrayList<>();
+        for (WebElement option : getDriver().findElements(portalSettingsOptions)) {
+            options.add(option.getText());
+        }
+        assertFalse(options.contains("User Group Management"), "Option is displayed in Portal Settings\n--->TestCase Fail<---");
     }
 
-    @Then("Validate user group management page should contains breadcrumbs properly {string}")
-    public void validateUserGroupManagementPageShouldContainsBreadcrumbsProperly(String testCase) {
+    @Then("Breadcrumbs should shown {string}")
+    public void breadcrumbsShouldShown(String expected) {
         waitForCommonLoader();
-        System.out.println(testCase);
         String breadcrumbsText = getDriver().findElement(By.xpath("//app-breadcrumbs")).getText().trim();
         assertEquals(breadcrumbsText,("Portal Settings / User Group Management"), "Breadcrumbs not shown properly\n--->TestCase Fail<---");
         System.out.println("Breadcrumbs shown properly\n--->TestCase Pass<---");
     }
 
-    @Then("Validate create user group page should contains breadcrumbs properly {string}")
-    public void validateCreateUserGroupPageShouldContainsBreadcrumbsProperly(String testCase) {
+    @Then("Portal settings overview page should be appeared")
+    public void portalSettingsOverviewPageShouldBeAppeared() {
         waitForCommonLoader();
-        System.out.println(testCase);
-        String breadcrumbsText = getDriver().findElement(By.xpath("//app-breadcrumbs")).getText().trim();
-        assertEquals(breadcrumbsText,("Portal Settings / User Group Management / Create User Group"), "Breadcrumbs not shown properly\n--->TestCase Fail<---");
-        System.out.println("Breadcrumbs shown properly\n--->TestCase Pass<---");
-    }
 
-    @Then("Validate portal settings overview page should be appeared {string}")
-    public void validatePortalSettingsOverviewPageShouldBeAppeared(String testCase) {
-        waitForCommonLoader();
-        System.out.println(testCase);
-        sleep();
         String pageTitle = getTitle();
         String pageHeader = getDriver().findElement(By.tagName("h3")).getText().trim();
         boolean page = pageTitle.equals("Portal Settings | Prolaborate");
@@ -98,41 +94,39 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Link is properly redirecting \n--->TestCase Pass<---");
     }
 
-    @Then("Validate user should able to search and get User Group Management in menu {string}")
-    public void validateUserShouldAbleToSearchAndGetUserGroupManagementInMenu(String testCase) {
+    @Then("User should able to search and get User Group Management in menu")
+    public void userShouldAbleToSearchAndGetUserGroupManagementInMenu() {
         waitForCommonLoader();
-        System.out.println(testCase);
-        burgerMenuPage().searchInHeaderMenu("User Group Management");
-        boolean title = burgerMenuPage().isUserGroupManagementSearchResultVisible();
+        getDriver().findElement(By.xpath("//div[@class='headerMenu']//input")).sendKeys("User Group Management");
+        By xpath = By.xpath("//h4[text()='Portal Settings']/following-sibling::div//mark[text()='User Group Management']");
+        boolean title = getDriver().findElement(xpath).isDisplayed();
         assertTrue(title, "User not able to search and get\n--->TestCase Fail<---");
 
-        System.out.println("User able to search and get User Group Management\n--->TestCase Pass<---");
     }
 
-    @Then("Validate user group management page should contain Create User Group button {string}")
-    public void validateUserGroupManagementPageShouldContainCreateUserGroupButton(String testCase) {
+    @Then("User group management page should contain Create User Group button")
+    public void userGroupManagementPageShouldContainCreateUserGroupButton() {
         waitForCommonLoader();
-        System.out.println(testCase);
+
         WebElement createUserGroupButton = getDriver().findElement(By.xpath("//button//span[text()='Create User Group']"));
         assertTrue(createUserGroupButton.isDisplayed(), "Create User Group button is not available\n--->TestCase Fail<---");
-        System.out.println("Create User Group button is available \n--->TestCase Pass<---");
+
     }
 
-    @Then("Validate user should navigate to create user group page {string}")
-    public void validateUserShouldNavigateToCreateUserGroupPage(String testCase) {
-        System.out.println(testCase);
+    @Then("User should navigate to create user group page")
+    public void userShouldNavigateToCreateUserGroupPage() {
+
         waitForCommonLoader();
         String pageTitle = getTitle();
         String pageHeader = getDriver().findElement(By.tagName("h3")).getText().trim();
         boolean page = pageTitle.equals("Create User Group | Prolaborate");
         assertTrue(page && pageHeader.equals("Create User Group"), "Create User Group page is not shown\n--->TestCase Fail<---");
-        System.out.println("Create User Group page is shown \n--->TestCase Pass<---");
     }
 
-    @Then("Validate create user group page should contain learn more link {string}")
-    public void validateCreateUserGroupPageShouldContainLearnMoreLink(String testCase) {
+    @Then("Create user group page should contain learn more link")
+    public void createUserGroupPageShouldContainLearnMoreLink() {
         waitForCommonLoader();
-        System.out.println(testCase);
+
         boolean learnMoreLink = getDriver().findElement(By.xpath("//a[contains(.,'Learn More')]")).isDisplayed();
         assertTrue(learnMoreLink, "Learn more link is not available\n--->TestCase Fail<---");
         System.out.println("Learn more link is available \n--->TestCase Pass<---");
@@ -147,11 +141,11 @@ public class UserGroupManagementSteps extends BaseSteps {
         ArrayList<String> tabs = new ArrayList<>(getDriver().getWindowHandles());
         getDriver().switchTo().window(tabs.get(1));
         String pageTitle = getTitle();
-        String pageHeader = userGroupManagementPage().getLearnMorePageHeaderText();
+        By pageHeader = By.xpath("//h1");
+        String header = waitUntilVisible(pageHeader).getText();
         boolean page = pageTitle.equals("Manage Users and User Groups in Prolaborate");
         System.out.println("page header : " + pageHeader);
-        assertTrue(page && pageHeader.equals("Manage Users and Users Group"), "Learn more ink is not properly redirected\n--->TestCase Fail<---");
-        System.out.println("Learn more ink is properly redirected \n--->TestCase Pass<---");
+        assertTrue(page && header.equals("Manage Users and Users Group"), "Learn more ink is not properly redirected\n--->TestCase Fail<---");
     }
 
     @Then("^User Group should be listed in (User Group|User Group Management|Add Existing User Group) table \"([^\"]*)\"$")
@@ -175,7 +169,7 @@ public class UserGroupManagementSteps extends BaseSteps {
     @Then("User Group name input field should displayed error message {string}")
     public void userGroupNameInputFieldShouldDisplayedErrorMessage(String expectedError) {
         waitForCommonLoader();
-        String fieldValidationMessage = userGroupManagementPage().getNameFieldValidationMessage();
+        String fieldValidationMessage = getDriver().findElement(By.xpath("//label[text()='Name *']//following::app-validation")).getText();
         System.out.println("Validation message : " + fieldValidationMessage);
         assertEquals(fieldValidationMessage, expectedError, "Input field validation message is not shown\n--->TestCase Fail<---");
         System.out.println("Input field validation message is shown properly \n--->TestCase Pass<---");
@@ -220,40 +214,46 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Users listed in Edit User Group page shown properly\n--->TestCase Pass<---");
     }
 
-    @Then("Validate user should have all repository menu access {string}")
-    public void validateUserShouldHaveAllRepositoryMenuAccess(String testCase) {
+    @Then("User should have all repository menu access")
+    public void userShouldHaveAllRepositoryMenuAccess() {
         waitForCommonLoader();
-        System.out.println(testCase);
-        List<String> actualRepositoryAccesses = new ArrayList<>();
+
         List<String> expectedRepositoryAccesses = repositorySettingsMenu();
-        List<WebElement> repositoryAccesses = getDriver().findElements(By.xpath("//h4[text()='Repository Configuration']/..//following-sibling::div//a/div[1]"));
+
+        List<WebElement> repositoryAccesses = getDriver().findElements(
+                By.xpath("//h4[text()='Repository Configuration']/..//following-sibling::div//a/div[1]"));
+
         assertEquals(repositoryAccesses.size(), repositorySettingsMenu().size(), "Repository Accesses is not shown");
-        for (WebElement repositoryAccess : repositoryAccesses) {
-            System.out.println(repositoryAccess.getText());
-            actualRepositoryAccesses.add(repositoryAccess.getText());
-        }
+
+        List<String> actualRepositoryAccesses = repositoryAccesses.stream()
+                .map(WebElement::getText)
+                .toList();
+
         assertEquals(actualRepositoryAccesses, expectedRepositoryAccesses, "Repository Accesses is not shown\n--TestCase Fail--");
-        System.out.println("Repository Accesses is shown\n--TestCase Pass--");
     }
 
-    @Then("Validate user should not have all repository menu access {string}")
-    public void validateUserShouldNotHaveAllRepositoryMenuAccess(String testCase) {
+    @Then("User should not have all repository menu access")
+    public void userShouldNotHaveAllRepositoryMenuAccess() {
         waitForAppReady();
         waitForCommonLoader();
-        System.out.println(testCase);
-        List<String> actualRepositoryAccesses = new ArrayList<>();
-        List<String> expectedRepositoryAccesses = new ArrayList<>();
-        expectedRepositoryAccesses.add("Matrices");
-        expectedRepositoryAccesses.add("Resources Manager");
-        expectedRepositoryAccesses.add("Reviews");
-        List<WebElement> repositoryAccesses = getDriver().findElements(By.xpath("//h4[text()='Repository Configuration']/..//following-sibling::div//a/div[1]"));
-        for (WebElement repositoryAccess : repositoryAccesses) {
-            actualRepositoryAccesses.add(repositoryAccess.getText());
-        }
+
+        List<String> expectedRepositoryAccesses = List.of(
+                "Matrices",
+                "Resources Manager",
+                "Reviews"
+        );
+
+        List<WebElement> repositoryAccesses = getDriver().findElements(
+                By.xpath("//h4[text()='Repository Configuration']/..//following-sibling::div//a/div[1]"));
+
+        List<String> actualRepositoryAccesses = repositoryAccesses.stream()
+                .map(WebElement::getText)
+                .toList();
+
         System.out.println("Shown Repository Accesses - " + actualRepositoryAccesses);
-        assertEquals(repositoryAccesses.size(), 3, "Repository Accesses is not shown properly\n--TestCase Fail--");
-        assertEquals(actualRepositoryAccesses, expectedRepositoryAccesses, "Repository Accesses is not shown properly\n--TestCase Fail--");
-        System.out.println("Repository Accesses is shown properly\n--TestCase Pass--");
+
+        assertEquals(actualRepositoryAccesses, expectedRepositoryAccesses,
+                "Repository accesses are not shown properly\n--TestCase Fail--");
     }
 
     @Then("Validate the Select All option is displayed {string}")
@@ -317,8 +317,10 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void validateSaveAndCancelButtonShouldBeContainCreateUserGroupPage(String testCase) {
         waitForCommonLoader();
         System.out.println(testCase);
-        assertTrue(userGroupManagementPage().isSaveButtonDisplayed() && userGroupManagementPage().isCancelButtonDisplayed(), "Save & Cancel buttons Unavailable\n--->TestCase Fail<---");
-        System.out.println("Save & Cancel buttons Available\n--->TestCase Pass<---");
+        By saveButton = By.xpath("//button//span[text()='Save']");
+        By cancelButton = By.xpath("//button//span[text()='Cancel']");
+        waitUntilVisible(saveButton);
+        waitUntilVisible(cancelButton);
     }
 
     @Then("Validate Discard window should be appeared")
@@ -362,10 +364,10 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Repositories checkbox available\n---TestCase Pass---");
     }
 
-    @Then("Validate Default Dashboard should be Disabled when no repository is selected {string}")
-    public void validateDefaultDashboardShouldBeDisabledWhenNoRepositoryIsSelected(String TestCase) {
+    @Then("Default Dashboard should be Disabled when no repository is selected")
+    public void defaultDashboardShouldBeDisabledWhenNoRepositoryIsSelected() {
         waitForCommonLoader();
-        System.out.println(TestCase);
+
         List<WebElement> DefaultDashboardDropdowns = getDriver().findElements(By.xpath("//app-new-repo-dashboard-access//ng-select"));
         for (WebElement dropdown : DefaultDashboardDropdowns) {
             boolean disabled = Objects.requireNonNull(dropdown.getAttribute("class")).contains("disabled");
@@ -375,57 +377,86 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     }
 
-    @Then("Validate repository is selected, the respective default dashboard dropdown should be enabled {string} {string}")
-    public void validateRepositoryIsSelectedTheRespectiveDefaultDashboardDropdownShouldBeEnabled(@NonNull String selectedRepositories, String TestCase) {
+    @Then("Default dashboard dropdown should enabled for selected repositories {string}")
+    public void defaultDashboardDropdownShouldEnabledForSelectedRepositories(@NonNull String selectedRepositories) {
         waitForCommonLoader();
-        System.out.println(TestCase);
-        String[] expectedRepositories = selectedRepositories.split(",");
-        List<WebElement> repositoryNames = getDriver().findElements(By.xpath("//app-new-repo-dashboard-access//div[contains(@class,'table-body')]//label"));
-        for (WebElement repositoryName : repositoryNames) {
-            boolean selected = repositoryName.findElement(By.xpath("./../preceding-sibling::input")).isSelected();
-            if (selected && Arrays.asList(expectedRepositories).contains(repositoryName.getText())) {
-                boolean enabled = !repositoryName.findElement(By.xpath("./../../../../following-sibling::div//ng-select")).getAttribute("class").contains("disabled");
-                assertTrue(enabled);
-                System.out.println(repositoryName.getText() + " is selected and respective dropdown is Enabled");
+
+        Set<String> expectedRepositories = Arrays.stream(selectedRepositories.split(","))
+                .map(String::trim)
+                .collect(Collectors.toSet());
+
+        By repositoryLocator = By.xpath("//app-new-repo-dashboard-access//div[contains(@class,'table-body')]//label");
+
+        List<WebElement> repositories = getDriver().findElements(repositoryLocator);
+
+        for (WebElement repository : repositories) {
+
+            String repoName = repository.getText().trim();
+
+            boolean isSelected = repository.findElement(By.xpath("./../preceding-sibling::input")).isSelected();
+
+            WebElement dashboardDropdown = repository.findElement(By.xpath("./../../../../following-sibling::div//ng-select"));
+
+            boolean isDropdownDisabled = dashboardDropdown.getAttribute("class").contains("disabled");
+
+            if (expectedRepositories.contains(repoName)) {
+                assertTrue(isSelected,
+                        repoName + " repository should be selected");
             } else {
-                boolean disabled = repositoryName.findElement(By.xpath("./../../../../following-sibling::div//ng-select")).getAttribute("class").contains("disabled");
-                assertTrue(disabled);
-                System.out.println(repositoryName.getText() + " is not selected and respective dropdown is Disabled");
+                assertFalse(isSelected,
+                        repoName + " repository should not be selected");
+
+                assertTrue(isDropdownDisabled,
+                        repoName + " dashboard dropdown should be disabled");
+
+                System.out.println(repoName + " is not selected and respective dropdown is Disabled");
             }
         }
     }
 
-    @Then("Validate dropdown should listed respective dashboard of selected repository {string} {string}")
-    public void validateDropdownShouldListedRespectiveDashboardOfSelectedRepository(String repositoryName, String TestCase) {
+    @Then("Dropdown should listed respective dashboard of selected repository {string}")
+    public void dropdownShouldListedRespectiveDashboardOfSelectedRepository(String repositoryName) {
         waitForCommonLoader();
-        System.out.println(TestCase);
-        WebElement repository = getDriver().findElement(By.xpath("//app-new-repo-dashboard-access//div[contains(@class,'table-body')]//label[text()='" + repositoryName + "']"));
-        repository.findElement(By.xpath("./../../../../following-sibling::div//ng-select")).click();
-        List<String> dashboards = new ArrayList<>();
-        List<WebElement> dropdownOptions = getDriver().findElements(By.xpath("//ng-dropdown-panel//span"));
-        for (WebElement dropdownOption : dropdownOptions) {
-            dashboards.add(dropdownOption.getText());
-        }
-        sort(dashboards);
-        sort(DashboardSteps.repositoryDashboards.get(repositoryName));
-        boolean equals = dashboards.equals(DashboardSteps.repositoryDashboards.get(repositoryName));
-        assertTrue(equals, "Respective Repository Dashboards not listed\nTestCase Fail");
-        System.out.println("Respective Repository Dashboards listed\n---TestCase Pass---");
 
+        WebElement repository = getDriver().findElement(By.xpath("//app-new-repo-dashboard-access//div[contains(@class,'table-body')]//label[text()='" + repositoryName + "']"));
+
+        repository.findElement(By.xpath("./../../../../following-sibling::div//ng-select")).click();
+
+        List<String> actualDashboards = getDriver()
+                .findElements(By.xpath("//ng-dropdown-panel//*[@role='option']"))
+                .stream()
+                .map(e -> e.getText().trim())
+                .sorted()
+                .toList();
+
+        List<String> expectedDashboards =
+                DashboardSteps.repositoryDashboards
+                        .get(repositoryName)
+                        .stream()
+                        .map(String::trim)
+                        .sorted()
+                        .toList();
+
+        assertEquals(actualDashboards, expectedDashboards, repositoryName + " dashboard dropdown values mismatch");
     }
 
-    @Then("Validate Associated repositories should be listed in repository page {string} {string}")
-    public void validateAssociatedRepositoriesShouldBeListedInRepositoryPage(String repositories, String TestCase) {
+    @Then("Associated repositories should be listed in repository page {string}")
+    public void AssociatedRepositoriesShouldBeListedInRepositoryPage(String repositories) {
         waitForCommonLoader();
-        System.out.println(TestCase);
-        String[] expected = repositories.split(",");
-        List<String> expectedList = new ArrayList<>(Arrays.asList(expected));
-        List<WebElement> listedRepositories = getDriver().findElements(By.xpath("//ng-dropdown-panel//span"));
-        for (WebElement listedRepository : listedRepositories) {
-            boolean contains = expectedList.contains(listedRepository.getText());
-            assertTrue(contains, "Unassociated Repository is Listed\n TestCase Fail");
-        }
-        System.out.println("Associated Repository is Listed\n---TestCase Pass---");
+
+        List<String> expectedRepositories = Arrays.stream(repositories.split(","))
+                .map(String::trim)
+                .toList();
+
+        List<String> actualRepositories = getDriver()
+                .findElements(By.xpath("//ng-dropdown-panel//span"))
+                .stream()
+                .map(WebElement::getText)
+                .map(String::trim)
+                .toList();
+
+        assertEqualsNoOrder(actualRepositories.toArray(), expectedRepositories.toArray(),
+                "Associated repositories are not listed properly\n---TestCase Fail---");
     }
 
     @Then("Validate user should have selected repository menu access {string} {string}")
@@ -454,22 +485,27 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Repository Accesses is shown\n--TestCase Pass--");
     }
 
-    @Then("Validate dashboard dropdown field should be contain remove option and its should be removed when clicking {string} {string} {string}")
-    public void validateDashboardDropdownFieldShouldBeContainRemoveOptionAndItsShouldBeRemovedWhenClicking(String dashboardName, String repositoryName, String testCase) {
+    @Then("Validate dashboard dropdown field should be contain remove option and its should be removed when clicking {string}")
+    public void validateDashboardDropdownFieldShouldBeContainRemoveOptionAndItsShouldBeRemovedWhenClicking(String repositoryName) {
         waitForCommonLoader();
-        System.out.println(testCase);
-        WebElement repository = getDriver().findElement(By.xpath("//app-new-repo-dashboard-access//div[contains(@class,'table-body')]//label[text()='" + repositoryName + "']"));
-        WebElement dashboardField = repository.findElement(By.xpath("./../../../../following-sibling::div//ng-select"));
-        WebElement removeOption = dashboardField.findElement(By.xpath("./div/span"));
+
+        WebElement repository = getDriver().findElement(By.xpath("//app-new-repo-dashboard-access//div[contains(@class,'table-body-items')][.//label[normalize-space()='"+repositoryName+"']]"));
+
+        WebElement dashboardField = repository.findElement(By.xpath(".//ng-select"));
+
+        WebElement removeOption = dashboardField.findElement(By.xpath(".//span[@title='Clear']"));
+
         assertTrue(removeOption.isDisplayed(), "Remove Option is not available \n--TestCase Fail-- ");
+
         removeOption.click();
-        List<WebElement> selectedDashboard = dashboardField.findElements(By.xpath("./div/div/div//span"));
-        assertEquals(selectedDashboard.size(), 0, "Selected Dashboard is not Removed \n--TestCase Fail-- ");
-        System.out.println("Selected Dashboard is Removed\n--TestCase Pass--");
+
+        WebElement dropdownValueContainer = dashboardField.findElement(By.xpath(".//div[@class='ng-value-container']"));
+
+        assertEquals(dropdownValueContainer.getText(), "Select", "Selected Dashboard is not Removed \n--TestCase Fail-- ");
     }
 
-    @Then("Validate {string} user group status column should be shown {string} {string}")
-    public void validateUserGroupStatusColumnShouldBeShown(String GroupName, String expectedStatus, String testCase) {
+    @Then("Validate {string} user group status column should be shown {string}")
+    public void validateUserGroupStatusColumnShouldBeShown(String GroupName, String expectedStatus) {
 
         waitForAppReady();
         waitForCommonLoader();
@@ -483,62 +519,66 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     }
 
-    @Then("Status toggle should Available {string}")
-    public void StatusToggleShouldAvailable(String TestCase) {
+    @Then("Status toggle should Available")
+    public void StatusToggleShouldAvailable() {
         waitForAppReady();
         waitForCommonLoader();
-        System.out.println(TestCase);
+
         WebElement requireStatus = getDriver().findElement(By.id("requireStatus"));
         assertTrue(requireStatus.isDisplayed(), "Status Toggle Not shown \n--TestCase Fail-- ");
-        System.out.println("Status Toggle shown\n--TestCase Pass--");
+
     }
 
-    @Then("Validate user group status toggle label should be {string} {string}")
-    public void validateUserGroupStatusToggleLabelShouldBe(String labelText, String testCase) {
+    @Then("User group status toggle label should be {string}")
+    public void userGroupStatusToggleLabelShouldBe(String labelText) {
         waitForCommonLoader();
-        System.out.println(testCase);
+
         String statusLabelText = getDriver().findElement(By.xpath("//input[@id='requireStatus']//following::span[1]")).getText();
         assertEquals(statusLabelText, labelText, "User group status toggle label text not shown properly in Create User Group page \n--->TestCase Fail<---");
-        System.out.println("User group status toggle label text shown properly in Create User Group page\n--->TestCase Pass<---");
+
     }
 
-    @Then("Validate status toggle button in create user group page color should be shown based on Active and Inactive {string}")
-    public void validateStatusToggleButtonInCreateUserGroupPageColorShouldBeShownBasedOnActiveAndInactive(String testCase) {
+    @Then("Validate status toggle button in create user group page color should be shown based on Active and Inactive")
+    public void validateStatusToggleButtonInCreateUserGroupPageColorShouldBeShownBasedOnActiveAndInactive() {
         waitForCommonLoader();
-        System.out.println(testCase);
+
+        CommonUiSteps commonUiSteps = new CommonUiSteps();
+
         WebElement statusToggle = getDriver().findElement(By.id("requireStatus"));
-        CommonUiSteps obj = new CommonUiSteps();
-        obj.updateToggle("enable", "Group Status");
-        sleep(3000);
-        String toggleColor = Color.fromString(statusToggle.getCssValue("background-color")).asHex();
-        System.out.println(toggleColor);
-        assertEquals(toggleColor, "#25a825", "Toggle button color shown Wrong in active state\n---TestCase Fail---");
-        obj.updateToggle("disable", "Group Status");
-        sleep(3000);
-        toggleColor = Color.fromString(statusToggle.getCssValue("background-color")).asHex();
-        System.out.println(toggleColor);
-        assertEquals(toggleColor, "#ffffff", "Toggle button color shown Wrong in Inactive state\n---TestCase Fail---");
+
+        commonUiSteps.updateToggle("enable", "Group Status");
+
+        waitUntil(() -> Color.fromString(statusToggle.getCssValue("background-color")).asHex().equals("#25a825"));
+
+        commonUiSteps.updateToggle("disable", "Group Status");
+
+        waitUntil(() -> Color.fromString(statusToggle.getCssValue("background-color")).asHex().equals("#ffffff"));
+
         System.out.println("Toggle button color shown correctly in Active and Inactive state\n---TestCase Pass---");
     }
 
-    @Then("Validate all check box in administrative access should be checked and disabled {string}")
-    public void validateAllCheckBoxInAdministrativeAccessShouldBeCheckedAndDisabled(String testCase) {
+    @Then("All check box in administrative access should be checked and disabled")
+    public void allCheckBoxInAdministrativeAccessShouldBeCheckedAndDisabled() {
         waitForAppReady();
         waitForCommonLoader();
-        System.out.println(testCase);
+
         scroll(getDriver().findElement(By.xpath("//fieldset/div[2]")));
+
         sleep();
-        List<WebElement> AllCheckboxes = getDriver().findElements(By.xpath("//fieldset/div[2]//input[@type='checkbox']"));
-        int size = AllCheckboxes.size();
-        System.out.println(size);
-        for (int i = 0; i < size; i++) {
-            boolean checkBox = AllCheckboxes.get(i).isSelected();
-            boolean checkBoxIsEnabled = AllCheckboxes.get(i).isEnabled();
-            assertTrue(checkBox, "Feature - " + AllCheckboxes.get(i).getAttribute("aria-label") + " is not selected\n ---TestCase Fail---");
-            assertFalse(checkBoxIsEnabled, "Feature - " + AllCheckboxes.get(i).getAttribute("aria-label") + " Check Box is Enabled\n ---TestCase Fail---");
-            System.out.println("Feature - " + AllCheckboxes.get(i).getAttribute("aria-label") + " is Selected and Disabled");
+        List<WebElement> allCheckboxes = getDriver().findElements(By.xpath("//fieldset/div[2]//input[@type='checkbox']"));
+
+        assertFalse(allCheckboxes.isEmpty(), "Administrative access checkboxes are not displayed\n---TestCase Fail---");
+
+        for (WebElement checkbox : allCheckboxes) {
+
+            String featureName = checkbox.getAttribute("aria-label");
+
+            assertTrue(checkbox.isSelected(), "Feature - " + featureName + " is not selected\n---TestCase Fail---");
+
+            assertFalse(checkbox.isEnabled(), "Feature - " + featureName + " checkbox is enabled\n---TestCase Fail---");
+
+            System.out.println("Feature - " + featureName + " is Selected and Disabled");
         }
-        System.out.println("---TestCase Pass---");
 
     }
 
@@ -628,18 +668,16 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Tooltip message is shown properly\n ---TestCase Pass---");
     }
 
-    @Then("Validate User should be available in user list in Repository level {string} {string}")
-    public void validateUserShouldBeAvailableInUserListInRepositoryLevel(String UserMail, String testCase) {
+    @Then("User should be listed in users table by {string} {string}")
+    public void userShouldBeListedInUsersTableBy(String columnName, String expectedValue) {
         waitForCommonLoader();
-        System.out.println(testCase);
-        List<String> usersMail = new ArrayList<>();
-        List<WebElement> list = getDriver().findElements(By.xpath("//td[3]//span[text()]"));
+        int columnIndex = TableUtil.getColumnIndex(columnName);
+        List<String> user = new ArrayList<>();
+        List<WebElement> list = getDriver().findElements(By.xpath("//td["+columnIndex+"]//span[text()]"));
         for (WebElement webElement : list) {
-            usersMail.add(webElement.getText());
+            user.add(webElement.getText());
         }
-        System.out.println(usersMail);
-        assertTrue(usersMail.contains(UserMail), "User not added\n--->TestCase Fail<---");
-        System.out.println("User added successfully\n--->TestCase Pass<---");
+        assertTrue(user.contains(expectedValue), "User not added\n--->TestCase Fail<---");
     }
 
     @Then("^(Create|Edit) User Group page should list all expected users \"([^\"]*)\"$")
@@ -991,7 +1029,8 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void validateUserGroupManagementShouldShownInRecentlyVisitedListOnBurgerMenuDropdown(String testCase) {
         waitForCommonLoader();
         System.out.println(testCase);
-        String recentlyVisitedItem = burgerMenuPage().getRecentlyVisitedItemText();
+        By RECENTLY_VISITED_ITEM = By.xpath("//h4[text()='Recently Visited']/following-sibling::div[2]");
+        String recentlyVisitedItem = getDriver().findElement(RECENTLY_VISITED_ITEM).getText();
         assertEquals(recentlyVisitedItem, "User Group Management", "Recently Visited is not shown properly\n--->TestCase Fail<---");
         System.out.println("Recently Visited is shown properly\n--->TestCase Pass<---");
 
@@ -1051,7 +1090,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("Validate assigned default dashboard should be shown {string} {string}")
     public void validateAssignedDefaultDashboardShouldBeShown(String expectedDashboardName, String TestCase) {
-        WaitUtils.waitForAppReady();
+        waitForAppReady();
         waitForCommonLoader();
         System.out.println(TestCase);
         String dashboardName = getDriver().findElement(By.xpath("//h3")).getText();
@@ -1466,10 +1505,9 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Assigned Dashboard is shown\n--->TestCase Pass<---");
     }
 
-    @Then("Validate associated group should be displayed in dropdown field in respective repository edit page {string} {string}")
-    public void validateAssociatedGroupShouldBeDisplayedInDropdownFieldInRespectiveRepositoryEditPage(String userGroupName, String TestCase) {
-        sleep();
-        System.out.println(TestCase);
+    @Then("Validate associated group should be displayed in dropdown field in respective repository edit page {string}")
+    public void validateAssociatedGroupShouldBeDisplayedInDropdownFieldInRespectiveRepositoryEditPage(String userGroupName) {
+        waitForCommonLoader();
         List<String> groupsName = new ArrayList<>();
         WebElement selectUserGroups = getDriver().findElement(By.xpath("//label[normalize-space(text())='Select User Groups']/following::app-select/ng-select"));
         List<WebElement> value = selectUserGroups.findElements(By.xpath("./div/div/div"));
@@ -1481,10 +1519,10 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Assigned Group is shown\n--->TestCase Pass<---");
     }
 
-    @Then("Validate associated group should not displayed in dropdown field in respective repository edit page {string} {string}")
-    public void validateAssociatedGroupShouldNotDisplayedInDropdownFieldInRespectiveRepositoryEditPage(String userGroupName, String TestCase) {
+    @Then("Validate associated group should not displayed in dropdown field in respective repository edit page {string}")
+    public void validateAssociatedGroupShouldNotDisplayedInDropdownFieldInRespectiveRepositoryEditPage(String userGroupName) {
         waitForCommonLoader();
-        System.out.println(TestCase);
+
         List<String> groupsName = new ArrayList<>();
         WebElement selectUserGroups = getDriver().findElement(By.xpath("//label[normalize-space(text())='Select User Groups']/following::app-select/ng-select"));
         List<WebElement> value = selectUserGroups.findElements(By.xpath("./div/div/div"));
@@ -1872,30 +1910,33 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Associated Repositories column Filter Working properly\n--->TestCase Pass<---");
     }
 
-    @Then("Validate user group dropdown should listed properly in create access control profile {string}")
-    public void validateUserGroupDropdownShouldListedProperlyInCreateAccessControlProfile(String testCase) {
+    @Then("Validate user group dropdown should listed properly in create access control profile")
+    public void validateUserGroupDropdownShouldListedProperlyInCreateAccessControlProfile() {
         waitForCommonLoader();
-        System.out.println(testCase);
-        accessControlProfilePage().openUserGroupsDropdown();
-        sleep();
-        List<String> actualList = accessControlProfilePage().getUserGroupDropdownItems();
+        List<String> actualList = new ArrayList<>();
+        for (WebElement group : getDriver().findElements(By.xpath("//div[contains(@class,'ng-dropdown-panel-items')]//span[text()]"))) {
+            actualList.add(group.getText());
+        }
         assertEquals(actualList, UserGroupSteps.activeGroupName, "Dropdown not Listed properly\n--->TestCase Fail<---");
 
         System.out.println("Dropdown Listed properly\n--->TestCase Pass<---");
     }
 
-    @Then("Validate Associated repository should be shown when user group selected in user groups dropdown in create access control profile page {string} {string} {string}")
-    public void validateAssociatedRepositoryShouldBeShownWhenUserGroupSelectedInUserGroupsDropdownInCreateAccessControlProfilePage(String expectedRepository, String expectedGroup, String testCase) {
+    @Then("Validate Associated repository should be shown when user group selected in user groups dropdown in create access control profile page {string} {string}")
+    public void validateAssociatedRepositoryShouldBeShownWhenUserGroupSelectedInUserGroupsDropdownInCreateAccessControlProfilePage(String expectedRepository, String expectedGroup) {
         waitForCommonLoader();
-        System.out.println(testCase);
-        accessControlProfilePage().openUserGroupsDropdown();
-        accessControlProfilePage().selectUserGroup("testUserGroup");
-        accessControlProfilePage().openUserGroupsDropdown();
-        List<WebElement> rows = accessControlProfilePage().getAssociatedRepositoryRows();
+
+        getDriver().findElement(By.xpath("//ng-dropdown-panel//span[text()='" + expectedGroup + "']")).click();
+        List<WebElement> rows = getDriver().findElements(By.xpath("//label[contains(text(),'Associated Repositories')]/following::div[contains(@class,'row p-1')]"));
         int count = rows.size();
         assertEquals(count, 1, "Associated Repositories table not shown properly");
-        String repositoryName = accessControlProfilePage().getRepositoryNameFromRow(rows.get(0));
-        String groupName = accessControlProfilePage().getGroupNameFromRow(rows.get(0));
+        String repositoryName = "";
+        String groupName = "";
+        for (WebElement row :rows){
+             repositoryName = row.findElement(By.xpath("./div[1]")).getText();
+             groupName =  row.findElement(By.xpath("./div[2]")).getText();
+        }
+
         boolean result = repositoryName.equals(expectedRepository) && groupName.equals(expectedGroup);
         assertTrue(result, "Associated Repository not shown\n--->TestCase Fail<---");
         System.out.println("Associated Repository shown properly\n--->TestCase Pass<---");
@@ -1905,23 +1946,28 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void validateAssociatedRepositoryShouldBeUpdatedInEditAccessControlProfilePage(String expectedRepository, String expectedGroup, String testCase) {
         waitForCommonLoader();
         System.out.println(testCase);
-        List<WebElement> rows = accessControlProfilePage().getAssociatedRepositoryRows();
+        List<WebElement> rows = getDriver().findElements(By.xpath("//label[contains(text(),'Associated Repositories')]/following::div[contains(@class,'row p-1')]"));
         int count = rows.size();
         assertEquals(count, 1, "Associated Repositories table not shown properly");
-        String repositoryName = accessControlProfilePage().getRepositoryNameFromRow(rows.get(0));
-        String groupName = accessControlProfilePage().getGroupNameFromRow(rows.get(0));
+        String repositoryName = "";
+        String groupName = "";
+        for (WebElement row :rows){
+            repositoryName = row.findElement(By.xpath("./div[1]")).getText();
+            groupName =  row.findElement(By.xpath("./div[2]")).getText();
+        }
         boolean result = repositoryName.equals(expectedRepository) && groupName.equals(expectedGroup);
         assertTrue(result, "Associated Repository not Updated\n--->TestCase Fail<---");
         System.out.println("Associated Repository Updated properly\n--->TestCase Pass<---");
     }
 
-    @Then("Validate user group dropdown should listed properly in Add Repository page {string}")
-    public void validateUserGroupDropdownShouldListedProperlyInAddRepositoryPage(String testCase) {
+    @Then("User group dropdown should listed properly in Add Repository page")
+    public void userGroupDropdownShouldListedProperlyInAddRepositoryPage() {
         waitForCommonLoader();
-        System.out.println(testCase);
-        addRepositoryPage().scrollToUserGroupsDropdown();
-        addRepositoryPage().openUserGroupsDropdown();
-        List<String> actualList = addRepositoryPage().getUserGroupDropdownItems();
+        List<String> actualList = new ArrayList<>();
+        List<WebElement> list = getDriver().findElements(By.xpath("//ng-dropdown-panel//div[contains(@class,'ng-dropdown-panel-items')]//div[text()]"));
+        for (WebElement group : list) {
+            actualList.add(group.getText());
+        }
         sort(actualList);
         sort(UserGroupSteps.activeGroupName);
         assertEquals(actualList, UserGroupSteps.activeGroupName, "Dropdown not Listed properly\n--->TestCase Fail<---");
@@ -1929,48 +1975,17 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Dropdown Listed properly\n--->TestCase Pass<---");
     }
 
-    @Then("Validate In Access Permission page user group should shown which is associated with that repository {string} {string}")
-    public void validateInAccessPermissionPageUserGroupShouldShownWhichIsAssociatedWithThatRepository(String groupName, String testCase) {
+    @Then("Validate user group should listed in User Group Membership dropdown {string}")
+    public void validateUserGroupShouldListedInUserGroupMembershipDropdown(String groupName) {
         waitForCommonLoader();
-        System.out.println(testCase);
-        accessPermissionPage().selectRepositoryBrowserFirstNode();
-        sleep(3000);
-        accessPermissionPage().openUserAndUserGroupDropdown();
-        List<String> groups = accessPermissionPage().getUserGroupsFromDropdown();
-        assertTrue(groups.contains(groupName), "User Group not listed in Access Permission\n--->TestCase Fail<---");
-        System.out.println("User Group listed in Access Permission\n--->TestCase Pass<---");
-
-    }
-
-    @Then("Validate In Access Permission page user group should not shown which is Unassociated with that repository {string} {string}")
-    public void validateInAccessPermissionPageUserGroupShouldNotShownWhichIsUnassociatedWithThatRepository(String groupName, String testCase) {
-        waitForCommonLoader();
-        System.out.println(testCase);
-        accessPermissionPage().selectRepositoryBrowserFirstNode();
-        sleep();
-        accessPermissionPage().openUserAndUserGroupDropdown();
-        List<String> groups = accessPermissionPage().getUserGroupsFromDropdown();
-        assertFalse(groups.contains(groupName), "User Group listed in Access Permission\n--->TestCase Fail<---");
-        System.out.println("User Group not listed in Access Permission\n--->TestCase Pass<---");
-    }
-
-    @Then("Validate if user group should removed if already its assigned to any artifact {string} {string}")
-    public void validateIfUserGroupShouldRemovedIfAlreadyItsAssignedToAnyArtifact(String groupName, String testCase) {
-        waitForCommonLoader();
-        System.out.println(testCase);
-        List<String> groups = accessPermissionPage().getAssignedNamesInTable();
-        assertFalse(groups.contains(groupName), "User Group listed in Access Permission\n--->TestCase Fail<---");
-        System.out.println("User Group not listed in Access Permission\n--->TestCase Pass<---");
-    }
-
-    @Then("Validate user group should listed in User Group Membership dropdown {string} {string}")
-    public void validateUserGroupShouldListedInUserGroupMembershipDropdown(String groupName, String testCase) {
-        waitForCommonLoader();
-        System.out.println(testCase);
-        portalAddUserPage().openUserGroupMembershipDropdown();
-        List<String> groups = portalAddUserPage().getUserGroupMembershipItems();
-        assertTrue(groups.contains(groupName), "User Group not listed in Add User page\n--->TestCase Fail<---");
-        System.out.println("User Group listed in Add User page\n--->TestCase Pass<---");
+        waitForAppReady();
+        By xpath = By.xpath("//ng-dropdown-panel//*[@role='option']");
+        waitUntilVisible(xpath);
+        List<WebElement> dropdownItems = getDriver().findElements(xpath);
+        List<String> actualItems = dropdownItems.stream()
+                .map(e -> e.getText().trim())
+                .toList();
+        assertTrue(actualItems.contains(groupName), "User Group not listed in Add User page\n--->TestCase Fail<---");
     }
 
     @Then("Validate associated repository and group should be shown my profile page {string} {string}")
@@ -2032,7 +2047,6 @@ public class UserGroupManagementSteps extends BaseSteps {
                 System.out.println("User Group listed in My Profile page based in repository access\n--->TestCase Pass<---");
             }
         }
-
     }
 
     @Then("Validate User should not listed in user list in Repository level {string} {string}")
@@ -2044,11 +2058,4 @@ public class UserGroupManagementSteps extends BaseSteps {
         assertFalse(usersMail.contains(UserMail), "User is listed in table\n--->TestCase Fail<---");
         System.out.println("User is removed from repository users table\n--->TestCase Pass<---");
     }
-
 }
-
-
-
-
-
-

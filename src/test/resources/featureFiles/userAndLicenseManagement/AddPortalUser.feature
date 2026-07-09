@@ -110,10 +110,10 @@ Feature: Users in UserManagement TestCases
 		And  Login as "testuser@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
-		Then Validate Associated repositories should be listed in repository page "Test Repository,Test Repository2" "TC17 Check whether added user get repository access based on repository membership chose"
+		Then Associated repositories should be listed in repository page "Test Repository,Test Repository2"
 		And  User open "Test Repository" Repository in Repositories page
 		And  User click on burger menu
-		Then Validate user should have all repository menu access "TC18 Check whether added user get group access based on repository membership chose"
+		Then User should have all repository menu access
 
   @TC20 @TC19
   Scenario: TC19 Add Aduser in portal level and check whether the user is added properly or not and TC20 Check whether success message is shown properly when adding users

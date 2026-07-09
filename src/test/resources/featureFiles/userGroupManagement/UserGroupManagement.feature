@@ -23,37 +23,37 @@ Feature: User Group Management Scenarios
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate portal settings tab should be contain user group management option "Check if portal level user group management module shown only for Prolaborate admin user"
+		Then Portal settings tab should be contain user group management option
 		And  Sign out the user
 		And  Login as "testuser2@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate portal settings tab should not contain user group management option "Check if portal level user group management module shown only for Prolaborate admin user"
+		Then Portal settings tab should not contain user group management option
 
 	@TC03 @TC04
 	Scenario: Validating breadcrumbs in User Group Management page
 
 		When User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
-		Then Validate user group management page should contains breadcrumbs properly "Check that there Proper breadcrumbs shown on the user group management page"
+		Then Breadcrumbs should shown "Portal Settings / User Group Management"
 		And  User click "Portal Settings" in breadcrumbs
-		Then Validate portal settings overview page should be appeared "Verify if the user is redirected to the Portal Settings page when click 'Portal Settings' link in Breadcrumbs"
+		Then Portal settings overview page should be appeared
 
 	@TC05
 	Scenario: Verify that 'User Group Management' appears in the menu search results
 
 		When User click on burger menu
-		Then Validate user should able to search and get User Group Management in menu "Verify that 'User Group Management' appears in the menu search results"
+		Then User should able to search and get User Group Management in menu
 
 	@TC06 @TC07 @High
 	Scenario: Validating Create User Group button
 
 		When User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
-		Then Validate user group management page should contain Create User Group button "TC05 Check if 'Create User Group' button shown on the user group management page"
+		Then User group management page should contain Create User Group button
 		And  User click "Create User Group" button
-		Then Validate user should navigate to create user group page "TC06 Verify if the user is redirected to Create User Group page when click 'Create User Group' button in User group Management page"
+		Then User should navigate to create user group page
 
 	@TC08 @TC09
 	Scenario: Validating learn more link
@@ -61,7 +61,7 @@ Feature: User Group Management Scenarios
 		When User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click "Create User Group" button
-		Then Validate create user group page should contain learn more link "Verify the create user group page contains learn more link or not"
+		Then Create user group page should contain learn more link
 		And  User click "Learn More" link
 		Then Validate user should navigate to appropriate page "check if learn more redirect to the appropriate website page or not"
 
@@ -94,47 +94,47 @@ Feature: User Group Management Scenarios
 		When User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click "Create User Group" button
-		Then Validate create user group page should contains breadcrumbs properly "Check that there Proper breadcrumbs shown on the Create User Group page"
+		Then Breadcrumbs should shown "Portal Settings / User Group Management / Create User Group"
 
-#	@TC14 @TC33 @TC90 @High
-#	Scenario: Verify that a user can add all types of users to a user group.
-#
-#		When Sign out the user
-#		And  Login as "SAML User"
-#		And  Sign out the user
-#		And  Login as "Admin"
-#		And  User click on burger menu
-#		And  User click on the "User and License Management" option under Portal Settings
-#		And  User click "Add User" button
-#		And  User enter the user credentials
-#		And  User click "Save" button
-#		And  User click "Add User" button
-#		And  User click on "Add Active Directory User"
-#		And  Select the active directory domain
-#		And  Select AD user with AccessProfile "TestACP"
-#		And  User click "Add Users" button
-#		And  User click "User and License Management" in breadcrumbs
-#		And  User click on "Active Directory Groups"
-#		And  User click "Add Group" button
-#		And  Select the active directory domain
-#		And  Select AD group with AccessProfile "TestACP"
-#		And  User click "Add Groups" button
-#		And  Sign out the user
-#		And  Login as "AD groupuser"
-#		And  Sign out the user
-#		And  Login as "Admin"
-#		And  User click on burger menu
-#		And  User click on the "User Group Management" option under Portal Settings
-#		And  User click "Create User Group" button
-#		And  Add user in group "Autotest user"
-#		And  Add user in group "Autotest groupuser"
-#		And  Add user in group "kiran kumar"
-#		And  Add user in group "test user"
-#		And  User enter "testUserGroup" into "Name *"
-#		And  User click "Save" button
-#		Then User Group should be listed in User Group Management table "testUserGroup"
-#		And  User click Edit on action column of "testUserGroup" Group
-#		Then Validate added users should be selected "Autotest user,Autotest groupuser,test user" "Verify that a user can add all types of users to a user group."
+	@TC14 @TC33 @TC90 @High
+	Scenario: Verify that a user can add all types of users to a user group.
+
+		When Sign out the user
+		And  Login as "SAML User"
+		And  Sign out the user
+		And  Login as "Admin"
+		And  User click on burger menu
+		And  User click on the "User and License Management" option under Portal Settings
+		And  User click "Add User" button
+		And  User enter the user credentials
+		And  User click "Save" button
+		And  User click "Add User" button
+		And  User click on "Add Active Directory User"
+		And  Select the active directory domain
+		And  Select AD user with AccessProfile "TestACP"
+		And  User click "Add Users" button
+		And  User click "User and License Management" in breadcrumbs
+		And  User click on "Active Directory Groups"
+		And  User click "Add Group" button
+		And  Select the active directory domain
+		And  Select AD group with AccessProfile "TestACP"
+		And  User click "Add Groups" button
+		And  Sign out the user
+		And  Login as "AD groupuser"
+		And  Sign out the user
+		And  Login as "Admin"
+		And  User click on burger menu
+		And  User click on the "User Group Management" option under Portal Settings
+		And  User click "Create User Group" button
+		And  Add user in group "Autotest user"
+		And  Add user in group "Autotest groupuser"
+		And  Add user in group "kiran kumar"
+		And  Add user in group "test user"
+		And  User enter "testUserGroup" into "Name *"
+		And  User click "Save" button
+		Then User Group should be listed in User Group Management table "testUserGroup"
+		And  User click Edit on action column of "testUserGroup" Group
+		Then Validate added users should be selected "Autotest user,Autotest groupuser,test user" "Verify that a user can add all types of users to a user group."
 
 	@TC15 @TC16 @High
 	Scenario: Validating Admin access of User Group
@@ -157,7 +157,7 @@ Feature: User Group Management Scenarios
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate user should have all repository menu access "TC15 Verify When a user group is created with admin access, check that the user in that group gets all repository access"
+		Then User should have all repository menu access
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User click on burger menu
@@ -168,7 +168,7 @@ Feature: User Group Management Scenarios
 		And  Sign out the user
 		And  Login as "testuser@mail.com"
 		And  User click on burger menu
-		Then Validate user should not have all repository menu access "TC16 Verify If admin access Revoked to user group, the User Loses Repository Access"
+		Then User should not have all repository menu access
 
 	@TC17 @TC18 @TC19 @TC20 @TC21
 	Scenario: Validating Select All and Clear Selection option
@@ -271,10 +271,10 @@ Feature: User Group Management Scenarios
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click "Create User Group" button
 		Then Validate checkbox should be available for each repository "Each Repository Has a Checkbox for Selection in Repository Access"
-		Then Validate Default Dashboard should be Disabled when no repository is selected "Default Dashboard Dropdown is Enabled Upon Repository Selection"
+		Then Default Dashboard should be Disabled when no repository is selected
 		And  Give Repository "Test Repository" access to group
-		Then Validate repository is selected, the respective default dashboard dropdown should be enabled "Test Repository" "Default Dashboard Dropdown is Enabled Upon Repository Selection"
-		Then Validate dropdown should listed respective dashboard of selected repository "Test Repository" "Newly Added Dashboard Is Listed in the Dashboard Dropdown"
+		Then Default dashboard dropdown should enabled for selected repositories "Test Repository"
+		Then Dropdown should listed respective dashboard of selected repository "Test Repository"
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
 		And  User open "Test Repository" Repository in Repositories page
@@ -342,7 +342,7 @@ Feature: User Group Management Scenarios
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click "Create User Group" button
 		And  Give Repository "Test Repository" access to group
-		Then Validate dropdown should listed respective dashboard of selected repository "Test Repository" "Newly Added Dashboard Is Listed in the Dashboard Dropdown"
+		Then Dropdown should listed respective dashboard of selected repository "Test Repository"
 
 	@TC35
 	Scenario: Default Dashboard Selection Is Not Mandatory
@@ -376,7 +376,7 @@ Feature: User Group Management Scenarios
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click prolaborate header
-		Then Validate Associated repositories should be listed in repository page "Test Repository" "Selected Repository Will Be Associated with Selected Users and Feature Set"
+		Then Associated repositories should be listed in repository page "Test Repository"
 		And  User open "Test Repository" Repository in Repositories page
 		And  User click on burger menu
 		Then Validate user should have selected repository menu access "Dashboards" "Selected Repository Will Be Associated with Selected Users and Feature Set"
@@ -390,7 +390,7 @@ Feature: User Group Management Scenarios
 		And  User enter "testUserGroup" into "Name *"
 		And  Give Repository "Test Repository" access to group
 		And  Select dashboard "Prolaborate - Start Here" for "Test Repository" in Edit User Group page
-		Then Validate dashboard dropdown field should be contain remove option and its should be removed when clicking "Prolaborate - Start Here" "Test Repository" "Selected Default Dashboard Can Be Removed Using the Remove Option"
+		Then Validate dashboard dropdown field should be contain remove option and its should be removed when clicking "Test Repository"
 
 	@TC39
 	Scenario: Validating active user group save properly and group status in table
@@ -400,7 +400,7 @@ Feature: User Group Management Scenarios
 		And  User click "Create User Group" button
 		And  User enter "testUserGroup" into "Name *"
 		And  User click "Save" button
-		Then Validate "testUserGroup" user group status column should be shown "Active" "Check if we are able to create the group as Active"
+		Then Validate "testUserGroup" user group status column should be shown "Active"
 
 	@TC40 @High
 	Scenario: Verify that a user group can be created with an 'Inactive' status.
@@ -411,7 +411,7 @@ Feature: User Group Management Scenarios
 		And  User enter "testUserGroup" into "Name *"
 		And  User disable the "Group Status" toggle
 		And  User click "Save" button
-		Then Validate "testUserGroup" user group status column should be shown "Inactive" "Verify that a user group can be created with an 'Inactive' status."
+		Then Validate "testUserGroup" user group status column should be shown "Inactive"
 
 	@TC41 @TC45 @TC55 @High
 	Scenario: Validating Register User get access based on group Status
@@ -434,7 +434,7 @@ Feature: User Group Management Scenarios
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate user should have all repository menu access "Verify If group is active, that the registered user in that group get repository access based on Features selected"
+		Then User should have all repository menu access
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User click on burger menu
@@ -445,7 +445,7 @@ Feature: User Group Management Scenarios
 		And  Sign out the user
 		And  Login as "testuser@mail.com"
 		And  User click on burger menu
-		Then Validate user should not have all repository menu access "Verify If User group is Inactive, the User Loses Repository Access what are all selected"
+		Then User should not have all repository menu access
 
 	@TC42 @TC46 @High
 	Scenario: Verify If a user group is created with admin access, check that the SAML user in that group gets all repository access
@@ -473,7 +473,7 @@ Feature: User Group Management Scenarios
 		And  Sign out the user
 		And  Login as "SAML User"
 		And  User click on burger menu
-		Then Validate user should have all repository menu access "TC43 Verify If a user group is created with admin access, check that the SAML user in that group gets all repository access"
+		Then User should have all repository menu access
 		And  Sign out the user
 		And  User navigate get "https://localhost/Account/Login?"
 		And  Login as "Admin"
@@ -485,7 +485,7 @@ Feature: User Group Management Scenarios
 		And  Sign out the user
 		And  Login as "SAML User"
 		And  User click on burger menu
-		Then Validate user should not have all repository menu access "TC33 Verify If User group is Inactive, the SAML user Loses menu feature Repository Access what are all selected"
+		Then User should not have all repository menu access
 
 	@TC43 @TC47 @High
 	Scenario: Verify If a user group is created with admin access, check that the AD user in that group gets all repository access
@@ -515,7 +515,7 @@ Feature: User Group Management Scenarios
 		And  Sign out the user
 		And  Login as "AD user"
 		And  User click on burger menu
-		Then Validate user should have all repository menu access "Verify If group is active, that the AD user in that group get repository access based on Features selected"
+		Then User should have all repository menu access
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User click on burger menu
@@ -526,7 +526,7 @@ Feature: User Group Management Scenarios
 		And  Sign out the user
 		And  Login as "AD user"
 		And  User click on burger menu
-		Then Validate user should not have all repository menu access "Verify If User group is Inactive, the AD user Loses menu feature Repository Access what are all selected"
+		Then User should not have all repository menu access
 
 	@TC44 @TC48 @High
 	Scenario: Verify If a user group is created with admin access, check that the AD Group user in that group gets all repository access
@@ -556,7 +556,7 @@ Feature: User Group Management Scenarios
 		And  Sign out the user
 		And  Login as "AD groupuser"
 		And  User click on burger menu
-		Then Validate user should have all repository menu access "Verify If a user group is created with admin access, check that the AD Group user in that group gets all repository access "
+		Then User should have all repository menu access
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User click on burger menu
@@ -567,7 +567,7 @@ Feature: User Group Management Scenarios
 		And  Sign out the user
 		And  Login as "AD groupuser"
 		And  User click on burger menu
-		Then Validate user should not have all repository menu access "Verify If User group is Inactive, the AD Group user Loses menu feature Repository Access what are all selected"
+		Then User should not have all repository menu access
 
 	@TC49 @TC50 @TC51
 	Scenario: Validating Status Toggle in Create and Edit User Group Page
@@ -576,14 +576,14 @@ Feature: User Group Management Scenarios
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click "Create User Group" button
 		And  User enter "testUserGroup" into "Name *"
-		Then Status toggle should Available "Check if status toggle button shown in create & edit user group page  or not"
+		Then Status toggle should Available
 		And  User disable the "Group Status" toggle
-		Then Validate user group status toggle label should be "Inactive" "check if status toggle button can be changed to active or inactive"
+		Then User group status toggle label should be "Inactive"
 		And  User click "Save" button
 		And  User click Edit on action column of "testUserGroup" Group
 		And  User enable the "Group Status" toggle
-		Then Validate user group status toggle label should be "Active" "check if status toggle button can be changed to active or inactive"
-		Then Validate status toggle button in create user group page color should be shown based on Active and Inactive "Verify Button Color When Active state and Inactive state"
+		Then User group status toggle label should be "Active"
+		Then Validate status toggle button in create user group page color should be shown based on Active and Inactive
 
 	@TC52 @TC53 @TC54 @High
 	Scenario: Verify all Feature menu check box is selected in Administrative Access, When Admin Access Checkbox is Checked
@@ -592,7 +592,7 @@ Feature: User Group Management Scenarios
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click "Create User Group" button
 		And  Give Admin access to group
-		Then Validate all check box in administrative access should be checked and disabled "Verify all other check box in Administrative Access  When Admin Access Checkbox is Checked"
+		Then All check box in administrative access should be checked and disabled
 		Then Validate tooltip message should be shown in all check box when admin access checked "Verify Tooltip Visibility for Disabled Options when admin access Checkbox is Checked"
 		And  Revoke Admin access to group
 		Then All check box in administrative access should be Unchecked
@@ -645,23 +645,23 @@ Feature: User Group Management Scenarios
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate user should have all repository menu access " Verify if user select all repository features individually, Check that the users in that group gets all repository access"
+		Then User should have all repository menu access
 		And  User click on burger menu
 		And  Sign out the user
 		And  Login as "AD groupuser"
 		And  User click on burger menu
-		Then Validate user should have all repository menu access " Verify if user select all repository features individually, Check that the users in that group gets all repository access"
+		Then User should have all repository menu access
 		And  User click on burger menu
 		And  Sign out the user
 		And  Login as "SAML User"
 		And  User click on burger menu
-		Then Validate user should have all repository menu access " Verify if user select all repository features individually, Check that the users in that group gets all repository access"
+		Then User should have all repository menu access
 		And  User click on burger menu
 		And  Sign out the user
 		And  User navigate get "http://localhost/Account/Login?"
 		And  Login as "AD user"
 		And  User click on burger menu
-		Then Validate user should have all repository menu access " Verify if user select all repository features individually, Check that the users in that group gets all repository access"
+		Then User should have all repository menu access
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User click on burger menu
@@ -729,7 +729,7 @@ Feature: User Group Management Scenarios
 		And  User open "Test Repository" Repository in Repositories page
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		Then Validate User should be available in user list in Repository level "testuser@mail.com" "Check if selected users are added to the Associated Repositories"
+		Then User should be listed in users table by "Email" "testuser@mail.com"
 		And  User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click Edit on action column of "testUserGroup" Group
@@ -740,7 +740,7 @@ Feature: User Group Management Scenarios
 		And  User open "Test Repository" Repository in Repositories page
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		Then Validate User should be available in user list in Repository level "testuser@mail.com" "Check if users removed from the group,only group access will be removed- User have Repository access"
+		Then User should be listed in users table by "Email" "testuser@mail.com"
 
 	@TC65 @TC66
 	Scenario: check if active users from prolaborate shown in select users list or not
@@ -1029,7 +1029,7 @@ Feature: User Group Management Scenarios
 		And  Sign out the user
 		And  Login as "testuser@mail.com"
 		And  User click on burger menu
-		Then Validate user should have all repository menu access "Verify If a user group is Updated with admin access, check that the user in that group gets all repository access"
+		Then User should have all repository menu access
 
 	@TC102
 	Scenario: Check if All Active Users from prolaborate shown in select users list of Edit page
@@ -1073,7 +1073,7 @@ Feature: User Group Management Scenarios
 		And  User click "Skip for now" link
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
-		Then Validate Associated repositories should be listed in repository page "Test Repository" "Verify adding a new repository to the group gives access to existing users"
+		Then Associated repositories should be listed in repository page "Test Repository"
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User click on burger menu
@@ -1085,7 +1085,7 @@ Feature: User Group Management Scenarios
 		And  Login as "testuser@mail.com"
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
-		Then Validate Associated repositories should be listed in repository page "Test Repository,Test Repository2" "Verify that when multiple repositories are assigned to a group, all users in that group get access to all assigned repositories"
+		Then Associated repositories should be listed in repository page "Test Repository,Test Repository2"
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User click on burger menu
@@ -1097,7 +1097,7 @@ Feature: User Group Management Scenarios
 		And  Login as "testuser@mail.com"
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
-		Then Validate Associated repositories should be listed in repository page "Test Repository" "Verify that when a repository is removed from a group, all users in that group lose access to that repository"
+		Then Associated repositories should be listed in repository page "Test Repository"
 
 	@TC104 @TC108
 	Scenario: Updating dashboard access
@@ -1402,7 +1402,7 @@ Feature: User Group Management Scenarios
 		And  User open "Test Repository" Repository in Repositories page
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		Then Validate User should be available in user list in Repository level "testuser@mail.com" "Check that users of that user group is added in assigned repository via repository membership"
+		Then User should be listed in users table by "Email" "testuser@mail.com"
 
 	@TC136 @TC138
 	Scenario: Validating Repository Membership window on User and License Management
@@ -1464,7 +1464,7 @@ Feature: User Group Management Scenarios
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click on burger menu
-		Then Validate user should not have all repository menu access "Verify If Repository Membership is removed from User Group, Check that the group user is removed in Repository Users list"
+		Then User should not have all repository menu access
 
 	@TC139
 	Scenario: Verify that the selected default dashboard is shown in the Edit User Group page when accessed via the respective repository’s user groups section
@@ -1500,7 +1500,7 @@ Feature: User Group Management Scenarios
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
 		And  User click Edit on action column of "Test Repository" Repository
-		Then Validate associated group should be displayed in dropdown field in respective repository edit page "testUserGroup" "Verify that the user group is displayed in the field Select User Groups on the edit page of the repository assigned to the user group"
+		Then Validate associated group should be displayed in dropdown field in respective repository edit page "testUserGroup"
 		And  User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
@@ -1509,7 +1509,7 @@ Feature: User Group Management Scenarios
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
 		And  User click Edit on action column of "Test Repository" Repository
-		Then Validate associated group should not displayed in dropdown field in respective repository edit page "testUserGroup" "Verify that the user group is displayed in the Select user groups field on the edit page of the removed repository for the user group"
+		Then Validate associated group should not displayed in dropdown field in respective repository edit page "testUserGroup"
 
 	@TC143
 	Scenario: Validating active user group save properly and group status in table
@@ -1519,11 +1519,11 @@ Feature: User Group Management Scenarios
 		And  User click "Create User Group" button
 		And  User enter "testUserGroup" into "Name *"
 		And  User click "Save" button
-		Then Validate "testUserGroup" user group status column should be shown "Active" "Check if group status shown in User Group management page or not"
+		Then Validate "testUserGroup" user group status column should be shown "Active"
 		And  User click Edit on action column of "testUserGroup" Group
 		And  User disable the "Group Status" toggle
 		And  User click "Save" button
-		Then Validate "testUserGroup" user group status column should be shown "Inactive" "Check if group status shown in User Group management page or not"
+		Then Validate "testUserGroup" user group status column should be shown "Inactive"
 
 	@TC144 @TC145
 	Scenario: Validating Pagination
@@ -1621,7 +1621,7 @@ Feature: User Group Management Scenarios
 		And  User enter "testUserGroup" into "Name *"
 		And  User click "Save" button
 		And  User click Copy on action column of "testUserGroup" Group
-		Then Validate user should navigate to create user group page "Verify that the 'Create User Group' page opens when click Copy button"
+		Then User should navigate to create user group page
 		Then Validate In Name field should have copied group name along with Copy in suffix "testUserGroup" "Verify that the copied user group name includes '-Copy' as a suffix"
 
 	@TC156
@@ -1776,7 +1776,8 @@ Feature: User Group Management Scenarios
 		And  User click on burger menu
 		And  User click on the "Access Control Profiles" option under Portal Settings
 		And  User click "Create Profile" button
-		Then Validate user group dropdown should listed properly in create access control profile "Verify Active User Groups from User Group Management are Listed in User Group Dropdown on Create Access Control Profile Page"
+		And  User open User Groups * dropdown
+		Then Validate user group dropdown should listed properly in create access control profile
 
 	@TC176 @TC177
 	Scenario: Verify Associated Repositories of selected group is displayed
@@ -1790,7 +1791,8 @@ Feature: User Group Management Scenarios
 		And  User click on burger menu
 		And  User click on the "Access Control Profiles" option under Portal Settings
 		And  User click "Create Profile" button
-		Then Validate Associated repository should be shown when user group selected in user groups dropdown in create access control profile page "Test Repository" "testUserGroup" "Verify Associated Repositories of selected group is displayed "
+		And  User open User Groups * dropdown
+		Then Validate Associated repository should be shown when user group selected in user groups dropdown in create access control profile page "Test Repository" "testUserGroup"
 		And  User enter "Demo_ACP" into "Profile Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1821,7 +1823,8 @@ Feature: User Group Management Scenarios
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
 		And  User click "Add Repository" button
-		Then Validate user group dropdown should listed properly in Add Repository page "Verify Active User Groups from User Group Management are Listed in Select User Groups Dropdown on Add Repository Page"
+		And  User open Select User Groups dropdown
+		Then User group dropdown should listed properly in Add Repository page
 
 	@TC179 @TC180 @TC181
 	Scenario: Verify that the user group is displayed in the User/UserGroup dropdown list on the Access Permissions page of the associated repository for the user group
@@ -1837,8 +1840,8 @@ Feature: User Group Management Scenarios
 		And  User open "Test Repository" Repository in Repositories page
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		Then Validate In Access Permission page user group should shown which is associated with that repository "testUserGroup" "Verify that the user group is displayed in the User/UserGroup dropdown list on the Access Permissions page of the associated repository for the user group"
-		And  User select from dropdown "testUserGroup"
+		And  Select artifact in repository browser "Enterprise Architecture Model"
+		And  Select User Group in Access Permissions page "testUserGroup"
 		And  User click "Add" button
 		And  User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
@@ -1850,8 +1853,10 @@ Feature: User Group Management Scenarios
 		And  User open "Test Repository" Repository in Repositories page
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		Then Validate In Access Permission page user group should not shown which is Unassociated with that repository "testUserGroup" "Verify that the user group is Removed in the Access Permissions page user/usergroup dropdown list of the associated repository for the user group"
-		Then Validate if user group should removed if already its assigned to any artifact "testUserGroup" "Verify that the user group is Removed in the assigned artifact on Access Permissions page of the associated repository for the user group"
+		And  Select artifact in repository browser "Enterprise Architecture Model"
+		Then User and UserGroup dropdown in access permissions page should not list "testUserGroup" User Group
+		Then "test user1" should be listed as having access to the selected artifact
+		Then "testUserGroup" should be listed as having access to the selected artifact
 
 	@TC182
 	Scenario: Verify that user group is listed in add user page of associated repository of the that user group
@@ -1868,7 +1873,8 @@ Feature: User Group Management Scenarios
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
 		And  User click "Add User" button
-		Then Validate user group should listed in User Group Membership dropdown "testUserGroup" "Verify that user group is listed in add user page of associated repository of the that user group"
+		And  User open User Group Membership dropdown
+		Then Validate user group should listed in User Group Membership dropdown "testUserGroup"
 
 	@TC183
 	Scenario: Verify that Assigned repository on while creating user group, user group and assigned repository is displayed in that group user profile
@@ -1973,7 +1979,7 @@ Feature: User Group Management Scenarios
 		And  User open "Test Repository" Repository in Repositories page
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		Then Validate User should be available in user list in Repository level "testuser@mail.com" "Check if selected users are added to the Associated Repositories"
+		Then User should be listed in users table by "Email" "testuser@mail.com"
 		And  User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click Edit on action column of "testUserGroup" Group

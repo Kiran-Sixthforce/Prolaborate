@@ -5,10 +5,11 @@ import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import prolaborate.core.driver.DriverFactory;
 
 import java.time.Duration;
+import java.util.Collection;
 import java.util.List;
+import java.util.function.BooleanSupplier;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
 
@@ -215,6 +216,11 @@ public final class WaitUtils {
         WebDriver driver = getDriver();
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    public static void waitUntil(BooleanSupplier condition) {
+        new WebDriverWait(getDriver(), Duration.ofSeconds(10))
+                .until(driver -> condition.getAsBoolean());
     }
 
     public static void safeClick(WebElement element) {

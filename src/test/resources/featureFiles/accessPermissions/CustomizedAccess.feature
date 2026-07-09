@@ -13,16 +13,16 @@ Feature: This is for Access Permission
 		And  Note the artifacts under the sections
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
-		And  User select "Customized Access" radio button
+		And  User select Single Access radio button
+		And  User select Customized Access radio button
 		Then Customized Access should be selected
 		Then PB Alert message "Settings Updated Successfully!" should be displayed
-		Then Validate customized access help icon mouseover text "TC03 Verifying the customized access help icon mouse over text is shown properly"
+		Then Validate customized access help icon mouseover text
 		Then Repository browser section should shown "Enterprise Architecture Model"
-		Then Validate the user or group tap is disabled state until user choose repository browser "TC05 Verify the user or group tap is disabled state until user choose repository browser"
-		Then Validate the read and collaborate access is selected by default in customized access permission "TC06 Verify the read and collaborate access is selected by default in customized access permission"
-		Then Validate the apply recursively toggle button is on by default "TC07 Verify the apply recursively toggle button is on by default"
-		Then Validate add button is shown properly "TC08 Check whether add button is shown properly"
+		Then Validate the user or group tap is disabled state until user choose repository browser
+		Then Validate the read and collaborate access is selected by default in customized access permission
+		Then Validate the apply recursively toggle button is on by default
+		Then Validate add button is shown properly
 
 	@TC09
 	Scenario: TC09 Check whether user is add in user or group list when click add button
@@ -102,7 +102,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "LifeCycleRoadMap"
 		And  Select User in Access Permissions page "test user1"
@@ -129,7 +129,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "LifeCycleRoadMap"
 		And  Select User in Access Permissions page "test user1"
@@ -153,7 +153,7 @@ Feature: This is for Access Permission
 		And  User click "Add Users" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "LifeCycleRoadMap"
 		And  Select User in Access Permissions page "Autotest user"
@@ -175,7 +175,7 @@ Feature: This is for Access Permission
 		And  User click "Add Groups" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "LifeCycleRoadMap"
 		And  Select User Group in Access Permissions page "AutotestGroup"
@@ -203,7 +203,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "LifeCycleRoadMap"
 		And  Select User Group in Access Permissions page "Test2"
@@ -224,7 +224,7 @@ Feature: This is for Access Permission
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "LifeCycleRoadMap"
 		And  Select User Group in Access Permissions page "kiran kumar"
@@ -261,7 +261,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "test user1"
@@ -292,7 +292,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "test user1"
@@ -320,7 +320,7 @@ Feature: This is for Access Permission
 		And  User click "Add Users" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "Autotest user"
@@ -345,7 +345,7 @@ Feature: This is for Access Permission
 		And  User click "Add Groups" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User Group in Access Permissions page "AutotestGroup"
@@ -377,7 +377,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User Group in Access Permissions page "Test2"
@@ -402,7 +402,7 @@ Feature: This is for Access Permission
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User Group in Access Permissions page "kiran kumar"
@@ -431,7 +431,7 @@ Feature: This is for Access Permission
 		And  Login as "Admin"
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  Select artifact in repository browser "Enterprise Architecture Model"
 		And  Select User in Access Permissions page "Signup user"
 		And  User open permission selector dropdown in Access Permissions page
@@ -456,7 +456,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "test user1"
@@ -486,7 +486,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "test user1"
@@ -513,7 +513,7 @@ Feature: This is for Access Permission
 		And  User click "Add Users" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "Autotest user"
@@ -538,7 +538,7 @@ Feature: This is for Access Permission
 		And  User click "Add Groups" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User Group in Access Permissions page "AutotestGroup"
@@ -560,7 +560,7 @@ Feature: This is for Access Permission
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User Group in Access Permissions page "kiran kumar"
@@ -592,7 +592,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User Group in Access Permissions page "Test2"
@@ -620,7 +620,7 @@ Feature: This is for Access Permission
 		And  Login as "Admin"
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "Signup user"
@@ -644,7 +644,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "test user1"
@@ -673,7 +673,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "test user1"
@@ -699,7 +699,7 @@ Feature: This is for Access Permission
 		And  User click "Add Users" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "Autotest user"
@@ -723,7 +723,7 @@ Feature: This is for Access Permission
 		And  User click "Add Groups" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User Group in Access Permissions page "AutotestGroup"
@@ -753,7 +753,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User Group in Access Permissions page "Test2"
@@ -776,7 +776,7 @@ Feature: This is for Access Permission
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User Group in Access Permissions page "kiran kumar"
@@ -802,7 +802,7 @@ Feature: This is for Access Permission
 		And  Login as "Admin"
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "Signup user"
@@ -826,7 +826,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "test user1"
@@ -857,7 +857,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "test user1"
@@ -885,7 +885,7 @@ Feature: This is for Access Permission
 		And  User click "Add Users" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "Autotest user"
@@ -911,7 +911,7 @@ Feature: This is for Access Permission
 		And  User click "Add Groups" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User Group in Access Permissions page "AutotestGroup"
@@ -944,7 +944,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User Group in Access Permissions page "Test2"
@@ -970,7 +970,7 @@ Feature: This is for Access Permission
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User Group in Access Permissions page "kiran kumar"
@@ -999,7 +999,7 @@ Feature: This is for Access Permission
 		And  Login as "Admin"
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "Signup user"
@@ -1026,7 +1026,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Note the artifacts under the selected package "Local test package"
@@ -1049,7 +1049,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Note the artifacts under the selected package "Local test package"
@@ -1074,7 +1074,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Note the artifacts under the selected package "Local test package"
@@ -1104,7 +1104,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "test user1"
@@ -1148,7 +1148,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  Select artifact in repository browser "Enterprise Architecture Model"
 		And  Select User Group in Access Permissions page "Test2"
 		And  User click "Add" button
@@ -1181,7 +1181,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  Select artifact in repository browser "Enterprise Architecture Model"
 		And  Select User in Access Permissions page "test user1"
 		And  User click "Add" button
@@ -1203,7 +1203,7 @@ Feature: This is for Access Permission
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  Select artifact in repository browser "Enterprise Architecture Model"
 		And  User removes "Test2" from artifact access permissions
 		And  Sign out the user
@@ -1217,7 +1217,7 @@ Feature: This is for Access Permission
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  Select artifact in repository browser "Enterprise Architecture Model"
 		And  User removes "test user1" from artifact access permissions
 		And  Select User Group in Access Permissions page "Test2"
@@ -1243,7 +1243,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  Select artifact in repository browser "Enterprise Architecture Model"
 		And  Select User in Access Permissions page "test user1"
 		And  User click "Add" button
@@ -1258,7 +1258,7 @@ Feature: This is for Access Permission
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
+		And  User select Customized Access radio button
 		And  Select artifact in repository browser "Enterprise Architecture Model"
 		And  User removes "test user1" from artifact access permissions
 		And  Select User in Access Permissions page "test user1"

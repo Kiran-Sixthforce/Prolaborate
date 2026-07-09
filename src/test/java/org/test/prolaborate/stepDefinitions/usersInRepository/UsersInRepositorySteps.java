@@ -100,6 +100,20 @@ public class UsersInRepositorySteps extends BaseSteps {
         assertTrue(users.contains(expectedText), "Expected "+sessionName+" not listed\n TestCase Fail" );
     }
 
+    @Then("^User and UserGroup dropdown in access permissions page should not list \"([^\"]*)\" (User Group|User)$")
+    public void userAndUserGroupDropdownInAccessPermissionsPageShouldNotList(String expectedText, String sessionName) {
+        waitForCommonLoader();
+        List<String> users = new ArrayList<>();
+        accessPermissionPage().openUserOrGroupSelectorDropdown();
+        By userSection = By.xpath("//div[contains(@class,'ng-optgroup') and normalize-space()='"+sessionName+"']");
+        List<WebElement> usersName = getDriver().findElements(RelativeLocator.with(By.xpath("//div[@role='option']//span[1]")).below(userSection));
+        for (WebElement user : usersName) {
+            users.add(user.getText().trim());
+        }
+        System.out.println(users);
+        assertFalse(users.contains(expectedText), "Expected "+sessionName+" listed\n TestCase Fail" );
+    }
+
     @Then("User should be see active user groups in dropdown")
     public void user_should_be_see_active_user_groups_in_dropdown() {
         waitForCommonLoader();
@@ -157,10 +171,10 @@ public class UsersInRepositorySteps extends BaseSteps {
     @When("User enter the email without specified domain")
     public void userEnterTheEmailWithoutSpecifiedDomain() {
         waitForCommonLoader();
-        baseAddUserPage().enterEmail("test");
-        baseAddUserPage().enterFirstName("firstname");
-        baseAddUserPage().enterLastName("lastname");
-        baseAddUserPage().enterPassword(ConfigReader.get("user.password"));
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter Email of an user']")).sendKeys("test");
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter the First Name of the user']")).sendKeys("firstname");
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter the Last Name of the user']")).sendKeys("lastname");
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter a Password']")).sendKeys(ConfigReader.get("user.password"));
     }
 
     @Then("Email field error message should displayed for without domain")
@@ -204,21 +218,6 @@ public class UsersInRepositorySteps extends BaseSteps {
         }
         System.out.println("List Of Email in Table - " + emails);
         assertTrue(emails.contains("test@prolaborate.local"), "User not added\n--->TestCase Fail<---");
-    }
-
-    @Then("Removed user should not listed in user and user group dropdown in access permissions page")
-    public void removedUserShouldNotListedInUserAndUserGroupDropdownInAccessPermissionsPage() {
-        waitForCommonLoader();
-        List<String> users = new ArrayList<>();
-        accessPermissionPage().openUserOrGroupSelectorDropdown();
-        By userSection = By.xpath("//div[ contains(@class,'ng-optgroup') and normalize-space()='User']");
-        List<WebElement> usersName = getDriver().findElements(RelativeLocator.with(By.xpath("//div[@role='option']//span[1]")).below(userSection));
-        for (WebElement user : usersName) {
-            users.add(user.getText().trim());
-        }
-        System.out.println(users);
-        String expectedUserName = ConfigReader.get("user.firstname") + " " + ConfigReader.get("user.lastname");
-        assertFalse(users.contains(expectedUserName), "User is Listed in dropdown \n TestCase Fail");
     }
 
     @Then("User should not listed in access control list in access permission page {string}")
@@ -761,10 +760,10 @@ public class UsersInRepositorySteps extends BaseSteps {
             getDriver().findElement(By.xpath("//span[text()='Add User']")).click();
             sleep();
             String userMail = ConfigReader.get("user.firstname") + ConfigReader.get("user.lastname");
-            baseAddUserPage().enterEmail(userMail + i + "@mail.com");
-            baseAddUserPage().enterFirstName(ConfigReader.get("user.firstname"));
-            baseAddUserPage().enterLastName(ConfigReader.get("user.lastname") + i);
-            baseAddUserPage().enterPassword(ConfigReader.get("user.password"));
+            waitUntilVisible(By.xpath("//input[@placeholder='Enter Email of an user']")).sendKeys(userMail + i + "@mail.com");
+            waitUntilVisible(By.xpath("//input[@placeholder='Enter the First Name of the user']")).sendKeys(ConfigReader.get("user.firstname"));
+            waitUntilVisible(By.xpath("//input[@placeholder='Enter the Last Name of the user']")).sendKeys(ConfigReader.get("user.lastname")+ i);
+            waitUntilVisible(By.xpath("//input[@placeholder='Enter a Password']")).sendKeys(ConfigReader.get("user.password"));
             sleep();
             getDriver().findElement(By.xpath("//span[text()='Save']")).click();
             sleep();
@@ -1089,10 +1088,10 @@ public class UsersInRepositorySteps extends BaseSteps {
             String userMail = ConfigReader.get("user.firstname") + ConfigReader.get("user.lastname");
             sleep();
 
-            baseAddUserPage().enterEmail(values.get(i) + userMail + "@mail.com");
-            baseAddUserPage().enterFirstName(values.get(i) + ConfigReader.get("user.firstname"));
-            baseAddUserPage().enterLastName(ConfigReader.get("user.lastname") + i);
-            baseAddUserPage().enterPassword(ConfigReader.get("user.password"));
+            waitUntilVisible(By.xpath("//input[@placeholder='Enter Email of an user']")).sendKeys(values.get(i) + userMail + "@mail.com");
+            waitUntilVisible(By.xpath("//input[@placeholder='Enter the First Name of the user']")).sendKeys(ConfigReader.get("user.firstname"));
+            waitUntilVisible(By.xpath("//input[@placeholder='Enter the Last Name of the user']")).sendKeys(ConfigReader.get("user.lastname"));
+            waitUntilVisible(By.xpath("//input[@placeholder='Enter a Password']")).sendKeys(ConfigReader.get("user.password"));
 
             if (i % 2 == 0) {
                 getDriver().findElement(By.id("userIsAdmin")).click();
@@ -1132,10 +1131,10 @@ public class UsersInRepositorySteps extends BaseSteps {
     @Then("User enter the valid user credentials {string} {string}")
     public void user_enter_the_valid_user_credentials(String specialCharacter1, String specialCharacter2) {
 
-        baseAddUserPage().enterEmail(ConfigReader.get("user.email"));
-        baseAddUserPage().enterFirstName(ConfigReader.get("user.firstname") + specialCharacter1);
-        baseAddUserPage().enterLastName(ConfigReader.get("user.lastname") + specialCharacter2);
-        baseAddUserPage().enterPassword(ConfigReader.get("user.password"));
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter Email of an user']")).sendKeys(ConfigReader.get("user.email"));
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter the First Name of the user']")).sendKeys(ConfigReader.get("user.firstname")+specialCharacter1);
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter the Last Name of the user']")).sendKeys(ConfigReader.get("user.lastname")+specialCharacter2);
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter a Password']")).sendKeys(ConfigReader.get("user.password"));
     }
 
     @Then("List will be shown based on search with special character {string} {string} {string}")

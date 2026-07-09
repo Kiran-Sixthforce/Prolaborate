@@ -1,6 +1,7 @@
 package prolaborate.pages.components;
 
 public enum RadioButton {
+
     CUSTOMIZED_ACCESS("Customized Access","Customized"),
     SINGLE_ACCESS("Single Access","Single"),
     SUM("Sum","sum"),
@@ -24,6 +25,6 @@ public enum RadioButton {
                 return radioButton;
             }
         }
-        throw new IllegalArgumentException("Invalid Radio Button name: " + name);
+        throw new IllegalArgumentException("Invalid radioButton name: " + name);
     }
 }

@@ -12,83 +12,73 @@ public class ReportConfigurationHelper extends BaseSteps {
     private final WidgetConfigurationSteps widgetConfigurationSteps;
 
     public ReportConfigurationHelper() {
-
         this.commonUiSteps = new CommonUiSteps();
         this.widgetConfigurationSteps = new WidgetConfigurationSteps();
     }
 
-    public void configure(Map<String, String> inputMap, int level) {
-        //Select Source package or Element
-        String rootPackage = inputMap.get("RootPackage");
+    // ===================================================================================
+    // MAIN CONFIGURATION METHOD
+    // ===================================================================================
 
+    public void configure(Map<String, String> inputMap, int level) {
+        selectSourcePackage(inputMap);
+        selectMultipleFromDropdown(inputMap, "Type", "Type", level);
+        toggleFullyQualifiedName(inputMap, level);
+        selectMultipleFromDropdown(inputMap, "Stereotype", "Stereotype", level);
+        configureFilterByProperty(inputMap, level);
+    }
+
+    // ===================================================================================
+    // PRIVATE HELPER METHODS
+    // ===================================================================================
+
+    private void selectSourcePackage(Map<String, String> inputMap) {
+        String rootPackage = inputMap.get("RootPackage");
         if (rootPackage == null || rootPackage.isEmpty()) return;
 
-        for (String node : rootPackage.split(">")) {
-            // last one: click only
+        String[] nodes = rootPackage.split(">");
+        for (String node : nodes) {
             widgetConfigurationSteps.user_expand_the(node.trim());
         }
         widgetConfigurationSteps.user_select_from_source_selection(inputMap.get("Source Name"));
+    }
 
-
-        //Select Filter by Type
-        String filterByType = inputMap.get("Type");
-        if (filterByType != null && !filterByType.isEmpty()) {
-            widgetConfigurationSteps.userOpenDropdownInDesignerConfigurationLevel("Type", 1, level);
-            String[] types = filterByType.split(",");
-            for (String s : types) {
-                String typeName = s.trim();
-                commonUiSteps.userSelectFromDropdown("select",typeName);
-            }
-            widgetConfigurationSteps.userOpenDropdownInDesignerConfigurationLevel("Type", 1, level);
-        }
-
-        //Select Filter by Stereotype
-        String fqNameToggle = inputMap.get("Fully Qualified Name");
-        if (fqNameToggle != null && !fqNameToggle.isEmpty()) {
-            if (fqNameToggle.equals("true")) {
-                widgetConfigurationSteps.userFullyQualifiedNameLevel("ON", level);
-            }
-        }
-
-        //Select Filter by Stereotype
-        String filterByStereotype = inputMap.get("Stereotype");
-        if (filterByStereotype != null && !filterByStereotype.isEmpty()) {
-            widgetConfigurationSteps.userOpenDropdownInDesignerConfigurationLevel("Stereotype", 1, level);
-            String[] stereotypes = filterByStereotype.split(",");
-            for (String s : stereotypes) {
-                String stereotypesName = s.trim();
-                commonUiSteps.userSelectFromDropdown("select",stereotypesName);
-            }
-            widgetConfigurationSteps.userOpenDropdownInDesignerConfigurationLevel("Stereotype", 1, level);
-        }
-
-        //Select Filter by Property
-        String filterByPropertyType = inputMap.get("Filter by Property Type");
-        if (filterByPropertyType != null && !filterByPropertyType.isEmpty()) {
-            widgetConfigurationSteps.userOpenDropdownInDesignerConfigurationLevel("Filter by Property", 1, level);
-            commonUiSteps.userSelectFromDropdown("select",filterByPropertyType);
-        }
-
-        String filterByPropertyName = inputMap.get("Property Search");
-        if (filterByPropertyName != null && !filterByPropertyName.isEmpty()) {
-            widgetConfigurationSteps.userOpenDropdownInDesignerConfigurationLevel("Filter by Property", 2, level);
-            commonUiSteps.userSelectFromDropdown("select",filterByPropertyName);
-        }
-
-        String filterByCondition = inputMap.get("Condition");
-        if (filterByCondition != null && !filterByCondition.isEmpty()) {
-            widgetConfigurationSteps.userOpenDropdownInDesignerConfigurationLevel("Filter by Property", 3, level);
-            commonUiSteps.userSelectFromDropdown("select",filterByCondition);
-        }
+    private void configureFilterByProperty(Map<String, String> inputMap, int level) {
+        selectSingleFromDropdown(inputMap, "Filter by Property Type", "Filter by Property", 1, level);
+        selectSingleFromDropdown(inputMap, "Property Search", "Filter by Property", 2, level);
+        selectSingleFromDropdown(inputMap, "Condition", "Filter by Property", 3, level);
 
         String filterValues = inputMap.get("Filter Value(s)");
         if (filterValues != null && !filterValues.isEmpty()) {
-            String[] values = filterValues.split(",");
-            for (String s : values) {
-                String value = s.trim();
-                widgetConfigurationSteps.userEnterFilterValueForFilterByProperty(1, value);
+            for (String value : filterValues.split(",")) {
+                widgetConfigurationSteps.userEnterFilterValueForFilterByProperty(1, value.trim());
             }
         }
+    }
 
+    private void toggleFullyQualifiedName(Map<String, String> inputMap, int level) {
+        String fqNameToggle = inputMap.get("Fully Qualified Name");
+        if ("true".equalsIgnoreCase(fqNameToggle)) {
+            widgetConfigurationSteps.userFullyQualifiedNameLevel("ON", level);
+        }
+    }
+
+    private void selectSingleFromDropdown(Map<String, String> inputMap, String mapKey, String uiLabel, int index, int level) {
+        String value = inputMap.get(mapKey);
+        if (value != null && !value.isEmpty()) {
+            widgetConfigurationSteps.userOpenDropdownInDesignerConfigurationLevel(uiLabel, index, level);
+            commonUiSteps.userSelectFromDropdown("select", value);
+        }
+    }
+
+    private void selectMultipleFromDropdown(Map<String, String> inputMap, String mapKey, String uiLabel, int level) {
+        String values = inputMap.get(mapKey);
+        if (values != null && !values.isEmpty()) {
+            widgetConfigurationSteps.userOpenDropdownInDesignerConfigurationLevel(uiLabel, 1, level);
+            for (String val : values.split(",")) {
+                commonUiSteps.userSelectFromDropdown("select", val.trim());
+            }
+            widgetConfigurationSteps.userOpenDropdownInDesignerConfigurationLevel(uiLabel, 1, level);
+        }
     }
 }

@@ -123,7 +123,6 @@ public class UserGroupInRepositorySteps extends BaseSteps {
     @Then("Add User Group dropdown should list all expected options")
     public void addUserGroupDropdownShouldListAllExpectedOptions() {
         waitForAppReady();
-//        By xpath = By.xpath("//app-repository-user-group-list//div[contains(@class,'dropdown-menu')]//a/span");
         By xpath = By.xpath("//div[@class='dropdown']//a/span[text()]");
         waitUntilVisible(xpath);
         List<WebElement> dropdownItems = getDriver().findElements(xpath);

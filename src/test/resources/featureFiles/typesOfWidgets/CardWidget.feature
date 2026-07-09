@@ -502,7 +502,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User select "LifeCycleRoadMap" from source selection
     Then Validate sum option should be displayed under Displayed Result Based On "TC56 Check whether Sum option is displayed under Display Results Based On"
     Then Validate tooltip should be displayed on Sum info icon "TC57 Check whether tooltip is seen when hovered on ? icon near Sum"
-    And  User select "Sum" radio button
+    And  User select Sum radio button
     Then Validate sum option should be selected under Displayed Result Based On "TC58 Check whether radio button is seen near Sum and can be selected"
     Then The type field should be enable state "TC59 Check whether Filter Option(Select Type) is displayed under Sum when Sum is selected"
     Then The search field should be disable state "TC60 Check whether Search Option gets grey out when Filter type is not selected"
@@ -526,7 +526,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Feature"
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
-		And  User select "Sum" radio button
+		And  User select Sum radio button
     And  User open "Display Result Based On" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Basic Properties"
     And  User open "Display Result Based On" dropdown 1 in designer configuration level 0
@@ -555,7 +555,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click on "Cards" widget plus icon
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
-		And  User select "Sum" radio button
+		And  User select Sum radio button
     And  User open "Display Result Based On" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Tagged Values"
     And  User open "Display Result Based On" dropdown 1 in designer configuration level 0

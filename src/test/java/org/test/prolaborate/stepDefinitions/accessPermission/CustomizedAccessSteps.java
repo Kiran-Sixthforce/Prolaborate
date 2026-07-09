@@ -6,12 +6,10 @@ import org.jspecify.annotations.NonNull;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
-import prolaborate.utils.WaitUtils;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.NoSuchElementException;
 
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
@@ -24,72 +22,27 @@ public class CustomizedAccessSteps extends BaseSteps {
     public static String selectedRepositoryBrowser;
 
 
-    private static boolean isElementDisplayed(By locator) {
-        WebElement element = WaitUtils.waitUntilVisible(locator);
-        boolean displayed = element.isDisplayed();
-        System.out.println("Read" + " operation accessed -- " + displayed);
-        return displayed;
-    }
-
-    public static boolean accessVerification(@NonNull String action, String elementNameForRead) {
-
-        try {
-            switch (action) {
-                case "Read":
-                    return isElementDisplayed(By.xpath("//div[text()='" + elementNameForRead + "']"));
-
-                case "Write":
-                    By writeLocator = By.xpath("(//label[contains(text(),'Name')])[2]//following::input[1]");
-                    if (getDriver().findElements(writeLocator).isEmpty()) {
-                        return false;
-                    }
-                    waitUntilVisible(writeLocator)
-                            .sendKeys("test");
-                    System.out.println("Write operation accessed");
-                    return true;
-                case "Collaborate":
-
-                    waitUntilVisible(By.xpath("(//app-property-window//app-button-theme//button)[1]")).click();
-
-                    waitUntilVisible(By.xpath("//app-property-window-discussion//app-input//input")).click();
-                    sleep();
-                    By textArea = By.xpath("//div[@role='textbox']");
-
-                    if (getDriver().findElements(textArea).isEmpty()) {
-                        return false;
-                    }
-                    getDriver().findElement(textArea).sendKeys("test");
-                    System.out.println("Collaborate operation on accessed");
-                    return true;
-
-                default:
-                    System.out.println("Invalid option: " + action);
-                    return false;
-            }
-        } catch (NoSuchElementException e) {
-            return false;
-        }
-
-    }
-
     @Then("Validate user access with permissions {string}")
     public void validateUserAccessWithPermissions(@NonNull String accessList) {
         waitForAppReady();
         waitForCommonLoader();
 
-        artifactsOverviewPage().clickArtifactsPropertiesButton();
-
+        artifactPropertiesPage().clickProperties();
         waitForCommonLoader();
 
-        List<String> expectedAccess =
-                Arrays.stream(accessList.split(","))
+        List<String> expectedAccess = Arrays.stream(accessList.split(","))
                         .map(String::trim)
                         .toList();
 
         List<String> allAccessTypes = Arrays.asList("Read", "Write", "Collaborate");
 
         for (String access : allAccessTypes) {
-            boolean canAccess = accessVerification(access, "Actork");
+            boolean canAccess = switch (access) {
+                case "Read" -> artifactPropertiesPage().isReadAccessGranted("Actork");
+                case "Write" -> artifactPropertiesPage().isWriteAccessGranted();
+                case "Collaborate" -> artifactPropertiesPage().isCollaborateAccessGranted();
+                default -> false;
+            };
 
             if (expectedAccess.contains(access)) {
                 assertTrue(canAccess, access + " should be allowed but is not");
@@ -106,10 +59,10 @@ public class CustomizedAccessSteps extends BaseSteps {
         assertTrue(radioButton);
     }
 
-    @Then("Validate customized access help icon mouseover text {string}")
-    public void validateCustomizedAccessHelpIconMouseoverTextMessageRow(String testCase) {
+    @Then("Validate customized access help icon mouseover text")
+    public void validateCustomizedAccessHelpIconMouseoverTextMessageRow() {
         waitForCommonLoader();
-        System.out.println(testCase);
+
         WebElement helpIconOfCustomizedAccess = getDriver().findElement(By.xpath("//label[text()='Customized Access']//following::app-helpicon[1]"));
         mouseHover(helpIconOfCustomizedAccess);
         String tooltipMessage = getDriver().findElement(By.xpath("//ngb-tooltip-window")).getText();
@@ -117,9 +70,9 @@ public class CustomizedAccessSteps extends BaseSteps {
         assertEquals(tooltipMessage, "Customized access for users based on their roles or groups");
     }
 
-    @Then("Validate the user or group tap is disabled state until user choose repository browser {string}")
-    public void validateTheUserOrGroupTapIsDisabledStateUntilUserChooseRepositoryBrowserRow(String testCase) {
-        System.out.println(testCase);
+    @Then("Validate the user or group tap is disabled state until user choose repository browser")
+    public void validateTheUserOrGroupTapIsDisabledStateUntilUserChooseRepositoryBrowserRow() {
+
         By tableFooterSection = By.xpath("//app-access-permissions//div[contains(@class,'table-footer')]");
         String before = getDriver().findElement(tableFooterSection).getAttribute("class");
         assert before != null;
@@ -131,10 +84,9 @@ public class CustomizedAccessSteps extends BaseSteps {
         assertFalse(after.contains("disable"));
     }
 
-    @Then("Validate the read and collaborate access is selected by default in customized access permission {string}")
-    public void validateTheReadAndCollaborateAccessIsSelectedByDefaultInCustomizedAccessPermissionRow(String testCase) {
-        sleep();
-        System.out.println(testCase);
+    @Then("Validate the read and collaborate access is selected by default in customized access permission")
+    public void validateTheReadAndCollaborateAccessIsSelectedByDefaultInCustomizedAccessPermissionRow() {
+        waitForCommonLoader();
         List<String> expected = new ArrayList<>();
         expected.add("Read");
         expected.add("Collaborate");
@@ -147,17 +99,17 @@ public class CustomizedAccessSteps extends BaseSteps {
         assertEquals(actual, expected);
     }
 
-    @Then("Validate the apply recursively toggle button is on by default {string}")
-    public void validateTheApplyRecursivelyToggleButtonIsOnByDefaultRow(String testCase) {
-        System.out.println(testCase);
+    @Then("Validate the apply recursively toggle button is on by default")
+    public void validateTheApplyRecursivelyToggleButtonIsOnByDefaultRow() {
+
         boolean undefined = getDriver().findElement(By.id("undefined")).isSelected();
         assertTrue(undefined);
     }
 
-    @Then("Validate add button is shown properly {string}")
-    public void validateAddButtonIsShownProperlyRow(String testCase) {
-        sleep();
-        System.out.println(testCase);
+    @Then("Validate add button is shown properly")
+    public void validateAddButtonIsShownProperlyRow() {
+        waitForCommonLoader();
+
         boolean displayed = getDriver().findElement(By.xpath("//app-access-permissions//span[text()='Add']")).isDisplayed();
         assertTrue(displayed);
     }
@@ -171,6 +123,17 @@ public class CustomizedAccessSteps extends BaseSteps {
             accessEntities.add(accessEntity.getText());
         }
         assertTrue(accessEntities.contains(expectedEntity));
+    }
+
+    @Then("{string} should not listed as having access to the selected artifact")
+    public void shouldNotListedAsHavingAccessToTheSelectedArtifact(String expectedEntity) {
+        sleep();
+        List<String> accessEntities = new ArrayList<>();
+        List<WebElement> accessEntitiesList = getDriver().findElements(By.xpath("(//app-access-permissions//table)[2]//p[1]"));
+        for (WebElement accessEntity : accessEntitiesList) {
+            accessEntities.add(accessEntity.getText());
+        }
+        assertFalse(accessEntities.contains(expectedEntity));
     }
 
     @Then("Repository browser section should shown {string}")
@@ -263,5 +226,4 @@ public class CustomizedAccessSteps extends BaseSteps {
         System.out.println("Total Elements in expected -" + size);
 
     }
-
 }

@@ -53,7 +53,7 @@ Feature: Validating SignUp Setting Scenarios
     When User click on burger menu
 		And  User click on the "Sign Up Settings" option under Portal Settings
 		And  User click "Portal Settings" in breadcrumbs
-		Then Validate portal settings overview page should be appeared "TC12 Check if 'Sign Up Setting' Breadcrumbs work properly or Not"
+		Then Portal settings overview page should be appeared
 
   @TC13
   Scenario: TC13 Check if the user can able to edit and click on Save button and verify the Success Message and profile data updated or not

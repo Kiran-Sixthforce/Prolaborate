@@ -5,8 +5,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-import prolaborate.core.driver.DriverFactory;
-import prolaborate.utils.WaitUtils;
 
 import java.util.List;
 import java.util.Objects;
@@ -23,27 +21,6 @@ public class RepositoryPage extends  BasePage{
         super(driver);
         this.wait = new WebDriverWait(driver, java.time.Duration.ofSeconds(10));
     }
-
-
-    public void openRepository(String repoName) {
-
-        if (isRepositoryAlreadyOpen(repoName)) {
-            System.out.println("Proper Repository Already Opened");
-            return;
-        }
-
-        openRepositoryFromList(repoName);
-        By browserSidePanel = By.xpath("//div[contains(@class,'browser-bar')]");
-        WebElement panel = waitUntilVisible(browserSidePanel);
-        boolean contains = Objects.requireNonNull(panel.getAttribute("class")).contains("open");
-        if (!contains){
-            panel.findElement(By.xpath(".//button[@aria-label='Toggle Repository Browser']")).click();
-        }
-        wait.until(ExpectedConditions.textToBePresentInElementLocated(By.cssSelector("span.repo-browser-header-name"), repoName));
-
-        System.out.println("Proper Repository Opened");
-    }
-
 
     private boolean isRepositoryAlreadyOpen(String repoName) {
         List<WebElement> header = getDriver().findElements(By.cssSelector("span.repo-browser-header-name"));
@@ -64,6 +41,25 @@ public class RepositoryPage extends  BasePage{
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("tbody.p-datatable-tbody tr")));
 
         wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//span[normalize-space()='" + repoName + "']"))).click();
+    }
+
+    public void openRepository(String repoName) {
+
+        if (isRepositoryAlreadyOpen(repoName)) {
+            System.out.println("Proper Repository Already Opened");
+            return;
+        }
+
+        openRepositoryFromList(repoName);
+        By browserSidePanel = By.xpath("//div[contains(@class,'browser-bar')]");
+        WebElement panel = waitUntilVisible(browserSidePanel);
+        boolean contains = Objects.requireNonNull(panel.getAttribute("class")).contains("open");
+        if (!contains){
+            panel.findElement(By.xpath(".//button[@aria-label='Toggle Repository Browser']")).click();
+        }
+        wait.until(ExpectedConditions.textToBePresentInElementLocated(By.cssSelector("span.repo-browser-header-name"), repoName));
+
+        System.out.println("Proper Repository Opened");
     }
 
     public List<String> getRepositoryUserEmailsFromTable() {

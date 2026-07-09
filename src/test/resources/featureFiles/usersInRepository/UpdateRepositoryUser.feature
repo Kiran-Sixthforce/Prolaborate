@@ -280,7 +280,7 @@ Feature: Users in Repository TestCase
 		And  Login as "testuser@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
-		Then Validate Associated repositories should be listed in repository page "Test Repository,Test Repository2" "TC32 Check if we are able to add the User Groups Membership from the edit Repository membership window."
+		Then Associated repositories should be listed in repository page "Test Repository,Test Repository2"
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User open repository
@@ -292,5 +292,5 @@ Feature: Users in Repository TestCase
 		And  Sign out the user
 		And  Login as "testuser@mail.com"
 		And  User click on burger menu
-		Then Validate user should not have all repository menu access "TC33 Check if we are able to remove the User Groups Membership from the edit Repository membership window"
+		Then User should not have all repository menu access
 

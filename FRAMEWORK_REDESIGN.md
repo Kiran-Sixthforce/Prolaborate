@@ -731,9 +731,9 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.And;
 import org.test.prolaborate.base.BaseSteps;
 import prolaborate.pages.auth.LoginPage;
-import prolaborate.pages.DashboardPage;
 import prolaborate.core.driver.DriverManager;
 import prolaborate.config.DriverConfig;
+
 import java.time.Duration;
 
 public class UserAuthenticationSteps extends BaseSteps {
@@ -750,7 +750,7 @@ public class UserAuthenticationSteps extends BaseSteps {
     public void navigateToLoginPage() {
         logger.info("Navigating to: " + DriverConfig.BASE_URL);
         DriverManager.getDriver().get(DriverConfig.BASE_URL);
-        
+
         loginPage.verifyPageLoad();
         logger.info("Login page loaded successfully");
     }
@@ -758,16 +758,16 @@ public class UserAuthenticationSteps extends BaseSteps {
     @When("user logs in with username {string} and password {string}")
     public void loginWithCredentials(String username, String password) {
         logger.info("STEP: Logging in as " + username);
-        
+
         loginPage.enterUsername(username);
         logger.debug("Username entered: " + username);
-        
+
         loginPage.enterPassword(password);
         logger.debug("Password entered");
-        
+
         loginPage.clickLoginButton();
         logger.info("Login button clicked");
-        
+
         // Store context for later assertions
         context().put("username", username);
         context().put("loginAttemptTime", System.currentTimeMillis());
@@ -776,62 +776,62 @@ public class UserAuthenticationSteps extends BaseSteps {
     @Then("user is successfully logged in to dashboard")
     public void verifySuccessfulLogin() {
         logger.info("ASSERTION: Verifying successful login");
-        
+
         // Wait for dashboard to load
         dashboardPage.verifyPageLoad();
-        
+
         // Verify user is on dashboard URL
         String currentUrl = DriverManager.getDriver().getCurrentUrl();
-        assert currentUrl.contains("/dashboard") : 
-            "Expected dashboard URL but got: " + currentUrl;
-        
+        assert currentUrl.contains("/dashboard") :
+                "Expected dashboard URL but got: " + currentUrl;
+
         logger.info("Login verification PASSED");
     }
 
     @And("dashboard header should display {string}")
     public void verifyDashboardHeader(String expectedText) {
         logger.info("ASSERTION: Verifying dashboard header contains: " + expectedText);
-        
+
         String headerText = dashboardPage.getHeaderText();
-        assert headerText.contains(expectedText) : 
-            "Expected '" + expectedText + "' but header shows: " + headerText;
-        
+        assert headerText.contains(expectedText) :
+                "Expected '" + expectedText + "' but header shows: " + headerText;
+
         logger.info("Header verification PASSED");
     }
 
     @Then("login should fail with error message {string}")
     public void verifyLoginError(String expectedError) {
         logger.info("ASSERTION: Verifying login error: " + expectedError);
-        
+
         // Wait for error message to appear
         String actualError = loginPage.waitForErrorMessage();
-        assert actualError.contains(expectedError) : 
-            "Expected error '" + expectedError + "' but got '" + actualError + "'";
-        
+        assert actualError.contains(expectedError) :
+                "Expected error '" + expectedError + "' but got '" + actualError + "'";
+
         logger.info("Error message verification PASSED");
     }
 
     @And("error notification should be visible")
     public void verifyErrorNotification() {
         logger.info("ASSERTION: Verifying error notification visibility");
-        
-        assert loginPage.isErrorNotificationVisible() : 
-            "Error notification not visible";
-        
+
+        assert loginPage.isErrorNotificationVisible() :
+                "Error notification not visible";
+
         logger.info("Error notification verification PASSED");
     }
 
     @And("user waits for {int} minutes of inactivity")
     public void simulateInactivity(int minutes) {
         logger.warn("Simulating " + minutes + " minutes of inactivity");
-        
+
         // Store last activity time in context
         long lastActivity = System.currentTimeMillis();
         long inactivityDuration = Duration.ofMinutes(minutes).toMillis();
-        
+
         context().put("lastActivityTime", lastActivity);
         context().put("inactivityDuration", inactivityDuration);
-        
+
         // Note: In real scenarios, this would be handled by the backend
         logger.info("Inactivity simulation stored in context");
     }
@@ -845,21 +845,21 @@ public class UserAuthenticationSteps extends BaseSteps {
     @Then("user should be redirected to login page")
     public void verifyRedirectionToLogin() {
         logger.info("ASSERTION: Verifying redirect to login page");
-        
+
         String currentUrl = DriverManager.getDriver().getCurrentUrl();
-        assert currentUrl.contains("/login") : 
-            "Expected redirect to login but URL is: " + currentUrl;
-        
+        assert currentUrl.contains("/login") :
+                "Expected redirect to login but URL is: " + currentUrl;
+
         logger.info("Redirect verification PASSED");
     }
 
     @And("session expired message should be displayed")
     public void verifySessionExpiredMessage() {
         logger.info("ASSERTION: Verifying session expired message");
-        
-        assert loginPage.isSessionExpiredMessageVisible() : 
-            "Session expired message not visible";
-        
+
+        assert loginPage.isSessionExpiredMessageVisible() :
+                "Session expired message not visible";
+
         logger.info("Session expired message verification PASSED");
     }
 
@@ -876,7 +876,7 @@ public class UserAuthenticationSteps extends BaseSteps {
     private void captureScreenshot(String name) {
         try {
             String filePath = prolaborate.core.listener.ScreenshotListener
-                .captureScreenshot(name);
+                    .captureScreenshot(name);
             logger.info("Screenshot saved: " + filePath);
         } catch (Exception e) {
             logger.error("Failed to capture screenshot: " + e.getMessage());

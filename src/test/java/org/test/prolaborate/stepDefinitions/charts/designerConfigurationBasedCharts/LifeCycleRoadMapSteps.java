@@ -286,6 +286,30 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         assertEquals(actual, expected, "Dropdown values mismatch");
     }
 
+    @Then("Dropdown should contain {string}")
+    public void dropdownShouldContain(String expectedValues) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<String> expected = Arrays.stream(expectedValues.split(","))
+                .map(String::trim)
+                .toList();
+
+        By dropdownList = By.xpath("//ng-dropdown-panel//*[@role='option']");
+
+        List<String> actual = getDriver().findElements(dropdownList)
+                .stream()
+                .map(e -> e.getText().trim())
+                .toList();
+
+        assertTrue(
+                actual.containsAll(expected),
+                "Dropdown values not found. Expected: "
+                        + expected + " Actual: " + actual
+        );
+    }
+
     @Then("^The Condition field and values field should be (enabled|disable) state \"([^\"]*)\"$")
     public void theConditionFieldAndValuesFieldShouldBeEnabledState(String action, String testCase) {
         sleep();

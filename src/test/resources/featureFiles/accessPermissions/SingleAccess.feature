@@ -14,8 +14,8 @@ Feature: This is for Access Permission
 		And  Note the artifacts under the sections
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
-		And  User select "Single Access" radio button
+		And  User select Customized Access radio button
+		And  User select Single Access radio button
 		Then PB Alert message "Settings Updated Successfully!" should be displayed
 		Then Single Access should be selected
 		Then Validate single access help icon mouseover text "TC03 Verifying the single access help icon mouse over text is shown properly"
@@ -30,7 +30,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User click on burger menu
 		And  User click on the "Sections" option under Repository Configuration
 		And  Note the artifacts under the sections
@@ -60,7 +60,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User click on burger menu
 		And  User click on the "Sections" option under Repository Configuration
 		And  Note the artifacts under the sections
@@ -81,7 +81,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User click on burger menu
 		And  User click on the "Sections" option under Repository Configuration
 		And  Note the artifacts under the sections
@@ -101,7 +101,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User click on burger menu
 		And  User click on the "Sections" option under Repository Configuration
 		And  Note the artifacts under the sections
@@ -121,7 +121,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User click Home Button
 		And  User expand the "Enterprise Architecture Model"
 		And  User expand the "Local test package"
@@ -139,7 +139,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User click on burger menu
 		And  User click on the "Sections" option under Repository Configuration
 		And  Note the artifacts under the sections
@@ -168,7 +168,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User click on burger menu
 		And  User click on the "Sections" option under Repository Configuration
 		And  Note the artifacts under the sections
@@ -194,7 +194,7 @@ Feature: This is for Access Permission
 		And  User click "Add Users" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User click on burger menu
 		And  User click on the "Sections" option under Repository Configuration
 		And  Note the artifacts under the sections
@@ -218,7 +218,7 @@ Feature: This is for Access Permission
 		And  User click "Add Groups" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User click on burger menu
 		And  User click on the "Sections" option under Repository Configuration
 		And  Note the artifacts under the sections
@@ -235,8 +235,8 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Customized Access" radio button
-		And  User select "Single Access" radio button
+		And  User select Customized Access radio button
+		And  User select Single Access radio button
 		And  User click on burger menu
 		And  User click on the "Sections" option under Repository Configuration
 		And  Note the artifacts under the sections
@@ -255,7 +255,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User click Home Button
 		And  User expand the "Enterprise Architecture Model"
 		And  User expand the "Local test package"
@@ -281,7 +281,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Collaborate"
 		And  User click "Apply" button
@@ -310,7 +310,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Collaborate"
 		And  User click "Apply" button
@@ -336,7 +336,7 @@ Feature: This is for Access Permission
 		And  User click "Add Users" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Collaborate"
 		And  User click "Apply" button
@@ -360,7 +360,7 @@ Feature: This is for Access Permission
 		And  User click "Add Groups" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Collaborate"
 		And  User click "Apply" button
@@ -377,7 +377,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Collaborate"
 		And  User click "Apply" button
@@ -397,7 +397,7 @@ Feature: This is for Access Permission
 		And  Invite user via email
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Collaborate"
 		And  User click "Apply" button
@@ -423,7 +423,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Write"
 		And  User click "Apply" button
@@ -451,7 +451,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Write"
 		And  User click "Apply" button
@@ -476,7 +476,7 @@ Feature: This is for Access Permission
 		And  User click "Add Users" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Write"
 		And  User click "Apply" button
@@ -499,7 +499,7 @@ Feature: This is for Access Permission
 		And  User click "Add Groups" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Write"
 		And  User click "Apply" button
@@ -515,7 +515,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Write"
 		And  User click "Apply" button
@@ -537,7 +537,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Write"
 		And  User click "Apply" button
@@ -566,7 +566,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Write"
 		And  User unselect from dropdown "Collaborate"
@@ -596,7 +596,7 @@ Feature: This is for Access Permission
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Write"
 		And  User unselect from dropdown "Collaborate"
@@ -623,7 +623,7 @@ Feature: This is for Access Permission
 		And  User click "Add Users" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Write"
 		And  User unselect from dropdown "Collaborate"
@@ -648,7 +648,7 @@ Feature: This is for Access Permission
 		And  User click on "Add Groups"
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Write"
 		And  User unselect from dropdown "Collaborate"
@@ -666,7 +666,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Write"
 		And  User unselect from dropdown "Collaborate"
@@ -691,7 +691,7 @@ Feature: This is for Access Permission
 		And  Invite user via email
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		And  User open permission selector dropdown in Access Permissions page
 		And  User unselect from dropdown "Write"
 		And  User unselect from dropdown "Collaborate"
@@ -713,5 +713,5 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
-		And  User select "Single Access" radio button
+		And  User select Single Access radio button
 		Then Read check box should be selected and Disable by default
