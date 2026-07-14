@@ -55,4 +55,20 @@ public class BaseSteps {
         return pages().artifactPropertiesPage();
     }
 
+    protected SurveyManagerPage surveyManagerPage() {
+        return pages().surveyManagerPage();
+    }
+
+    protected MySurveysPage mySurveysPage() {
+        return pages().mySurveysPage();
+    }
+
+    protected ManageSurveysPage manageSurveysPage() {
+        return pages().manageSurveysPage();
+    }
+
+    protected CreateSurveyPage createSurveyPage() {
+        return pages().createSurveyPage();
+    }
+
 }

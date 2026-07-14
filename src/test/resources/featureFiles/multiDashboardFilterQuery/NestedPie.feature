@@ -125,7 +125,7 @@ WHERE package_id in (
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Nested Pie" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 		SELECT object_id AS objectid1, NAME AS displayname1, ea_guid AS classguid, object_type AS basetype1, stereotype AS stereotype1, NAME AS
@@ -159,7 +159,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Nested Pie" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 		SELECT object_id AS objectid1, NAME AS displayname1, ea_guid AS classguid, object_type AS basetype1, stereotype AS stereotype1, NAME AS
@@ -193,7 +193,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Nested Pie" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 		SELECT object_id AS objectid1, NAME AS displayname1, ea_guid AS classguid, object_type AS basetype1, stereotype AS stereotype1, NAME AS
@@ -255,7 +255,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Nested Pie" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 		SELECT object_id AS objectid1, NAME AS displayname1, ea_guid AS classguid, object_type AS basetype1, stereotype AS stereotype1, NAME AS
@@ -305,7 +305,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Nested Pie" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 		SELECT object_id AS objectid1, NAME AS displayname1, ea_guid AS classguid, object_type AS basetype1, stereotype AS stereotype1, NAME AS
@@ -361,7 +361,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Nested Pie" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 		SELECT object_id AS objectid1, NAME AS displayname1, ea_guid AS classguid, object_type AS basetype1, stereotype AS stereotype1, NAME AS
@@ -392,7 +392,7 @@ ON c.start_object_id = o.object_id OR c.end_object_id = o.object_id WHERE o.ster
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Nested Pie" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 		SELECT object_id AS objectid1, NAME AS displayname1, ea_guid AS classguid, object_type AS basetype1, stereotype AS stereotype1, NAME AS
@@ -434,7 +434,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Nested Pie" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 		SELECT object_id AS objectid1, NAME AS displayname1, ea_guid AS classguid, object_type AS basetype1, stereotype AS stereotype1, NAME AS
@@ -487,7 +487,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Nested Pie" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 		SELECT object_id AS objectid1, NAME AS displayname1, ea_guid AS classguid, object_type AS basetype1, stereotype AS stereotype1, NAME AS
@@ -548,7 +548,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Nested Pie" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 		SELECT object_id AS objectid1, NAME AS displayname1, ea_guid AS classguid, object_type AS basetype1, stereotype AS stereotype1, NAME AS
@@ -595,7 +595,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Nested Pie" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 		SELECT object_id AS objectid1, NAME AS displayname1, ea_guid AS classguid, object_type AS basetype1, stereotype AS stereotype1, NAME AS
@@ -630,7 +630,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Share" button
 		And  User click "Copy" icon
 		And  Sign out the user
@@ -647,7 +647,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Nested Pie" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 		SELECT object_id AS objectid1, NAME AS displayname1, ea_guid AS classguid, object_type AS basetype1, stereotype AS stereotype1, NAME AS
@@ -682,7 +682,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Share" button
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"
@@ -701,7 +701,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Nested Pie" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 		SELECT object_id AS objectid1, NAME AS displayname1, ea_guid AS classguid, object_type AS basetype1, stereotype AS stereotype1, NAME AS

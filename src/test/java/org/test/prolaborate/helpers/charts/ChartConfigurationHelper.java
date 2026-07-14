@@ -21,9 +21,7 @@ public class ChartConfigurationHelper extends BaseSteps {
         this.widgetConfigurationSteps = new WidgetConfigurationSteps();
     }
 
-    // ===================================================================================
     // MAIN CONFIGURATION METHODS
-    // ===================================================================================
 
     public void configureSingleLevelChart(@NonNull Map<String, String> inputMap, String Chart_Type, int level) {
         waitForAppReady();
@@ -114,9 +112,7 @@ public class ChartConfigurationHelper extends BaseSteps {
         configureDisplayLabel(inputMap, level);
     }
 
-    // ===================================================================================
     // PRIVATE HELPER METHODS (The Engine)
-    // ===================================================================================
 
     private void selectSourcePackage(Map<String, String> inputMap) {
         String rootPackage = inputMap.get("RootPackage");

@@ -43,9 +43,9 @@ Feature: This is for Access Permission
 		Then Repository browser section should shown "Enterprise Architecture Model"
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on "Discard"
+		And  User click on "Discard" in model window
 		And  User click "Create Dashboard" button
-		And  User click on "Create New"
+		And  User click "Create New" button
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -67,7 +67,7 @@ Feature: This is for Access Permission
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
 		And  User click "Create Dashboard" button
-		And  User click on "Create New"
+		And  User click "Create New" button
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -88,7 +88,7 @@ Feature: This is for Access Permission
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
 		And  User click "Create Dashboard" button
-		And  User click on "Create New"
+		And  User click "Create New" button
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -108,7 +108,7 @@ Feature: This is for Access Permission
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
 		And  User click "Create Dashboard" button
-		And  User click on "Create New"
+		And  User click "Create New" button
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -641,11 +641,11 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Active Directory Groups"
-		And  User click on "Add Group"
+		And  User click "Active Directory Groups" button
+		And  User click "Add Group" button
 		And  Select the active directory domain
 		And  Select AD group
-		And  User click on "Add Groups"
+		And  User click "Add Groups" button
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
 		And  User select Single Access radio button

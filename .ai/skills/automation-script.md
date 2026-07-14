@@ -38,8 +38,8 @@ Production code — `src/main/java/prolaborate/`
 - `core/context/ScenarioContext.java` — per-scenario `put/get/contains/clear`
 - `core/driver/{DriverManager, DriverFactory}` — thread-local driver (parallel-safe)
 - `core/db/{DatabaseService, DatabaseFactory, MySqlDatabaseUtils, MsSqlDatabaseUtils}`
-- `pages/{BasePage, LoginPage, RepositoryPage, AccessPermissionPage, CreateDashboardPage, MyProfilePage}`
-- `pages/components/{TopNavigationBar, Dropdown, RadioButton, Toggle, Card}` — Dropdown/RadioButton/Toggle/Card are **enums**
+- `pages/{BasePage, LoginPage, RepositoryPage, AccessPermissionPage, CreateDashboardPage, MyProfilePage, ArtifactPropertiesPage, MySurveysPage, ManageSurveysPage, SurveyManagerPage}`
+- `pages/components/{TopNavigationBar, Dropdown, RadioButton, Toggle, Card}` — Dropdown/RadioButton/Toggle/Card are **enums**; `TopNavigationBar` is NOT an enum — it is a page object (`extends BasePage`) reached via the `topNavigationBar()` accessor (methods: `clickHeaderLogo`, `clickHomeButton`, `clickProfileIcon`, `clickTopNavigationBarBackButton`, `openTopMenu(ariaLabel)`, `isTopMenuVisible(menuName)`)
 - `utils/{WaitUtils, ClickUtils, ActionUtils, TableUtil, ConfigReader, MailUtil, MFAUtil, MFAQRUtil, QueryReader, FeatureUtil, FileUtil}`
 
 Test code — `src/test/java/org/test/prolaborate/`
@@ -47,7 +47,9 @@ Test code — `src/test/java/org/test/prolaborate/`
 - `hooks/Hooks.java` — `@Before`/`@After` lifecycle + DB restore
 - `runnerClass/TestRunner.java` — glue = `org.test.prolaborate.stepDefinitions` + `org.test.prolaborate.hooks`
 - `helpers/{charts/ChartConfigurationHelper, reports/ReportConfigurationHelper}` — reusable multi-step flow orchestration
-- `stepDefinitions/` — nested sub-packages: `common/`, `charts/designerConfigurationBasedCharts/`, `charts/dynamicCharts/`, `typesOfWidgets/`, `dashboardFilters/`, `accessPermission/`, `multiFactorAuthentication/`, `userGroupInRepository/`, `usersInRepository/`, `userGroupManagement/`, `usersAndLicenseManagement/`, `signUpSettings/`
+- `stepDefinitions/` — nested sub-packages: `common/`, `charts/designerConfigurationBasedCharts/`, `charts/dynamicCharts/`, `typesOfWidgets/`, `dashboardFilters/`, `accessPermission/`, `multiFactorAuthentication/`, `userGroupInRepository/`, `usersInRepository/`, `userGroupManagement/`, `usersAndLicenseManagement/`, `signUpSettings/`, `surveyManager/`
+    - `accessPermission/` holds two classes: `SingleAccessSteps` and `CustomizedAccessSteps` (search both when reusing access-permission steps).
+    - `surveyManager/SurveyManagerSteps` is the Survey Manager module (see Survey Manager Module Standards).
 
 ### Feature folder name != step-definition package name
 Do not assume a 1:1 mapping. Confirmed divergences:
@@ -55,11 +57,12 @@ Do not assume a 1:1 mapping. Confirmed divergences:
 - feature `userAndLicenseManagement/` ↔ step pkg `usersAndLicenseManagement/`
 - feature `charts/dynamicChats/` (existing typo "Chats") ↔ step pkg `charts/dynamicCharts/`
 - feature `multiDashboardFilter/`, `multiDashboardFilterQuery/`, `dashboardFilter/` have no direct 1:1 package
+- feature `surveyManager/` ↔ step pkg `surveyManager/` (Survey Manager module — new)
 Also note `src/test/resources/templates/FilterTemplates.feature` exists.
 
 ## BaseSteps / PageObjectManager Rules (Mandatory)
 - Every step-definition class (and every helper class) MUST `extends BaseSteps`.
-- Never instantiate page objects directly in a step. Access them only through `BaseSteps` protected accessors (e.g. `loginPage()`, `repositoryPage()`, `accessPermissionPage()`, `createDashboardPage()`, `myProfilePage()`, `topNavigationBar()`).
+- Never instantiate page objects directly in a step. Access them only through `BaseSteps` protected accessors (e.g. `loginPage()`, `repositoryPage()`, `accessPermissionPage()`, `createDashboardPage()`, `myProfilePage()`, `artifactPropertiesPage()`, `topNavigationBar()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`).
 - Page objects are created lazily and cached per thread by `PageObjectManager` (thread-local, set via `initPage()` in `Hooks`).
 - Adding a NEW page object requires TWO registrations, or it will not be reachable:
     1. Add a private field + lazy getter in `PageObjectManager`.
@@ -76,7 +79,19 @@ Always prefer exact text reuse from existing steps/features before creating new 
 If an existing feature already contains a full setup flow for the same area (for example dashboard creation, chart creation, filter opening, save flow), reuse that exact flow structure and wording instead of summarizing it.
 
 ## Canonical Common Step Library (Use These First)
-Exact annotations as they exist today (mostly in `stepDefinitions/common/CommonUiSteps.java` and `BurgerMenuSteps.java`). Match this wording exactly.
+Exact annotations as they exist today. Match this wording exactly.
+
+> The `stepDefinitions/common/` package now holds ~20 step classes (not just `CommonUiSteps` and `BurgerMenuSteps`). Search ALL of them for reuse. Current common classes and their focus:
+> - `CommonUiSteps` — clicks, inputs, components, tables, browser/window, assertions
+> - `BurgerMenuSteps` — burger menu + repository-configuration options
+> - `RepositorySteps` — `User open repository`, open specific repository, note repositories, `Create Repository with:`
+> - `ChartSteps` — choose chart type, single-level chart config, `User configures Level {int} filter with:`, query level, report widget query/subreport, link condition
+> - `WidgetConfigurationSteps` — widget plus icon, widget title, source selection, fully qualified name, milestones/colors, dependency mapping query, `User config level {int} Report with:`, text/image widget
+> - `DashboardOverviewSteps` — click chart, widget toolbar actions, click element in chart, chart burger menu
+> - `DashboardFilterPanelSteps` — add-filter model window, filter value, condition, from/to date, min/max, remove filter
+> - `DashboardSteps`, `UserSteps`, `UserGroupSteps`, `MFASteps`, `SecuritySteps`, `AccessPermissionsSteps`, `SignUpUserSteps`, `DownloadReportsSteps`, `ResourcesManagerSteps`, `ModelingLanguageSteps`, `LifecycleConfigurationSteps`, `SectionSteps`, `PropertiesWindowSteps`
+>
+> Note: there is NO bare generic `User click on {string}` step. Only qualified variants exist — `User click on {string} in model window` (`CommonUiSteps`), and `User click on {string} widget plus icon` / `User click on {string} widget` / `User click on {string} in chart settings` (`WidgetConfigurationSteps`). For a generic button/icon click use `User click "{button}" (button|icon)`. Do not emit `User click on "X"` on its own — it has no glue and produces an undefined step.
 
 Navigation / auth:
 - `Login as {string}`
@@ -91,10 +106,9 @@ Navigation / auth:
 - `Sign out the user`
 
 Clicks / inputs:
-- `User click "{button}" (button|icon)`  (single combined step — button and icon are NOT separate steps)
-- `User click on {string}`  (generic; e.g. `User click on "Create New"`)
+- `User click "{button}" (button|icon)`  (single combined step — button and icon are NOT separate steps; this is the generic click)
+- `User click on {string} in model window` / `User click on {string} widget plus icon` / `User click on {string} widget` / `User click on {string} in chart settings`  (qualified variants only — there is NO bare `User click on {string}`)
 - `User click {string} link`
-- `User click on {string} in model window`
 - `User click on dashboard {string} name`
 - `User click {string} in breadcrumbs`
 - `User click {string} in data table`
@@ -105,7 +119,7 @@ Components (see Component Enum Standards):
 - `User open {dropdown} dropdown`
 - `User (select|unselect) from dropdown "{value}"`  (was `User select from dropdown` — now supports unselect + ng-select/bootstrap)
 - `User (enable|disable) the "{toggle}" toggle`
-- `User select {string} radio button`
+- `User select {radioButton} radio button`  (custom `{radioButton}` ParameterType, not `{string}`)
 - `User click the {string} card`
 
 Tables:
@@ -126,6 +140,67 @@ Browser / windows / URL:
 
 Assertions:
 - `PB Alert message {string} should be displayed`
+
+Tabs / dates / windows / user config (newer reusable common steps — reuse before creating):
+- `User select {string} tab`
+- `User open {string} from the {string} table`
+- `User click on Header Profile icon`
+- `User select start date {string}`
+- `User select end date {string}`
+- `Close Configure window`
+- `User close Pop Up model window`
+- `User close {string} window`
+- `Set password to the user`  (all above in `CommonUiSteps`)
+- `Assign Access Control Profile {string}`
+- `Select User Group Membership {string}`
+- `Select Default Dashboard {string}`
+- `User click bulk select check box`  (all four in `common/UserSteps`)
+
+## Navigation Understanding Rules (Hamburger Menu)
+"Open the X menu / Open X" from a repository context means the **hamburger (burger) menu**, NOT the top navigation dropdown. Use the existing canonical burger-menu steps — never invent module-open steps.
+
+Canonical pattern (reuse exactly; search `BurgerMenuSteps` before creating anything new):
+```gherkin
+And User click on burger menu
+And User click on the "{option}" option under (Repository Configuration|Portal Settings|License Configuration)
+```
+
+**Repository Configuration navigation:**
+```gherkin
+And User click on burger menu
+And User click on the "{option}" option under Repository Configuration
+```
+Examples:
+- `And User click on the "Surveys" option under Repository Configuration`
+- `And User click on the "Sections" option under Repository Configuration`
+- `And User click on the "Dashboards" option under Repository Configuration`
+
+**Portal Settings navigation:**
+```gherkin
+And User click on burger menu
+And User click on the "{option}" option under Portal Settings
+```
+Examples:
+- `And User click on the "User and License Management" option under Portal Settings`
+- `And User click on the "Repositories" option under Portal Settings`
+- `And User click on the "General Settings" option under Portal Settings`
+
+Rules:
+- Do NOT generate `User open top menu "{module}"` for hamburger menu navigation — that step is only for the top navigation bar, not the burger menu.
+- Always identify which section the target belongs to — **Portal Settings** or **Repository Configuration** (or **License Configuration**) — and place the option under that exact section text.
+- Always search existing navigation step definitions (`BurgerMenuSteps`, then all `stepDefinitions/**`) before creating a new navigation step. These burger-menu steps already exist and cover every option via the free `{option}` capture — do not duplicate them.
+
+## Survey Manager Module Standards
+The Survey Manager module (`stepDefinitions/surveyManager/SurveyManagerSteps`, feature folder `surveyManager/`) is backed by three page objects — `SurveyManagerPage` (sidebar; `isSidebarItemVisible(...)`), `ManageSurveysPage` (template cards + management table + "No surveys found"), `MySurveysPage` ("No surveys assigned to you") — reached via `surveyManagerPage()` / `manageSurveysPage()` / `mySurveysPage()` accessors.
+
+Reuse these existing steps before creating new ones:
+- Entry point (burger menu): `And User click on the "Surveys" option under Repository Configuration`
+- Header top-menu visibility: `Then the {string} menu should be displayed in the header`  (backed by `topNavigationBar().isTopMenuVisible(...)`)
+- Sidebar option list (DataTable): `Then the Survey sidebar should list the following options:`
+
+Pattern notes:
+- Survey feature files currently use **no `Background`** — each scenario starts with its own `Given Login as "..."`. Follow the existing file's shape when extending it; do not force a `Background` in.
+- Header / top-menu interactions go through the `TopNavigationBar` page object (`openTopMenu`, `isTopMenuVisible`), not a burger-menu step.
 
 ## Concrete Flow Reuse Rules (Very Important)
 - Prefer concrete existing feature lines over abstract intent summaries.
@@ -148,7 +223,7 @@ Examples of preferred reuse:
     - `When User navigates to dashboard view page`
 - Use:
     - `And  User click "Create Dashboard" button`
-    - `And  User click on "Create New"`
+    - `And  User click "Create New" button`
     - `And  User click "Add Widget" icon`
     - `And  User click "Add New" button`
       instead of generic phrases such as:
@@ -156,8 +231,7 @@ Examples of preferred reuse:
     - `User creates a widget`
 - Use existing chart configuration steps such as:
     - `User config single level "{string}" chart`
-    - `User configures Level 1 filter with:`
-    - `User configures Level 2 filter with:`
+    - `User configures Level {int} filter with:`  (parameterized level — use `Level 1`, `Level 2`, ... as the value)
       when those patterns already exist in the repo.
 
 ## Banned Generic Phrasing
@@ -296,6 +370,59 @@ Unmatched steps must be decomposed, never wrapped.
     - `User (select|unselect) from dropdown "{value}"`
 - Keep dropdown actions split into two separate feature lines (open first, then select).
 
+## User Creation and Login Mapping Rules
+When automation creates users and later logs in as those users, reuse the existing user-creation and login steps — never invent new user-creation or login wrappers. Always search existing user steps first.
+
+Existing user creation step:
+- `And User enter the user credentials` — creates a user from framework-configured test data (`ConfigReader`: `user.email` / `user.firstname` / `user.lastname` / `user.password`).
+
+For single user creation — correct:
+```gherkin
+And User enter the user credentials
+And Sign out the user
+And Login as "testuser@mail.com"
+```
+
+Do NOT create:
+- `Login as created user`
+- `Login as repository user`
+- `Login with generated user`
+- any new wrapper login steps
+
+For multiple user creation — use indexed user data:
+```gherkin
+And User enter the user credentials userNo 1
+And User enter the user credentials userNo 2
+```
+
+Login mapping:
+- `userNo 1` → `Login as "testuser1@mail.com"`
+- `userNo 2` → `Login as "testuser2@mail.com"`
+
+Rules:
+1. Always search existing user creation steps first.
+2. Reuse `Login as {string}`.
+3. Do not create duplicate login methods.
+4. Do not hardcode passwords in new steps.
+5. User creation data and login user must match.
+
+Examples:
+
+Correct:
+```gherkin
+Given Login as "Admin"
+And User enter the user credentials userNo 1
+And Sign out the user
+And Login as "testuser1@mail.com"
+```
+
+Wrong:
+```gherkin
+Given Login as "Admin"
+And User enter the user credentials userNo 1
+And Login as "newly created user"
+```
+
 ## Dashboard And Chart Setup Templates
 When testcase intent maps to dashboard/chart creation, prefer these existing setup chains before inventing new wording.
 
@@ -306,7 +433,7 @@ Dashboard navigation:
 
 Create dashboard:
 - `And  User click "Create Dashboard" button`
-- `And  User click on "Create New"`
+- `And  User click "Create New" button`
 
 Add widget:
 - `And  User click "Add Widget" icon`
@@ -326,7 +453,7 @@ Save flow:
 - `And  User click "Next" button`
 - `And  User click "Next" button`
 - `And  User click on "Save" in model window`
-- `And  Enter the dashboard name "{string}"`
+- `And  User enter "{string}" into "Name *"`  (dashboard name — the dedicated `Enter the dashboard name` step does NOT exist; use this generic input step)
 - `And  User click "Save" button`
 
 Filter opening:
@@ -342,8 +469,9 @@ Use these exact lines whenever the testcase describes the same user flow.
 
 ## Step Definition Rules
 - Every step class `extends BaseSteps`; get pages via accessors (never `new` a page).
+- For steps with several fixed variants, follow the house pattern of regex annotations with capture groups/alternations anchored by `^...$` (e.g. `@And("^User (Enable|Disable) Sign Up Settings$")`) instead of creating separate steps per variant.
 - Prefer robust locators with stable attributes (`id`, `aria-*`, strong labels) and the app's Angular/PrimeNG structures (`p-datatable`, `ng-select`, `ng-dropdown-panel`, `ngb-modal-window`, `p-paginator`, `fa-icon`).
-- Reuse centralized helpers instead of hand-rolling: `ClickUtils` (`buildLocator`, `clickIfEnabled`, `clickFirstVisible`, `isDisabled`, `scrollToCenter`), `ActionUtils` (`mouseHover`, `scroll`), `TableUtil.getColumnIndex(header)` for header-driven table cells.
+- Reuse centralized helpers instead of hand-rolling: `ClickUtils` (`buildLocator`, `clickIfEnabled`, `clickFirstVisible`, `isDisabled`, `scrollToCenter`), `ActionUtils` (`mouseHover`, `mouseHoverUsingJS`, `scroll`, `doubleClick`, `leftClick`, `enter`, `paste`), `TableUtil.getColumnIndex(header)` for header-driven table cells.
 - Handle loader/page readiness before interaction (see WaitUtils Conventions).
 - Assert visible outcomes with clear failure messages.
 - Keep methods focused: one behavior per step.
@@ -356,8 +484,9 @@ Static-import `prolaborate.utils.WaitUtils.*`. Available methods:
 - `waitForLoaderToDisappear(By)` / `waitForInvisibility(By)`
 - `waitForRepositoryPage()` — repository list readiness
 - `waitForClickable(By)` / `waitUntilVisible(By)` — return the `WebElement`
+- `waitUntil(BooleanSupplier)` — wait for a custom condition
 - `safeClick(WebElement)` — app-ready + scroll + retry click
-- `sleep(int ms)` / `sleep()` — last resort only
+- `sleep(int ms)` (and a no-arg `sleep()` overload) — last resort only
 
 Conventions:
 - Before interacting after a navigation/action, call `waitForAppReady()` and, when a loader can appear, `waitForCommonLoader()`.
@@ -367,11 +496,11 @@ Conventions:
 ## Component Enum Standards (Dropdown / RadioButton / Toggle / Card)
 UI controls are modeled as enums in `prolaborate.pages.components` and resolved by display name via `@ParameterType` in `CommonUiSteps`:
 - `Dropdown` — `uiValue` (visible label); used by `User open {dropdown} dropdown`.
-- `RadioButton` — `displayName` + `id`; used by `User select {string} radio button`.
+- `RadioButton` — `displayName` + `id`; used by `User select {radioButton} radio button`.
 - `Toggle` — `displayName` + `id`; used by `User (enable|disable) the "{toggle}" toggle`.
-- `Card` — `displayName` + `dataTest`; used by `User click the {string} card`.
+- `Card` — `displayName` + `dataTest`; used by `User click the {string} card`. Now includes the Survey Manager cards (`Create Survey` → `survey-manage-create-card`, `Cloud Readiness Assessment`, `Lifecycle Assessment`, `Application Rationalization`, `Stakeholder Assessment`).
 
-Rule: to support a NEW dropdown / radio / toggle / card, **add a constant to the enum** (display name + id/uiValue/dataTest). Do NOT create a new locator-based step for it — reuse the existing generic component step. Only add a new step when the interaction pattern itself is new.
+Rule: to support a NEW dropdown / radio / toggle / card, **add a constant to the enum** (display name + id/uiValue/dataTest). Do NOT create a new locator-based step for it — reuse the existing generic component step. Only add a new step when the interaction pattern itself is new. Worked example: the Survey cards above were added as `Card` constants and reuse the existing `User click the {string} card` step — no new step was created.
 
 ## Helper Layer Usage
 `src/test/java/org/test/prolaborate/helpers/` holds reusable multi-step flow orchestration (e.g. `charts/ChartConfigurationHelper`, `reports/ReportConfigurationHelper`). Helpers `extend BaseSteps` and compose existing step classes.
@@ -384,6 +513,7 @@ Rule: to support a NEW dropdown / radio / toggle / card, **add a constant to the
 - DB smart-restore runs in `@After` and is gated by config `db.restore.enabled` (via `ConfigReader.getBoolean`). Do not add manual cleanup steps that duplicate this.
 - Tag a scenario `@EA_DB_Update` when it needs the EA demo-data pre-update hook (`@After(value = "@EA_DB_Update")`). Use this tag instead of inventing DB-seeding steps.
 - A DB timestamp is captured in `@Before`; restore targets only tables modified during the scenario. Keep scenarios self-contained so restore stays correct.
+- The DB provider is selected via `DatabaseFactory` (`DatabaseService` backed by `MySqlDatabaseUtils` or `MsSqlDatabaseUtils`); MSSQL restore assets exist (`src/test/resources/ms_ea_db.sql`, `ms_prolaborate.sql`). Do not hardcode a specific DB engine in steps.
 
 ## MCP / Framework Discovery Rules (Before Generation)
 - Always inspect the ACTUAL framework before generating: current step annotations, component enums, helpers, page accessors, and feature wording.

@@ -1188,7 +1188,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Donut" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 select name, author as Owner, object_type, stereotype as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
@@ -1256,7 +1256,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Share" button
 		And  User click "Copy" icon
 		And  Sign out the user
@@ -1292,7 +1292,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Share" button
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"
@@ -1309,7 +1309,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Donut" chart type
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 select name, author as Owner, object_type, stereotype as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
@@ -1346,7 +1346,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 
 		And  User click on "Charts" widget plus icon
 		And  User selects "Query1" from the Report selection popup
-		And  User click on "Use Report"
+		And  User click "Use Report" button
 		And  User choose "Donut" chart type
 		And  User click "Next" button
 		And  User click on "Save" in model window

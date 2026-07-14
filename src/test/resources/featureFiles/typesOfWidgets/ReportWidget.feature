@@ -20,7 +20,7 @@ Feature: Add EA Report widget TestCase
 		And  User click on "Reports" widget plus icon
 		And  User selects "Single_Stereotype" from the Report selection popup
 
-		And  User click on "Use Report"
+		And  User click "Use Report" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
 		And  User enter "testDashboard" into "Name *"
@@ -71,7 +71,7 @@ Feature: Add EA Report widget TestCase
 		And  Enter the widget title "Widget1"
 		And  User click on "Reports" widget plus icon
 		And  User close the choose report window
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
@@ -95,7 +95,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  Enter the widget title "Widget1"
 		And  User click on "Reports" widget plus icon
 		And  User close the choose report window
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
@@ -119,7 +119,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  Enter the widget title "Widget1"
 		And  User click on "Reports" widget plus icon
 		And  User close the choose report window
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Disable MDG Based Report
 		And  Enter the query level "1"
 		"""
@@ -185,7 +185,7 @@ select name, author as hide_Owner, object_type, stereotype as series , ea_guid a
 		And  Enter the widget title "Widget1"
 		And  User click on "Reports" widget plus icon
 		And  User close the choose report window
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
@@ -211,7 +211,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  Enter the widget title "Widget1"
 		And  User click on "Reports" widget plus icon
 		And  User close the choose report window
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
@@ -221,7 +221,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		And  User click on "View all"
+		And  User click "View all" button
 		Then Detailed Reports of report widget should be shown report name "test" "TC13 Check if the View All navigate us to  the Detailed Reports page"
 
 	@TC14
@@ -237,7 +237,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  Enter the widget title "Widget1"
 		And  User click on "Reports" widget plus icon
 		And  User close the choose report window
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Disable MDG Based Report
 		And  Enter the query level "1"
 		"""
@@ -264,7 +264,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  Enter the widget title "Widget1"
 		And  User click on "Reports" widget plus icon
 		And  User close the choose report window
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Disable MDG Based Report
 		And  Enter the query level "1"
 		"""
@@ -320,7 +320,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  Enter the widget title "Widget1"
 		And  User click on "Reports" widget plus icon
 		And  User close the choose report window
-		And  User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Disable MDG Based Report
 		And  Enter the query level "1"
 		"""

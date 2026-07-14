@@ -341,7 +341,7 @@ Feature: RoadMap chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -479,7 +479,7 @@ Feature: RoadMap chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -490,7 +490,7 @@ Feature: RoadMap chart widget TestCases
     # Designer Configuration
     And  User open "Type" dropdown 1 in designer configuration level 0
     And User select from dropdown "Component"
-    And User click on "Next"
+    And  User click "Next" button
     Then RoadMap chart date field validation message should be shown when click next without specify "TC16 Check if the proper message is shown when we do not use Starttime and Endtime in the field"
 
   @tag14
@@ -662,7 +662,7 @@ Feature: RoadMap chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -681,11 +681,11 @@ Feature: RoadMap chart widget TestCases
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
     And User enter dependency mapping query "dependencyQuery"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
-    And User click on "Save"
+		And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     Then RoadMap chart should be displayed based on with dependency query "TC08 Check if the chart renders properly with the selected Date format"
 

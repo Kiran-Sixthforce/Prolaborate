@@ -13,7 +13,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -32,7 +32,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -50,7 +50,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -71,7 +71,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -89,7 +89,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -107,7 +107,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -124,7 +124,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -141,7 +141,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -159,7 +159,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -179,7 +179,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -201,7 +201,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -219,7 +219,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -237,7 +237,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -254,7 +254,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -273,7 +273,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -291,7 +291,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon
@@ -310,7 +310,7 @@ Feature: Select all level feature TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And User click on "Charts" widget plus icon

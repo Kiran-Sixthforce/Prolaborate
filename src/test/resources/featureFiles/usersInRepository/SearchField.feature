@@ -22,4 +22,4 @@ Feature: Users in Repository TestCase
     And  User enter the valid user credentials "@" "$"
 		And  User click "Save" button
     Then List will be shown based on search with special character "@" "$" "TC02 check if user can enter all kind of  special character in search text successful"
-    Then Proper message should shown for no match for search "No Users were found to match your search" "TC04 check if user enter details is not in datatable,then shows message in datatable as No Users were found to match your search"
+    Then Proper message should shown for no match for search "No Users were found to match your search"

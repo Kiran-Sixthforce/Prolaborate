@@ -46,6 +46,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         expectedRepositoryAccesses.add("Resources Manager");
         expectedRepositoryAccesses.add("Reviews");
         expectedRepositoryAccesses.add("Sections");
+        expectedRepositoryAccesses.add("Surveys");
         expectedRepositoryAccesses.add("Users");
         expectedRepositoryAccesses.add("User Groups");
         return expectedRepositoryAccesses;

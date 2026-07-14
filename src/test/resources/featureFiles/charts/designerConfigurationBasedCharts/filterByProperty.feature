@@ -14,7 +14,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
 		And  User click "Create Dashboard" button
-		And  User click on "Create New"
+		And  User click "Create New" button
 		And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -81,11 +81,11 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And User select from dropdown "Basic Properties"
     And  User open "Y-Axis *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Name"
-    And User click on "Next"
-    And User click on "Next"
+		And  User click "Next" button
+		And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
-    And User click on "Save"
+		And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     Then Bar chart should be displayed based on Filter by property multiple IN condition "TC08 Check if we can get the chart results when multiple values are added to IN condition"
 
@@ -119,11 +119,11 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And User select from dropdown "Basic Properties"
     And  User open "Y-Axis *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Name"
-    And User click on "Next"
-    And User click on "Next"
+		And  User click "Next" button
+		And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
-    And User click on "Save"
+		And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     Then Bar chart should be displayed based on Filter by property multiple NOT IN condition "TC09 Check if we can get the chart results when multiple values are added to NOT IN condition"
 
@@ -157,11 +157,11 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And User select from dropdown "Basic Properties"
     And  User open "Y-Axis *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Name"
-    And User click on "Next"
-    And User click on "Next"
+		And  User click "Next" button
+		And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
-    And User click on "Save"
+		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
     Then Bar chart should be displayed based on Filter by property multiple IN condition "TC10 Check if the condition allows space separated values"
 

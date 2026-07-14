@@ -420,7 +420,7 @@ Feature: Bubble chart widget TestCases
 #    Designer Configuration
 		And  User open "Type" dropdown 1 in designer configuration level 0
 		And User select from dropdown "Activity"
-		And User click on "Next"
+		And User click "Next" button
 		Then X-Axis and Y-Axis field validation message should be shown when click next without specify
 
 	@TC17

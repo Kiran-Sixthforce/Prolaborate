@@ -15,6 +15,10 @@ public final class PageObjectManager {
     private RepositoryPage repositoryPageInstance;
     private MyProfilePage myProfilePageInstance;
     private ArtifactPropertiesPage artifactPropertiesPageInstance;
+    private SurveyManagerPage surveyManagerPageInstance;
+    private MySurveysPage mySurveysPageInstance;
+    private ManageSurveysPage manageSurveysPageInstance;
+    private CreateSurveyPage createSurveyPageInstance;
 
     public PageObjectManager(WebDriver driver) {
         this.driver = driver;
@@ -67,6 +71,34 @@ public final class PageObjectManager {
             myProfilePageInstance = new MyProfilePage(driver);
         }
         return myProfilePageInstance;
+    }
+
+    public SurveyManagerPage surveyManagerPage() {
+        if (surveyManagerPageInstance == null) {
+            surveyManagerPageInstance = new SurveyManagerPage(driver);
+        }
+        return surveyManagerPageInstance;
+    }
+
+    public MySurveysPage mySurveysPage() {
+        if (mySurveysPageInstance == null) {
+            mySurveysPageInstance = new MySurveysPage(driver);
+        }
+        return mySurveysPageInstance;
+    }
+
+    public ManageSurveysPage manageSurveysPage() {
+        if (manageSurveysPageInstance == null) {
+            manageSurveysPageInstance = new ManageSurveysPage(driver);
+        }
+        return manageSurveysPageInstance;
+    }
+
+    public CreateSurveyPage createSurveyPage() {
+        if (createSurveyPageInstance == null) {
+            createSurveyPageInstance = new CreateSurveyPage(driver);
+        }
+        return createSurveyPageInstance;
     }
 
 }

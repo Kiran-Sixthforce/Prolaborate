@@ -88,7 +88,7 @@ Feature: Prolaborate --- Card_Widget Testing
   Scenario: TC17 Check whether Artifacts based on Sections is displayed on Designer Configuration Page under Browser Selection
 
     And  User click on the "Sections" option under Repository Configuration
-    And  User click on "Remove All"
+    And  User click "Remove All" button
     And  User click on "Remove Anyway" in model window
     And  User expand the "Enterprise Architecture Model"
     And  User drag and drop the "Integration map"
@@ -578,7 +578,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Cards" widget plus icon
-    And  User click on "Skip to Query" in model window
+    And  User click "Skip to Query" button in model window
     Then Validate Create Card Widget page Query Configuration step should contain Card Title filed "TC82 Check whether Card Title input Field is displayed when switched to Query Tab"
 
   @TC83
@@ -590,7 +590,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Cards" widget plus icon
-    And  User click on "Skip to Query" in model window
+    And  User click "Skip to Query" button in model window
     Then Validate Query input field should displayed under Query Configuration "TC83 Check whether Level 1 query is displayed under Query Configuration"
 
   @TC84
@@ -652,7 +652,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
     And  User select from dropdown "BusinessActor"
     And  User click "Next" button
-    And  User click on "Set Placeholder Values"
+    And  User click "Set Placeholder Values" button
     Then Stereotype field shown selected stereotype in Lifecycle Road Map designer configuration "BusinessActor" "TC95 To check whether user is able to view List of Place Holder Names & Value list when clicked"
 
   @TC96
@@ -709,7 +709,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Add New" button
     And  User click on "Cards" widget plus icon
     And  User expand the "Enterprise Architecture Model"
-    And  User click on "Charts1"
+		And  User select "Charts1" from source selection
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Module"
     And  User click "Next" button
@@ -734,7 +734,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User select from dropdown "Module"
     And  User click "Next" button
     And  User click "Execute" button
-    And  User click on "Execute" (indexValue is 2)
+    And  User click on "Execute" in model window
     Then Validate Preview table should displayed in Execute Query model window "TC100 To check whether Preview Table is displayed for Identity Place Holders when Execute button is clicked"
 
   @TC101
@@ -791,7 +791,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Next" button
     And  User click "Execute" button
     And  User expand the Query in Execute Query model window
-    And  User click on "Execute" (indexValue is 2)
+		And  User click on "Execute" in model window
     Then Validate Preview table should displayed in Execute Query model window "TC103 Check whether preview table is viewed using Query by clicking execute"
 
   @TC104 @TC173
@@ -1480,7 +1480,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 
     When User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Cards" widget plus icon
@@ -1659,7 +1659,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     Then Validate Refresh button should working properly for widget "TC199 Check whether Respective Icon (Refresh, Discussion and Share) should Function working fine in View mode of card widget"
     And  User click "Share" button
     Then Validate Share form should be displayed "TC199 Check whether Respective Icon (Refresh, Discussion and Share) should Function working fine in View mode of card widget"
-    And  User click on "Discuss"
+    And  User click "Discuss" button
     Then Validate Discussions create page should be displayed "TC199 Check whether Respective Icon (Refresh, Discussion and Share) should Function working fine in View mode of card widget"
 
   @TC200 @TC204 @TC207
@@ -1783,7 +1783,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
 
     When User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
-    And  User click on "Add Active Directory User"
+		And  User select "Add Active Directory User" tab
     And  Select the active directory domain
     And  Select AD user with AccessProfile "TestACP"
     And  User click "Add Users" button

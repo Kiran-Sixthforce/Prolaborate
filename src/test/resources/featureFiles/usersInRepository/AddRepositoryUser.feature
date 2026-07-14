@@ -10,7 +10,7 @@ Feature: Users in Repository - Add Repository User
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the user credentials
 		And  Select User Group Membership "Administrators"
 		And  Select Default Dashboard "Prolaborate - Start Here"
@@ -25,7 +25,7 @@ Feature: Users in Repository - Add Repository User
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the user credentials
 		And  Select User Group Membership "Administrators"
 		And  Select Default Dashboard "Prolaborate - Start Here"
@@ -38,7 +38,7 @@ Feature: Users in Repository - Add Repository User
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the user credentials
 		And  User click "Save" button
 		Then Added User should be available in Table
@@ -49,10 +49,10 @@ Feature: Users in Repository - Add Repository User
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the user credentials
 		And  User click "Save" button
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the user credentials
 		Then Validation error message should be displayed under the email field "Unable to save the changes as the Email already exists! Please try a different email" "TC06 Check if the warning message is shown when email entered is similar to that of user in another repository"
 		And  User click "Save" button
@@ -64,14 +64,14 @@ Feature: Users in Repository - Add Repository User
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the user credentials
 		And  User click "Save" button
 		And  User click prolaborate header
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the user credentials
 		Then Warning PopUp window should displayed for user is already exist in Prolaborate
 		And  User click on "Import" in model window
@@ -103,7 +103,7 @@ Feature: Users in Repository - Add Repository User
 		When User open repository
 		When User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the user credentials
 		And  User click "Save" button
 		And  User click on burger menu
@@ -124,7 +124,7 @@ Feature: Users in Repository - Add Repository User
 		And  Note All the groups
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		Then User should be see active user groups in dropdown
 
 	@TC11
@@ -164,7 +164,7 @@ Feature: Users in Repository - Add Repository User
 		And  Note the active Dashboards name in Dashboards page of "Test Repository"
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User open Default Dashboard dropdown
 		Then User should be see all dashboards in dashboard list dropdown
 
@@ -174,7 +174,7 @@ Feature: Users in Repository - Add Repository User
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  Select User Group Membership "Administrators"
 		And  Select Default Dashboard "Prolaborate - Start Here"
 		And  User click "Save" button
@@ -186,7 +186,7 @@ Feature: Users in Repository - Add Repository User
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the email without specified domain
 		And  User click "Save" button
 		Then Email field error message should displayed for without domain
@@ -228,7 +228,7 @@ Feature: Users in Repository - Add Repository User
 		And  Note the active Dashboards name in Dashboards page of "Test Repository"
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User open Default Dashboard dropdown
 		Then User should be see all dashboards in dashboard list dropdown
 
@@ -255,7 +255,7 @@ Feature: Users in Repository - Add Repository User
 		And  Note Active the groups
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		Then User should be see active user groups in dropdown
 
 	@TC16
@@ -264,7 +264,7 @@ Feature: Users in Repository - Add Repository User
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the user credentials
 		And  User click "Save" button
 		And  User click on burger menu

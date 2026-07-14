@@ -31,7 +31,8 @@ public enum Toggle {
     TECHNOLOGY_PROPERTIES_GROUP("Technology Properties Group", "mdgTechnologyProperties"),
     CHOOSE_CUSTOM_COLORS("Choose Custom Colors", "chooseCustomColors"),
     OCA("OCA", "RepositorySharing"),
-    APPLY_RECURSIVELY("Apply recursively", "undefined");
+    APPLY_RECURSIVELY("Apply recursively", "undefined"),
+    SURVEY_EMAIL_NOTIFICATIONS("Email Notifications", "surveyEmailNotif");
 
     private final String displayName;
     private final String id;

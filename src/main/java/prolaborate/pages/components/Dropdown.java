@@ -24,7 +24,8 @@ public enum Dropdown {
     TEMPLATE("Template (recommended)"),
     EA_DATE_FORMAT("EA Date Format"),
     SELECT_USER_GROUPS("Select User Groups"),
-    USER_GROUP_MEMBERSHIP("User Group Membership");
+    USER_GROUP_MEMBERSHIP("User Group Membership"),
+    CO_AUTHORS("Co-Authors");
 
 
 

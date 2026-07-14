@@ -11,7 +11,7 @@ Feature: Users in UserManagement TestCases
 
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    And  User click on "Add User"
+    And  User click "Add User" button
     And  User enter the user credentials
     And  User click "Save" button
 		Then Added User should be available in Table

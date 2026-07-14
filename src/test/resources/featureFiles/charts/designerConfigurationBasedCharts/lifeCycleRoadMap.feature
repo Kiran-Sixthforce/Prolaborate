@@ -532,7 +532,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Lifecycle Configurations" option under Repository Configuration
-		And  User click on "BusinessRole"
+		And  User open "BusinessRole" from the "Lifecycle Configurations" table
 		And  Note the tagged values color in edit lifeCycle configuration
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
@@ -1732,7 +1732,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		Then Proper text should shown on the mouse hovering Milestones help icon "TC132 Check if the MileStones tooltip is shown when hover"
 		Then Add option should be shown in milestones  "TC133 Check if the Add milestone is available"
 		Then Add button should be in enabled state "TC134 Check if able to click add milestone option"
-		And  User click on "ADD"
+		And  User click "ADD" button
 		Then Enter data and date field should be displayed "TC135 Check if the Enter data and date field is shown when click add milestone option"
 		Then Validate enter data and date field should be writeable and chosen-able "TC137 Check if able add data and date in MileStone"
 		And  User click on "Save" in model window
@@ -1789,7 +1789,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Milestones" in chart settings
-		And  User click on "Clear all"
+		And  User click "Clear all" button
 		And  User click on "Save" in model window
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1837,7 +1837,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
 		Then Previous button should be appeared "TC149 Check if the previous option is available"
-		And  User click on "Prev"
+		And  User click "Prev" button
 		Then Previous page should be navigated when click previous button "TC150 Check if the page is changed when click previous option"
 
 	@TC151
@@ -1859,7 +1859,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
-		And  User click on "Set Placeholder Values"
+		And  User click "Set Placeholder Values" button
 		Then Set Placeholder Values window all fields should not editable "TC151 check if the query placeHolderValue should not be editable"
 
 	@TC157
@@ -1948,10 +1948,10 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Maximize" on the "Widget1" widget toolbar
 		And  User click "Refresh" on the "Widget1" widget toolbar
 		And  User click "Chart Settings" on the "Widget1" widget toolbar
-		And  User click on "Hide Legend"
+		And  User select from dropdown "Hide Legend"
 		Then Legend should be hidden from the chart in maximize widget window "TC161 Check if the Legend are hidden when click hide legend option"
 		And  User click "Chart Settings" on the "Widget1" widget toolbar
-		And  User click on "Show Legend"
+		And  User select from dropdown "Show Legend"
 		Then Legend should be shown in the chart in maximize widget window "TC160 Check if the Legend are shown when click Show legend option"
 
 	@TC162
@@ -1979,7 +1979,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Save" button
 		And  User click "Maximize" on the "Widget1" widget toolbar
 		And  User click "Chart Settings" on the "Widget1" widget toolbar
-		And  User click on "Modify View"
+		And  User select from dropdown "Modify View"
 		Then Chart Settings page should be shown "TC162 Check if the Modify window opened when click modify View option"
 
 	@TC163 @TC164 @TC166
@@ -2007,9 +2007,9 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
 		And  User click "Chart Settings" button
-		And  User click on "Modify View"
+		And  User select from dropdown "Modify View"
 		And  User disable the "Chart Legend" toggle
-		And  User click on "Refresh Chart Preview"
+		And  User click "Refresh Chart Preview" button
 		Then Legend should not shown in chart preview "TC164 Check if the Chart Preview working properly when the user edit and Click Refresh Chart Preview option"
 		And  User click "Apply" button
 		Then Legend should not shown in rendering chart "TC163 Check if the Chart is Render based on modify View"
@@ -2117,7 +2117,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Show More Options" button
 		Then Burger icon should be displayed in the chart window "TC167 Check if the Show more options showing when click show more option"
 		And  User click "Chart Settings" button
-		And  User click on "Hide More Options"
+		And  User select from dropdown "Hide More Options"
 		Then Burger icon should not be displayed in the chart window "TC173 Check if the show more options hidden when the user hide the show more option"
 
 	@TC058
@@ -2191,7 +2191,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "BusinessActor"
 		And  User click "Next" button
-		And  User click on "Set Placeholder Values"
+		And  User click "Set Placeholder Values" button
 		Then Stereotype field shown selected stereotype in Lifecycle Road Map designer configuration "BusinessActor" "TC176 Check if the selected Stereotype only showing in Placeholder fields when the user execute and view the placeholder values"
 
 	@TC177
@@ -2369,7 +2369,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "Name"
 		And  User enter filter value for filter by property level 1 "test"
 		And  User select "BusinessRole1" from source selection
-		And  User click on "Retain"
+		And  User click on "Retain" in model window
 		Then Source selection should be add new selected item and designer configuration should be retain the first selected values "TC191 Check if the designer configuration values are retained when click retain button in popup"
 
 	@TC192
@@ -2397,7 +2397,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "Name"
 		And  User enter filter value for filter by property level 1 "test"
 		And  User select "BusinessRole1" from source selection
-		And  User click on "Reset"
+		And  User click on "Reset" in model window
 		Then Source selection should be add new selected item and designer configuration should be cleared "TC192 Check all entered data get cleared in designer configuration when user click reset button in popup"
 
 	@TC193
@@ -2498,7 +2498,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
 		And  User select from dropdown "Name"
 		And  User open "Filter by Property" dropdown 3 in designer configuration level 0
-		And  User click on "NOT IN"
+		And  User select from dropdown "NOT IN"
 		Then Selected condition should be shown in condition field "TC196 Check if selected condition shown in drop-down field from the drop-down list"
 
 	@TC197
@@ -2640,7 +2640,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
 		And  User select from dropdown "Name"
 		And  User open "Filter by Property" dropdown 3 in designer configuration level 0
-		And  User click on "NOT IN"
+		And  User select from dropdown "NOT IN"
 		And  User enter filter value for filter by property level 1 "testing1"
 		And  User do keyboard action "ENTER"
 		And  User click "Next" button
@@ -2674,7 +2674,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
 		And  User select from dropdown "Name"
 		And  User open "Filter by Property" dropdown 3 in designer configuration level 0
-		And  User click on "NOT IN"
+		And  User select from dropdown "NOT IN"
 		And  User enter filter value for filter by property level 1 "testing1"
 		And  User do keyboard action "ENTER"
 		And  User enter filter value for filter by property level 1 "testing2"
@@ -2843,7 +2843,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User open Legend Position dropdown
-		And  User click on "Bottom"
+		And  User select from dropdown "Bottom"
 		Then Selected legend position should be shown in legend position dropdown field "TC209 Check if selected legend position shown in drop-down field from the drop-down list"
 
 	@TC210

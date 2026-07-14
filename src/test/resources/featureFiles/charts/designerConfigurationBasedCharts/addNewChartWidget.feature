@@ -25,7 +25,7 @@ Feature: Add New Chart Widget feature TestCases
 	Scenario: Check if the user can add the chart widget by selecting the chart widget and click on Add Widget button
 
     And  User click on "Charts" widget
-    And  User click on "Add Widget"
+    And  User click "Add Widget" button
     And  User close the choose report window
     Then Create chart widget window should be appeared "TC02 Check if the user can add the chart widget by selecting the chart widget and click on Add Widget button"
 

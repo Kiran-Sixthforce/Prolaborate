@@ -517,7 +517,7 @@ Feature: Dynamic charts - Donut
 		And  User hides specific property "adHoc" in form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Validate dashboard common dropdown should not shown hidden properties "adHoc" "@TC27 Verify user hide one property in form designer, that property does not shown in common dropdown"
 
 	@TC28 @mdgUpdate
@@ -547,7 +547,7 @@ Feature: Dynamic charts - Donut
 		And  User hides specific property "adHoc" in form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User open Dashboard Filter dropdown
 		Then Validate dashboard common dropdown should shown hidden properties "adHoc" "@TC28 Verify if suppose user create one chart with one property , that property are hide in form designer, common dropdown are shown created property"
 
@@ -747,7 +747,7 @@ Feature: Dynamic charts - Donut
 		And  User hide "Basic Attributes" Form Designer group
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Widget 1 filter dropdown should contain created basic properties only "Name" "@TC39 Verify widget dropdown created Basic property, when user Hide the Basic Attributes header."
 
 	@TC40 @mdgUpdate
@@ -777,7 +777,7 @@ Feature: Dynamic charts - Donut
 		And  User hides specific property "Name" in form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Validate widget dropdown should shown hidden basic properties "Name" "@TC40 Verify Hide property are shown in dropdown, when user create a chart with that property"
 
@@ -808,7 +808,7 @@ Feature: Dynamic charts - Donut
 		And  User hides specific property "adHoc" in form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Validate widget dropdown should shown not hidden properties "adHoc" "@TC41 VVerify Hide property are not shown, when user create chart with different properties"
 
@@ -1422,7 +1422,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User remove "adHoc" from Form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Validate widget dropdown should shown not hidden properties "adHoc" "@TC77 Verify user can removed the properties in form designer, the widget dropdown not shown that properties."
 

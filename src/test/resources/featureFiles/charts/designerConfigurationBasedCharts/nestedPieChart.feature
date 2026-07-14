@@ -13,7 +13,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -28,7 +28,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -43,7 +43,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -59,7 +59,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -77,7 +77,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
 		And  User click "Create Dashboard" button
-		And  User click on "Create New"
+		And  User click "Create New" button
 		And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -99,7 +99,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -117,7 +117,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -134,7 +134,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -151,7 +151,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -166,7 +166,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -182,7 +182,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -197,7 +197,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -214,7 +214,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -236,7 +236,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -253,7 +253,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -271,7 +271,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -292,7 +292,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -312,7 +312,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -329,7 +329,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -354,7 +354,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -373,7 +373,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -401,7 +401,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -429,7 +429,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -457,7 +457,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -485,7 +485,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -502,7 +502,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -523,7 +523,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -540,7 +540,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -557,7 +557,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -565,7 +565,7 @@ Feature: Nested Pie chart widget TestCases
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts2" from source selection
-    And  User click on "Add Level 2"
+    And  User click "Add Level 2" button
     Then Validate connector direction in level two by default Both "TC32 Check if the Connector Direction in the level_2 is set to Both by default"
 
   @tag30
@@ -575,7 +575,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -583,7 +583,7 @@ Feature: Nested Pie chart widget TestCases
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
     And  User select "Application Domains" from source selection
-    And  User click on "Add Level 2"
+		And  User click "Add Level 2" button
     And  User open "Type" dropdown 1 in designer configuration level 2
     And  User select from dropdown "Association"
     And  User open "Type" dropdown 1 in designer configuration level 2
@@ -596,7 +596,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -608,7 +608,7 @@ Feature: Nested Pie chart widget TestCases
     And  User select from dropdown "Basic Properties"
     And  User open "Color-code pie based on" dropdown 2 in designer configuration level 1
     And  User select from dropdown "Status"
-    And  User click on "Add Level 2"
+		And  User click "Add Level 2" button
     And  User open "Type" dropdown 1 in designer configuration level 2
     And  User select from dropdown "Association"
     And  User open "Type" dropdown 1 in designer configuration level 2
@@ -621,7 +621,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -629,7 +629,7 @@ Feature: Nested Pie chart widget TestCases
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
     And  User select "Application Domains" from source selection
-    And  User click on "Add Level 2"
+		And  User click "Add Level 2" button
     And  User "ON" fully qualified name level 2
     And  User open "Stereotype" dropdown 1 in designer configuration level 2
     Then Validate connector stereotype dropdown should be shown MDG technology based names "TC36 Check if the MDG technology of the connector stereotype is shown when the fully qualified name toggle is ON"
@@ -641,7 +641,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget plus icon
@@ -649,7 +649,7 @@ Feature: Nested Pie chart widget TestCases
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
     And  User select "Application Domains" from source selection
-    And  User click on "Add Level 2"
+		And  User click "Add Level 2" button
     And  User "ON" fully qualified name level 2
     And  User open "Type" dropdown 1 in designer configuration level 2
     And  User select from dropdown "Association"

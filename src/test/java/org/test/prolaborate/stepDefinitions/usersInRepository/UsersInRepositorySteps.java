@@ -979,25 +979,6 @@ public class UsersInRepositorySteps extends BaseSteps {
         System.out.println("User listed correctly: " + expectedEmail);
     }
 
-    @When("User updates only first name to {string}")
-    public void user_updates_only_first_name(String newFirstName) {
-
-        By firstName = By.xpath("//input[@aria-label='First Name']");
-
-        waitUntilVisible(firstName).clear();
-        getDriver().findElement(firstName).sendKeys(newFirstName);
-    }
-
-    @When("User updates only last name to {string}")
-    public void user_updates_only_last_name(String newLastName) {
-
-        By lastName = By.xpath("//input[@aria-label='Last Name']");
-
-        waitUntilVisible(lastName).clear();
-        getDriver().findElement(lastName).sendKeys(newLastName);
-
-    }
-
     @Then("Updated name should be visible in users profile {string}")
     public void updated_name_should_be_visible_in_users_profile(String expectedProfileName) {
         sleep();
@@ -1005,16 +986,6 @@ public class UsersInRepositorySteps extends BaseSteps {
         assertEquals(profileName, expectedProfileName.toLowerCase());
         System.out.println("Profile Name Updated Properly\nTestCase Pass");
         sleep();
-    }
-
-    @When("User updates only email to {string}")
-    public void user_updates_only_email(String newEmail) {
-
-        By email = By.xpath("//input[@aria-label='Email']");
-
-        waitUntilVisible(email).clear();
-        getDriver().findElement(email).sendKeys(newEmail);
-
     }
 
     @Then("Updated mailId should be visible in users profile {string}")
@@ -1158,8 +1129,8 @@ public class UsersInRepositorySteps extends BaseSteps {
         }
     }
 
-    @Then("Proper message should shown for no match for search {string} {string}")
-    public void Proper_message_should_shown_for_no_match_for_search(String expectedMessage, String testCase) {
+    @Then("Proper message should shown for no match for search {string}")
+    public void Proper_message_should_shown_for_no_match_for_search(String expectedMessage) {
         waitForAppReady();
         waitForCommonLoader();
 
@@ -1216,20 +1187,6 @@ public class UsersInRepositorySteps extends BaseSteps {
             System.out.println("Domain choosed - AD");
         }
 
-    }
-
-    @When("User click on {string}")
-    public void user_click_on(String elementText) {
-        WaitUtils.waitForAppReady();
-        WaitUtils.waitForCommonLoader();
-        WebElement element = getDriver().findElement(By.xpath("//span[contains(text(),'" + elementText + "')]"));
-        element.click();
-    }
-
-    @Then("User click on {string} \\(indexValue is {int})")
-    public void user_click_on_indexValue_is(String elementText, Integer indexValue) {
-        sleep();
-        getDriver().findElement(By.xpath("(//span[text()='" + elementText + "'])[" + indexValue + "]")).click();
     }
 
 }

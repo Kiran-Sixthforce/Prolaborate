@@ -437,7 +437,7 @@ Feature: Column chart widget TestCases
 #    Designer Configuration
 		And  User open "Type" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "Activity"
-		And  User click on "Next"
+		And  User click "Next" button
 		Then Y-Axis field validation message should be shown when click next without specify "TC15 Check if the Proper error message is shown when we don't specify the Y-axis in chart configuration"
 
 	@TC16

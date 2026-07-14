@@ -957,7 +957,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click prolaborate header
 		And  User open repository
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ArchiMate_ApplicationComponent"
@@ -975,7 +975,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click prolaborate header
 		And  User open repository
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Chart should render based on following "CRM,Cognos"
 
 	@TC217
@@ -1055,7 +1055,7 @@ Feature: Dashboard Filter Scenarios
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ArchiMate_ApplicationComponent"
@@ -1238,7 +1238,7 @@ Feature: Dashboard Filter Scenarios
 		And  Enter the Filter Value in add filter model window "PPM"
 		And  User click "Apply" button
 		And  User click "Chart Settings" on the "Widget1" widget toolbar
-		And  User click on "Modify View"
+		And  User select from dropdown "Modify View"
 		And  User disable the "Chart Legend" toggle
 		And  User click "Apply" button
 		Then Chart should render based on following "PPM"

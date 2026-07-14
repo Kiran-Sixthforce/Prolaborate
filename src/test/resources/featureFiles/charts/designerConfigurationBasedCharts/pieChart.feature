@@ -285,7 +285,7 @@ Feature: Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -306,16 +306,16 @@ Feature: Pie chart widget TestCases
     #Propertie name
     And  User open "Build Chart based on *" dropdown 2 in designer configuration level 0
     And  User select from dropdown "Name"
-    And  User click on "Next"
+    And  User click "Next" button
     And  User ON edit auto-generated query
-    And  User click on "Ok"
-    And  User click on "Set Placeholder Values"
+    And  User click on "Ok" in model window
+    And  User click "Set Placeholder Values" button
     And  User enter placeholder value of "FilterValues" is "1"
     And  User click on "Save" in model window
-    And  User click on "Next"
+    And  User click "Next" button
     And  User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
-    And  User click on "Save"
+    And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     Then Pie chart should be displayed based on edited query of designer configuration (row 200) "TC09 Check if we can create the chart using the edited query of designer configuration"
 
@@ -461,7 +461,7 @@ Feature: Pie chart widget TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And  User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -473,7 +473,7 @@ Feature: Pie chart widget TestCases
     #Designer Configuration
     And  User open "Type" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Component"
-    And  User click on "Next"
+    And  User click "Next" button
     Then Chart Build Chart Based On field validation message should be shown when click next without specify "TC14 Check if the chart can't be created without specifying the value in Build Chart Based On"
 
 

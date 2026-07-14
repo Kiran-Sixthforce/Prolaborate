@@ -144,13 +144,13 @@ Feature: Users in Repository TestCase
     And  User click "Add Active Directory User" button
 		And  Select the active directory domain
 		And  Select AD user
-		And  User click on "Add Users"
+		And  User click "Add Users" button
 		And  User click "Users" in breadcrumbs
 		And  User click "Active Directory Groups" button
 		And  User click "Add Group" button
 		And  Select the active directory domain
 		And  Select AD group
-    And  User click on "Add Groups"
+    And  User click "Add Groups" button
     And  Sign out the user
 		And  Login as "SAML User"
 		And  Sign out the user
@@ -257,13 +257,13 @@ Feature: Users in Repository TestCase
 		And  User click "Add Active Directory User" button
 		And  Select the active directory domain
 		And  Select AD user
-		And  User click on "Add Users"
+		And  User click "Add Users" button
 		And  User click "Users" in breadcrumbs
 		And  User click "Active Directory Groups" button
 		And  User click "Add Group" button
 		And  Select the active directory domain
 		And  Select AD group
-		And  User click on "Add Groups"
+		And  User click "Add Groups" button
 		And  Sign out the user
 		And  Login as "SAML User"
 		And  Sign out the user

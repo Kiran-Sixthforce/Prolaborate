@@ -12,7 +12,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -30,8 +30,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     Then Information on Hover toggle should be show state "TC01 Check if the information on hover is by default ON"
 
   @tag2
@@ -41,7 +41,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -62,8 +62,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
 		And  User disable the "Chart Info On Hover" toggle
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
@@ -78,7 +78,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -99,8 +99,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -114,7 +114,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -135,8 +135,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -150,7 +150,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -176,8 +176,8 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Tagged Values"
     And  User open "Color-code Roadmap items based on" dropdown 2 in designer configuration level 0
     And User select from dropdown "demo"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -191,7 +191,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -217,8 +217,8 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Tagged Values"
     And  User open "Color-code Roadmap items based on" dropdown 2 in designer configuration level 0
     And User select from dropdown "demo"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -232,7 +232,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -258,8 +258,8 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Tagged Values"
     And  User open "Color-code Roadmap items based on" dropdown 2 in designer configuration level 0
     And User select from dropdown "demo"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -273,7 +273,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -294,8 +294,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
 		And  User disable the "Use default color from Color Palette Configuration" toggle
     And User select color range "Theme-2"
     And User click on "Save" in model window
@@ -311,7 +311,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -336,8 +336,8 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Basic Properties"
     And  User open "Color-code Roadmap items based on" dropdown 2 in designer configuration level 0
     And User select from dropdown "Stereotype"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
 		And  User disable the "Use default color from Color Palette Configuration" toggle
     And User select color range "Theme-2"
     And User set color for specific data "Module"
@@ -354,7 +354,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -380,8 +380,8 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Tagged Values"
     And  User open "Color-code Roadmap items based on" dropdown 2 in designer configuration level 0
     And User select from dropdown "Strategic Importance"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
 		And  User disable the "Use default color from Color Palette Configuration" toggle
     And User select color range "Theme-2"
     And User click on "Save" in model window
@@ -397,7 +397,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -416,8 +416,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
 		And  User open Font Family dropdown
 		And  User select from dropdown "Sans serif"
@@ -434,7 +434,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -453,8 +453,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
 		And  User enter "15" into "Font Size"
     And User click on "Save" in model window
@@ -470,7 +470,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -489,8 +489,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
     And User select the text color "#fff500"
     And User click on "Save" in model window
@@ -506,7 +506,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -525,8 +525,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
 		And  User enter "25" into "Height"
     And User click on "Save" in model window
@@ -542,7 +542,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -561,8 +561,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
     Then Click through capability toggle button should be in ON state "TC21 Check if the Click Through Capability is by default ON"
 
@@ -573,7 +573,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -592,8 +592,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -607,7 +607,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -626,8 +626,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
 		And  User disable the "Chart Click Through Capability" toggle
     And User click on "Save" in model window
@@ -643,7 +643,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -667,8 +667,8 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Basic Properties"
     And  User open "Group Roadmap Items By" dropdown 2 in designer configuration level 0
     And User select from dropdown "Stereotype"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     #Legend Filter Off
 		And  User disable the "Chart Legend Filter" toggle
     And User click on "Road Map Settings" in chart settings
@@ -687,7 +687,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -711,8 +711,8 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Basic Properties"
     And  User open "Group Roadmap Items By" dropdown 2 in designer configuration level 0
     And User select from dropdown "Stereotype"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -726,7 +726,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -750,8 +750,8 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Basic Properties"
     And  User open "Group Roadmap Items By" dropdown 2 in designer configuration level 0
     And User select from dropdown "Stereotype"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     #Legend Filter Off
 		And  User disable the "Chart Legend Filter" toggle
     And User click on "Road Map Settings" in chart settings
@@ -770,7 +770,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -789,8 +789,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Timeline" in chart settings
     Then Timeline toggle should be in show state "TC27 Check if the Timeline option is enabled by default"
 
@@ -801,7 +801,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -820,8 +820,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Timeline" in chart settings
 		And  User disable the "Chart Timeline" toggle
     And User click on "Save" in model window
@@ -837,7 +837,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -856,8 +856,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Timeline" in chart settings
     And User select start date "8/Aug/2022"
     And User click on "Save" in model window
@@ -873,7 +873,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -892,8 +892,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Timeline" in chart settings
     And User select end date "20/Aug/2022"
     And User click on "Save" in model window
@@ -909,7 +909,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -932,8 +932,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -947,7 +947,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -970,8 +970,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -985,7 +985,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1005,8 +1005,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -1020,7 +1020,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1043,8 +1043,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -1058,7 +1058,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1078,8 +1078,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Timeline" in chart settings
 		And  User open Display Date Format dropdown
 		And  User select from dropdown "dd/MM/yy"
@@ -1096,7 +1096,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1119,8 +1119,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Timeline" in chart settings
     Then Timeline position of chart should be top by default in settings "TC36 Check if the time line position is by default top"
 
@@ -1131,7 +1131,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1154,8 +1154,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Timeline" in chart settings
     Then Separators toggle should be in Yes state "TC38 Check if the separators option is by default kept on"
 
@@ -1166,7 +1166,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1189,8 +1189,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Timeline" in chart settings
     #Separator toggle OFF
 		And  User disable the "Chart Separators" toggle
@@ -1207,7 +1207,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1230,8 +1230,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Timeline" in chart settings
     #Separator
 		And  User enter "0.5" into "Width"
@@ -1248,7 +1248,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1271,8 +1271,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Timeline" in chart settings
     #Separator
 		And  User enter "2" into "Width"
@@ -1289,7 +1289,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1312,8 +1312,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Timeline" in chart settings
     #Separator
     And User choose separator color
@@ -1330,7 +1330,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1350,8 +1350,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "End Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test" and date "15/Aug/2022"
     And User click on "Save" in model window
@@ -1367,7 +1367,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1390,8 +1390,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test" and date "14/Feb/2016"
     And User click on "Save" in model window
@@ -1407,7 +1407,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1430,8 +1430,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test" and date "5/Feb/2016"
     And User click on "Save" in model window
@@ -1447,7 +1447,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1467,8 +1467,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test" and date "5/Feb/2016"
     And User change the color of milestone "1" as "#fff500"
@@ -1485,7 +1485,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1508,8 +1508,8 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test1" and date "5/Feb/2016"
     And User add milestone "2" with name "test2" and date "10/Feb/2016"
@@ -1526,7 +1526,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1549,20 +1549,20 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test1" and date "5/Feb/2016"
     And User add milestone "2" with name "test2" and date "10/Feb/2016"
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
-    And User click on "Save"
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
 		And  User click Edit on action column of "testDashboard" Dashboards
     And User click on chart configure icon
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Milestones" in chart settings
     And User delete milestone "2"
     And User click on "Save" in model window
@@ -1577,7 +1577,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
-    And User click on "Create New"
+    And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
@@ -1600,22 +1600,22 @@ Feature: RoadMap chart Settings TestCases
     # End Date
     And  User open "END DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Sunset Date"
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test1" and date "5/Feb/2016"
     And User add milestone "2" with name "test2" and date "10/Feb/2016"
     And User click on "Save" in model window
     And  User enter "testDashboard" into "Name *"
-    And User click on "Save"
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
 		And  User click Edit on action column of "testDashboard" Dashboards
     And User click on chart configure icon
-    And User click on "Next"
-    And User click on "Next"
+    And  User click "Next" button
+    And  User click "Next" button
     And User click on "Milestones" in chart settings
-    And User click on "Clear all"
+    And User click "Clear all" button
     And User click on "Save" in model window
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar

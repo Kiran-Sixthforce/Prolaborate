@@ -528,7 +528,7 @@ Feature: Dynamic charts - Bar
 		And  User hides specific property "adHoc" in form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Validate dashboard common dropdown should not shown hidden properties "adHoc" "@TC26 Verify user hide one property in form designer, that property does not shown in common dropdown"
 
 	@TC27
@@ -563,7 +563,7 @@ Feature: Dynamic charts - Bar
 		And  User hides specific property "adHoc" in form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User open Dashboard Filter dropdown
 		Then Validate dashboard common dropdown should shown hidden properties "adHoc" "@TC27 Verify if suppose user create one chart with one property , that property are hide in form designer, common dropdown are shown created property"
 
@@ -680,7 +680,7 @@ Feature: Dynamic charts - Bar
 		And  User click on "Save" in model window
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Maximize" on the "Widget1" widget toolbar
 		Then Widget 1 filter dropdown should contain created basic properties only "Name" "@TC33 Verify chart created properties are only shown in widget dropdown 'Basic properties'"
 		And  User click "Minimize" on the "Widget1" widget toolbar
@@ -809,7 +809,7 @@ Feature: Dynamic charts - Bar
 		And  User hide "Basic Attributes" Form Designer group
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Validate widget dropdown should be contains created basic property "Name" "TC38 Verify widget dropdown not showing any properties, when user Hide the Basic Attributes header."
 
@@ -845,7 +845,7 @@ Feature: Dynamic charts - Bar
 		And  User hides specific property "Name" in form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Validate widget dropdown should shown hidden basic properties "Name" "@TC39 Verify Hide property are shown in dropdown, when user create a chart with that property"
 
@@ -1476,7 +1476,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User remove "adHoc" from Form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Validate widget dropdown should shown not hidden properties "adHoc" "@TC74 Verify user can removed the properties in form designer, the widget dropdown not shown that properties."
 
@@ -1510,7 +1510,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Bar" chart type
-		And User click on "Skip to Query"
+		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
@@ -1553,7 +1553,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User hides specific property "adHoc" in form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Validate widget dropdown should shown not hidden properties "adHoc" "@TC77 Check that the hidden property is displayed, when chart is created with another property"
 

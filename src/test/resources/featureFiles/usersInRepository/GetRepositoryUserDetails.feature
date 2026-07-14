@@ -38,7 +38,7 @@ Feature: Users in Repository - Get Repository User Details TestCase
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the user credentials
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button

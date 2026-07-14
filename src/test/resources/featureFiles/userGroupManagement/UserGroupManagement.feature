@@ -109,12 +109,12 @@ Feature: User Group Management Scenarios
 		And  User enter the user credentials
 		And  User click "Save" button
 		And  User click "Add User" button
-		And  User click on "Add Active Directory User"
+		And  User select "Add Active Directory User" tab
 		And  Select the active directory domain
 		And  Select AD user with AccessProfile "TestACP"
 		And  User click "Add Users" button
 		And  User click "User and License Management" in breadcrumbs
-		And  User click on "Active Directory Groups"
+		And  User select "Active Directory Groups" tab
 		And  User click "Add Group" button
 		And  Select the active directory domain
 		And  Select AD group with AccessProfile "TestACP"
@@ -508,7 +508,7 @@ Feature: User Group Management Scenarios
 		And  User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
 		And  User click "Add User" button
-		And  User click on "Add Active Directory User"
+		And  User select "Add Active Directory User" tab
 		And  Select the active directory domain
 		And  Select AD user with AccessProfile "Demo_ACP"
 		And  User click "Add Users" button
@@ -548,7 +548,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
-		And  User click on "Active Directory Groups"
+		And  User select "Active Directory Groups" tab
 		And  User click "Add Group" button
 		And  Select the active directory domain
 		And  Select AD group with AccessProfile "Demo_ACP"
@@ -629,13 +629,13 @@ Feature: User Group Management Scenarios
 		And  User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
 		And  User click "Add User" button
-		And  User click on "Add Active Directory User"
+		And  User select "Add Active Directory User" tab
 		And  Select the active directory domain
 		And  Select AD user with AccessProfile "Demo_ACP"
 		And  User click "Add Users" button
 		And  User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
-		And  User click on "Active Directory Groups"
+		And  User select "Active Directory Groups" tab
 		And  User click "Add Group" button
 		And  Select the active directory domain
 		And  Select AD group with AccessProfile "Demo_ACP"
@@ -795,7 +795,7 @@ Feature: User Group Management Scenarios
 		When User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
 		And  User click "Add User" button
-		And  User click on "Add Active Directory User"
+		And  User select "Add Active Directory User" tab
 		And  Select the active directory domain
 		And  Select AD user with AccessProfile "TestACP"
 		And  User click "Add Users" button

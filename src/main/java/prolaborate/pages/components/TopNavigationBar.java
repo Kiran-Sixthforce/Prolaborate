@@ -84,5 +84,13 @@ public class TopNavigationBar extends BasePage {
         wait.until(ExpectedConditions.elementToBeClickable(topMenuByAriaLabel(ariaLabel))).click();
     }
 
+    public boolean isTopMenuVisible(String menuName) {
+        By menu = By.xpath("//a[@aria-label='" + menuName + "' or normalize-space()='" + menuName + "']");
+        try {
+            return WaitUtils.waitUntilVisible(menu).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
 
 }

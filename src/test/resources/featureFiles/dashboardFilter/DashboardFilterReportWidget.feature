@@ -169,7 +169,7 @@ Feature: Dashboard Filter Scenarios
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ArchiMate_ApplicationComponent"
@@ -213,7 +213,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click Edit on action column of "ktest user" User
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ArchiMate_ApplicationComponent"
@@ -283,7 +283,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click on "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-		And User click on "View all"
+		And User click "View all" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ProlTask"
@@ -298,7 +298,7 @@ Feature: Dashboard Filter Scenarios
 	Scenario: Validating by use report from report configuration
 
 		And  User selects "Multiple_Stereotype" from the Report selection popup
-		And  User click on "Use Report"
+		And  User click "Use Report" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
 		And  User enter "testDashboard" into "Name *"
@@ -319,7 +319,7 @@ Feature: Dashboard Filter Scenarios
 	Scenario: Validating by use report from report configuration
 
 		And  User selects "Single_Stereotype" from the Report selection popup
-		And  User click on "Use Report"
+		And  User click "Use Report" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
 		And  User enter "testDashboard" into "Name *"
@@ -353,7 +353,7 @@ Feature: Dashboard Filter Scenarios
 	Scenario: Validating report widget via share url
 
 		And  User selects "Single_Stereotype" from the Report selection popup
-		And  User click on "Use Report"
+		And  User click "Use Report" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
 		And  User enter "testDashboard" into "Name *"
@@ -374,7 +374,7 @@ Feature: Dashboard Filter Scenarios
 	Scenario: Validating report widget via Private share url
 
 		And  User selects "Single_Stereotype" from the Report selection popup
-		And  User click on "Use Report"
+		And  User click "Use Report" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
 		And  User enter "testDashboard" into "Name *"
@@ -398,7 +398,7 @@ Feature: Dashboard Filter Scenarios
 	Scenario: Validating report widget via Private share url other user login
 
 		And  User selects "Single_Stereotype" from the Report selection popup
-		And  User click on "Use Report"
+		And  User click "Use Report" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
 		And  User enter "testDashboard" into "Name *"
@@ -409,7 +409,7 @@ Feature: Dashboard Filter Scenarios
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User click on "testDashboard"
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"
@@ -429,7 +429,7 @@ Feature: Dashboard Filter Scenarios
 	Scenario: After applying the filter, check if that filter values based data is showing when refresh the browser & widget Refresh
 
 		And  User selects "Single_Stereotype" from the Report selection popup
-		And  User click on "Use Report"
+		And  User click "Use Report" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
 		And  User enter "testDashboard" into "Name *"

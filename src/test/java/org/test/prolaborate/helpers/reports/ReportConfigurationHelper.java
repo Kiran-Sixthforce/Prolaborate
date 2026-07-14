@@ -16,9 +16,7 @@ public class ReportConfigurationHelper extends BaseSteps {
         this.widgetConfigurationSteps = new WidgetConfigurationSteps();
     }
 
-    // ===================================================================================
     // MAIN CONFIGURATION METHOD
-    // ===================================================================================
 
     public void configure(Map<String, String> inputMap, int level) {
         selectSourcePackage(inputMap);
@@ -28,9 +26,7 @@ public class ReportConfigurationHelper extends BaseSteps {
         configureFilterByProperty(inputMap, level);
     }
 
-    // ===================================================================================
     // PRIVATE HELPER METHODS
-    // ===================================================================================
 
     private void selectSourcePackage(Map<String, String> inputMap) {
         String rootPackage = inputMap.get("RootPackage");

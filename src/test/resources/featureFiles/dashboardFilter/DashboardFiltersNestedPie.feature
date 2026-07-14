@@ -221,7 +221,7 @@ Feature: Dashboard Filter Scenarios
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-    And  User click on "testDashboard"
+    And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "BusinessProcess"
@@ -284,7 +284,7 @@ Feature: Dashboard Filter Scenarios
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-    And  User click on "testDashboard"
+    And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "BusinessProcess"

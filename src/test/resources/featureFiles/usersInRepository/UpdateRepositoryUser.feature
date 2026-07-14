@@ -15,7 +15,7 @@ Feature: Users in Repository TestCase
     And  User enter the user credentials
     And  User click "Save" button
 		And  User click Edit on action column of "test user" User
-		And  User updates only first name to "testUpdate"
+		And  User enter "testUpdate" into "First Name"
 		And  User click "Save" button
 		Then Validate user is listed with name "testUpdate user", email "testuser@mail.com", type "Registered User" and status "Active"
 
@@ -29,7 +29,7 @@ Feature: Users in Repository TestCase
     And  User enter the user credentials
     And  User click "Save" button
 		And  User click Edit on action column of "test user" User
-		And  User updates only last name to "userUpdate"
+		And  User enter "userUpdate" into "Last Name"
 		And  User click "Save" button
 		Then Validate user is listed with name "test userUpdate", email "testuser@mail.com", type "Registered User" and status "Active"
 
@@ -43,7 +43,7 @@ Feature: Users in Repository TestCase
 		And  User enter the user credentials
 		And  User click "Save" button
 		And  User click Edit on action column of "test user" User
-		And  User updates only first name to "testUpdate"
+		And  User enter "testUpdate" into "First Name"
 		And  User click "Save" button
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -63,7 +63,7 @@ Feature: Users in Repository TestCase
 		And  User enter the user credentials
 		And  User click "Save" button
 		And  User click Edit on action column of "test user" User
-		And  User updates only last name to "userUpdate"
+		And  User enter "userUpdate" into "Last Name"
 		And  User click "Save" button
 		And  Sign out the user
 		And  Login as "testuser@mail.com"
@@ -83,7 +83,7 @@ Feature: Users in Repository TestCase
     And  User enter the user credentials
     And  User click "Save" button
 		And  User click Edit on action column of "test user" User
-		And  User updates only email to "testuserUpdate@mail.com"
+		And  User enter "testuserUpdate@mail.com" into "Email"
 		And  User click "Save" button
 		Then Validate user is listed with name "test user", email "testuserUpdate@mail.com", type "Registered User" and status "Active"
 		And  Sign out the user

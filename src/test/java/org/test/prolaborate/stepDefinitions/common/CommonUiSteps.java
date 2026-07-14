@@ -826,4 +826,14 @@ public class CommonUiSteps extends BaseSteps {
 
         assertEquals(alert, expectedMessage, "Unexpected alert message");
     }
+
+    @When("User open {string} from the {string} table")
+    public void userOpensRecordFromTable(String recordName, String tableName) {
+        waitForClickable(By.xpath("//table//tbody//a[.//span[normalize-space()='"+recordName+"']]")).click();
+    }
+
+    @When("User select {string} tab")
+    public void userSelectTab(String tabName) {
+        waitForClickable(By.xpath("//a[.//span[normalize-space()='"+tabName+"']]")).click();
+    }
 }

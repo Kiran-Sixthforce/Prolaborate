@@ -618,7 +618,7 @@ Feature: Dynamic charts - Stacked Bar
     And  User hides specific property "adHoc" in form designer
     And  User click "Save" button
     And  User open top menu "Dashboards"
-    And  User click on "testDashboard"
+    And  User open "testDashboard" from the "Dashboards" table
     Then Validate dashboard common dropdown should not shown hidden properties "adHoc" "@TC28 Verify user hide one property in form designer, that property does not shown in common dropdown"
 
   @TC29 @mdgUpdate
@@ -660,7 +660,7 @@ Feature: Dynamic charts - Stacked Bar
     And  User hides specific property "adHoc" in form designer
     And  User click "Save" button
     And  User open top menu "Dashboards"
-    And  User click on "testDashboard"
+    And  User open "testDashboard" from the "Dashboards" table
 		And  User open Dashboard Filter dropdown
     Then Validate dashboard common dropdown should shown hidden properties "adHoc" "@TC29 Verify if suppose user create one chart with one property , that property are hide in form designer, common dropdown are shown created property"
 
@@ -703,7 +703,7 @@ Feature: Dynamic charts - Stacked Bar
     And  User remove "adHoc" from Form designer
     And  User click "Save" button
     And  User open top menu "Dashboards"
-    And  User click on "testDashboard"
+    And  User open "testDashboard" from the "Dashboards" table
 		And  User open Dashboard Filter dropdown
     Then Validate dashboard common dropdown should shown hidden properties "adHoc" "@TC29 Verify if suppose user create one chart with one property , that property are hide in form designer, common dropdown are shown created property"
 
@@ -920,7 +920,7 @@ Feature: Dynamic charts - Stacked Bar
     And  User hides specific property "Name" in form designer
     And  User click "Save" button
     And  User open top menu "Dashboards"
-    And  User click on "testDashboard"
+    And  User open "testDashboard" from the "Dashboards" table
     And  User click "View" on the "Widget1" widget toolbar
     Then Validate widget dropdown should shown hidden basic properties "Name" "@TC41 Verify Hide property are shown in dropdown, when user create a chart with that property"
 
@@ -963,7 +963,7 @@ Feature: Dynamic charts - Stacked Bar
     And  User hides specific property "adHoc" in form designer
     And  User click "Save" button
     And  User open top menu "Dashboards"
-    And  User click on "testDashboard"
+    And  User open "testDashboard" from the "Dashboards" table
     And  User click "View" on the "Widget1" widget toolbar
     Then Validate widget dropdown should shown not hidden properties "adHoc" "@TC42 Verify Hide property are not shown, when user create chart with different properties"
 
@@ -1680,7 +1680,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User remove "adHoc" from Form designer
     And  User click "Save" button
     And  User open top menu "Dashboards"
-    And  User click on "testDashboard"
+    And  User open "testDashboard" from the "Dashboards" table
     And  User click "View" on the "Widget1" widget toolbar
     Then Validate widget dropdown should shown not hidden properties "adHoc" "@TC78 Verify user can removed the properties in form designer, the widget dropdown not shown that properties."
 
@@ -1808,7 +1808,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Stacked Bar" chart type
-    And  User click on "Skip to Query"
+    And  User click "Skip to Query" button
     And  Enter the query level "1"
 		"""
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')

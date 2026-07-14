@@ -10,10 +10,10 @@ Feature: UserGroup - Repository level TestCase
 
 		When User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the user credentials userNo 1
 		And  User click "Save" button
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the user credentials userNo 2
 		And  User enable the "Make Super Admin" toggle
 		And  User click "Save" button
@@ -66,7 +66,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click on the "User Groups" option under Repository Configuration
 		And  User click "Add User Group" button
 		And  User click "Add New User Group" button
-		Then Validate user should navigate to create user group page "Verify 'Create User Group' Page Opens When 'Add User Group' Button Is Selected"
+		Then User should navigate to create user group page
 		And  User enter "testUserGroup" into "testUserGroup"
 		And  User click "Save" button
 		And  User click Edit on action column of "testUserGroup" Group
@@ -141,7 +141,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click on the "User Groups" option under Repository Configuration
 		And  User click "Add User Group" button
 		And  User click "Add New User Group" button
-		Then Validate create user group page should contain learn more link ""
+		Then Create user group page should contain learn more link
 		And  User click "Learn More" link
 		Then Validate user should navigate to appropriate page "Verify 'Learn More' Redirects to the Appropriate Website Page"
 
@@ -713,7 +713,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User enter "testUserGroup" into "Name *"
 		And  User click "Save" button
 		And  User click Copy on action column of "testUserGroup" Group
-		Then Validate user should navigate to create user group page "Verify that the 'Create User Group' page opens when click Copy button"
+		Then User should navigate to create user group page
 		Then Validate In Name field should have copied group name along with Copy in suffix "testUserGroup" "Verify that the copied user group name includes '-Copy' as a suffix"
 
 	@TC68 @TC69 @TC70 @TC71
@@ -904,7 +904,7 @@ Feature: UserGroup - Repository level TestCase
 
 		When User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
-		And  User click on "Add User"
+		And  User click "Add User" button
 		And  User enter the user credentials userNo 1
 		And  User click "Save" button
 		And  User click on burger menu
