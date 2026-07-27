@@ -20,7 +20,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click "Create User Group" button
-		And  User enter "testUserGroup" into "testUserGroup"
+		And  User enter "testUserGroup" into "Name *"
 		And  Add user in group "test user1"
 		And  Add user in group "test user2"
 		And  Give Repository "Test Repository" access to group
@@ -67,7 +67,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add User Group" button
 		And  User click "Add New User Group" button
 		Then User should navigate to create user group page
-		And  User enter "testUserGroup" into "testUserGroup"
+		And  User enter "testUserGroup" into "Name *"
 		And  User click "Save" button
 		And  User click Edit on action column of "testUserGroup" Group
 		Then Edit User Group should be non editable except Default dashboard field
@@ -128,7 +128,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click on the "User Groups" option under Repository Configuration
 		And  User click "Add User Group" button
 		And  User click "Add New User Group" button
-		And  User enter "Ã¤Ã¶Ã¼andÃŸ" into "Ã¤Ã¶Ã¼andÃŸ"
+		And  User enter "Ã¤Ã¶Ã¼andÃŸ" into "Name *"
 		And  User click "Save" button
 		Then PB Alert message "User Group added Successfully!" should be displayed
 		Then User Group should be listed in User Group table "Ã¤Ã¶Ã¼andÃŸ"
@@ -852,7 +852,7 @@ Feature: UserGroup - Repository level TestCase
 		Then Add button should be in enabled in Add Existing User Group Page
 		And  User click bulk select check box
 		And  User click "Add" button
-		Then PB Alert message "User Group added Successfully!" should be displayed
+		Then PB Alert message "User Groups added Successfully!" should be displayed
 		Then User Group should be not listed in User Group table "testUserGroup"
 		And  User click "Add User Group" button
 		And  User click "Add Existing User Group" button
@@ -952,18 +952,21 @@ Feature: UserGroup - Repository level TestCase
 	@TC107
 	Scenario: Validating Status column filter
 
+		And  User click on burger menu
+		And  User click on the "User Group Management" option under Portal Settings
+		And  User click "Create User Group" button
+		And  User enter "testUserGroup" into "Name *"
+		And  User disable the "Group Status" toggle
+		And  Give Repository "Test Repository" access to group
+		And  User click "Save" button
+		And  User click on burger menu
+		And  User click on the "Repositories" option under Portal Settings
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "User Groups" option under Repository Configuration
 		And  User click "Add User Group" button
 		And  User click "Add New User Group" button
-		And  User enter "testUserGroup" into "Name *"
-		And  User disable the "Group Status" toggle
-		And  User click "Save" button
-		And  User click "Add User Group" button
-		And  User click "Add New User Group" button
 		And  User enter "testUserGroup1" into "Name *"
-		And  User enable the "Group Status" toggle
 		And  User click "Save" button
 		And  Note Active the groups
 		And  Note Inactive the groups
@@ -1222,7 +1225,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Skip for now" link
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 #		And  User click "Make Default" link
 		And  User click "Make Default" button
 		And  Sign out the user

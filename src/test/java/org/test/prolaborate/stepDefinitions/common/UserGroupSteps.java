@@ -208,12 +208,21 @@ public class UserGroupSteps extends BaseSteps {
             By option = By.xpath("//ng-dropdown-panel//span[normalize-space()='" + entityName + "']");
             waitForClickable(option).click();
         } else {
+
+            if ("Repository Membership window".equals(pageContext)) {
+
+                // Open dropdown and unselect the selected option
+                dropdown.click();
+                By option = By.xpath("//ng-dropdown-panel//span[normalize-space()='" + entityName + "']");
+                waitForClickable(option).click();
+                return;
+            }
+
             WebElement removeIcon = dropdown.findElement(
                     By.xpath(
                             ".//span[contains(@class,'select-option-label') and normalize-space()='" + entityName + "']" +
                                     "/ancestor::div[contains(@class,'ng-value')]" +
-                                    "/following-sibling::span[contains(@class,'ng-clear-wrapper' or 'ng-value-icon')]"
-//                                    "//span[contains(@class,'ng-value-icon')]"
+                                    "/following-sibling::span[contains(@class,'ng-clear-wrapper') or contains(@class,'ng-value-icon')]"
                     )
             );
             removeIcon.click();

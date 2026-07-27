@@ -10,7 +10,7 @@ import static prolaborate.core.driver.DriverManager.getDriver;
 public class ArtifactPropertiesPage extends BasePage{
     // --- Locators ---
     private final By propertiesButton = By.xpath("//button[.//span[normalize-space(text())='Properties']]");
-    private final By writeInputLocator = By.xpath("(//label[contains(text(),'Name')])[2]//following::input[1]");
+    private final By writeInputLocator = By.xpath("(//label[contains(text(),'Name')])[2]/following-sibling::div//input");
     private final By discussButton = By.xpath("//button[contains(.,'Discuss')]");
     private final By discussionInput = By.xpath("//app-property-window-discussion//app-input//input");
     private final By discussionTextArea = By.xpath("//div[@role='textbox']");
@@ -41,14 +41,22 @@ public class ArtifactPropertiesPage extends BasePage{
     }
 
     public boolean isCollaborateAccessGranted() {
-        if (getDriver().findElements(discussButton).isEmpty()) return false;
+        if (getDriver().findElements(discussButton).isEmpty()) {
+            System.out.println("Returned FALSE: Discuss button not found.");
+            return false;
+        }
 
         WaitUtils.waitUntilVisible(discussButton).click();
-        WaitUtils.waitUntilVisible(discussionInput).click();
 
-        if (getDriver().findElements(discussionTextArea).isEmpty()) return false;
+        WaitUtils.waitUntilVisible(discussionInput).click();
+        WaitUtils.sleep();
+        if (getDriver().findElements(discussionTextArea).isEmpty()) {
+            System.out.println("Returned FALSE: Discussion text area not found.");
+            return false;
+        }
 
         getDriver().findElement(discussionTextArea).sendKeys("test");
+        System.out.println("Returned TRUE: Collaborate access granted.");
         return true;
     }
 

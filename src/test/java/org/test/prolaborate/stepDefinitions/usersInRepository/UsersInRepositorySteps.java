@@ -194,7 +194,7 @@ public class UsersInRepositorySteps extends BaseSteps {
         getDriver().findElement(By.xpath("//div[contains(@class,'today')]//following::div[2]")).click();// date
         getDriver().findElement(By.xpath("//span[text()='Next']")).click(); // next button
         sleep(3000);
-        getDriver().findElement(By.xpath("//div[@class='p-checkbox-box']")).click();
+        getDriver().findElement(By.xpath("//div[contains(@class,'repo-browser-body')]//li[@aria-label='Enterprise Architecture Model']/div | //li[@aria-label='Enterprise Architecture Model']/div")).click();
         sleep();
         getDriver().findElement(By.xpath("//span[text()='Next']")).click(); // next button
     }
@@ -632,12 +632,11 @@ public class UsersInRepositorySteps extends BaseSteps {
         getDriver().findElement(By.xpath("//th//span[text()='" + columnHeader + "']")).click();
     }
 
-    @Then("^Validate list should be ascending order in (User Name|Email|Type) column in Add Existing Users page \"([^\"]*)\"$")
-    public void validate_list_should_be_ascending_order_in_column_in_Add_Existing_Users_Page(String action, String testCase, DataTable dataTable) {
+    @Then("^Validate list should be ascending order in (User Name|Email|Type) column in Add Existing Users page$")
+    public void validate_list_should_be_ascending_order_in_column_in_Add_Existing_Users_Page(String action, DataTable dataTable) {
         sleep();
         List<List<String>> rows = dataTable.asLists(String.class);
         List<String> values = rows.get(0); // [A, B, C, D]
-        System.out.println(testCase);
         String[] Type = {"Prolaborate Admin", "Prolaborate Admin", "Registered User", "Registered User"};
         List<String> expectType = new ArrayList<>(Arrays.asList(Type));
         System.out.println(expectType);
@@ -678,13 +677,12 @@ public class UsersInRepositorySteps extends BaseSteps {
 
     }
 
-    @Then("^Validate list should be descending order in (User Name|Email|Type) column in Add Existing Users page \"([^\"]*)\"$")
-    public void validate_list_should_be_descending_order_in_column_in_Add_Existing_Users_Page(String action, String testCase, DataTable dataTable) {
+    @Then("^Validate list should be descending order in (User Name|Email|Type) column in Add Existing Users page$")
+    public void validate_list_should_be_descending_order_in_column_in_Add_Existing_Users_Page(String action, DataTable dataTable) {
         sleep();
 
         List<List<String>> rows = dataTable.asLists(String.class);
         List<String> values = rows.get(0); // [A, B, C, D]
-        System.out.println(testCase);
         String[] Type = {"Registered User", "Registered User", "Prolaborate Admin", "Prolaborate Admin"};
         List<String> expectType = new ArrayList<>(Arrays.asList(Type));
         System.out.println(expectType);
@@ -1022,8 +1020,8 @@ public class UsersInRepositorySteps extends BaseSteps {
 
     }
 
-    @Then("Repository Membership column should have Edit option for all users")
-    public void repository_membership_column_should_have_edit_option_for_all_users() {
+    @Then("^Repository Membership column should have (Edit|View) option for all users$")
+    public void repository_membership_column_should_have_edit_option_for_all_users(String button) {
 
         waitForCommonLoader();
         // All table rows (excluding header)
@@ -1032,9 +1030,11 @@ public class UsersInRepositorySteps extends BaseSteps {
 
         for (WebElement row : rows) {
 
-            WebElement repoMembershipCell = row.findElement(By.xpath("./td["+TableUtil.getColumnIndex("Repository Membership")+"]"));
+            int repositoryMembership = TableUtil.getColumnIndex("Repository Membership");
+            System.out.println(repositoryMembership);
+            WebElement repoMembershipCell = row.findElement(By.xpath("./td["+ repositoryMembership +"]"));
 
-            List<WebElement> editButtons = repoMembershipCell.findElements(By.xpath(".//a[normalize-space()='View']"));
+            List<WebElement> editButtons = repoMembershipCell.findElements(By.xpath(".//a[normalize-space()='"+button+"']"));
 
             assertFalse(editButtons.isEmpty(), "Edit option not found in Repository Membership column");
 

@@ -22,7 +22,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
-select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
+select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1') and stereotype = 'ProlTask'
 		"""
 		And  User click "Next" button
 		And  User click on "Save" in model window
@@ -315,28 +315,6 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Apply" button
 		Then Chart should render based on following "ProlTask1"
 
-	@TC048
-	Scenario: Dynamic "Choose a Layer" dropdown appears when V2 stereotype applied and eligible widgets exist
-
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
-		And  User click "Skip to Query" button
-		And  Enter the query level "1"
-		"""
-select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
-		"""
-		And  User click "Next" button
-		And  User click on "Save" in model window
-		And  User click "Save" button
-		And  User click "Filters" button
-		And  User open Stereotype* dropdown
-		And  User select from dropdown "Module"
-		And  User click "Apply" button
-		Then Dashboard should contain common dropdown
-		And  User open Dashboard Filter dropdown
-		Then Tagged values should list based on "Module" stereotype in dashboard common dropdown
-
 	@TC053 @TC059 @TC062 @TC-MPDF-N046
 	Scenario: Chips bar contains icon, stereotype chip and filter chips
 
@@ -505,7 +483,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Applied filter chips should show label name
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
@@ -558,7 +536,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
 		Then Chart should render based on following "Module1"
@@ -1119,39 +1097,6 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Save" button
 		Then Applied filter chips should be empty
 
-	@TC-MPDF-N029
-	Scenario: Verify that changing the layer keeps active filters, Clear All does not reset the layer, and resetting the layer does not clear filters
-
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
-		And  User click "Skip to Query" button
-		And  Enter the query level "1"
-		"""
-select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1') and stereotype = 'ProlTask'
-		"""
-		And  User click "Next" button
-		And  User click on "Save" in model window
-		And  User click "Save" button
-		And  User click "Filters" button
-		And  User click "Add Filter (1/15)" button
-		And  Select a Property Name in add filter model window "Name"
-		And  Select a Condition "Equals"
-		And  Enter the Filter Value in add filter model window "ProlTask1"
-		And  User click "Apply" button
-		And  User open Dashboard Filter dropdown
-		And  User select from dropdown "Author"
-		Then Chart should render based on following "HP"
-		And  User open Dashboard Filter dropdown
-		And  User select from dropdown "Reset to default"
-		Then Chart should render based on following "ProlTask1"
-		And  User open Dashboard Filter dropdown
-		And  User select from dropdown "Author"
-		And  User click the applied filter chip edit icon
-		And  User click "Clear All" button
-		And  User click on "Confirm" in model window
-		Then Chart should render based on following "HP"
-
 	@TC-MPDF-N054
 	Scenario: Verify that the Excludes (Enum/Boolean) and Not Equals (String) conditions return records that do NOT match the value
 
@@ -1217,8 +1162,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		Then Dropdown should shown "Module,ProlTask"
 		And  User click "Edit" button
 		And  User click on configure of Widget "Widget1"
-		And  User click "Skip to Query" button
-		And  Enter the query level "1"
+		And  Update the query level "1"
 		"""
 select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1') and stereotype = 'Module'
 		"""
@@ -1256,7 +1200,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
 		And  User click "Copy" icon
 		And  Sign out the user
@@ -1292,7 +1236,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"

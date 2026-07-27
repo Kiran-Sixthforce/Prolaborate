@@ -291,6 +291,7 @@ Feature: Users in Repository TestCase
 		And  User click on "Save" in model window
 		And  Sign out the user
 		And  Login as "testuser@mail.com"
+		And  User open "Test Repository" Repository in Repositories page
 		And  User click on burger menu
 		Then User should not have all repository menu access
 

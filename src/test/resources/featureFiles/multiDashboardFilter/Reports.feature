@@ -231,7 +231,6 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User click "Edit" button
 		And  User click on configure of Widget "Widget1"
 		And  User click "Next" button
-		And  User click "Next" button
 		And  User click on "Save" in model window
 		And  User click "Save" button
 		Then Applied filter chips should be empty
@@ -251,7 +250,6 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 			| Property Search         |                               |
 			| Condition               |                               |
 			| Filter Value(s)         |                               |
-		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
 		And  User click "Save" button
@@ -287,7 +285,6 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 			| Condition               |                               |
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
-		And  User click "Next" button
 		And  User click on "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -303,7 +300,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
 		And  User click "Copy" icon
 		And  Sign out the user
@@ -328,7 +325,6 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 			| Condition               |                               |
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
-		And  User click "Next" button
 		And  User click on "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -344,7 +340,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"

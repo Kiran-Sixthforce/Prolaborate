@@ -610,7 +610,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"

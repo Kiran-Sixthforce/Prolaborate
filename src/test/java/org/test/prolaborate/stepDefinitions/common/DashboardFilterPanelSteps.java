@@ -92,18 +92,12 @@ public class DashboardFilterPanelSteps extends BaseSteps {
     public void selectDate(String action, String date) {
         waitForAppReady();
         waitForCommonLoader();
-        if (action.equalsIgnoreCase("From")) {
-//            getDriver().findElement(By.xpath("//input[@placeholder='From' or @placeholder='Start Date']")).click();
-            getDriver().findElement(By.xpath("(//app-date-picker | //app-reactive-date-picker)[1]")).click();
-        } else if (action.equalsIgnoreCase("To")) {
-//            getDriver().findElement(By.xpath("//input[@placeholder='To' or @placeholder='End Date']")).click();
-            getDriver().findElement(By.xpath("(//app-date-picker | //app-reactive-date-picker)[2]")).click();
-        } else {
-            throw new IllegalArgumentException("Invalid action: " + action);
-        }
-        if (date.equalsIgnoreCase("Today")) {
-            getDriver()
-                    .findElement(By.xpath("//div[contains(@class,'today')]//following::div[2]"))
+        String placeholder = action.equalsIgnoreCase("From") ? "1" : "2";
+
+        waitForClickable(By.xpath("(//app-date-picker | //app-reactive-date-picker)["+placeholder+"]"))
+                .click();
+        if ("Today".equalsIgnoreCase(date)) {
+            waitForClickable(By.xpath("//div[contains(@class,'today')]//following::div[2]"))
                     .click();
             return;
         }

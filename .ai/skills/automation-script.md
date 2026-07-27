@@ -38,7 +38,7 @@ Production code — `src/main/java/prolaborate/`
 - `core/context/ScenarioContext.java` — per-scenario `put/get/contains/clear`
 - `core/driver/{DriverManager, DriverFactory}` — thread-local driver (parallel-safe)
 - `core/db/{DatabaseService, DatabaseFactory, MySqlDatabaseUtils, MsSqlDatabaseUtils}`
-- `pages/{BasePage, LoginPage, RepositoryPage, AccessPermissionPage, CreateDashboardPage, MyProfilePage, ArtifactPropertiesPage, MySurveysPage, ManageSurveysPage, SurveyManagerPage}`
+- `pages/{BasePage, LoginPage, RepositoryPage, AccessPermissionPage, CreateDashboardPage, MyProfilePage, ArtifactPropertiesPage, MySurveysPage, ManageSurveysPage, SurveyManagerPage, CreateSurveyPage}`
 - `pages/components/{TopNavigationBar, Dropdown, RadioButton, Toggle, Card}` — Dropdown/RadioButton/Toggle/Card are **enums**; `TopNavigationBar` is NOT an enum — it is a page object (`extends BasePage`) reached via the `topNavigationBar()` accessor (methods: `clickHeaderLogo`, `clickHomeButton`, `clickProfileIcon`, `clickTopNavigationBarBackButton`, `openTopMenu(ariaLabel)`, `isTopMenuVisible(menuName)`)
 - `utils/{WaitUtils, ClickUtils, ActionUtils, TableUtil, ConfigReader, MailUtil, MFAUtil, MFAQRUtil, QueryReader, FeatureUtil, FileUtil}`
 
@@ -62,13 +62,87 @@ Also note `src/test/resources/templates/FilterTemplates.feature` exists.
 
 ## BaseSteps / PageObjectManager Rules (Mandatory)
 - Every step-definition class (and every helper class) MUST `extends BaseSteps`.
-- Never instantiate page objects directly in a step. Access them only through `BaseSteps` protected accessors (e.g. `loginPage()`, `repositoryPage()`, `accessPermissionPage()`, `createDashboardPage()`, `myProfilePage()`, `artifactPropertiesPage()`, `topNavigationBar()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`).
+- Never instantiate page objects directly in a step. Access them only through `BaseSteps` protected accessors (e.g. `loginPage()`, `repositoryPage()`, `accessPermissionPage()`, `createDashboardPage()`, `myProfilePage()`, `artifactPropertiesPage()`, `topNavigationBar()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`, `createSurveyPage()`).
 - Page objects are created lazily and cached per thread by `PageObjectManager` (thread-local, set via `initPage()` in `Hooks`).
 - Adding a NEW page object requires TWO registrations, or it will not be reachable:
     1. Add a private field + lazy getter in `PageObjectManager`.
     2. Add a matching `protected` accessor in `BaseSteps` delegating to `pages().<page>()`.
 - Page objects extend `BasePage(WebDriver)` (initialised with `PageFactory`). Much UI logic currently lives inline in step classes using `By` + `WaitUtils`/`ClickUtils` — that is acceptable; only promote to a page object when it is genuinely reused.
 - `ScenarioContext` (via `context()` where wired) is available to pass state between steps within a scenario.
+
+## Page Object Design Rules (Mandatory)
+
+Only create Page Object methods for reusable business actions.
+
+### Create Page Object methods only when:
+- The interaction is reused by 2 or more testcases.
+- The interaction contains multiple Selenium operations.
+- The interaction is complex (drag & drop, date picker, ng-select, modal, table operations, etc.).
+- The action represents a business operation rather than a UI assertion.
+
+Examples:
+- createSurvey()
+- addQuestion()
+- searchUser()
+- selectTemplate()
+- dragQuestion()
+- openSurvey()
+
+### Do NOT create Page Object methods for:
+
+- One-time validations
+- Single-use getters
+- UI text retrieval used by only one scenario
+- Simple visibility checks
+- Assertions
+
+Avoid methods such as:
+
+- getPreviewBadgeText()
+- isPreviewReadOnly()
+- getSurveyNameError()
+- getNoParticipantsMessage()
+- getPreviewQuestionCount()
+
+These validations should remain inside Step Definitions unless reused by multiple scenarios.
+
+### Locator Rules
+
+Create locators only when they are required by reusable methods.
+
+Do NOT generate a locator simply because an element exists in the HTML.
+
+Prefer:
+
+1. data-test
+2. id
+3. aria-label
+4. CSS selector
+5. XPath only when CSS cannot uniquely identify the element.
+
+### Page Object Size Limit
+
+A Page Object should typically contain:
+
+- 10–15 reusable business methods
+- Only the locators required by those methods
+
+If the generated Page Object exceeds this size, split it into multiple page classes or move one-time validations into Step Definitions.
+
+### Reuse Existing Framework
+
+Before creating a new Page Object method, check whether the interaction is already handled by:
+
+- User click "{button}" (button|icon)
+- User enter {string} into {string}
+- User open {dropdown} dropdown
+- User select from dropdown
+- Toggle
+- RadioButton
+- Card
+- Existing helper classes
+
+If an existing reusable step exists, DO NOT create a new Page Object method.
 
 ## Mandatory Reuse Sources (Search Order)
 1. `src/test/java/org/test/prolaborate/stepDefinitions/common/`
@@ -150,6 +224,10 @@ Tabs / dates / windows / user config (newer reusable common steps — reuse befo
 - `Close Configure window`
 - `User close Pop Up model window`
 - `User close {string} window`
+- `Invite user via email`
+- `Get the invite link from mail`
+- `Fill the porlaborate registration`
+- `Get copy url link`
 - `Set password to the user`  (all above in `CommonUiSteps`)
 - `Assign Access Control Profile {string}`
 - `Select User Group Membership {string}`
@@ -191,7 +269,9 @@ Rules:
 - Always search existing navigation step definitions (`BurgerMenuSteps`, then all `stepDefinitions/**`) before creating a new navigation step. These burger-menu steps already exist and cover every option via the free `{option}` capture — do not duplicate them.
 
 ## Survey Manager Module Standards
-The Survey Manager module (`stepDefinitions/surveyManager/SurveyManagerSteps`, feature folder `surveyManager/`) is backed by three page objects — `SurveyManagerPage` (sidebar; `isSidebarItemVisible(...)`), `ManageSurveysPage` (template cards + management table + "No surveys found"), `MySurveysPage` ("No surveys assigned to you") — reached via `surveyManagerPage()` / `manageSurveysPage()` / `mySurveysPage()` accessors.
+The Survey Manager module (`stepDefinitions/surveyManager/SurveyManagerSteps`, feature folder `surveyManager/`) is backed by four page objects — `SurveyManagerPage` (sidebar; `isSidebarItemVisible(...)`), `ManageSurveysPage` (template cards + management table + "No surveys found"), `MySurveysPage` ("No surveys assigned to you"), `CreateSurveyPage` (Create Survey wizard) — reached via `surveyManagerPage()` / `manageSurveysPage()` / `mySurveysPage()` / `createSurveyPage()` accessors. The Survey sidebar lists four options: **Manage Surveys, Create Survey, My Surveys, Templates**.
+
+`CreateSurveyPage` models a multi-step **wizard page-object pattern** (stages: Basic Details → Design → Invite → Preview). It follows reuse-first strictly: wizard buttons (Next / Save Draft / Cancel) use `User click "{button}" (button|icon)`; Survey Name uses `User enter {string} into {string}`; the Template and Co-Authors ng-selects use the component dropdown steps (`Dropdown.TEMPLATE` / `Dropdown.CO_AUTHORS`); the Email Notifications toggle uses the toggle step (`Toggle.SURVEY_EMAIL_NOTIFICATIONS`). Only genuinely non-reusable reads/actions are promoted onto the page object, and the page's javadoc records each deliberate non-reuse with its reason (Description / Invite-message `<textarea>`, datepicker popups, ngb-nav tabs, per-row Add buttons). Do not invent new survey wizard steps when a generic step or component enum already covers the interaction.
 
 Reuse these existing steps before creating new ones:
 - Entry point (burger menu): `And User click on the "Surveys" option under Repository Configuration`
@@ -495,10 +575,10 @@ Conventions:
 
 ## Component Enum Standards (Dropdown / RadioButton / Toggle / Card)
 UI controls are modeled as enums in `prolaborate.pages.components` and resolved by display name via `@ParameterType` in `CommonUiSteps`:
-- `Dropdown` — `uiValue` (visible label); used by `User open {dropdown} dropdown`.
+- `Dropdown` — `uiValue` (visible label); used by `User open {dropdown} dropdown`. Includes the Survey wizard ng-selects `TEMPLATE` (`"Template (recommended)"`) and `CO_AUTHORS` (`"Co-Authors"`).
 - `RadioButton` — `displayName` + `id`; used by `User select {radioButton} radio button`.
-- `Toggle` — `displayName` + `id`; used by `User (enable|disable) the "{toggle}" toggle`.
-- `Card` — `displayName` + `dataTest`; used by `User click the {string} card`. Now includes the Survey Manager cards (`Create Survey` → `survey-manage-create-card`, `Cloud Readiness Assessment`, `Lifecycle Assessment`, `Application Rationalization`, `Stakeholder Assessment`).
+- `Toggle` — `displayName` + `id`; used by `User (enable|disable) the "{toggle}" toggle`. Includes the Survey wizard toggle `SURVEY_EMAIL_NOTIFICATIONS` (`"Email Notifications"` / id `surveyEmailNotif`).
+- `Card` — `displayName` + `dataTest`; used by `User click the {string} card`. Now includes the Survey Manager cards: `Create Survey` → `survey-manage-create-card`, `Cloud Readiness Assessment` → `survey-manage-cloud-card`, `Lifecycle Assessment` → `survey-manage-lifecycle-card`, `Application Rationalization` → `survey-manage-rationalization-card`, `Stakeholder Assessment` → `survey-manage-stakeholder-card`.
 
 Rule: to support a NEW dropdown / radio / toggle / card, **add a constant to the enum** (display name + id/uiValue/dataTest). Do NOT create a new locator-based step for it — reuse the existing generic component step. Only add a new step when the interaction pattern itself is new. Worked example: the Survey cards above were added as `Card` constants and reuse the existing `User click the {string} card` step — no new step was created.
 
@@ -557,3 +637,70 @@ The generated output is INVALID if any of the below occurs:
 If any invalid condition is detected:
 → The model MUST NOT return output
 → The model MUST decompose the testcase further and regenerate
+
+## Project Index Rules
+
+### Primary Knowledge Source
+
+Before searching the filesystem:
+
+1. Read `.ai/project-index.md`.
+2. Treat `project-index.md` as the primary source for:
+    - Feature files
+    - Step Definition classes
+    - Page Objects
+    - Helper classes
+    - Component enums
+    - Utility classes
+3. Reuse the information from the current Claude Code session first, then `project-index.md`.
+4. Search the filesystem only if:
+    - the required class, method, feature, or step is not found in `project-index.md`,
+    - or the user explicitly requests verification,
+    - or the index appears outdated.
+5. Do not perform a full project scan if the required information already exists in `project-index.md`.
+6. Update `.ai/project-index.md` only when new reusable automation is created or existing reusable automation has changed.
+   Do not rewrite unrelated sections.
+   Update only the affected entries.
+7. Never create duplicate Step Definitions or Page Object methods without first verifying they do not already exist in `project-index.md`.
+
+### Session Memory
+
+Within the same Claude Code session:
+
+- Do not re-read or re-index `.ai/project-index.md` if it has already been loaded.
+- Reuse the existing project knowledge from the current session.
+- Reload `.ai/project-index.md` only if:
+    - the session has restarted,
+    - the user explicitly requests a refresh,
+    - or the index has been updated.
+
+### MCP Optimization
+
+Minimize filesystem operations.
+
+Do not repeatedly scan the same directories if the required information is already available in:
+- project-index.md
+- the current Claude Code session
+
+Search only the specific directory required to resolve missing information.
+
+### Reuse Decision Order
+
+Before creating any new automation:
+
+1. Check the current Claude Code session knowledge.
+2. Check `.ai/project-index.md`.
+3. Search the relevant directory only.
+4. Create new automation only if reuse is not possible.
+
+## Existing Feature File Reuse Rules (Mandatory)
+
+Before creating a new feature file:
+
+1. Search existing feature files in the target module.
+2. If an existing feature represents the same functional area, append the new scenario to that feature.
+3. Create a new feature file ONLY when:
+    - no suitable feature file exists, or
+    - the user explicitly requests a new feature file.
+4. Do not reorganize scenarios into new feature files based on business categories.
+5. Prefer updating existing feature files over creating new ones.

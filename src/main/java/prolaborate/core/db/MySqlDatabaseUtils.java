@@ -41,7 +41,7 @@ public class MySqlDatabaseUtils implements DatabaseService {
             Pattern.CASE_INSENSITIVE
     );
 
-    static String sqlPath = "src/test/resources/Common.sql";
+    static String sqlPath = "src/test/resources/my_prolaborate.sql";
 
     @Override
     public String getCurrentDbTimestamp() throws Exception {

@@ -39,15 +39,27 @@ Feature: Users in UserManagement TestCases
     And  User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
     And  User enter the user credentials
-#    And  Assign Access Control Profile "TestACP"
     And  User enable the "Make Super Admin" toggle
     And  User click "Save" button
     And  Sign out the user
     And  Login as "testuser@mail.com"
     And  Set password to the user
 		And  User click "Skip for now" link
+		And  User click "Add Repository" button
+		And  Create Repository with:
+			| Repository Name | Demo Repository |
+			| Model Name      | ea_db           |
+			| Protocol        | http            |
+			| Server          | localhost       |
+			| Port            | 1804            |
+			| Model Security  | Enabled         |
+			| UserID          | admin           |
+			| Password        | password        |
+		And  User click "Save" button
+		And  Close Configure window
+		And  User open "Demo Repository" Repository in Repositories page
     And  User click on burger menu
-    Then User should get all admin access in menu
+		Then User should have all repository menu access
 
   @TC12
   Scenario: TC12 Add System User by disable "Admin" option and check whether the user has admin privilege or not

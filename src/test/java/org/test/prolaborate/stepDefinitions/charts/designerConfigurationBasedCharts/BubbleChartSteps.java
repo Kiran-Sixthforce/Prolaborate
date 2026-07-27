@@ -186,13 +186,16 @@ public class BubbleChartSteps extends BaseSteps {
     @Then("bubble chart should display following count values:")
     public void verifyBubbleCountValues(DataTable table) {
 
-        List<String> expected = table.asList();
+        List<Map<String, String>> expected = table.asMaps();
 
-        Collections.sort(expected);
+        List<String> expectedLabels = expected.stream()
+                .map(row -> row.get("Count"))
+                .sorted()
+                .toList();
 
-        List<String> actual = getBubbleCountValues();
+        List<String> actualLabels = getBubbleLabels();
 
-        assertEquals(actual, expected,
+        assertEquals(actualLabels, expectedLabels,
                 "Bubble count values mismatch");
     }
 

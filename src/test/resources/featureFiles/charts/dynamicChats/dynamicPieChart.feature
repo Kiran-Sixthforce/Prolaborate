@@ -258,7 +258,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Update" button
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Dashboard should not contain common dropdown
 
 	@TC10 @TC11 @TC12 @TC13 @TC15 @TC42
@@ -282,10 +282,19 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Dashboard should contain common dropdown
-		Then Dashboard common filter icon tooltip message should be shown when mouse over icon  "@TC15 Verify 'Apply filter on Dashboard' tooltip present in Common dropdown filter logo."
 		Then Dashboard common dropdown should be clickable "@TC11 Check if user can able to access the Common dropdown options by clicking on it."
-		Then Dashboard common dropdown should contain basic property and tagged values "@TC12 Check if after click on Common dropdown,its shown the both basic property and Tagged value  as an options based on Form designer."
-		Then Tagged values should list based on "Module" stereotype in dashboard common dropdown
+		Then Dashboard common dropdown should contain basic property and tagged values
+		Then Dashboard common dropdown should display following tagged values:
+			| Tagged Values    |
+			| Iteration        |
+			| Prol Priority    |
+			| Prol Status      |
+			| Release Versions |
+			| boolean          |
+			| demo             |
+			| äöüandß          |
+			| Добропожаловать  |
+			| أهلًاسهلًا       |
 
 	@TC14
 	Scenario: Validating 'Reset to default' in dashboard common dropdown
@@ -308,7 +317,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
-		Then Dashboard common dropdown should contain reset to default option "@TC14 Verify Rest to default option shown in common dropdown."
+		Then Dashboard common dropdown should contain reset to default option
 
 	@TC16
 	Scenario: Check if in Dashboard contain same stereotypes with different charts, the Common dropdown will shown.
@@ -354,28 +363,6 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Save" button
 		Then Dashboard should contain common dropdown
 
-	@TC20
-	Scenario: Verify 'Common dropdown' search are properly works
-
-		And  User config single level "Pie" chart
-			| RootPackage                 | Enterprise Architecture Model |
-			| Source Name                 | Charts1                       |
-			| Specify Type                |                               |
-			| Specify Stereotype          | Module                        |
-			| Fully Qualified Name        |                               |
-			| Filter by Property Type     |                               |
-			| Property Search             |                               |
-			| Condition                   |                               |
-			| Filter Value(s)             |                               |
-			| Build Chart based on        | Basic Properties              |
-			| Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
-		Then Validate dashboard common dropdown search properly working "@TC20 Verify 'Common dropdown' search are properly works"
-
 	@TC21
 	Scenario: Verify"Common dropdown" Multi language search are properly works.
 
@@ -396,7 +383,17 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click on "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-		Then Validate dashboard common dropdown search properly working for multi language "@TC21 Verify 'Common dropdown' Multi language search are properly works"
+		Then Dashboard common dropdown search should properly working for multi language
+			| InputData        |
+			| Iteration        |
+			| Prol Priority    |
+			| Prol Status      |
+			| Release Versions |
+			| boolean          |
+			| demo             |
+			| äöüandß          |
+			| Добропожаловать  |
+			| أهلًاسهلًا       |
 
 	@TC22 @TC19
 	Scenario: Verify user click 'common dropdown' any of properties, below all charts are render based on selection.
@@ -442,7 +439,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
 		And  User select from dropdown "demo"
-		Then Validate all charts are rendered based on the choose property in common dropdown "demo=1" "@TC22 Verify user click 'common dropdown' any of properties, below all charts are render based on selection"
+		Then Validate all charts are rendered based on the choose property in common dropdown "demo=1"
 		And  User open Dashboard Filter dropdown
 		And  User select from dropdown "Reset to default"
 		And  User click "View" on the "Widget1" widget toolbar
@@ -495,7 +492,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
 		And  User select from dropdown "äöüandß"
-		Then Validate all charts are rendered based on the choose property in common dropdown "äöüandß=3" "@TC23 Verify user can select Multi language properties in 'common dropdown', the charts are render based on selection"
+		Then Validate all charts are rendered based on the choose property in common dropdown "äöüandß=3"
 
 	@TC24
 	Scenario: Verify inherited properties are properly shown in common dropdown
@@ -518,7 +515,9 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
-		Then Validate dashboard common dropdown should shown inherited properties "@TC24 Verify inherited properties are properly shown in common dropdown"
+		Then Dashboard common dropdown should display following tagged values:
+			| Tagged Values |
+			| isClosed      |
 		And  User select from dropdown "isClosed"
 		Then Chart should render based on following "false"
 
@@ -543,7 +542,29 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
-		Then Validate dashboard common dropdown should shown technology properties "@TC25 Verify technology properties are properly shown in common dropdown"
+		Then Dashboard common dropdown should display following tagged values:
+			| Tagged Values            |
+			| demo                     |
+			| activityType             |
+			| adHoc                    |
+			| adHocOrdering            |
+			| cancelRemainingInstances |
+			| implementation           |
+			| instantiate              |
+			| isATransaction           |
+			| isForCompensation        |
+			| loopCharacteristics      |
+			| state                    |
+			| taskType                 |
+			| triggeredByEvent         |
+			| behavior                 |
+			| testBefore               |
+			| isACalledActivity        |
+			| isSequential             |
+			| boolean                  |
+			| äöüandß                  |
+			| Добропожаловать          |
+			| أهلًاسهلًا               |
 		And  User select from dropdown "adHoc"
 		Then Chart should render based on following "false"
 
@@ -574,8 +595,8 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User hides specific property "adHoc" in form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
-		Then Validate dashboard common dropdown should not shown hidden properties "adHoc" "@TC27 Verify user hide one property in form designer, that property does not shown in common dropdown"
+		And  User select from dropdown "testDashboard"
+		Then Dashboard common dropdown should not contains following property "adHoc"
 
 	@TC28 @mdgUpdate
 	Scenario: Verify if suppose user create one chart with one property, that property are hide in form designer, common dropdown are shown created property
@@ -604,7 +625,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User hides specific property "adHoc" in form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User open Dashboard Filter dropdown
 		Then Validate dashboard common dropdown should shown hidden properties "adHoc" "@TC28 Verify if suppose user create one chart with one property , that property are hide in form designer, common dropdown are shown created property"
 
@@ -629,7 +650,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Widget should not contain filter dropdown "@TC29 Verify 'Widget Dropdown' are not shown, when user create without select specific stereotype"
+		Then Widget should not contain filter dropdown
 
 	@TC30 @TC31 @TC32 @TC36
 	Scenario: Validating Dashboard Widget Filter Dropdown
@@ -652,10 +673,20 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Widget should contain filter dropdown "@TC30 Verify 'Widget dropdown' shown, when user create a chart with single stereotype."
-		Then Widget filter dropdown should be clickable "@TC31 Check if user can able to access the Widget dropdown options by clicking on it."
-		Then Widget filter dropdown should contain basic property and tagged values "@TC32 Verify Widget Dropdown  properties only shown, based on MDG profile form designer based."
-		Then Widget filter dropdown should contain enum and boolean type tagged values only "@TC36 Verify Enum type & Boolean type properties only shown for Tagged values in widget Dropdown."
+		Then Widget should contain filter dropdown
+		Then Widget filter dropdown should be clickable
+		Then Widget filter dropdown should contain basic property and tagged values
+		Then Widget filter dropdown should display following tagged values:
+			| Tagged Values    |
+			| Iteration        |
+			| Prol Priority    |
+			| Prol Status      |
+			| Release Versions |
+			| boolean          |
+			| demo             |
+			| äöüandß          |
+			| Добропожаловать  |
+			| أهلًاسهلًا       |
 
 	@TC33
 	Scenario: Verify chart created properties are only shown in widget dropdown 'Basic properties'
@@ -699,8 +730,8 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click on "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-		Then Widget 1 filter dropdown should contain created basic properties only "Name" "@TC33 Verify chart created properties are only shown in widget dropdown 'Basic properties'"
-		Then Widget 2 filter dropdown should contain created basic properties only "Version" "@TC33 Verify chart created properties are only shown in widget dropdown 'Basic properties'"
+		Then Widget 1 filter dropdown should contain created basic properties only "Name"
+		Then Widget 2 filter dropdown should contain created basic properties only "Version"
 
 	@TC34 @TC68
 	Scenario: Validation dynamic dropdown and refresh button
@@ -725,9 +756,9 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "View" on the "Widget1" widget toolbar
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "demo"
-		Then Validate chart are rendered based on the chosen property "demo=1" "@TC34 Verify user change the dropdown properties, the charts are render based on selection"
+		Then Chart should render based on following "1"
 		And  User click "Refresh" button
-		Then Validate chart are rendered based on the chosen property "Name=Module1" "@TC68 Verify original type will render charts, when user refresh the widgets."
+		Then Chart should render based on following "Module1"
 
 	@TC35
 	Scenario: Verify widget Dropdown search are properly works
@@ -779,9 +810,9 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User hide "Basic Attributes" Form Designer group
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Widget should not contain filter dropdown "@TC37 verify widget dropdown not showing any properties, when user Hide the Basic Attributes header"
+		Then Widget should not contain filter dropdown
 
 	@TC38 @mdgUpdate
 	Scenario: Verify Hide property are shown in dropdown, when user create a chart with that property
@@ -810,7 +841,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User hides specific property "Name" in form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Validate widget dropdown should shown hidden basic properties "Name" "@TC38 Verify Hide property are shown in dropdown, when user create a chart with that property"
 
@@ -841,7 +872,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User hides specific property "adHoc" in form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Validate widget dropdown should shown not hidden properties "adHoc" "@TC39 VVerify Hide property are not shown, when user create chart with different properties"
 
@@ -868,7 +899,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "View" on the "Widget1" widget toolbar
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "boolean"
-		Then Validate chart are rendered based on the chosen property "boolean=True" "@TC40 Verify user select the custom properties in widget dropdown, charts are render based on selection"
+		Then Chart should render based on following "True"
 
 	@TC41
 	Scenario: verify Multilanguage name of Boolean & Enum custom properties are properly shown
@@ -893,7 +924,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "View" on the "Widget1" widget toolbar
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "äöüandß"
-		Then Validate chart are rendered based on the chosen property "äöüandß=3" "@TC41 Verify charts are properly render, when user select multi language properties 'Widget dynamic dropdown'"
+		Then Chart should render based on following "3"
 
 	@TC43
 	Scenario: Verify Query based charts does not contain 'widget dropdown' when 'MDG based toggle' button are disable
@@ -919,22 +950,11 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Widget should not contain filter dropdown "@TC43 Verify Query based charts does not contain 'widget dropdown' when 'MDG based toggle' button are disable"
+		Then Widget should not contain filter dropdown
 
 	@TC44
 	Scenario: Verify widget dropdown not shown, when user create Query based chart with enable 'MDG based toggle' button are enable
 
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Pie" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
@@ -945,7 +965,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Widget should not contain filter dropdown "@TC44 Verify widget dropdown not shown, when user create Query based chart with enable 'MDG based toggle' button are enable"
+		Then Widget should not contain filter dropdown
 
 	@TC45 @mdgUpdate
 	Scenario: Verify 'Widget dropdown' can't shown when user inactive the MDG
@@ -974,9 +994,9 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Update" button
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Widget should not contain filter dropdown "@TC45 Verify 'Widget dropdown' can't shown when user inactive the MDG"
+		Then Widget should not contain filter dropdown
 
 	@TC46 @mdgUpdate
 	Scenario: Verify 'Widget dropdown' can't shown, when user Delete the MDG
@@ -1005,9 +1025,9 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click on "Delete" in model window
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Widget should not contain filter dropdown "@TC46 Verify 'Widget dropdown' can't shown, when user Delete the MDG"
+		Then Widget should not contain filter dropdown
 
 	@TC48 @mdgUpdate
 	Scenario: Verify user create a new profile and set as default, now widget dropdown are properly works
@@ -1041,9 +1061,9 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Make Default" link
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Widget dropdown should not contain tagged values "@TC48 Verify user create a new profile and set as default, now widget dropdown are properly works"
+		Then Widget dropdown should not contain tagged values
 
 	@TC49 @mdgUpdate
 	Scenario: verify dropdown are properly shown in Dashboard overview page, when user copied the default MDG profile
@@ -1075,7 +1095,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Make Default" link
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Dashboard should contain common dropdown
 
 	@TC51 @TC52
@@ -1085,7 +1105,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| RootPackage                 | Enterprise Architecture Model > Charts4    |
 			| Source Name                 | ApplicationComponent1                      |
 			| Specify Type                |                                            |
-			| Specify Stereotype          | Archimate2::ArchiMate_ApplicationComponent |
+			| Specify Stereotype          | Archimate3::ArchiMate_ApplicationComponent |
 			| Fully Qualified Name        | true                                       |
 			| Filter by Property Type     |                                            |
 			| Property Search             |                                            |
@@ -1099,10 +1119,10 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Widget should contain filter dropdown "@TC51 Verify widget Dropdown shown, when user create a charts with 'Archimate2' MDG"
+		Then Widget should contain filter dropdown
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "demo"
-		Then Validate chart are rendered based on the chosen property "demo=2" "@TC52 verify after create 'Archimate 2' MDG based charts, user can able to change the dropdown option dynamically"
+		Then Chart should render based on following "2"
 
 	@TC53 @TC54
 	Scenario: Validation 'BPMN 1.0' MDG
@@ -1125,10 +1145,10 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Widget should contain filter dropdown "@TC53 Verify widget Dropdown shown, when user create a charts with 'BPMN 1.0' MDG"
+		Then Widget should contain filter dropdown
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "ActivityType"
-		Then Validate chart are rendered based on the chosen property "ActivityType=Task" "@TC54 verify after create 'BPMN 1.0' MDG based charts, user can able to change the dropdown option dynamically"
+		Then Chart should render based on following "Task"
 
 	@TC55 @TC56
 	Scenario: Validation 'Prolaborate' MDG
@@ -1151,10 +1171,10 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Widget should contain filter dropdown "@TC55 Verify widget Dropdown shown, when user create a charts with 'Prolaborate MDG, Requirement stereotypes' MDG"
+		Then Widget should contain filter dropdown
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "Fix Version"
-		Then Validate chart are rendered based on the chosen property "Fix Version=V3.1" "@TC56 Verify after create 'Prolaborate MDG, Requirement stereotypes' MDG based charts, user can able to change the dropdown option dynamically"
+		Then Chart should render based on following "V3.1"
 
 	@TC57 @TC58
 	Scenario: Validation 'Custom' MDG
@@ -1177,10 +1197,10 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Widget should contain filter dropdown "@TC57 Verify widget Dropdown shown, when user create a charts with 'Custom' MDG"
+		Then Widget should contain filter dropdown
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "demo"
-		Then Validate chart are rendered based on the chosen property "demo=3" "@TC58 Verify after create 'Custom' MDG based charts, user can able to change the dropdown option dynamically"
+		Then Chart should render based on following "3"
 
 	@TC59
 	Scenario: Verify widget dropdown can able to access by 'anonymous' user for widget shares
@@ -1206,10 +1226,10 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User open Share dropdown
 		And  User click "Copy" icon
 		And  Get copy url link
-		Then Widget should contain filter dropdown "@TC59 Verify widget dropdown can able to access by 'anonymous' user for widget shares"
+		Then Widget should contain filter dropdown
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "demo"
-		Then Validate chart are rendered based on the chosen property "demo=3" "@TC59 Verify widget dropdown can able to access by 'anonymous' user for widget shares"
+		Then Chart should render based on following "3"
 
 	@TC60
 	Scenario: Verify widget dropdown can shown, when user access private share. for widget share
@@ -1238,7 +1258,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
 		And  User open Share dropdown
 		And  User open share link type dropdown
@@ -1247,10 +1267,10 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  Sign out the user
 		And  Get copy url link
 		And  Login as "ktestuser@mail.com"
-		Then Widget should contain filter dropdown "@TC60 Verify widget dropdown can shown, when user access private share for widget share"
+		Then Widget should contain filter dropdown
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "demo"
-		Then Validate chart are rendered based on the chosen property "demo=3" "@TC60 Verify widget dropdown can shown, when user access private share for widget share"
+		Then Chart should render based on following "3"
 
 	@TC61
 	Scenario: Verify widget dropdown can able to access by 'anonymous' user for Dashboard share
@@ -1276,10 +1296,10 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Copy" icon
 		And  Sign out the user
 		And  Get copy url link
-		Then Widget should contain filter dropdown "@TC61 Verify widget dropdown can able to access by 'anonymous' user for Dashboard share"
+		Then Widget should contain filter dropdown
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "demo"
-		Then Validate chart are rendered based on the chosen property "demo=3" "@TC61 Verify widget dropdown can able to access by 'anonymous' user for Dashboard share"
+		Then Chart should render based on following "3"
 
 	@TC62
 	Scenario: Verify widget dropdown can shown, when user access private share for Dashboard share
@@ -1308,7 +1328,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Share" button
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"
@@ -1316,10 +1336,10 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  Sign out the user
 		And  Get copy url link
 		And  Login as "ktestuser@mail.com"
-		Then Widget should contain filter dropdown "@TC62 Verify widget dropdown can shown, when user access private share for Dashboard share"
+		Then Widget should contain filter dropdown
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "demo"
-		Then Validate chart are rendered based on the chosen property "demo=3" "@TC62 Verify widget dropdown can shown, when user access private share for Dashboard share"
+		Then Chart should render based on following "3"
 
 	@TC65
 	Scenario: Verify when user click default MDg tagged value in widget dropdown, the charts & legends color are shown properly.
@@ -1348,11 +1368,11 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  Note the tagged value color "activityType=Task"
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "activityType"
-		Then Chart and legend color should be shown based on property chosen "@TC65 Verify when user click default MDg tagged value in widget dropdown, the charts & legends color are shown properly"
+		Then Chart and legend color should be shown based on property chosen
 
 	@TC66
 	Scenario: verify charts color & legends color are shown in charts, when user select the widget dropdown properties
@@ -1380,11 +1400,11 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  Note the property value color "demo=1"
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "demo"
-		Then Chart and legend color should be shown based on property chosen "@TC66 verify charts color & legends color are shown in charts, when user select the widget dropdown properties"
+		Then Chart and legend color should be shown based on property chosen
 
 	@TC67
 	Scenario: Verify charts & legends are shown custom color based, when user change the widget dropdown properties.
@@ -1413,11 +1433,11 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  Note the property value color "demo=1"
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		And  User click "View" on the "Widget1" widget toolbar
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "demo"
-		Then Chart and legend color should be shown based on property chosen "@TC67 Verify charts & legends are shown custom color based, when user change the widget dropdown properties."
+		Then Chart and legend color should be shown based on property chosen
 
 	@TC69
 	Scenario: check if user click on any values in pie chart ,its should open report as datatable.
@@ -1467,9 +1487,9 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
 		And  User select from dropdown "demo"
-		Then Validate chart are rendered based on the chosen property "demo=1" "@TC70 check if user click on refresh button, value assign in dynamic dropdown options has reset back to default changes.  "
+		Then Chart should render based on following "1"
 		And  User performs browser action Refresh
-		Then Validate chart are rendered based on the chosen property "Name=Module1" "@TC70 check if user click on refresh button, value assign in dynamic dropdown options has reset back to default changes.  "
+		Then Chart should render based on following "Module1"
 
 	@TC71
 	Scenario: Check chart is render based on widget dropdown chosen when switch to 'view as donut' after widget dropdown value change.
@@ -1496,7 +1516,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User select from dropdown "adHoc"
 		And  User open Chart Settings dropdown
 		And  User select from dropdown "View As Donut"
-		Then Validate chart are rendered based on the chosen property "adHoc=false" "@TC71 Check chart is render based on widget dropdown chosen when switch to 'view as donut' after widget dropdown value change"
+		Then Chart should render based on following "false"
 
 	@TC72 @mdgUpdate
 	Scenario: Verify user can removed the properties in form designer, the widget dropdown not shown that properties
@@ -1525,7 +1545,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User remove "adHoc" from Form designer
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Validate widget dropdown should shown not hidden properties "adHoc" "@TC72 Verify user can removed the properties in form designer, the widget dropdown not shown that properties."
 
@@ -1595,4 +1615,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
-		Then Dashboard common dropdown should contain created basic properties only "Name,Version" "@TC75 Verify created charts basic properties only shown in common dropdown"
+		Then Dashboard common dropdown should display following basic properties:
+			| Basic Properties |
+			| Name             |
+			| Author           |

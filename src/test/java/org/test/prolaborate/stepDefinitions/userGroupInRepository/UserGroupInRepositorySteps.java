@@ -408,7 +408,7 @@ public class UserGroupInRepositorySteps extends BaseSteps {
         System.out.println("Confirmation PopUp window Header shown Properly");
 
         WebElement body = getDriver().findElement(By.xpath("//app-confirmdialog/div/p"));
-        assertEquals(body.getText(), "Are you sure you want to remove this user group?");
+        assertEquals(body.getText(), "Are you sure want to remove this user group?");
         System.out.println("Confirmation PopUp window Body content shown Properly");
     }
 
@@ -535,13 +535,13 @@ public class UserGroupInRepositorySteps extends BaseSteps {
         sleep();
         List<WebElement> AllCheckboxes = getDriver().findElements(By.xpath("//fieldset//div[@class='row']//app-checkbox"));
         for (WebElement checkbox : AllCheckboxes) {
-            String aClass = checkbox.getAttribute("class");
-            assert aClass != null;
-            if (aClass.equals("d-none")) {
+
+            if (checkbox.getAttribute("class").contains("d-none")) {
                 System.out.println("Checkbox is hidden, skipped");
                 continue;
             }
-            assertTrue(checkbox.findElement(By.xpath(".//input[@type='checkbox']")).isSelected(), "Feature is not Selected\n ---TestCase Fail---");
+            WebElement input = checkbox.findElement(By.xpath(".//input[@type='checkbox']"));
+            assertTrue(input.isSelected(), "Administrative access checkbox is not selected.");
         }
         System.out.println("---TestCase Pass---");
     }

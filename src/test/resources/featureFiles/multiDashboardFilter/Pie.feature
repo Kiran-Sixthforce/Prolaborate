@@ -439,7 +439,17 @@ Feature: Multi Dashboard Filters
 		And  User click "Apply" button
 		Then Dashboard should contain common dropdown
 		And  User open Dashboard Filter dropdown
-		Then Tagged values should list based on "Module" stereotype in dashboard common dropdown
+		Then Dashboard common dropdown should display following tagged values:
+			| Tagged Values    |
+			| Iteration        |
+			| Prol Priority    |
+			| Prol Status      |
+			| Release Versions |
+			| boolean          |
+			| demo             |
+			| äöüandß          |
+			| Добропожаловать  |
+			| أهلًاسهلًا       |
 
 	@TC053 @TC059 @TC062 @TC-MPDF-N046
 	Scenario: Chips bar contains icon, stereotype chip and filter chips
@@ -649,7 +659,7 @@ Feature: Multi Dashboard Filters
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Applied filter chips should show label name
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
@@ -710,7 +720,7 @@ Feature: Multi Dashboard Filters
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
 		Then Chart should render based on following "Module1"
@@ -1348,7 +1358,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"
 		And  Select a Condition "Contains"
@@ -1577,7 +1587,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
 		And  User click "Copy" icon
 		And  Sign out the user
@@ -1621,7 +1631,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"

@@ -738,7 +738,7 @@ Feature: Multi Dashboard Filters
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Applied filter chips should show label name
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
@@ -806,7 +806,7 @@ Feature: Multi Dashboard Filters
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
 		Then Chart should render based on following "Module1"
@@ -1722,7 +1722,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User open "Stereotype" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "Module"
 		And  User open "Stereotype" dropdown 1 in designer configuration level 0
-		And  User click on "Retain" in model window in model window
+		And  User click on "Retain" in model window
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
@@ -1773,7 +1773,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
 		And  User click "Copy" icon
 		And  Sign out the user
@@ -1824,7 +1824,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"

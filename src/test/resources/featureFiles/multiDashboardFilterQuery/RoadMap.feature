@@ -496,7 +496,7 @@ SELECT o.Name AS displayname, o.Author AS Owner, o.Object_Type AS basetype, o.Na
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Applied filter chips should show label name
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
@@ -550,7 +550,7 @@ SELECT o.Name AS displayname, o.Author AS Owner, o.Object_Type AS basetype, o.Na
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
 		Then Chart should render based on following "Module1"

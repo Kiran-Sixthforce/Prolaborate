@@ -4,7 +4,7 @@ import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
-        features = "src/test/resources/featureFiles/accessPermissions/CustomizedAccess.feature",
+        features = "src/test/resources/featureFiles/charts/dynamicChats/dynamicBarChart.feature",
 
         glue = {"org.test.prolaborate.stepDefinitions",
                 "org.test.prolaborate.hooks"},
@@ -12,7 +12,7 @@ import io.cucumber.testng.CucumberOptions;
         plugin = {"pretty",
                 "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"},
         dryRun = false,
-        tags = "@TC22")
+        tags = "")
 public class TestRunner extends AbstractTestNGCucumberTests {
 
 }

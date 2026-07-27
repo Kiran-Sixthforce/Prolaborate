@@ -113,6 +113,8 @@ Feature: Users in UserManagement TestCases
     And  User open repository
 		And  User click on burger menu
 		And  User click on the "Reviews" option under Repository Configuration
+		And  User click "Create Review" button
+		And  User enter "demo" into "Review Name *"
 		And  User create one review with added user
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
@@ -124,7 +126,7 @@ Feature: Users in UserManagement TestCases
     And  User open repository
     And  User click on burger menu
     And  User click on the "Reviews" option under Repository Configuration
-		And  Open review "Demo"
+		And  Open review "demo"
 		Then Added user should be removed from the existing Review
 
   @TC06

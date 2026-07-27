@@ -141,7 +141,7 @@ public final class WaitUtils {
         By chartSeries = By.xpath("//*[contains(@class,'highcharts-series')]//*[name()='path']");
 
         new WebDriverWait(driver, Duration.ofSeconds(20))
-                .until(driver1 -> driver1.findElements(chartSeries).size() > 0);
+                .until(driver1 -> !driver1.findElements(chartSeries).isEmpty());
 
         // Step 4: stabilization check (IMPORTANT)
         new WebDriverWait(driver, Duration.ofSeconds(10))
@@ -216,6 +216,10 @@ public final class WaitUtils {
         WebDriver driver = getDriver();
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+    }
+
+    public static boolean isDisplayed(By locator) {
+        return getDriver().findElements(locator).stream().anyMatch(WebElement::isDisplayed);
     }
 
     public static void waitUntil(BooleanSupplier condition) {

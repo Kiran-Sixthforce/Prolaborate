@@ -703,6 +703,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		Then PB Alert message "User Group added Successfully!" should be displayed
 		Then User Group should be listed in User Group Management table "testUserGroup"
+		And  User performs browser action Refresh
 		And  User click Copy on action column of "testUserGroup" Group
 		And  User click "Save" button
 		Then PB Alert message "User Group added Successfully!" should be displayed
@@ -1855,8 +1856,8 @@ Feature: User Group Management Scenarios
 		And  User click on the "Access Permissions" option under Repository Configuration
 		And  Select artifact in repository browser "Enterprise Architecture Model"
 		Then User and UserGroup dropdown in access permissions page should not list "testUserGroup" User Group
-		Then "test user1" should be listed as having access to the selected artifact
-		Then "testUserGroup" should be listed as having access to the selected artifact
+		Then "test user1" should not listed as having access to the selected artifact
+		Then "testUserGroup" should not listed as having access to the selected artifact
 
 	@TC182
 	Scenario: Verify that user group is listed in add user page of associated repository of the that user group

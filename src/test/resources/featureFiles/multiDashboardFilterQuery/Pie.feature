@@ -483,7 +483,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Applied filter chips should show label name
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
@@ -536,7 +536,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on dashboard "testDashboard" name
+		And  User open "testDashboard" from the "Dashboards" table
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
 		Then Chart should render based on following "Module1"
@@ -1200,7 +1200,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
 		And  User click "Copy" icon
 		And  Sign out the user
@@ -1236,7 +1236,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User enable the "OCA" toggle
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
-		And  User open "testDashboard" from the "Dashboards" table
+		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"

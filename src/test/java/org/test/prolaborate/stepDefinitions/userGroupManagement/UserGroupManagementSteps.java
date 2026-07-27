@@ -37,6 +37,7 @@ public class UserGroupManagementSteps extends BaseSteps {
     private static @NonNull List<String> repositorySettingsMenu() {
         List<String> expectedRepositoryAccesses = new ArrayList<>();
         expectedRepositoryAccesses.add("Access Permissions");
+        expectedRepositoryAccesses.add("Analyzers");
         expectedRepositoryAccesses.add("Dashboards");
         expectedRepositoryAccesses.add("Integrated Application Projects");
         expectedRepositoryAccesses.add("Lifecycle Configurations");
@@ -80,7 +81,7 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void breadcrumbsShouldShown(String expected) {
         waitForCommonLoader();
         String breadcrumbsText = getDriver().findElement(By.xpath("//app-breadcrumbs")).getText().trim();
-        assertEquals(breadcrumbsText,("Portal Settings / User Group Management"), "Breadcrumbs not shown properly\n--->TestCase Fail<---");
+        assertEquals(breadcrumbsText,expected, "Breadcrumbs not shown properly\n--->TestCase Fail<---");
         System.out.println("Breadcrumbs shown properly\n--->TestCase Pass<---");
     }
 
@@ -241,7 +242,8 @@ public class UserGroupManagementSteps extends BaseSteps {
         List<String> expectedRepositoryAccesses = List.of(
                 "Matrices",
                 "Resources Manager",
-                "Reviews"
+                "Reviews",
+                "Surveys"
         );
 
         List<WebElement> repositoryAccesses = getDriver().findElements(
@@ -450,7 +452,7 @@ public class UserGroupManagementSteps extends BaseSteps {
                 .toList();
 
         List<String> actualRepositories = getDriver()
-                .findElements(By.xpath("//ng-dropdown-panel//span"))
+                .findElements(By.xpath("//tbody//td[1]//a//span[normalize-space(text())]"))
                 .stream()
                 .map(WebElement::getText)
                 .map(String::trim)
@@ -465,7 +467,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitForCommonLoader();
         System.out.println(testCase);
         String[] split = accesses.split(",");
-        List<String> expectedAccesses = new ArrayList<>(Arrays.asList("Reviews", "Matrices", "Resources Manager"));
+        List<String> expectedAccesses = new ArrayList<>(Arrays.asList("Reviews", "Matrices", "Resources Manager","Surveys"));
         for (String item : split) {
             expectedAccesses.add(item.trim());
         }
@@ -1807,17 +1809,31 @@ public class UserGroupManagementSteps extends BaseSteps {
     @Then("Validate table listed based on Group name column filter {string}")
     public void validateTableListedBasedOnGroupNameColumnFilter(String testCase) {
         waitForCommonLoader();
-        System.out.println(testCase);
-        getDriver().findElement(By.xpath("//th//span[text()='Group Name']/following-sibling::div")).click();
-        sleep();
-        getDriver().findElement(By.xpath("//p-columnfilterformelement//input")).sendKeys("test");
-        sleep(3000);
-        List<WebElement> groups = getDriver().findElements(By.xpath("//td[2]//a//span[text()]"));
-        for (WebElement group : groups) {
-            assertTrue(group.getText().contains("test"), "Search Result not based on filter\n--->TestCase Fail<---");
-        }
-        System.out.println("Search Result based on filter properly shown\n--->TestCase Pass<---");
 
+        final String searchText = "test";
+
+        By filterIcon = By.xpath("//th//span[normalize-space()='Group Name']/following-sibling::div");
+        By filterInput = By.xpath("//p-columnfilterformelement//input");
+        By groupNames = By.xpath("//tbody//td[2]//a//span[normalize-space()]");
+
+        WaitUtils.waitForClickable(filterIcon).click();
+
+        WebElement input = WaitUtils.waitUntilVisible(filterInput);
+        input.clear();
+        input.sendKeys(searchText);
+
+        sleep(2000);
+
+        List<WebElement> groups = getDriver().findElements(groupNames);
+
+        assertFalse(groups.isEmpty(), "No groups found after applying filter.");
+
+        for (WebElement group : groups) {
+            assertTrue(
+                    group.getText().toLowerCase().contains(searchText.toLowerCase()),
+                    "Unexpected group found: " + group.getText()
+            );
+        }
     }
 
     @Then("Validate multi select dropdown filter dialog window should be displayed {string}")

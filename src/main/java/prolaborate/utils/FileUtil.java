@@ -54,4 +54,56 @@ public class FileUtil {
         doc.close();
         sleep();
     }
+
+    // --- XLSX validation (dependency-free: JDK zip + XML text scan) ---
+    // .xlsx is a zip of XML parts. sharedStrings.xml holds all cell text; workbook.xml lists
+    // sheet names. This validates content presence without adding an Excel library.
+
+    /** All string values stored in the workbook's shared string table. */
+    public static java.util.List<String> readXlsxStrings(String fileName) throws IOException {
+        File file = new File(ConfigReader.get("downloadPath"), fileName);
+        java.util.List<String> values = new java.util.ArrayList<>();
+        try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(file)) {
+            java.util.zip.ZipEntry entry = zip.getEntry("xl/sharedStrings.xml");
+            if (entry != null) {
+                String xml = readEntry(zip, entry);
+                java.util.regex.Matcher m = java.util.regex.Pattern
+                        .compile("<t[^>]*>(.*?)</t>", java.util.regex.Pattern.DOTALL)
+                        .matcher(xml);
+                while (m.find()) {
+                    values.add(m.group(1).trim());
+                }
+            }
+        }
+        return values;
+    }
+
+    /** True when every expected column label is present in the workbook's cell text. */
+    public static boolean xlsxContainsColumns(String fileName, java.util.List<String> columns) throws IOException {
+        return readXlsxStrings(fileName).containsAll(columns);
+    }
+
+    /** True when the workbook declares a sheet with the given name. */
+    public static boolean xlsxHasSheet(String fileName, String sheetName) throws IOException {
+        File file = new File(ConfigReader.get("downloadPath"), fileName);
+        try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(file)) {
+            java.util.zip.ZipEntry entry = zip.getEntry("xl/workbook.xml");
+            if (entry == null) {
+                return false;
+            }
+            return readEntry(zip, entry).contains("name=\"" + sheetName + "\"");
+        }
+    }
+
+    private static String readEntry(java.util.zip.ZipFile zip, java.util.zip.ZipEntry entry) throws IOException {
+        try (InputStream is = zip.getInputStream(entry);
+             java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream()) {
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = is.read(buf)) != -1) {
+                bos.write(buf, 0, n);
+            }
+            return new String(bos.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
+        }
+    }
 }

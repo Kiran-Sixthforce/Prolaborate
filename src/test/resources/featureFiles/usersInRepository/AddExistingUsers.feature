@@ -88,27 +88,27 @@ Feature: Users in Repository TestCase
 			| Email         |
 			| Type          |
     And  User click column header "User Name"
-    Then Validate list should be ascending order in User Name column in Add Existing Users page "TC19 Check whether Sorting Option displays as per ascending order when clicked"
+    Then Validate list should be ascending order in User Name column in Add Existing Users page
       | A | B | C | D |
 
 		And  User click column header "User Name"
-    Then Validate list should be descending order in User Name column in Add Existing Users page "TC20 Check whether Sorting Option displays as per descending order when clicked"
+    Then Validate list should be descending order in User Name column in Add Existing Users page
       | D | C | B | A |
 
 		And  User click column header "Email"
-		Then Validate list should be ascending order in Email column in Add Existing Users page "TC25 Check whether Sorting Option displays as per ascending order when clicked"
+		Then Validate list should be ascending order in Email column in Add Existing Users page
       | A | B | C | D |
 
 		And  User click column header "Email"
-    Then Validate list should be descending order in Email column in Add Existing Users page "TC26 Check whether Sorting Option displays as per descending order when clicked"
+    Then Validate list should be descending order in Email column in Add Existing Users page
       | D | C | B | A |
 
 		And  User click column header "Type"
-		Then Validate list should be ascending order in Type column in Add Existing Users page "TC34 Check whether Sorting Option displays as per ascending order when clicked"
+		Then Validate list should be ascending order in Type column in Add Existing Users page
       | A | B | C | D |
 
 		And  User click column header "Type"
-    Then Validate list should be descending order in Type column in Add Existing Users page "TC35 Check whether Sorting Option displays as per ascending order when clicked"
+    Then Validate list should be descending order in Type column in Add Existing Users page
       | D | C | B | A |
 
   @TC13 @TC14 @TC15 @TC16 @TC17

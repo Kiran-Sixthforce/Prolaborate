@@ -1,5 +1,5 @@
 #Author: kirankumar
-#Before Run Add all the repository browsers in sections and customize access in access permissions for super admin (Enterprise Architecture Model) and Add Identity Provider User , AD User, AD Group user, Registered User(As Name of Non Admin and Mail As NonAdmin@mail.com)
+#Before Run Add all the repository browsers in sections and customize access in access permissions for super admin (Enterprise Architecture Model) and Add Identity Provider User , AD User, AD Group user
 
 @MFA
 Feature: Multi-Factor Authentication Scenarios
@@ -763,7 +763,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Set password to the user
     And  User click "Set up Now" link
     And  User click "Verify" link
-    Then Help icon tooltip text of "Enter 6 digit code" field should be shown properly
+    Then Help icon tooltip text of "Enter 6 digit code  *" field should be shown properly
 
   @TC072
   Scenario: Check if the Verify & Back button available in Verify your device page
@@ -1053,7 +1053,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
-    Then Help icon tooltip text of "Enter TOTP" field should be shown properly
+    Then Help icon tooltip text of "Enter TOTP *" field should be shown properly
 
   @TC100
   Scenario: check if able to enter TOTP in enter TOTP field
@@ -1219,7 +1219,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Sign out the user
     And  Login as "testuser@mail.com"
     And  User click "Use Recovery Code" link
-    Then Help icon tooltip text of "Recovery Code" field should be shown properly
+    Then Help icon tooltip text of "Recovery Code *" field should be shown properly
 
   @TC109
   Scenario: Check if able to login using Valid recovery Code
@@ -2692,7 +2692,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Set password to the user
     And  User click "Set up Now" link
     And  User click "Verify" link
-    Then Help icon tooltip text of "Enter 6 digit code" field should be shown properly
+    Then Help icon tooltip text of "Enter 6 digit code *" field should be shown properly
 
   @TC174
   Scenario: Check if the Verify & Back button available in Verify your device page
@@ -2979,7 +2979,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
-    Then Help icon tooltip text of "Enter TOTP" field should be shown properly
+    Then Help icon tooltip text of "Enter TOTP *" field should be shown properly
 
   @TC201
   Scenario: check if able to enter TOTP in enter TOTP field
@@ -3138,7 +3138,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Sign out the user
     And  Login as "testuser@mail.com"
     And  User click "Use Recovery Code" link
-    Then Help icon tooltip text of "Recovery Code" field should be shown properly
+    Then Help icon tooltip text of "Recovery Code *" field should be shown properly
 
   @TC210
   Scenario: Check if able to login using Valid recovery Code
@@ -3895,7 +3895,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Login as "inviteUser"
     And  User click "Set up Now" link
     And  User click "Verify" link
-    Then Help icon tooltip text of "Enter 6 digit code" field should be shown properly
+    Then Help icon tooltip text of "Enter 6 digit code  *" field should be shown properly
 
   @TC400 @TC401
   Scenario: Check if the Verify & Back button available in Verify your device page
@@ -4084,7 +4084,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "inviteUser"
-    Then Help icon tooltip text of "Enter TOTP" field should be shown properly
+    Then Help icon tooltip text of "Enter TOTP *" field should be shown properly
 
   @TC423
   Scenario: Check if able to enter above 6 digits in Enter TOTP filed
@@ -4169,7 +4169,7 @@ Feature: Multi-Factor Authentication Scenarios
     Then Authenticate MFA window must have recovery code link
     And  User click "Use Recovery Code" link
 		Then User should be navigate to the "AuthenticateRecoveryMFA | Prolaborate" page
-    Then Help icon tooltip text of "Recovery Code" field should be shown properly
+    Then Help icon tooltip text of "Recovery Code *" field should be shown properly
     And  Enter MFA Authentication Recovery Code 1
     And  User click "Continue" button
 		Then User should be navigate to the "Repositories | Prolaborate" page
@@ -4657,7 +4657,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Login as "inviteUser"
     And  User click "Set up Now" link
     And  User click "Verify" link
-    Then Help icon tooltip text of "Enter 6 digit code" field should be shown properly
+    Then Help icon tooltip text of "Enter 6 digit code  *" field should be shown properly
 
   @TC465 @TC466
   Scenario: Check if the Verify & Back button available in Verify your device page
@@ -4831,7 +4831,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "inviteUser"
-    Then Help icon tooltip text of "Enter TOTP" field should be shown properly
+    Then Help icon tooltip text of "Enter TOTP *" field should be shown properly
 
   @TC487
   Scenario: Check if able to enter above 6 digits in Enter TOTP filed
@@ -4916,7 +4916,7 @@ Feature: Multi-Factor Authentication Scenarios
     Then Authenticate MFA window must have recovery code link
     And  User click "Use Recovery Code" link
 		Then User should be navigate to the "AuthenticateRecoveryMFA | Prolaborate" page
-    Then Help icon tooltip text of "Recovery Code" field should be shown properly
+    Then Help icon tooltip text of "Recovery Code *" field should be shown properly
     And  Enter MFA Authentication Recovery Code 1
     And  User click "Continue" button
 		Then User should be navigate to the "Repositories | Prolaborate" page
@@ -6265,7 +6265,7 @@ Feature: Multi-Factor Authentication Scenarios
 
     When User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    Then MFA configured column should be shown Not Applicable for Active Directory and Identity Provider
+    Then MFA Configured column should be shown Not Applicable for Active Directory and Identity Provider
 
 
   @TC646 @TC655 @TC664

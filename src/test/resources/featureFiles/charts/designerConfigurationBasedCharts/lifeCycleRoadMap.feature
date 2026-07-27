@@ -84,7 +84,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
-		And  User "Checked" select all levels
+		And  User Checked select all levels
 		And  User expand the "Enterprise Architecture Model"
 		And  User expand the "Integration map"
 		And  User expand the "TestPackage1"
@@ -230,8 +230,8 @@ Feature: Add Life Cycle Road Map chart TestCase
 			| Re-metamodel::BusinessActor            |
 			| Re-metamodel::BusinessRole             |
 			| Re-metamodel::Capability               |
-			| Demo::Application                      |
-			| Demo::Feature                          |
+			| TEA::TEA_Application                   |
+			| APM::APM_Feature                       |
 
 	@TC023
 	Scenario: TC023 Check if the Stereotypes are showing based on Source
@@ -252,7 +252,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select "ApplicationElement" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
 		Then "Stereotype" dropdown should list
-			| Application |
+			| TEA_Application |
 
 	@TC024 @TC025
 	Scenario: TC024 Check if able to select specify stereotype and TC025 Check if able to select multiple stereotypes in Specify stereotype dropdown
@@ -271,10 +271,10 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		Then Selected stereotype should be shown in specify stereotype field "Application" "TC024 Check if able to select specify stereotype"
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Feature"
+		And  User select from dropdown "APM_Application"
 		Then Selected stereotype should be shown in specify stereotype field "Feature" "TC025 Check if able to select multiple stereotypes in Specify stereotype dropdown"
 
 	@TC026 @TC027 @TC028
@@ -294,7 +294,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Feature"
+		And  User select from dropdown "APM_Application"
 		Then Filter by property dropdown filed should be shown "TC026 Check if the  Filter By property field available"
 		And  User open "Filter by Property" dropdown 1 in designer configuration level 0
 		Then Dropdown should shown "Basic Properties,Tagged Values"
@@ -331,7 +331,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User open "Filter by Property" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "Tagged Values"
 		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
@@ -344,18 +344,35 @@ Feature: Add Life Cycle Road Map chart TestCase
   #for closing purposes
 		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Feature"
+		And  User select from dropdown "APM_Application"
 		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
 		Then "Filter by Property" dropdown should list
-			| Backend Development              |
-			| Development Complete             |
-			| Feature Discussion               |
-			| Feature Released                 |
-			| Front End Development            |
-			| Requirement Document Preparation |
-			| Requirement Document Review      |
-			| Test Case Preparation            |
-			| Testing Completed                |
+			| Active                  |
+			| Application Complexity  |
+			| Application Type        |
+			| Audience Type           |
+			| Business Value          |
+			| Criticality             |
+			| Data Classification     |
+			| Environment             |
+			| Hosting Type            |
+			| Functional Fit          |
+			| Technical Fit           |
+			| Outlook                 |
+			| Lifecycle               |
+			| Lifecycle in 2027       |
+			| Number of Users         |
+			| Management Strategy     |
+			| Region                  |
+			| Single Sign On          |
+			| Technology Risk         |
+			| Total Cost of Ownership |
+			| Vendor                  |
+			| Plan                    |
+			| Go Live                 |
+			| Sunset                  |
+			| End of Life             |
+
 
 	@TC030
 	Scenario: TC030 Check if the tagged values are shows based on select that particular Artifact [without select stereotype ]
@@ -378,15 +395,31 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "Tagged Values"
 		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
 		Then "Filter by Property" dropdown should list
-			| Backend Development              |
-			| Development Complete             |
-			| Feature Discussion               |
-			| Feature Released                 |
-			| Front End Development            |
-			| Requirement Document Preparation |
-			| Requirement Document Review      |
-			| Test Case Preparation            |
-			| Testing Completed                |
+			| Active                  |
+			| Application Complexity  |
+			| Application Type        |
+			| Audience Type           |
+			| Business Value          |
+			| Criticality             |
+			| Data Classification     |
+			| Environment             |
+			| Hosting Type            |
+			| Functional Fit          |
+			| Technical Fit           |
+			| Outlook                 |
+			| Lifecycle               |
+			| Lifecycle in 2027       |
+			| Number of Users         |
+			| Management Strategy     |
+			| Region                  |
+			| Single Sign On          |
+			| Technology Risk         |
+			| Total Cost of Ownership |
+			| Vendor                  |
+			| Plan                    |
+			| Go Live                 |
+			| Sunset                  |
+			| End of Life             |
 
 	@TC031
 	Scenario: TC031 Check if the tagged values are shows based on select all Artifact in source selection [without select stereotype]
@@ -408,26 +441,38 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "Tagged Values"
 		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
 		Then "Filter by Property" dropdown should list
-			| Active                           |
-			| End Of Life                      |
-			| Go Live                          |
-			| Plan                             |
-			| Sunset                           |
-			| Backend Development              |
-			| Development Complete             |
-			| Feature Discussion               |
-			| Feature Released                 |
-			| Front End Development            |
-			| Requirement Document Preparation |
-			| Requirement Document Review      |
-			| Test Case Preparation            |
-			| Testing Completed                |
-			| demo                             |
-			| integer                          |
-			| Sun set                          |
-			| memo                             |
-			| boolean                          |
-			| Date                             |
+			| Active                  |
+			| Application Complexity  |
+			| Application Type        |
+			| Audience Type           |
+			| boolean                 |
+			| Business Value          |
+			| Criticality             |
+			| Data Classification     |
+			| Date                    |
+			| demo                    |
+			| End of Life             |
+			| Environment             |
+			| Functional Fit          |
+			| Go Live                 |
+			| Hosting Type            |
+			| integer                 |
+			| Lifecycle               |
+			| Lifecycle in 2027       |
+			| Management Strategy     |
+			| memo                    |
+			| Number of Users         |
+			| Outlook                 |
+			| Plan                    |
+			| Region                  |
+			| Single Sign On          |
+			| String                  |
+			| Sun set                 |
+			| Sunset                  |
+			| Technical Fit           |
+			| Technology Risk         |
+			| Total Cost of Ownership |
+			| Vendor                  |
 
 	@TC032
 	Scenario: TC032 Check if the Condition & Filter values is editable when select Filters
@@ -490,7 +535,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "LifeCycleRoadMap"
 		And  User select "ApplicationElement" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
@@ -666,7 +711,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
@@ -692,7 +737,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
@@ -718,7 +763,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		Then Query field should be disable state "TC064 Check if the Query is not editable"
 
@@ -739,7 +784,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
 		Then Legend toggle option should be shown in chart settings page "TC066 Check if the Legend Toggle is available"
@@ -766,7 +811,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User disable the "Chart Legend" toggle
@@ -793,7 +838,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
 		Then Information on Hover toggle option should be shown in chart settings page "TC072 Check if the Information on Hover Toggle is available"
@@ -820,7 +865,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User disable the "Chart Info On Hover" toggle
@@ -1879,7 +1924,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
@@ -1907,7 +1952,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 			| RootPackage             | Enterprise Architecture Model |
 			| Source Name             | LifeCycleRoadMap              |
 			| Specify Type            |                               |
-			| Specify Stereotype      | Application                   |
+			| Specify Stereotype      | TEA_Application               |
 			| Fully Qualified Name    |                               |
 			| Filter by Property Type |                               |
 			| Property Search         |                               |
@@ -1939,7 +1984,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
@@ -1971,7 +2016,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
@@ -1999,7 +2044,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
@@ -2035,7 +2080,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 			| RootPackage             | Enterprise Architecture Model |
 			| Source Name             | LifeCycleRoadMap              |
 			| Specify Type            |                               |
-			| Specify Stereotype      | Application                   |
+			| Specify Stereotype      | TEA_Application               |
 			| Fully Qualified Name    |                               |
 			| Filter by Property Type |                               |
 			| Property Search         |                               |
@@ -2070,7 +2115,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Save" in model window
@@ -2314,7 +2359,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "LifeCycleRoadMap"
 		And  User select "ApplicationElement" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Application"
+		And  User select from dropdown "TEA_Application"
 		And  User select "BusinessRole1" from source selection
 		Then Retained reset popup window should be displayed in the window "TC186 Check if the retained, reset popup window shown when user change the source selection after designer configuration done"
 		Then Description for retain and reset shown in the popup window "TC187 Check retained, reset description should shown in popup"

@@ -10,7 +10,9 @@ import org.testng.asserts.SoftAssert;
 
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static org.openqa.selenium.support.ui.ExpectedConditions.numberOfWindowsToBe;
 import static org.testng.Assert.*;
@@ -99,6 +101,7 @@ public class SignUpSettingsSteps extends BaseSteps  {
         softAssert = new SoftAssert();
         WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(20));
         assertTrue(wait.until(numberOfWindowsToBe(2)), "New Tab is not opened");
+
         ArrayList<String> tabs = new ArrayList<>(getDriver().getWindowHandles());
         getDriver().switchTo().window(tabs.get(1));
 

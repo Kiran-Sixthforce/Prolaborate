@@ -164,12 +164,8 @@ public class CommonUiSteps extends BaseSteps {
 
         WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
 
-        WebElement option = wait.until(
-                ExpectedConditions.elementToBeClickable(
-                        By.xpath("//div[contains(@class,'dropdown-menu') and contains(@class,'show')]//div[normalize-space(.)='"
-                                + optionText + "']")
-                )
-        );
+        WebElement option = wait.until(ExpectedConditions.elementToBeClickable(
+                        By.xpath("//div[contains(@class,'dropdown-menu') and contains(@class,'show')]//*[text()[normalize-space()='" + optionText + "']]")));
 
         option.click();
     }
@@ -228,7 +224,7 @@ public class CommonUiSteps extends BaseSteps {
                     );
                     return;
                 }
-                if (buttonName.equalsIgnoreCase("Add Widget")) {
+                if (buttonName.equalsIgnoreCase("Add Widget")&&action.equals("icon")) {
                     clickFirstVisible(By.xpath("//a[@class='dropdown-toggle cursor-pointer btn btn-theme' or @class='dropdown-toggle btn btn-theme']"),
                             buttonName
                     );
@@ -508,6 +504,8 @@ public class CommonUiSteps extends BaseSteps {
 
     @And("User click filter icon of (Status|Group Name|Associated Repositories) column$")
     public void userClickFilterIconOfColumn(String action) {
+        waitForAppReady();
+        waitForCommonLoader();
         getDriver().findElement(By.xpath("//th//span[text()='" + action + "']/following-sibling::div")).click();
     }
 
@@ -829,6 +827,8 @@ public class CommonUiSteps extends BaseSteps {
 
     @When("User open {string} from the {string} table")
     public void userOpensRecordFromTable(String recordName, String tableName) {
+        waitForAppReady();
+        waitForCommonLoader();
         waitForClickable(By.xpath("//table//tbody//a[.//span[normalize-space()='"+recordName+"']]")).click();
     }
 

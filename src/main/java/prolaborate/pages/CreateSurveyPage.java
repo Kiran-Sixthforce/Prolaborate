@@ -2,6 +2,8 @@ package prolaborate.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import prolaborate.utils.WaitUtils;
 
 import java.util.List;
@@ -53,6 +55,15 @@ public class CreateSurveyPage extends BasePage {
     private final By previewName       = By.cssSelector("app-create-survey-step-four .survey-header h5");
     private final By previewDueDate    = By.cssSelector("app-create-survey-step-four .survey-header p");
     private final By previewQuestions  = By.cssSelector("app-create-survey-step-four .question-item");
+
+    // --- Additions for testcase automation (N013, N016, N018-N022) ---
+    private final By designQuestions      = By.cssSelector("app-create-survey-step-two .question-item");
+    private final By designQuestionTitles = By.cssSelector("app-create-survey-step-two .question-item .question-title");
+    private final By questionTextInput    = By.cssSelector("[data-test='survey-question-text-input'] input, [data-test='survey-question-text-input'] textarea");
+    private final By addOptionBtn         = By.cssSelector("[data-test='survey-question-add-option']");
+    private final By optionInputs         = By.cssSelector("[data-test='survey-question-option-input'] input");
+    private final By publishSuccess       = By.xpath("//*[contains(@class,'toast-success') or contains(normalize-space(),'published successfully')]");
+    private final By choiceValidation     = By.cssSelector(".choice-validation-error, .options-error");
 
     public CreateSurveyPage(WebDriver driver) {
         super(driver);
@@ -295,6 +306,143 @@ public class CreateSurveyPage extends BasePage {
                 "(//app-create-survey-step-four//div[contains(@class,'preview-answer-area')])[" + index + "]"
                         + "//*[contains(@aria-label,' preview')]");
         return !WaitUtils.waitUntilVisible(control).isEnabled();
+    }
+
+    // --- Additions: Step-2 question authoring, name validation & publish reads ---
+    // Reuse-first: opening the survey, Next / Save Draft / Publish buttons and Survey Name input
+    // are driven from features via existing generic steps. Only the reads/actions with no
+    // reusable equivalent are added here.
+
+    /** Number of question cards currently on the Design (Step 2) view. */
+    public int getQuestionCount() {
+        WaitUtils.waitUntilVisible(designRoot);
+        return driver.findElements(designQuestions).size();
+    }
+
+    /** Adds a question of the given type with the given text via the "+ Add Question" menu. */
+    public void addQuestion(String type, String text) {
+        WaitUtils.waitForClickable(addQuestionLink).click();
+        By typeOption = By.xpath("//*[contains(@class,'question-type-menu')]//*[normalize-space()='" + type + "']");
+        WaitUtils.waitForClickable(typeOption).click();
+        WebElement input = WaitUtils.waitUntilVisible(questionTextInput);
+        input.clear();
+        input.sendKeys(text);
+    }
+
+    /** Adds a choice-based question and fills its options (adding option rows as needed). */
+    public void addChoiceQuestion(String type, String text, List<String> options) {
+        addQuestion(type, text);
+        for (int i = 0; i < options.size(); i++) {
+            List<WebElement> inputs = driver.findElements(optionInputs);
+            if (i >= inputs.size()) {
+                WaitUtils.waitForClickable(addOptionBtn).click();
+                inputs = driver.findElements(optionInputs);
+            }
+            WebElement optInput = inputs.get(i);
+            optInput.clear();
+            optInput.sendKeys(options.get(i));
+        }
+    }
+
+    public boolean isPublishSuccessful() {
+        return isElementDisplayed(publishSuccess);
+    }
+
+    public String getChoiceValidationMessage() {
+        return WaitUtils.waitUntilVisible(choiceValidation).getText().trim();
+    }
+
+    /** Drag-reorders a question so {@code source} is dropped above {@code target}. */
+    public void dragQuestionAbove(String source, String target) {
+        WebElement src = WaitUtils.waitUntilVisible(questionHandle(source));
+        WebElement tgt = WaitUtils.waitUntilVisible(questionHandle(target));
+        new Actions(driver)
+                .clickAndHold(src)
+                .moveToElement(tgt)
+                .moveByOffset(0, -10)
+                .release()
+                .perform();
+    }
+
+    /** Question titles in current visual order on the Design step. */
+    public List<String> getQuestionOrder() {
+        return driver.findElements(designQuestionTitles).stream()
+                .map(e -> e.getText().trim())
+                .collect(Collectors.toList());
+    }
+
+    /** True when the "+ Add Question" control is enabled (Draft); false when locked (Active). */
+    public boolean isAddQuestionEnabled() {
+        try {
+            WebElement link = WaitUtils.waitUntilVisible(addQuestionLink);
+            String disabled = link.getAttribute("disabled");
+            String cls = link.getAttribute("class");
+            return disabled == null && (cls == null || !cls.contains("disabled"));
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    private By questionHandle(String name) {
+        return By.xpath("//app-create-survey-step-two//div[contains(@class,'question-item')]"
+                + "[.//*[normalize-space()='" + name + "']]//*[contains(@class,'drag-handle')]");
+    }
+
+    // --- Additions: Step-1 date & Step-3 participants/co-author validations (N023-N027, N029) ---
+
+    /** True when the question at the 1-based index exposes an editable control. */
+    public boolean isQuestionEditable(int index) {
+        By qInput = By.xpath("(//app-create-survey-step-two//div[contains(@class,'question-item')]"
+                + "//*[@contenteditable='true' or self::input or self::textarea])[" + index + "]");
+        try {
+            return WaitUtils.waitUntilVisible(qInput).isEnabled();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Selects a concrete Start Date from the calendar popup. */
+    public void selectStartDate(String date) {
+        openStartDatePicker();
+        By dateCell = By.xpath("//div[contains(@class,'datepicker') or contains(@class,'ngb-dp')]"
+                + "//*[normalize-space()='" + date + "']");
+        WaitUtils.waitForClickable(dateCell).click();
+    }
+
+    /** Switches to the User Groups tab and adds a group as a participant. */
+    public void addParticipantGroup(String group) {
+        By groupsTab = By.xpath("//app-create-survey-step-three//a[normalize-space()='User Groups']");
+        WaitUtils.waitForClickable(groupsTab).click();
+        searchInviteUser(group);
+        clickAddForUser(group);
+    }
+
+    /** Names in the selected-participants (right) list. */
+    public List<String> getParticipantNames() {
+        return driver.findElements(By.cssSelector(
+                        "app-create-survey-step-three .invite-selected-content .contributor-strip .contributor-name")).stream()
+                .map(e -> e.getText().trim())
+                .filter(t -> !t.isEmpty())
+                .collect(Collectors.toList());
+    }
+
+    /** True when an Active Directory group can be selected directly as a participant. */
+    public boolean isAdGroupDirectlySelectable(String group) {
+        searchInviteUser(group);
+        By adRow = By.xpath("//div[contains(@class,'invite-inner-content')]"
+                + "//div[contains(@class,'contributor-strip')][.//div[normalize-space()='" + group + "']]"
+                + "[.//*[contains(@class,'ad-group') or contains(text(),'Active Directory')]]");
+        try {
+            return WaitUtils.waitUntilVisible(adRow).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Validation text shown when a user is both co-author and participant. */
+    public String getCoAuthorParticipantConflictError() {
+        By err = By.cssSelector("[data-test='coauthor-participant-conflict'], .coauthor-conflict-error, .invalid-feedback");
+        return WaitUtils.waitUntilVisible(err).getText().trim();
     }
 
     // --- Private Helper ---

@@ -19,6 +19,7 @@ public final class PageObjectManager {
     private MySurveysPage mySurveysPageInstance;
     private ManageSurveysPage manageSurveysPageInstance;
     private CreateSurveyPage createSurveyPageInstance;
+    private SurveyDetailPage surveyDetailPageInstance;
 
     public PageObjectManager(WebDriver driver) {
         this.driver = driver;
@@ -99,6 +100,13 @@ public final class PageObjectManager {
             createSurveyPageInstance = new CreateSurveyPage(driver);
         }
         return createSurveyPageInstance;
+    }
+
+    public SurveyDetailPage surveyDetailPage() {
+        if (surveyDetailPageInstance == null) {
+            surveyDetailPageInstance = new SurveyDetailPage(driver);
+        }
+        return surveyDetailPageInstance;
     }
 
 }

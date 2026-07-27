@@ -270,7 +270,7 @@ Feature: Column chart widget TestCases
 		And  User click on "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-		Then bar chart should display following values:
+		Then column chart should display following values:
 			| XAxis | YAxis |
 			| 2     | 1     |
 			| 3     | 2     |
@@ -301,7 +301,7 @@ Feature: Column chart widget TestCases
 		And  User click on "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-		Then bar chart should display following values:
+		Then column chart should display following values:
 			| XAxis       | YAxis |
 			| Activity    | 5     |
 			| BPELProcess | 3     |

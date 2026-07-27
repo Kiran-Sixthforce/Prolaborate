@@ -19,7 +19,7 @@ Feature: Bubble chart widget TestCases
 	@TC01 @TC12
 	Scenario: Check if we can create the chart using Type alone in the configuration
 	&& Check if the name on bubble is by default element name when no display name is specified
-		
+
 		And  User config single level "Bubble" chart
 			| RootPackage                           | Enterprise Architecture Model |
 			| Source Name                           | Charts1                       |
@@ -97,6 +97,11 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on By            |                               |
 			| Size of Bubble based on Property Type |                               |
 			| Size of Bubble based on Property Name |                               |
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click on "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
 		Then Chart should render based on following "Module1"
 
 	@TC04
@@ -159,7 +164,7 @@ Feature: Bubble chart widget TestCases
 
 	@TC06
 	Scenario: Check if we can create chart by applying the Filter condition IN
-		
+
 		And  User config single level "Bubble" chart
 			| RootPackage                           | Enterprise Architecture Model |
 			| Source Name                           | Charts1                       |
@@ -188,7 +193,7 @@ Feature: Bubble chart widget TestCases
 
 	@TC07
 	Scenario: Check if we can create chart by applying the Filter Condition NOT IN
-		
+
 		And  User config single level "Bubble" chart
 			| RootPackage                           | Enterprise Architecture Model |
 			| Source Name                           | Charts1                       |
@@ -327,10 +332,10 @@ Feature: Bubble chart widget TestCases
 			| Property Search                       |                               |
 			| Condition                             |                               |
 			| Filter Value(s)                       |                               |
-			| Y-Axis Property Type                  | Tagged Values                 |
-			| Y-Axis Property Name                  | enum                          |
-			| X-Axis Property Type                  | Basic Properties              |
-			| X-Axis Property Name                  | Version                       |
+			| X-Axis Property Type                  | Tagged Values                 |
+			| X-Axis Property Name                  | enum                          |
+			| Y-Axis Property Type                  | Basic Properties              |
+			| Y-Axis Property Name                  | Version                       |
 			| Display Label Property Type           |                               |
 			| Display Label Property Name           |                               |
 			| Size of Bubble based on By            |                               |
@@ -349,7 +354,7 @@ Feature: Bubble chart widget TestCases
 
 	@TC13
 	Scenario: Check if the tagged value is shown on bubble when display label specified with Tagged value
-		
+
 		And  User config single level "Bubble" chart
 			| RootPackage                           | Enterprise Architecture Model |
 			| Source Name                           | Charts1                       |
@@ -414,7 +419,7 @@ Feature: Bubble chart widget TestCases
 	@TC15
 	Scenario: Check if the Proper error message is shown when we don't specify the X-axis and Y-axis in chart configuration
 
-		
+
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "Local test package" from source selection
 #    Designer Configuration

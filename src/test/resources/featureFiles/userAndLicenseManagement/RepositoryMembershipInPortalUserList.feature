@@ -18,7 +18,7 @@ Feature: Users in UserManagement TestCases
     And  User enter the user credentials
     And  User click "Save" button
 		Then Repository membership column should be shown "TC01 Check if  Repository Membership column is available in user and license management"
-		Then Repository Membership column should have Edit option for all users
+		Then Repository Membership column should have View option for all users
 		And  User click RepositoryMembership view icon of "test user" User
 		Then Validate Repository Membership window should be appeared for "test user" "TC03 Check if edit option is redirect to respective model window"
 		Then Validate all active repositories should be shown in Repository Membership window "TC04 Check Repository membership model window shows repository list"

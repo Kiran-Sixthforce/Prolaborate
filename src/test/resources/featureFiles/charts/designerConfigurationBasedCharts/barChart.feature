@@ -1,5 +1,5 @@
 #Author: kirankumar
-#Before Run Add all the repository browsers in sections and customize access in access permissions for super admin (Enterprise Architecture Model)
+
 @Bar
 Feature: Bar chart widget TestCases
 

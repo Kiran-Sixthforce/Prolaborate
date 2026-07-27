@@ -1603,7 +1603,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click on dashboard "testDashboard" name
+    And  User open "testDashboard" from the "Dashboards" table
 		And  User click "Share" on the "Widget1" widget
 		And  User open share link type dropdown
     And  User select from dropdown "Private"

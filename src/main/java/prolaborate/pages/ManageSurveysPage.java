@@ -4,6 +4,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import prolaborate.utils.WaitUtils;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 public class ManageSurveysPage extends BasePage {
 
     // --- Locators ---
@@ -15,6 +18,11 @@ public class ManageSurveysPage extends BasePage {
     private final By noSurveysTitle    = By.xpath("//app-survey-management-table//div[contains(@class,'no-data-title') and normalize-space()='No surveys found']");
     private final By noSurveysHint     = By.cssSelector("app-survey-management-table .no-data-hint");
 
+    // --- Additions for testcase automation (N006-N011) ---
+    private final By tableHeaders   = By.cssSelector("app-survey-management-table table thead th");
+    private final By statusFilter   = By.cssSelector("[data-test='survey-status-filter']");
+    private final By rowStatusCells = By.cssSelector("app-survey-management-table table tbody tr td.survey-status");
+
     public ManageSurveysPage(WebDriver driver) {
         super(driver);
     }
@@ -23,13 +31,15 @@ public class ManageSurveysPage extends BasePage {
 
     /**
      * Clicks a survey template card by its visible name (e.g. "Cloud Readiness Assessment").
-     * Template cards share data-test='survey-manage-template-card', so they are disambiguated
-     * by the aria-label prefix. The "Create Survey" card is NOT a template card — drive it via
-     * the existing "User click the {string} card" step with Card.Create_Survey.
+     * Each template card carries its own data-test (survey-manage-cloud-card, -lifecycle-card,
+     * -rationalization-card, -stakeholder-card), so they are disambiguated by the aria-label
+     * prefix instead — the aria-label is "<Name> - <N> questions". The "Create Survey" card is
+     * NOT a template card — drive it via the existing "User click the {string} card" step with
+     * Card.Create_Survey.
      */
     public void clickTemplateCard(String name) {
         By templateCard = By.cssSelector(
-                "div[data-test='survey-manage-template-card'][aria-label^='" + name + "']");
+                "div.survey-card[aria-label^='" + name + "']");
         WaitUtils.waitForClickable(templateCard).click();
     }
 
@@ -59,6 +69,85 @@ public class ManageSurveysPage extends BasePage {
 
     public String getNoSurveysHint() {
         return WaitUtils.waitUntilVisible(noSurveysHint).getText().trim();
+    }
+
+    // --- Additions: survey-row actions & table reads.
+    //     Row selection (checkbox), Delete/Save buttons and confirm dialogs are driven from
+    //     features via the existing generic steps; only the reads/actions with no reusable
+    //     equivalent live here. ---
+
+    /** Column header labels of the survey management table, in order. */
+    public List<String> getTableColumnHeaders() {
+        WaitUtils.waitUntilVisible(mgmtTable);
+        return driver.findElements(tableHeaders).stream()
+                .map(e -> e.getText().trim())
+                .filter(t -> !t.isEmpty())
+                .collect(Collectors.toList());
+    }
+
+    /** Applies the Status column filter for the given status value. */
+    public void filterByStatus(String status) {
+        WaitUtils.waitForClickable(statusFilter).click();
+        By option = By.xpath("//div[contains(@class,'dropdown') or contains(@class,'filter-panel')]"
+                + "//*[normalize-space()='" + status + "']");
+        WaitUtils.waitForClickable(option).click();
+        WaitUtils.waitForAppReady();
+    }
+
+    /** Status text of every survey row currently listed. */
+    public List<String> getListedSurveyStatuses() {
+        return driver.findElements(rowStatusCells).stream()
+                .map(e -> e.getText().trim())
+                .filter(t -> !t.isEmpty())
+                .collect(Collectors.toList());
+    }
+
+    public boolean isSurveyListed(String name) {
+        return isElementDisplayed(surveyRow(name));
+    }
+
+    public String getSurveyStatus(String name) {
+        By statusCell = By.xpath(surveyRowXpath(name) + "//td[contains(@class,'survey-status')]");
+        return WaitUtils.waitUntilVisible(statusCell).getText().trim();
+    }
+
+    /** True when the per-row Delete action is available for the given survey. */
+    public boolean isDeleteOptionVisibleForSurvey(String name) {
+        By deleteOpt = By.xpath(surveyRowXpath(name)
+                + "//button[@data-test='survey-row-delete' or normalize-space()='Delete']");
+        try {
+            return WaitUtils.waitUntilVisible(deleteOpt).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Opens a survey (edit/detail) by clicking its name link in the table. */
+    public void openSurvey(String name) {
+        WaitUtils.waitForClickable(surveyLink(name)).click();
+        WaitUtils.waitForAppReady();
+    }
+
+    /** Copies a survey via its row More menu -> Copy. */
+    public void copySurvey(String name) {
+        By more = By.xpath(surveyRowXpath(name)
+                + "//button[@data-test='survey-row-more' or contains(@aria-label,'More')]");
+        WaitUtils.waitForClickable(more).click();
+        By copy = By.xpath("//*[self::button or self::a or self::span][normalize-space()='Copy']");
+        WaitUtils.waitForClickable(copy).click();
+        WaitUtils.waitForAppReady();
+    }
+
+    private String surveyRowXpath(String name) {
+        return "//app-survey-management-table//tr[.//*[normalize-space()='" + name + "']]";
+    }
+
+    private By surveyRow(String name) {
+        return By.xpath(surveyRowXpath(name));
+    }
+
+    private By surveyLink(String name) {
+        return By.xpath(surveyRowXpath(name) + "//a[normalize-space()='" + name + "']");
     }
 
     // --- Private Helper ---

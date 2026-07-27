@@ -1,22 +1,19 @@
 package org.test.prolaborate.stepDefinitions.charts.dynamicCharts;
 
 
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.Color;
 import org.test.prolaborate.base.BaseSteps;
-import org.test.prolaborate.stepDefinitions.common.ChartSteps;
 import org.test.prolaborate.stepDefinitions.common.ModelingLanguageSteps;
 import prolaborate.utils.WaitUtils;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
+import java.util.stream.Collectors;
 
-import static java.util.Collections.sort;
 import static org.test.prolaborate.hooks.Hooks.getScenario;
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
@@ -26,74 +23,12 @@ import static prolaborate.utils.WaitUtils.*;
 public class DynamicChartSteps extends BaseSteps {
 
 
-    private static List<String> technologyPropertiesTaggedValues() {
-        List<String> TaggedValueNames = new ArrayList<>();
-        TaggedValueNames.add("demo");
-        TaggedValueNames.add("activityType");
-        TaggedValueNames.add("adHoc");
-        TaggedValueNames.add("adHocOrdering");
-        TaggedValueNames.add("cancelRemainingInstances");
-        TaggedValueNames.add("implementation");
-        TaggedValueNames.add("instantiate");
-        TaggedValueNames.add("isATransaction");
-        TaggedValueNames.add("isForCompensation");
-        TaggedValueNames.add("loopCharacteristics");
-        TaggedValueNames.add("state");
-        TaggedValueNames.add("taskType");
-        TaggedValueNames.add("triggeredByEvent");
-        TaggedValueNames.add("behavior");
-        TaggedValueNames.add("testBefore");
-        TaggedValueNames.add("isACalledActivity");
-        TaggedValueNames.add("isSequential");
-        return TaggedValueNames;
-    }
-
-    private static List<String> moduleTaggedValues() {
-        List<String> TaggedValueNames = new ArrayList<>();
-        TaggedValueNames.add("demo");
-        TaggedValueNames.add("Iteration");
-        TaggedValueNames.add("Integer");
-        TaggedValueNames.add("boolean");
-        TaggedValueNames.add("Prol Priority");
-        TaggedValueNames.add("Prol Status");
-        TaggedValueNames.add("أهلًاسهلًا");
-        TaggedValueNames.add("äöüandß");
-        TaggedValueNames.add("Добропожаловать");
-        TaggedValueNames.add("Release Versions");
-        return TaggedValueNames;
-    }
-
-    private static List<String> prolTaskTaggedValues() {
-        List<String> TaggedValueNames = new ArrayList<>();
-        TaggedValueNames.add("demo");
-        TaggedValueNames.add("Activity Type");
-        TaggedValueNames.add("Assigned To");
-        TaggedValueNames.add("Assignee");
-        TaggedValueNames.add("Component");
-        TaggedValueNames.add("Iteration");
-        TaggedValueNames.add("Prol Priority");
-        TaggedValueNames.add("Prol Status");
-        TaggedValueNames.add("Release Versions");
-        return TaggedValueNames;
-    }
-
-    private static List<String> inheritedTaggedValues() {
-        List<String> TaggedValueNames = new ArrayList<>();
-        TaggedValueNames.add("isClosed");
-        return TaggedValueNames;
-    }
-
     @Then("Dashboard should not contain common dropdown")
     public void dashboard_should_not_contain_common_dropdown() {
         waitForAppReady();
         waitForCommonLoader();
 
-        boolean commonDropdown;
-        try {
-            commonDropdown = getDriver().findElement(By.xpath("//div[contains(@class,'dashboard-common-filter')]")).isDisplayed();
-        } catch (Exception e) {
-            commonDropdown = false;
-        }
+        boolean commonDropdown = isDisplayed(By.xpath("//div[contains(@class,'dashboard-common-filter')]"));
         System.out.println(commonDropdown);
         assertFalse(commonDropdown, "Dashboard contain Common dropdown\n--->TestCase Fail<---");
     }
@@ -116,139 +51,133 @@ public class DynamicChartSteps extends BaseSteps {
     @Then("Dashboard common dropdown should be clickable {string}")
     public void dashboardCommonDropdownShouldBeClickable(String testCase) {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
+
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//div[contains(@class,'dashboard-common-filter')]//span[@class='ng-arrow-wrapper']")).click();//common dropdown
-        boolean optionsList;
-        try {
-            optionsList = getDriver().findElement(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel")).isDisplayed();
-        } catch (Exception e) {
-            optionsList = false;
-        }
+        boolean optionsList = isDisplayed(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel"));
         assertTrue(optionsList, "Dropdown Options list is not shown\n--->TestCase Fail<---");
         System.out.println("Dropdown Options list is shown\n--->TestCase Pass<---");
     }
 
-    @Then("Dashboard common dropdown should contain basic property and tagged values {string}")
-    public void dashboardCommonDropdownShouldContainBasicPropertyAndTaggedValues(String testCase) {
+    @Then("Dashboard common dropdown should contain basic property and tagged values")
+    public void dashboardCommonDropdownShouldContainBasicPropertyAndTaggedValues() {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
 
-        System.out.println(testCase);
-        String groupOne = getDriver().findElement(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='group'][1]")).getText();
-        assertEquals(groupOne, "TAGGED VALUES");
-        String groupTwo = getDriver().findElement(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='group'][2]")).getText();
-        assertEquals(groupTwo, "BASIC PROPERTIES");
-        System.out.println(" Basic property and Tagged value is shown\n--->TestCase Pass<---");
+        String xpath = "//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='group']";
+
+        assertEquals(
+                getDriver().findElement(By.xpath(xpath + "[1]")).getText().trim(),
+                "TAGGED VALUES",
+                "Tagged Values group is not displayed."
+        );
+
+        assertEquals(
+                getDriver().findElement(By.xpath(xpath + "[2]")).getText().trim(),
+                "BASIC PROPERTIES",
+                "Basic Properties group is not displayed."
+        );
     }
 
-    @Then("Tagged values should list based on {string} stereotype in dashboard common dropdown")
-    public void taggedValueShouldListBasedOnStereotypeInDashboardCommonDropdown(String stereotypeName) {
+    @Then("Dashboard common dropdown should display following tagged values:")
+    public void dashboardCommonDropdownShouldDisplayFollowingTaggedValues(DataTable table) {
         waitForAppReady();
         waitForCommonLoader();
 
-        List<String> expected = new ArrayList<>(Arrays.asList("Iteration", "Prol Priority", "Prol Status", "Release Versions", "boolean", "demo", "äöüandß", "Добропожаловать", "أهلًاسهلًا"));
         List<String> actual = new ArrayList<>();
-        List<WebElement> commonDropdownOptions = getDriver().findElements(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='group'][1]//following-sibling::div"));
-        for (WebElement commonDropdownOption : commonDropdownOptions) {
-            if (Objects.equals(commonDropdownOption.getAttribute("role"), "group")) break;
-            actual.add(commonDropdownOption.getText());
+
+        List<String> expected = table.asMaps().stream()
+                .map(row -> row.get("Tagged Values"))
+                .collect(Collectors.toList());
+
+        List<WebElement> options = getDriver().findElements(By.xpath(
+                "//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='group'][1]/following-sibling::div"));
+
+        for (WebElement option : options) {
+            if ("group".equals(option.getAttribute("role"))) {
+                break;
+            }
+            actual.add(option.getText().trim());
         }
-        sort(actual);
-        sort(expected);
-        System.out.println("Actual : " + actual);
-        System.out.println("Expected : " + expected);
 
-        assertEquals(actual, expected, "Tagged values not shown properly\n--->TestCase Fail<---");
+        Collections.sort(actual);
+        Collections.sort(expected);
+
+        assertEquals(actual, expected,
+                "Tagged values not shown properly\n--->TestCase Fail<---");
     }
 
-    @Then("Dashboard common dropdown should contain reset to default option {string}")
-    public void dashboardCommonDropdownShouldContainResetToDefaultOption(String testCase) {
+    @Then("Dashboard common dropdown should display following basic properties:")
+    public void dashboardCommonDropdownShouldDisplayFollowingBasicProperties(DataTable table) {
+        waitForAppReady();
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        boolean resetOption;
-        try {
-            resetOption = getDriver().findElement(By.xpath("//div[@role='option']//span[text()=' Reset to default']")).isDisplayed();
-        } catch (Exception e) {
-            resetOption = false;
+
+        List<String> actual = new ArrayList<>();
+
+        List<String> expected = table.asMaps().stream()
+                .map(row -> row.get("Basic Properties"))
+                .collect(Collectors.toList());
+
+        List<WebElement> options = getDriver().findElements(By.xpath(
+                "//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='group'][2]//following-sibling::div"));
+
+        for (WebElement option : options) {
+            if ("group".equals(option.getAttribute("role"))) {
+                break;
+            }
+            actual.add(option.getText().trim());
         }
-        assertTrue(resetOption, "Reset to default option Unavailable\n--->TestCase Fail<---");
-        System.out.println("Reset to default option Available\n--->TestCase Pass<---");
+
+        Collections.sort(actual);
+        Collections.sort(expected);
+
+        assertEquals(actual, expected,
+                "Basic Properties not shown properly\n--->TestCase Fail<---");
+    }
+
+    @Then("Dashboard common dropdown should contain reset to default option")
+    public void dashboardCommonDropdownShouldContainResetToDefaultOption() {
+        waitForCommonLoader();
+
+        By resetOption = By.xpath("//div[@role='option']//span[normalize-space()='Reset to default']");
+
+        assertFalse(
+                getDriver().findElements(resetOption).isEmpty(),
+                "Reset to default option is unavailable."
+        );
 
     }
 
-    @Then("Dashboard common filter icon tooltip message should be shown when mouse over icon  {string}")
-    public void dashboardCommonFilterIconTooltipMessageShouldBeShownWhenMouseOverIcon(String testCase) {
+    @Then("Dashboard common dropdown search should properly working for multi language")
+    public void dashboardCommonDropdownSearchShouldProperlyWorkingForMultiLanguage(DataTable table) {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        WebElement filterIcon = getDriver().findElement(By.xpath("//div[contains(@class,'dashboard-common-filter')]//i"));
-        mouseHover(filterIcon);
-        String tooltipMessage = getDriver().findElement(By.xpath("//div[@class='tooltip-inner']")).getText();
-        assertEquals(tooltipMessage, "Apply layer on dashboard", "Tooltip message is not shown properly\n--->TestCase Fail<---");
-        System.out.println("Tooltip message is shown properly\n--->TestCase Pass<---");
-    }
 
-    @Then("Validate dashboard common dropdown search properly working {string}")
-    public void validateDashboardCommonDropdownSearchProperlyWorking(String testCase) {
-        sleep();
-        waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        getDriver().findElement(By.xpath("//div[contains(@class,'dashboard-common-filter')]//input")).sendKeys("name");//common dropdown search field
-        int dropdownOptionsCount = getDriver().findElements(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='option']")).size();
-        assertEquals(dropdownOptionsCount, 1, "Search result not shown properly\n--->TestCase Fail<---");
-        String searchResult = getDriver().findElement(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='option']")).getText();
-        assertEquals(searchResult, "Name", "Search result not shown properly\n--->TestCase Fail<---");
-        System.out.println("Dropdown search working properly\n--->TestCase Pass<---");
-    }
+        List<String> expected = table.asMaps().stream()
+                .map(row -> row.get("InputData"))
+                .toList();
 
-    @Then("Validate dashboard common dropdown search properly working for multi language {string}")
-    public void validateDashboardCommonDropdownSearchProperlyWorkingForMultiLanguage(String testCase) {
-        waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        List<String> expectedTaggedValueNames = moduleTaggedValues();
-        List<Boolean> searchResult = new ArrayList<>();
-        for (String value : expectedTaggedValueNames) {
-            WebElement commonDropdownSearchField = getDriver().findElement(By.xpath("//div[contains(@class,'dashboard-common-filter')]//input"));
-            commonDropdownSearchField.sendKeys(value);//common dropdown search field
+        final By searchField = By.xpath("//div[contains(@class,'dashboard-common-filter')]//input");
+        final By dropdownOptions = By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='option']");
+
+        WebElement searchBox = getDriver().findElement(searchField);
+
+        for (String expectedValue : expected) {
+
+            searchBox.clear();
+            searchBox.sendKeys(expectedValue);
             sleep();
-            int dropdownOptionsCount = getDriver().findElements(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='option']")).size();
-            assertEquals(dropdownOptionsCount, 1, "Search result not shown properly\n--->TestCase Fail<---");
-            String commonDropdown = getDriver().findElement(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='option']")).getText();
-            searchResult.add(commonDropdown.equals(value));
-            commonDropdownSearchField.clear();
+
+            List<WebElement> options = getDriver().findElements(dropdownOptions);
+
+            assertEquals(options.size(), 1, "Expected exactly one result for search: " + expectedValue);
+
+            assertEquals(options.get(0).getText().trim(), expectedValue, "Incorrect search result for: " + expectedValue);
         }
-        assertFalse(searchResult.contains(false), "Search result not shown properly\n--->TestCase Fail<---");
-        System.out.println("Dropdown Multi Language search working properly\n--->TestCase Pass<---");
     }
 
-    @Then("Dashboard common dropdown should contain created basic properties only {string} {string}")
-    public void dashboardCommonDropdownShouldContainCreatedBasicPropertiesOnly(String basicPropertiesNames, String testCase) {
+    @Then("Validate all charts are rendered based on the choose property in common dropdown {string}")
+    public void validateAllChartsAreRenderedBasedOnTheChoosePropertyInCommonDropdown(String property) {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        List<String> expectedBasicPropertiesNames = new ArrayList<>(List.of(basicPropertiesNames.split(",")));
-        System.out.println("Expected - " + expectedBasicPropertiesNames);
-        List<String> taggedValueNames = new ArrayList<>();
-        List<WebElement> commonDropdownOptions = getDriver().findElements(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='group'][2]//following-sibling::div"));
-        for (WebElement commonDropdownOption : commonDropdownOptions) {
-            if (Objects.equals(commonDropdownOption.getAttribute("role"), "group")) break;
-            taggedValueNames.add(commonDropdownOption.getText());
-        }
-        System.out.println("Actual - " + taggedValueNames);
-        boolean commonDropdownList = expectedBasicPropertiesNames.containsAll(taggedValueNames) && taggedValueNames.containsAll(expectedBasicPropertiesNames);
-        assertTrue(commonDropdownList, "Basic Properties not shown properly\n--->TestCase Fail<---");
-        System.out.println(" Basic Properties is shown\n--->TestCase Pass<---");
-    }
 
-    @Then("Validate all charts are rendered based on the choose property in common dropdown {string} {string}")
-    public void validateAllChartsAreRenderedBasedOnTheChoosePropertyInCommonDropdown(String property, String testCase) {
-        waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
         String[] text = property.split("=");
         String propertyName = text[0].trim();
         System.out.println("Property name: " + propertyName);
@@ -256,13 +185,13 @@ public class DynamicChartSteps extends BaseSteps {
         System.out.println("Property value: " + propertyValue);
         Actions act = new Actions(getDriver());
 
-        List<WebElement> Widgets = getDriver().findElements(By.xpath("//gridster-item")); // Getting Widgets
+        List<WebElement> widgets = getDriver().findElements(By.xpath("//gridster-item")); // Getting widgets
 
-        for (int i = 0; i < Widgets.size(); i++) {
+        for (int i = 0; i < widgets.size(); i++) {
             sleep();
-            act.moveToElement(Widgets.get(i));
+            act.moveToElement(widgets.get(i));
             int j = i + 1;
-            int k = Widgets.size() - i;
+            int k = widgets.size() - i;
             WebElement maximizePie = getDriver().findElement(By.xpath("(//button[contains(@class,'minmax')])[" + j + "]"));
             act.moveToElement(maximizePie);
             act.click().build().perform();
@@ -293,121 +222,141 @@ public class DynamicChartSteps extends BaseSteps {
         System.out.println(" All charts are rendered properly\n--->TestCase Pass<---");
     }
 
-    @Then("Widget should not contain filter dropdown {string}")
-    public void widgetShouldNotContainFilterDropdown(String testCase) {
+    @Then("Widget should not contain filter dropdown")
+    public void widgetShouldNotContainFilterDropdown() {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        boolean filterDropdown;
-        try {
-            filterDropdown = getDriver().findElement(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select")).isDisplayed();
-        } catch (Exception e) {
-            filterDropdown = false;
-        }
-        System.out.println(filterDropdown);
+
+        boolean filterDropdown = isDisplayed(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select"));
         assertFalse(filterDropdown, "Widget contain filter dropdown\n--->TestCase Fail<---");
         System.out.println("Widget not contain filter dropdown\n--->TestCase Pass<---");
     }
 
-    @Then("Widget should contain filter dropdown {string}")
-    public void widgetShouldContainFilterDropdown(String testCase) {
+    @Then("Widget should contain filter dropdown")
+    public void widgetShouldContainFilterDropdown() {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        boolean filterDropdown;
-        try {
-            filterDropdown = getDriver().findElement(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select")).isDisplayed();
-        } catch (Exception e) {
-            filterDropdown = false;
-        }
-        System.out.println(filterDropdown);
+
+        boolean filterDropdown = isDisplayed(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select"));
         assertTrue(filterDropdown, "Widget not contain Filter dropdown\n--->TestCase Fail<---");
         System.out.println("Widget contain Filter dropdown\n--->TestCase Pass<---");
     }
 
-    @Then("Widget filter dropdown should be clickable {string}")
-    public void widgetFilterDropdownShouldBeClickable(String testCase) {
+    @Then("Widget filter dropdown should be clickable")
+    public void widgetFilterDropdownShouldBeClickable() {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
+
         getDriver().findElement(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select//span[@class='ng-arrow-wrapper']")).click();//widget dropdown
-        boolean optionsList;
-        try {
-            optionsList = getDriver().findElement(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel")).isDisplayed();
-        } catch (Exception e) {
-            optionsList = false;
-        }
+        boolean optionsList  = isDisplayed(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel"));;
         assertTrue(optionsList, "Dropdown Options list is not shown\n--->TestCase Fail<---");
         System.out.println("Dropdown Options list is shown\n--->TestCase Pass<---");
     }
 
-    @Then("Widget filter dropdown should contain basic property and tagged values {string}")
-    public void widgetFilterDropdownShouldContainBasicPropertyAndTaggedValues(String testCase) {
+    @Then("Widget filter dropdown should contain basic property and tagged values")
+    public void widgetFilterDropdownShouldContainBasicPropertyAndTaggedValues() {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        String groupOne = getDriver().findElement(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel//div[@role='group'][1]")).getText();
-        String groupTwo = getDriver().findElement(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel//div[@role='group'][2]")).getText();
-        boolean groupTypes = groupOne.equals("TAGGED VALUES") && groupTwo.equals("BASIC PROPERTIES");
-        assertTrue(groupTypes, " Basic property and Tagged value not shown\n--->TestCase Fail<---");
-        System.out.println(" Basic property and Tagged value is shown\n--->TestCase Pass<---");
+
+        String xpath = "//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel//div[@role='group']";
+
+        assertEquals(
+                getDriver().findElement(By.xpath(xpath + "[1]")).getText().trim(),
+                "TAGGED VALUES",
+                "Tagged Values group is not displayed."
+        );
+
+        assertEquals(
+                getDriver().findElement(By.xpath(xpath + "[2]")).getText().trim(),
+                "BASIC PROPERTIES",
+                "Basic Properties group is not displayed."
+        );
     }
 
-    @Then("Widget filter dropdown should contain enum and boolean type tagged values only {string}")
-    public void widgetFilterDropdownShouldContainEnumAndBooleanTypeTaggedValuesOnly(String testCase) {
+    @Then("Widget filter dropdown should display following tagged values:")
+    public void widgetFilterDropdownShouldDisplayFollowingTaggedValues(DataTable table) {
+        waitForAppReady();
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        List<String> expectedTaggedValueNames = moduleTaggedValues();
-        String widgetDropdown = getDriver().findElement(By.xpath("//div[text()=' View ']/following::span[@class='ng-arrow-wrapper'][1]/../..")).getAttribute("class");
-        assert widgetDropdown != null;
-        if (!widgetDropdown.contains("opened")) {
-            getDriver().findElement(By.xpath("//div[text()=' View ']/following::span[@class='ng-arrow-wrapper'][1]")).click();//widget dropdown
+
+        List<String> actual = new ArrayList<>();
+
+        List<String> expected = table.asMaps().stream()
+                .map(row -> row.get("Tagged Values"))
+                .collect(Collectors.toList());
+
+        List<WebElement> options = getDriver().findElements(By.xpath(
+                "//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel//div[@role='group'][1]//following-sibling::div"));
+
+        for (WebElement option : options) {
+            if ("group".equals(option.getAttribute("role"))) {
+                break;
+            }
+            actual.add(option.getText().trim());
         }
-        sleep();
-        List<String> taggedValueNames = new ArrayList<>();
-        List<WebElement> dropdownOptions = getDriver().findElements(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel//div[@role='group'][1]//following-sibling::div"));
-        for (WebElement dropdownOption : dropdownOptions) {
-            if (Objects.equals(dropdownOption.getAttribute("role"), "group")) break;
-            taggedValueNames.add(dropdownOption.getText());
-        }
-        sort(taggedValueNames);
-        sort(expectedTaggedValueNames);
-        System.out.println("actual - " + taggedValueNames);
-        System.out.println("expect - " + expectedTaggedValueNames);
-        assertEquals(taggedValueNames, expectedTaggedValueNames, "Tagged values not shown properly\n--->TestCase Fail<---");
-        System.out.println("Tagged values is shown\n--->TestCase Pass<---");
+
+        Collections.sort(actual);
+        Collections.sort(expected);
+
+        assertEquals(actual, expected,
+                "Tagged values not shown properly\n--->TestCase Fail<---");
     }
 
-    @Then("Widget {int} filter dropdown should contain created basic properties only {string} {string}")
-    public void widgetFilterDropdownShouldContainCreatedBasicPropertiesOnly(Integer widgetNumber, String basicPropertiesNames, String testCase) {
+    @Then("Widget filter dropdown should display following basic properties:")
+    public void widgetFilterDropdownShouldDisplayFollowingBasicProperties(DataTable table) {
+        waitForAppReady();
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        String[] expectedBasicPropertiesNames = basicPropertiesNames.split(",");
-        System.out.println("Expected - " + Arrays.toString(expectedBasicPropertiesNames));
-        sleep();
-        By locator = By.xpath("//div[normalize-space(text())='Widget" + widgetNumber + "']/following-sibling::div//span[@class='ng-arrow-wrapper']");
-        WaitUtils.waitForClickable(locator).click();
 
+        List<String> actual = new ArrayList<>();
 
-        String basicProperties_Xpath = "//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel//div[@role='group'][2]//following-sibling::div";
+        List<String> expected = table.asMaps().stream()
+                .map(row -> row.get("Basic Properties"))
+                .collect(Collectors.toList());
 
-        int widgetDropdownOptions = getDriver().findElements(By.xpath(basicProperties_Xpath)).size();
-        assertEquals(widgetDropdownOptions, 1, "Basic Properties not shown properly\n--->TestCase Fail<---");
+        List<WebElement> options = getDriver().findElements(By.xpath(
+                "//app-navigate-charts-page//ng-dropdown-panel//div[@role='group'][2]//following-sibling::div"));
 
-        String actualBasicPropertiesNames = getDriver().findElement(By.xpath(basicProperties_Xpath)).getText();
-        System.out.println("Actual - " + actualBasicPropertiesNames);
+        for (WebElement option : options) {
+            if ("group".equals(option.getAttribute("role"))) {
+                break;
+            }
+            actual.add(option.getText().trim());
+        }
 
-        boolean widgetDropdownList = actualBasicPropertiesNames.equals(expectedBasicPropertiesNames[0]);
-        assertTrue(widgetDropdownList, "Basic Properties not shown properly\n--->TestCase Fail<---");
-        System.out.println(" Basic Properties is shown\n--->TestCase Pass<---");
+        Collections.sort(actual);
+        Collections.sort(expected);
+
+        assertEquals(actual, expected,
+                "Basic Properties not shown properly\n--->TestCase Fail<---");
+    }
+
+    @Then("Widget {int} filter dropdown should contain created basic properties only {string}")
+    public void widgetFilterDropdownShouldContainCreatedBasicPropertiesOnly(Integer widgetNumber, String basicPropertiesNames) {
+        waitForCommonLoader();
+
+        List<String> expectedProperties = Arrays.stream(basicPropertiesNames.split(","))
+                .map(String::trim)
+                .toList();
+
+        By widgetDropdown = By.xpath(
+                "//div[normalize-space()='Widget" + widgetNumber + "']" +
+                        "/following-sibling::div//span[@class='ng-arrow-wrapper']");
+
+        WaitUtils.waitForClickable(widgetDropdown).click();
+
+        By propertyOptions = By.xpath(
+                "//div[text()=' View ']/following-sibling::div" +
+                        "//ng-select//ng-dropdown-panel//div[@role='group'][2]/following-sibling::div");
+
+        List<WebElement> options = Collections.singletonList(waitUntilVisible(propertyOptions));
+
+        List<String> actualProperties = options.stream()
+                .map(e -> e.getText().trim())
+                .filter(text -> !text.isEmpty())
+                .toList();
+
+        assertEquals(actualProperties, expectedProperties, "Basic Properties displayed are incorrect.");
     }
 
     @Then("Validate widget dropdown search properly working {string}")
     public void validateWidgetDropdownSearchProperlyWorking(String testCase) {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
+        
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select/div//input")).sendKeys("demo");//common dropdown search field
         int dropdownOptionsCount = getDriver().findElements(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel//div[@role='group'][1]//following-sibling::div")).size();
@@ -417,49 +366,10 @@ public class DynamicChartSteps extends BaseSteps {
         System.out.println("Dropdown search working properly\n--->TestCase Pass<---");
     }
 
-    @Then("Validate dashboard common dropdown should shown inherited properties {string}")
-    public void validateDashboardCommonDropdownShouldShownInheritedProperties(String testCase) {
+    @Then("Dashboard common dropdown should not contains following property {string}")
+    public void dashboardCommonDropdownShouldNotContainsFollowingProperty(String hiddenProperty) {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        List<String> expectedTaggedValueNames = inheritedTaggedValues();
-        List<String> taggedValueNames = new ArrayList<>();
-        List<WebElement> commonDropdownOptions = getDriver().findElements(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='group'][1]//following-sibling::div"));
-        for (WebElement commonDropdownOption : commonDropdownOptions) {
-            if (Objects.equals(commonDropdownOption.getAttribute("role"), "group")) break;
-            taggedValueNames.add(commonDropdownOption.getText());
-        }
-        System.out.println("Actual Tagged values - " + taggedValueNames);
-        boolean commonDropdownList = expectedTaggedValueNames.containsAll(taggedValueNames) && taggedValueNames.containsAll(expectedTaggedValueNames);
-        assertTrue(commonDropdownList, "Tagged values not shown properly\n--->TestCase Fail<---");
-        System.out.println("Tagged values is shown\n--->TestCase Pass<---");
-    }
 
-    @Then("Validate dashboard common dropdown should shown technology properties {string}")
-    public void validateDashboardCommonDropdownShouldShownTechnologyProperties(String testCase) {
-        waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        List<String> expected = technologyPropertiesTaggedValues();
-        List<String> actual = new ArrayList<>();
-        List<WebElement> dropdownOptions = getDriver().findElements(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='group'][1]//following-sibling::div"));
-        for (WebElement dropdownOption : dropdownOptions) {
-            if (Objects.equals(dropdownOption.getAttribute("role"), "group")) break;
-            actual.add(dropdownOption.getText());
-        }
-        sort(expected);
-        sort(actual);
-        System.out.println("Expected - " + expected);
-        System.out.println("Actual - " + actual);
-        assertEquals(actual, expected, "Tagged values not shown properly\n--->TestCase Fail<---");
-        System.out.println("Tagged values is shown\n--->TestCase Pass<---");
-    }
-
-    @Then("Validate dashboard common dropdown should not shown hidden properties {string} {string}")
-    public void validateDashboardCommonDropdownShouldNotShownHiddenProperties(String hiddenProperty, String testCase) {
-        waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
         getDriver().findElement(By.xpath("//div[contains(@class,'dashboard-common-filter')]//span[@class='ng-arrow-wrapper']")).click();//common dropdown
         sleep();
         List<String> taggedValueNames = new ArrayList<>();
@@ -476,7 +386,7 @@ public class DynamicChartSteps extends BaseSteps {
     @Then("Validate dashboard common dropdown should shown hidden properties {string} {string}")
     public void validateDashboardCommonDropdownShouldShownHiddenProperties(String hiddenProperty, String testCase) {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
+        
         System.out.println(testCase);
         List<String> taggedValueNames = new ArrayList<>();
         List<WebElement> dropdownOptions = getDriver().findElements(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='group'][1]//following-sibling::div"));
@@ -492,7 +402,7 @@ public class DynamicChartSteps extends BaseSteps {
     @Then("Validate widget dropdown should shown hidden basic properties {string} {string}")
     public void validateWidgetDropdownShouldShownHiddenBasicProperties(String hiddenProperty, String testCase) {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
+        
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//div[text()=' View ']/following::span[@class='ng-arrow-wrapper']")).click();//widget dropdown
         List<String> basicPropertiesNames = new ArrayList<>();
@@ -528,7 +438,7 @@ public class DynamicChartSteps extends BaseSteps {
     @Then("Widget dropdown should not contain created other attribute {string} {string}")
     public void widgetDropdownShouldNotContainCreatedOtherAttribute(String propertyName, String testCase) {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
+        
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//div[text()=' View ']/following::span[@class='ng-arrow-wrapper']")).click();//widget dropdown
         List<String> taggedValuesName = new ArrayList<>();
@@ -543,36 +453,10 @@ public class DynamicChartSteps extends BaseSteps {
         System.out.println("hidden Property is not shown\n--->TestCase Pass<---");
     }
 
-    @Then("Validate chart are rendered based on the chosen property {string} {string}")
-    public void validateChartAreRenderedBasedOnTheChosenProperty(String property, String testCase) {
-        System.out.println(testCase);
-        waitForAppReady();
-        waitForCommonLoader();
-        String[] text = property.split("=");
-        String propertyName = text[0].trim();
-        System.out.println("Property name: " + propertyName);
-        String propertyValue = text[1].trim().toLowerCase();
-        System.out.println("Property value: " + propertyValue);
-        String elementNameInChart = null;
-
-        if (ChartSteps.ChartType.contains("Bar") || ChartSteps.ChartType.contains("Column")) {
-            elementNameInChart = getDriver().findElement(By.xpath("//*[contains(@class,'highcharts-axis-labels highcharts-xaxis')]/*")).getText().toLowerCase();
-        } else if (ChartSteps.ChartType.contains("Donut") || ChartSteps.ChartType.contains("Pie")) {
-            WebElement chart = getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-data-labels')]/*"));
-            mouseHover(chart);
-            elementNameInChart = getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-label highcharts-tooltip')]/*/*[1]")).getText().toLowerCase();//pie name shown in tooltip when hover in pie
-        } else {
-            System.out.println("Undefined Chart Type");
-        }
-        System.out.println("Actual chart Names: " + elementNameInChart);
-        assertEquals(elementNameInChart, propertyValue, "Charts not rendered properly\n--->TestCase Fail<---");
-        System.out.println("Charts rendered properly\n--->TestCase Pass<---");
-    }
-
     @Then("Detailed reports table should be shown based on chosen property in widget dropdown {string} {string}")
     public void detailedReportsTableShouldBeShownBasedOnChosenPropertyInWidgetDropdown(String property, String testCase) {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
+        
         System.out.println(testCase);
         String[] text = property.split("=");
         String propertyName = text[0].trim();
@@ -586,144 +470,34 @@ public class DynamicChartSteps extends BaseSteps {
         System.out.println("Table is render properly\n--->TestCase Pass<---");
     }
 
-    @Then("Chart and legend color should be shown based on property chosen {string}")
-    public void chartAndLegendColorShouldBeShownBasedOnPropertyChosen(String testCase) {
+    @Then("Chart and legend color should be shown based on property chosen")
+    public void chartAndLegendColorShouldBeShownBasedOnPropertyChosen() {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        WebElement legend = getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-legend-item')]/*[2]"));
-        String legendColor = Color.fromString(legend.getCssValue("fill")).asHex();
-        System.out.println("Actual Legend Color: " + legendColor);
-        WebElement chart = getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-series highcharts-series')]//*"));
-        String chartColor = Color.fromString(chart.getCssValue("fill")).asHex();
-        System.out.println("Actual Chart Color: " + chartColor);
-        boolean colors = legendColor.equals(chartColor) && legendColor.equals(ModelingLanguageSteps.color);
-        assertTrue(colors, "Chart and Legend color is not show properly\n--->TestCase Fail<---");
-        System.out.println("Chart and Legend color is show properly\n--->TestCase Pass<---");
 
+        WebElement legend = getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-legend-item')]/*[2]"));
+        WebElement chart = getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-series highcharts-series')]//*"));
+
+        String legendColor = Color.fromString(legend.getCssValue("fill")).asHex();
+        String chartColor = Color.fromString(chart.getCssValue("fill")).asHex();
+
+        System.out.println("Actual Legend Color: " + legendColor);
+        System.out.println("Actual Chart Color: " + chartColor);
+        assertEquals(
+                legendColor, chartColor,
+                "Legend colour and chart colour do not match.");
+        assertEquals(
+                legendColor, ModelingLanguageSteps.color,
+                "Legend colour does not match the selected property colour.");
     }
 
-    @Then("Widget dropdown should not contain tagged values {string}")
-    public void widgetDropdownShouldNotContainTaggedValues(String testCase) {
+    @Then("Widget dropdown should not contain tagged values")
+    public void widgetDropdownShouldNotContainTaggedValues() {
         waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
+
         getDriver().findElement(By.xpath("//div[text()=' View ']/following::span[@class='ng-arrow-wrapper']")).click();//widget dropdown
         String groupOne = getDriver().findElement(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel//div[@role='group'][1]")).getText();
         boolean groupTypes = groupOne.equals("BASIC PROPERTIES");
         assertTrue(groupTypes, "Tagged value shown\n--->TestCase Fail<---");
         System.out.println("Tagged value is not  shown\n--->TestCase Pass<---");
     }
-
-    @Then("Dashboard dropdown should not contain created other attribute {string} {string}")
-    public void dashboardDropdownShouldNotContainCreatedOtherAttribute(String propertyName, String testCase) {
-        waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        getDriver().findElement(By.xpath("//div[contains(@class,'dashboard-common-filter')]//span[@class='ng-arrow-wrapper']")).click();//dashboard dropdown
-        List<String> taggedValuesName = new ArrayList<>();
-        List<WebElement> dropdownOptions = getDriver().findElements(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='group'][2]//following-sibling::div"));
-        for (WebElement dropdownOption : dropdownOptions) {
-            if (Objects.equals(dropdownOption.getAttribute("role"), "group")) break;
-            taggedValuesName.add(dropdownOption.getText());
-        }
-        boolean dropdownList = !taggedValuesName.contains(propertyName);
-        assertTrue(dropdownList, "Other attributes properties is shown\n--->TestCase Fail<---");
-        System.out.println("Other attributes properties is not shown\n--->TestCase Pass<---");
-    }
-
-    @Then("Dashboard dropdown should contains tagged values based on stereotype {string} {string}")
-    public void dashboardDropdownShouldContainsTaggedValuesBasedOnStereotype(String stereotype, String testCase) {
-        waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        List<String> taggedValueNames = new ArrayList<>();
-        List<WebElement> dropdownOptions = getDriver().findElements(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='group'][1]//following-sibling::div"));
-        for (WebElement dropdownOption : dropdownOptions) {
-            if (Objects.equals(dropdownOption.getAttribute("role"), "group")) break;
-            taggedValueNames.add(dropdownOption.getText());
-        }
-        sort(taggedValueNames);
-        boolean dropdownList;
-        switch (stereotype) {
-            case "Module" -> {
-                System.out.println("Stereotype - Module");
-                System.out.println("Actual - " + taggedValueNames);
-                List<String> expected = moduleTaggedValues();
-                sort(expected);
-                System.out.println("Expected - " + expected);
-                dropdownList = taggedValueNames.equals(expected);
-            }
-            case "ProlTask" -> {
-                System.out.println("Stereotype - ProlTask");
-                System.out.println("Actual - " + taggedValueNames);
-                List<String> expected = prolTaskTaggedValues();
-                sort(expected);
-                System.out.println("Expected - " + expected);
-
-                dropdownList = taggedValueNames.equals(expected);
-            }
-
-            default -> throw new IllegalStateException("Unexpected value: " + stereotype);
-        }
-        assertTrue(dropdownList, "Tagged values not shown properly\n--->TestCase Fail<---");
-        System.out.println("Tagged values is shown\n--->TestCase Pass<---");
-    }
-
-    @Then("Widget dropdown should contains tagged values based on stereotype {string} {string}")
-    public void widgetDropdownShouldContainsTaggedValuesBasedOnStereotype(String stereotype, String testCase) {
-        waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(testCase);
-        String widgetDropdown = getDriver().findElement(By.xpath("//div[text()=' View ']/following::span[@class='ng-arrow-wrapper'][1]/../..")).getAttribute("class");
-        assert widgetDropdown != null;
-        if (!widgetDropdown.contains("opened")) {
-            getDriver().findElement(By.xpath("//div[text()=' View ']/following::span[@class='ng-arrow-wrapper'][1]")).click();//widget dropdown
-        }
-        sleep();
-        List<String> taggedValueNames = new ArrayList<>();
-        List<WebElement> dropdownOptions = getDriver().findElements(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel//div[@role='group'][1]//following-sibling::div"));
-        for (WebElement dropdownOption : dropdownOptions) {
-            if (Objects.equals(dropdownOption.getAttribute("role"), "group")) break;
-            taggedValueNames.add(dropdownOption.getText());
-        }
-        sort(taggedValueNames);
-        boolean dropdownList;
-        switch (stereotype) {
-            case "Module" -> {
-                System.out.println("Stereotype - Module");
-                System.out.println("Actual - " + taggedValueNames);
-                List<String> expected = moduleTaggedValues();
-                sort(expected);
-                System.out.println("Expected - " + expected);
-                dropdownList = taggedValueNames.equals(expected);
-            }
-            case "ProlTask" -> {
-                System.out.println("Stereotype - ProlTask");
-                System.out.println("Actual - " + taggedValueNames);
-                List<String> expected = prolTaskTaggedValues();
-                sort(expected);
-                System.out.println("Expected - " + expected);
-
-                dropdownList = taggedValueNames.equals(expected);
-            }
-
-            default -> throw new IllegalStateException("Unexpected value: " + stereotype);
-        }
-        assertTrue(dropdownList, "Tagged values not shown properly\n--->TestCase Fail<---");
-        System.out.println("Tagged values is shown\n--->TestCase Pass<---");
-    }
-
-    @Then("Validate widget dropdown should be contains created basic property {string} {string}")
-    public void validateWidgetDropdownShouldBeContainsCreatedBasicProperty(String basicPropertyName, String TestCase) {
-        waitForCommonLoader();
-        waitForLoaderToDisappear(By.xpath("//*[contains(text(),'Loading Data') or contains(text(),'Generating Chart')]"));
-        System.out.println(TestCase);
-        getDriver().findElement(By.xpath("//app-navigate-charts-page//ng-select")).click();// Widget DropDown
-        List<WebElement> basicProperties = getDriver().findElements(By.xpath("//app-navigate-charts-page//ng-dropdown-panel//div[@role='group'][2]//following-sibling::div"));// Under the Basic Properties in Dropdown
-        assert basicProperties.size() == 1 : "Expected only one element, but found " + basicProperties.size();
-        System.out.println("Shown Property - " + basicProperties.get(0).getText());
-        assert basicProperties.get(0).getText().equals(basicPropertyName) : "Properties Name not shown Properly";
-    }
-
 }

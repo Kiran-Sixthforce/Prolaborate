@@ -51,25 +51,6 @@ public class UsersAndLicenseManagementSteps extends BaseSteps {
         return expectedNonAdminAccesses;
     }
 
-    @Then("User should get all admin access in menu")
-    public void User_should_get_all_admin_access_in_menu() {
-        waitForAppReady();
-        List<String> actualAdminAccesses = new ArrayList<>();
-        List<String> expectedAdminAccesses = portalSettingsMenu();
-        waitUntilVisible(By.xpath("//h4[text()='Portal Settings']/..//following-sibling::div//a/div[1]"));
-        List<WebElement> adminAccesses = getDriver().findElements(By.xpath("//h4[text()='Portal Settings']/..//following-sibling::div//a/div[1]"));
-        assertEquals(adminAccesses.size(), portalSettingsMenu().size(), "Admin Accesses is not shown");
-        for (WebElement access : adminAccesses) {
-
-            System.out.println(access.getText());
-            actualAdminAccesses.add(access.getText());
-        }
-        sort(actualAdminAccesses);
-        sort(expectedAdminAccesses);
-        assertEquals(actualAdminAccesses, expectedAdminAccesses, "Admin Accesses is not shown\n--TestCase Fail--");
-        System.out.println("Admin Accesses is shown\n--TestCase Pass--");
-    }
-
     @Then("User should not get all admin access in menu")
     public void User_should_not_get_all_admin_access_in_menu() {
         sleep();

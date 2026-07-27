@@ -109,7 +109,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
         waitForCommonLoader();
 
         String actualStateLabel = getDriver()
-                .findElement(By.xpath("//label[text()='MFA Enforced']/following-sibling::div//span"))
+                .findElement(By.xpath("//app-switch[.//input[@id='isMFAMust' or @id='isMFAEnabled']]/../following-sibling::span"))
                 .getText()
                 .trim();
 
@@ -126,6 +126,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
+        int userNameIndex = TableUtil.getColumnIndex("User Name");
         int mfaEnforcedIndex = TableUtil.getColumnIndex(columnName);
 
         List<String> users = dataTable.asList();
@@ -133,7 +134,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
         for (String user : users) {
 
             String actualState = getDriver()
-                    .findElement(By.xpath("//span[text()='" + user + "']//following::td[" + mfaEnforcedIndex + "]"))
+                    .findElement(By.xpath("//span[text()='" + user + "']//following::td[" + (mfaEnforcedIndex - userNameIndex) + "]"))
                     .getText()
                     .trim();
 
@@ -222,9 +223,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
         int typeColumn = TableUtil.getColumnIndex("Type");
         int mfaEnforcedColumn = TableUtil.getColumnIndex(columnName);
 
-        List<WebElement> rows = getDriver().findElements(
-                By.xpath("//tbody//tr")
-        );
+        List<WebElement> rows = getDriver().findElements(By.xpath("//tbody//tr"));
 
         for (int i = 0; i < rows.size(); i++) {
 
@@ -232,9 +231,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
             WebElement row = rows.get(i);
 
-            String userType = row.findElement(
-                    By.xpath(".//td[" + typeColumn + "]//span[text()]")
-            ).getText().trim();
+            String userType = row.findElement(By.xpath(".//td[" + typeColumn + "]//span[text()]")).getText().trim();
 
             if (!allowedUserTypes.contains(userType)) {
                 continue;
@@ -529,7 +526,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
         waitForCommonLoader();
 
         By setUpNowLink = By.xpath("//a[contains(text(),'Set up Now')]");
-        waitForClickable(setUpNowLink);
+        waitForClickable(setUpNowLink).click();
     }
 
     @Then("User should be navigated to set up otp authenticator window")
@@ -537,8 +534,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-        boolean setUpOtpAuthenticatorWindow = getDriver().findElement(By.xpath("//h4[text()='Set up OTP Authenticator']")).isDisplayed();
-        assertTrue(setUpOtpAuthenticatorWindow, "set up OTP Authenticator window is not shown\n--->TestCase Fail<---");
+        waitUntilVisible(By.xpath("//h4[text()='Set up OTP Authenticator']"));
         System.out.println("set up OTP Authenticator window is shown \n--->TestCase Pass<---");
     }
 
@@ -597,14 +593,14 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
         waitForCommonLoader();
 
         Map<String, String> expectedTooltips = Map.of(
-                "Enter TOTP", "Use Your Authenticator app to generate a 6 digit TOTP",
-                "Enter 6 digit code", "Enter 6 digit verification code by your authenticator app",
-                "Recovery Code", "Use the previously generated recovery code",
+                "Enter TOTP *", "Use Your Authenticator app to generate a 6 digit TOTP",
+                "Enter 6 digit code *", "Enter 6 digit verification code by your authenticator app",
+                "Recovery Code *", "Use the previously generated recovery code",
                 "MFA Recovery Options", "MFA recovery options will help you restore your account if you lose your device"
         );
 
         WebElement helpIcon = getDriver().findElement(
-                By.xpath("//label[normalize-space()='" + fieldName + "']/following-sibling::*//i[contains(@class,'question')]"));
+                By.xpath("//label[normalize-space()='" + fieldName + "']/following-sibling::i[contains(@class,'question')]"));
 
         mouseHover(helpIcon);
 
@@ -1005,62 +1001,41 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("Backup verification codes window must be contain description, Recovery codes, Notes, download and copy button {string}")
     public void backupVerificationCodesWindowMustBeContainDescriptionRecoveryCodesNotesDownloadAndCopyButton(String testCase) {
-        System.out.println(testCase);
-        String descriptionContent = "These codes can be used to access your prolaborate account if you have trouble signing in.";
-        String note1Content = "1. Each code can be used only once.";
-        String note2Content = "2. For security reasons these codes will not be displayed again.";
-        String note3Content = "3. Do not share these codes with anyone.";
-        boolean description;
-        try {
-            description = getDriver().findElement(By.xpath("//div[text()='" + descriptionContent + "']")).isDisplayed();
-        } catch (Exception e) {
-            description = false;
-        }
-        boolean notesHead;
-        boolean note1;
-        boolean note2;
-        boolean note3;
-        try {
-            notesHead = getDriver().findElement(By.xpath("//b[text()='Note:']")).isDisplayed();
-            note1 = getDriver().findElement(By.xpath("//p[text()='" + note1Content + "']")).isDisplayed();
-            note2 = getDriver().findElement(By.xpath("//p[text()='" + note2Content + "']")).isDisplayed();
-            note3 = getDriver().findElement(By.xpath("//p[text()='" + note3Content + "']")).isDisplayed();
-        } catch (Exception e) {
-            notesHead = false;
-            note1 = false;
-            note2 = false;
-            note3 = false;
-        }
 
-        List<String> codes = new ArrayList<>();
+        String description = "These codes can be used to access your Prolaborate account if you have trouble signing in.";
+        //div[normalize-space()='These codes can be used to access your prolaborate account if you have trouble signing in.']
+
+
+        boolean descriptionVisible = getDriver().findElement(By.xpath("//div[normalize-space(text())='" + description + "']")).isDisplayed();
+
+        boolean notesHead = getDriver().findElement(By.xpath("//b[normalize-space()='Note:']")).isDisplayed();
+        boolean note1 = getDriver().findElement(By.xpath("//p[normalize-space()='1. Each code can be used only once.']")).isDisplayed();
+        boolean note2 = getDriver().findElement(By.xpath("//p[normalize-space()='2. For security reasons these codes will not be displayed again.']")).isDisplayed();
+        boolean note3 = getDriver().findElement(By.xpath("//p[normalize-space()='3. Do not share these codes with anyone.']")).isDisplayed();
+
         List<WebElement> recoveryCodes = getDriver().findElements(By.xpath("//ul[@class='recovery-codes']/li"));
-        for (WebElement recoveryCode : recoveryCodes) {
-            codes.add(recoveryCode.getText());
-        }
-        Set<String> s = new HashSet<>(codes);
-        boolean numberOfCodes = recoveryCodes.size() == s.size();
-        boolean downloadButton;
-        boolean copyButton;
-        try {
-            downloadButton = getDriver().findElement(By.xpath("//button[text()='Download']")).isDisplayed();
-            copyButton = getDriver().findElement(By.xpath("//button[text()='Copy']")).isDisplayed();
-        } catch (Exception e) {
-            downloadButton = false;
-            copyButton = false;
-        }
-        boolean tipMessage;
-        try {
-            tipMessage = getDriver().findElement(By.xpath("//div[text()='You can close this pop-up after you download or copy the codes.']")).isDisplayed();
-        } catch (Exception e) {
-            tipMessage = false;
-        }
-        System.out.println("Description is available - " + description);
-        System.out.println("Recovery Codes are available and Distinct - " + numberOfCodes);
-        System.out.println("Notes are available - " + note1 + note2 + note3);
-        System.out.println("Download and Copy are available - " + downloadButton + copyButton);
-        System.out.println("help message is available - " + tipMessage);
-        assertTrue(description & notesHead & note1 & note2 & note3 & numberOfCodes & tipMessage, "Description, Recovery Codes, Notes are Unavailable\n--->TestCase Fail<---");
-        System.out.println("Description, Recovery Codes, Notes are Available\n---> TestCase Pass<---");
+
+        List<String> codes = recoveryCodes.stream()
+                .map(WebElement::getText)
+                .toList();
+
+        boolean uniqueCodes = recoveryCodes.size() == new HashSet<>(codes).size();
+
+        boolean downloadButton = getDriver().findElement(By.xpath("//button[normalize-space()='Download']")).isDisplayed();
+        boolean copyButton = getDriver().findElement(By.xpath("//button[normalize-space()='Copy']")).isDisplayed();
+
+        boolean tipMessage = getDriver().findElement(By.xpath(
+                "//div[normalize-space()='You can close this pop-up after you download or copy the codes.']")).isDisplayed();
+
+        assertTrue(descriptionVisible, "Description is missing.");
+        assertTrue(notesHead, "Notes heading is missing.");
+        assertTrue(note1, "Note 1 is missing.");
+        assertTrue(note2, "Note 2 is missing.");
+        assertTrue(note3, "Note 3 is missing.");
+        assertTrue(uniqueCodes, "Recovery codes are duplicated.");
+        assertTrue(downloadButton, "Download button is missing.");
+        assertTrue(copyButton, "Copy button is missing.");
+        assertTrue(tipMessage, "Help message is missing.");
     }
 
     @Then("It shown download file {string}")

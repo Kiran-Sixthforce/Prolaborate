@@ -71,4 +71,8 @@ public class BaseSteps {
         return pages().createSurveyPage();
     }
 
+    protected SurveyDetailPage surveyDetailPage() {
+        return pages().surveyDetailPage();
+    }
+
 }
