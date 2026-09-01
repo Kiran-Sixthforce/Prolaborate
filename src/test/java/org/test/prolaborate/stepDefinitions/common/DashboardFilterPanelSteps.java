@@ -19,6 +19,9 @@ import static prolaborate.utils.WaitUtils.*;
 
 public class DashboardFilterPanelSteps extends BaseSteps {
 
+    public static LocalDate selectedFromDate;
+    public static LocalDate selectedToDate;
+
     @And("Select a Property Name in add filter model window {string}")
     public void selectAPropertyNameInAddFilterModelWindow(String propertyName) {
         sleep();
@@ -90,38 +93,70 @@ public class DashboardFilterPanelSteps extends BaseSteps {
 
     @And("^Select a (From|To) Date \"([^\"]*)\"$")
     public void selectDate(String action, String date) {
+
         waitForAppReady();
         waitForCommonLoader();
+
+        LocalDate selectedDate;
+
+        if ("Today".equalsIgnoreCase(date)) {
+            selectedDate = LocalDate.now();
+        } else if ("Tomorrow".equalsIgnoreCase(date)) {
+            selectedDate = LocalDate.now().plusDays(1);
+        } else if ("Yesterday".equalsIgnoreCase(date)) {
+            selectedDate = LocalDate.now().minusDays(1);
+        } else {
+            selectedDate = LocalDate.parse(date,
+                    DateTimeFormatter.ofPattern("dd/MMM/yyyy"));
+        }
+
+        // Store the selected date
+        if ("From".equalsIgnoreCase(action)) {
+            selectedFromDate = selectedDate;
+        } else {
+            selectedToDate = selectedDate;
+        }
+
         String placeholder = action.equalsIgnoreCase("From") ? "1" : "2";
 
-        waitForClickable(By.xpath("(//app-date-picker | //app-reactive-date-picker)["+placeholder+"]"))
+        waitForClickable(By.xpath("(//app-date-picker | //app-reactive-date-picker)[" + placeholder + "]"))
                 .click();
+
         if ("Today".equalsIgnoreCase(date)) {
             waitForClickable(By.xpath("//div[contains(@class,'today')]//following::div[2]"))
                     .click();
             return;
         }
-        LocalDate parsedDate = LocalDate.parse(date, DateTimeFormatter.ofPattern("dd/MMM/yyyy"));
-        String day = String.valueOf(parsedDate.getDayOfMonth());
-        String month = parsedDate.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
-        String year = String.valueOf(parsedDate.getYear());
 
-        Select yearSelect = new Select(getDriver().findElement(By.xpath("//select[@title='Select year']"))); // year select
-        yearSelect.selectByVisibleText(year);
+        if ("Tomorrow".equalsIgnoreCase(date)) {
 
-        Select monthSelect = new Select(getDriver().findElement(By.xpath("//select[@title='Select month']"))); // month select
-        monthSelect.selectByVisibleText(month);
+            String ariaLabel = selectedDate.format(
+                    DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy", Locale.ENGLISH));
+
+            By tomorrowDate = By.xpath("//div[@aria-label='" + ariaLabel + "']");
+            waitForClickable(tomorrowDate).click();
+            return;
+        }
+
+        String day = String.valueOf(selectedDate.getDayOfMonth());
+        String month = selectedDate.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
+        String year = String.valueOf(selectedDate.getYear());
+
+        new Select(getDriver().findElement(By.xpath("//select[@title='Select year']")))
+                .selectByVisibleText(year);
+
+        new Select(getDriver().findElement(By.xpath("//select[@title='Select month']")))
+                .selectByVisibleText(month);
 
         By dateSelect = By.xpath("//div[contains(@aria-label,'" + month + "')]/div[text()='" + day + "']");
         waitUntilVisible(dateSelect);
         waitForClickable(dateSelect).click();
-
     }
 
     @And("User expand filter row {int}")
     public void userExpandFilterRow(int rowNum) {
 
-        WebElement filterRow = waitForClickable(By.xpath("//div[@class='filter-panel-rows']/child::div["+rowNum+"]"));
+        WebElement filterRow = waitForClickable(By.xpath("//div[@class='filter-panel-rows']/child::div[" + rowNum + "]"));
 
         WebElement filterSummary = filterRow.findElement(By.xpath(".//span[contains(@class,'filter-row-summary-prop')]"));
 
@@ -130,20 +165,20 @@ public class DashboardFilterPanelSteps extends BaseSteps {
 
     @And("User Remove filter {int}")
     public void userRemoveFilter(int rowNum) {
-        WebElement filterRow = waitForClickable(By.xpath("//div[@class='filter-panel-rows']/child::div["+rowNum+"]"));
+        WebElement filterRow = waitForClickable(By.xpath("//div[@class='filter-panel-rows']/child::div[" + rowNum + "]"));
         WebElement filterRemoveIcon = filterRow.findElement(By.xpath(".//button[@aria-label='Remove']"));
         filterRemoveIcon.click();
     }
 
     @And("^Enter (Min|Max) value (\\d+) in filter block$")
     public void enterValueInFilterBlock(String field, int inputValue) {
-        WebElement inputField = waitUntilVisible(By.xpath("//label[normalize-space(text())='VALUE']/following::input[@placeholder='"+field+"']"));
+        WebElement inputField = waitUntilVisible(By.xpath("//label[normalize-space(text())='VALUE']/following::input[@placeholder='" + field + "']"));
         inputField.sendKeys(String.valueOf(inputValue));
     }
 
     @And("User click remove icon of filter block {int}")
     public void userClickRemoveIconOfFilterBlock(int rowNum) {
-        WebElement filterRow = waitForClickable(By.xpath("//div[@class='filter-panel-rows']/child::div["+rowNum+"]"));
+        WebElement filterRow = waitForClickable(By.xpath("//div[@class='filter-panel-rows']/child::div[" + rowNum + "]"));
         WebElement removeIcon = filterRow.findElement(By.xpath(".//button[@aria-label='Remove']"));
 
         removeIcon.click();

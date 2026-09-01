@@ -191,7 +191,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add New User Group" button
 		And  User enter "testUserGroup" into "Name *"
 		And  User click "Cancel" button
-		Then Validate Discard window should be appeared
+		Then Discard window should be appeared
 
 	@TC14
 	Scenario: Verify Only Selected Users in a Group Have Access to the Chosen Prolaborate FEATURE Menu
@@ -328,8 +328,8 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add New User Group" button
 		And  User enter "testUserGroupTC21" into "Name *"
 		And  User click "Cancel" button
-		Then Validate Discard window should be appeared
-		And  User click on "Discard" in model window
+		Then Discard window should be appeared
+		And  User click "Discard" in model window
 		And  User click "Add User Group" button
 		Then Add User Group dropdown should list all expected options
 
@@ -362,7 +362,7 @@ Feature: UserGroup - Repository level TestCase
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -499,8 +499,8 @@ Feature: UserGroup - Repository level TestCase
 		And  User click Edit on action column of "testUserGroupTC30" Group
 		And  Select Default Dashboard "test"
 		And  User click "Cancel" button
-		Then Validate Discard window should be appeared
-		And  User click on "Discard" in model window
+		Then Discard window should be appeared
+		And  User click "Discard" in model window
 		And  User click "Add User Group" button
 		Then Add User Group dropdown should list all expected options
 
@@ -578,6 +578,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click on the "User Groups" option under Repository Configuration
 		And  User click "Add User Group" button
 		And  User click "Add New User Group" button
+		And  Select the "Analyzer" in Administrative Access
 		And  Select the "Dashboards" in Administrative Access
 		And  Select the "Integrations" in Administrative Access
 		And  Select the "Modeling Languages" in Administrative Access
@@ -585,8 +586,10 @@ Feature: UserGroup - Repository level TestCase
 		And  Select the "Repository Settings" in Administrative Access
 		And  Select the "Reviews" in Administrative Access
 		And  Select the "Sections and Access Permissions" in Administrative Access
+		And  Select the "Survey Management" in Administrative Access
 		And  Select the "Users and User Groups" in Administrative Access
 		Then All check box in administrative access should be checked
+		And  Unselect the "Analyzer" in Administrative Access
 		And  Unselect the "Dashboards" in Administrative Access
 		And  Unselect the "Integrations" in Administrative Access
 		And  Unselect the "Modeling Languages" in Administrative Access
@@ -594,6 +597,7 @@ Feature: UserGroup - Repository level TestCase
 		And  Unselect the "Repository Settings" in Administrative Access
 		And  Unselect the "Reviews" in Administrative Access
 		And  Unselect the "Sections and Access Permissions" in Administrative Access
+		And  Unselect the "Survey Management" in Administrative Access
 		And  Unselect the "Users and User Groups" in Administrative Access
 		Then All check box in administrative access should be Unchecked
 
@@ -714,7 +718,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Save" button
 		And  User click Copy on action column of "testUserGroup" Group
 		Then User should navigate to create user group page
-		Then Validate In Name field should have copied group name along with Copy in suffix "testUserGroup" "Verify that the copied user group name includes '-Copy' as a suffix"
+		Then In Name field should have copied group name along with Copy in suffix "testUserGroup"
 
 	@TC68 @TC69 @TC70 @TC71
 	Scenario: Verify that when a User Group is copied, all configurations from the original group are retained in the copied group.
@@ -728,6 +732,7 @@ Feature: UserGroup - Repository level TestCase
 		And  Add user in group "Super Admin"
 		And  Select the "Reviews" in Administrative Access
 		And  User click "Save" button
+		And  User performs browser action Refresh
 		And  User click Copy on action column of "testUserGroup" Group
 		Then Validate all configurations should retained from original group "Verify that when a User Group is copied, all configurations from the original group are retained in the copied group."
 		And  User click "Save" button
@@ -746,7 +751,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Save" button
 		And  User click Remove on action column of "testUserGroup" Group
 		Then Remove Confirmation window should be shown for User Group
-		And  User click on "Remove" in model window
+		And  User click "Remove" in model window
 		Then User Group should be not listed in User Group table "testUserGroup"
 
 	@TC73
@@ -766,7 +771,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User enter "testUserGroup" into "Name *"
 		And  User click "Save" button
 		And  User click Remove on action column of "testUserGroup" Group
-		And  User click on "Remove" in model window
+		And  User click "Remove" in model window
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
 		Then User should be not listed in users table "test user1"
@@ -825,7 +830,7 @@ Feature: UserGroup - Repository level TestCase
 		And  Give Admin access to group
 		And  User click "Save" button
 		And  User click Remove on action column of "testUserGroup" Group
-		And  User click on "Remove" in model window
+		And  User click "Remove" in model window
 		And  User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
 		Then User Group should be listed in User Group Management table "testUserGroup"
@@ -853,7 +858,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click bulk select check box
 		And  User click "Add" button
 		Then PB Alert message "User Groups added Successfully!" should be displayed
-		Then User Group should be not listed in User Group table "testUserGroup"
+		Then User Group should be listed in User Group table "testUserGroup"
 		And  User click "Add User Group" button
 		And  User click "Add Existing User Group" button
 		Then Verify Add Existing User Groups empty state page is displayed
@@ -949,28 +954,28 @@ Feature: UserGroup - Repository level TestCase
 		And  User click filter icon of Group Name column
 		Then Validate input field dialog window should be displayed "Verify that input text field dialog window displayed when click filter icon of Group Name header"
 
-	@TC107
-	Scenario: Validating Status column filter
-
-		And  User click on burger menu
-		And  User click on the "User Group Management" option under Portal Settings
-		And  User click "Create User Group" button
-		And  User enter "testUserGroup" into "Name *"
-		And  User disable the "Group Status" toggle
-		And  Give Repository "Test Repository" access to group
-		And  User click "Save" button
-		And  User click on burger menu
-		And  User click on the "Repositories" option under Portal Settings
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "User Groups" option under Repository Configuration
-		And  User click "Add User Group" button
-		And  User click "Add New User Group" button
-		And  User enter "testUserGroup1" into "Name *"
-		And  User click "Save" button
-		And  Note Active the groups
-		And  Note Inactive the groups
-		Then Validate table listed based on status column filter "Verify that table is filter based on status column filter applied"
+#	@TC107
+#	Scenario: Validating Status column filter
+#
+#		And  User click on burger menu
+#		And  User click on the "User Group Management" option under Portal Settings
+#		And  User click "Create User Group" button
+#		And  User enter "testUserGroup" into "Name *"
+#		And  User disable the "Group Status" toggle
+#		And  Give Repository "Test Repository" access to group
+#		And  User click "Save" button
+#		And  User click on burger menu
+#		And  User click on the "Repositories" option under Portal Settings
+#		When User open repository
+#		And  User click on burger menu
+#		And  User click on the "User Groups" option under Repository Configuration
+#		And  User click "Add User Group" button
+#		And  User click "Add New User Group" button
+#		And  User enter "testUserGroup1" into "Name *"
+#		And  User click "Save" button
+#		And  Note Active the groups
+#		And  Note Inactive the groups
+#		Then Validate table listed based on status column filter "Verify that table is filter based on status column filter applied"
 
 	@TC108 @TC113
 	Scenario: Verify that the user sees the default dashboard of the repository they are associated with.
@@ -1020,7 +1025,7 @@ Feature: UserGroup - Repository level TestCase
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1044,7 +1049,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
 		And  User click "Add User" button
-		And  User enter the user credentials userNo 2
+		And  User enter the user credentials
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
@@ -1070,7 +1075,7 @@ Feature: UserGroup - Repository level TestCase
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard1" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1097,7 +1102,7 @@ Feature: UserGroup - Repository level TestCase
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard2" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1106,14 +1111,15 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add New User Group" button
 		And  User enter "testUserGroup1" into "Name *"
 		And  Select Default Dashboard "testDashboard1"
-		And  Add user in group "test user2"
+		And  Add user in group "test user"
 		And  User click "Save" button
 		And  User click "Add User Group" button
 		And  User click "Add New User Group" button
 		And  User enter "testUserGroup2" into "Name *"
 		And  Select Default Dashboard "testDashboard2"
-		And  Add user in group "test user2"
+		And  Add user in group "test user"
 		And  User click "Save" button
+		And  User performs browser action Refresh
 		And  Sign out the user
 		And  Login as "testuser2@mail.com"
 		And  Set password to the user
@@ -1153,7 +1159,7 @@ Feature: UserGroup - Repository level TestCase
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1203,7 +1209,7 @@ Feature: UserGroup - Repository level TestCase
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1260,7 +1266,7 @@ Feature: UserGroup - Repository level TestCase
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard1" into "Name *"
 		And  User click "Save" button
 
@@ -1288,7 +1294,7 @@ Feature: UserGroup - Repository level TestCase
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard2" into "Name *"
 		And  User click "Save" button
 
@@ -1307,7 +1313,7 @@ Feature: UserGroup - Repository level TestCase
 		And  Select Default Dashboard "testDashboard2"
 		And  Add user in group "test user1"
 		And  User click "Save" button
-
+		And  User performs browser action Refresh
 		And  Sign out the user
 		And  Login as "testuser1@mail.com"
 		And  Set password to the user

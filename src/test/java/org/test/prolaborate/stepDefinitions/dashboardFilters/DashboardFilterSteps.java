@@ -336,16 +336,6 @@ public class DashboardFilterSteps extends BaseSteps {
 
     }
 
-    @Then("Filter button should be visible")
-    public void filterButtonShouldBeVisible() {
-
-        waitForAppReady();
-        waitForCommonLoader();
-
-        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='Filters']"));
-        assertTrue(addFilterDropdown.isDisplayed(), "DropDown is Not Displayed \n ---> TestCase Fail");
-    }
-
     @Then("Filter panel should be visible")
     public void filterPanelShouldBeVisible() {
         WebElement filterPanel = getDriver().findElement(panelLocator);

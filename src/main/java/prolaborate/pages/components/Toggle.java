@@ -32,7 +32,16 @@ public enum Toggle {
     CHOOSE_CUSTOM_COLORS("Choose Custom Colors", "chooseCustomColors"),
     OCA("OCA", "RepositorySharing"),
     APPLY_RECURSIVELY("Apply recursively", "undefined"),
-    SURVEY_EMAIL_NOTIFICATIONS("Email Notifications", "surveyEmailNotif");
+    SURVEY_EMAIL_NOTIFICATIONS("Email Notifications", "surveyEmailNotif"),
+
+    // Survey notification event types (Notification Settings -> Surveys category).
+    // Added as enum constants so the existing generic
+    // "User (enable|disable) the "{toggle}" toggle" step drives them - no new step.
+    SURVEY_NOTIFY_INVITED("Invited", "SurveyInvited"),
+    SURVEY_NOTIFY_SCOPE_MODIFIED("Scope Modified", "SurveyScopeModified"),
+    SURVEY_NOTIFY_COMPLETED("Completed", "SurveyCompleted"),
+    SURVEY_NOTIFY_EXPIRY_REMINDER("Expiry Reminder", "SurveyExpiry"),
+    SURVEY_NOTIFY_CO_AUTHOR_ADDED("Co-Author Added", "SurveyCoAuthor");
 
     private final String displayName;
     private final String id;

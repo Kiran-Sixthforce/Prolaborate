@@ -25,9 +25,9 @@ Feature: Multi Dashboard Filters
 		SELECT Object_ID as objectid1, Name as displayname1, ea_guid as classguid, Object_Type as basetype1, Stereotype as stereotype1,Name as displaylabel, '' as connstartid1, '' as connendid1 FROM t_object WHERE package_id in (SELECT package_id FROM t_package WHERE Name='Charts1')
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 		Then Filter button tooltip should be "Filters"
 		And  User click "Filters" button
 		Then Filter panel should be visible
@@ -61,7 +61,7 @@ WHERE package_id in (
 	WHERE Name='Charts1')
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -99,7 +99,7 @@ WHERE package_id in (
 	WHERE Name='Charts1')
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Edit" button
 		And  User click "Add Widget" icon
@@ -107,14 +107,14 @@ WHERE package_id in (
 		And  Enter the widget title "Widget2"
 		And  User click on "Text" widget plus icon
 		And  User enter "Testing" in Text widget
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 		And  User click "Filters" button
 		Then Filter panel should be visible
 		And  User click "Edit" button
 		And  Delete widget "Widget1"
-		And  User click on "Delete" in model window
+		And  User click "Delete" in model window
 		And  User click "Save" button
 		Then Filter button should be Disable
 		Then Filter button tooltip should be "No filterable widgets on this dashboard"
@@ -145,7 +145,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 'ArchiMate_ApplicationComponent'
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		Then Stereotype "ArchiMate_ApplicationComponent" should be selected by default in the Filter Panel
@@ -181,7 +181,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -215,7 +215,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -230,7 +230,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ArchiMate_ApplicationCollaboration"
 		Then Confirmation modal should be displayed for changing stereotype
-		And  User click on "Continue" in model window
+		And  User click "Continue" in model window
 		And  User click "Apply" button
 		Then Nested chart render based on following
 			| parentPath             | level | children                                              |
@@ -277,7 +277,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -293,7 +293,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -327,7 +327,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -382,7 +382,7 @@ ON c.start_object_id = o.object_id OR c.end_object_id = o.object_id WHERE o.ster
 
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		Then Dashboard should not contain common dropdown
 
@@ -414,7 +414,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -454,7 +454,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 'ArchiMate_ApplicationCollaboration'
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -519,7 +519,7 @@ stereotype3, o.NAME AS displaylabel, c.start_object_id AS connstartid3, c.end_ob
 ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.connector_type = 'controlflow' WHERE o.stereotype ='ArchiMate_ApplicationInteraction'
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -568,7 +568,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 'ArchiMate_ApplicationCollaboration'
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -583,7 +583,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 'TEA_Project'
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -615,7 +615,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 'ArchiMate_ApplicationCollaboration'
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -667,7 +667,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 'ArchiMate_ApplicationCollaboration'
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -734,7 +734,7 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 'ArchiMate_ApplicationInteraction'
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown

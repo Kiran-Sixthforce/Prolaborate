@@ -8,10 +8,6 @@ import prolaborate.utils.WaitUtils;
 public class MySurveysPage extends BasePage {
 
     // --- Locators ---
-    private final By pageRoot      = By.cssSelector("app-my-surveys-page");
-    private final By pageTitle     = By.xpath("//app-title//span[@role='heading' and normalize-space()='My Surveys']");
-    private final By noDataBlock   = By.cssSelector("app-my-surveys-page app-nodata-block");
-    private final By noDataMessage = By.xpath("//app-my-surveys-page//app-nodata-block//p[normalize-space()='No surveys assigned to you']");
 
     private final WebDriverWait wait;
 
@@ -20,22 +16,23 @@ public class MySurveysPage extends BasePage {
         this.wait = new WebDriverWait(driver, java.time.Duration.ofSeconds(10));
     }
 
-    // --- Page Actions ---
 
-    public boolean isPageDisplayed() {
-        return isElementDisplayed(pageRoot);
+
+    // --- Additions for testcase automation (N046, N047, N050, N070) ---
+    // Row-scoped reads of the assigned-survey list. The locators need the table's internal
+    // row structure, so they stay on the page object rather than in a step definition.
+
+    /** True when the given survey is listed in My Surveys. */
+    public boolean isSurveyListed(String name) {
+        return isElementDisplayed(surveyRow(name));
     }
 
-    public boolean isTitleDisplayed() {
-        return isElementDisplayed(pageTitle);
+    private String surveyRowXpath(String name) {
+        return "//app-my-surveys-page//tr[.//*[normalize-space()='" + name + "']]";
     }
 
-    public boolean isNoDataDisplayed() {
-        return isElementDisplayed(noDataBlock);
-    }
-
-    public String getNoDataMessage() {
-        return WaitUtils.waitUntilVisible(noDataMessage).getText().trim();
+    private By surveyRow(String name) {
+        return By.xpath(surveyRowXpath(name));
     }
 
     // --- Private Helper ---

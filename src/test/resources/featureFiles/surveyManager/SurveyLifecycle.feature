@@ -10,48 +10,131 @@ Feature: Survey publish, status and close lifecycle
 
 	@TC-SURV-N028
 	Scenario: Publishing an immediate survey sets it Active
-		When User open survey "survey test"
-		And User click "Next" button
-		And User click "Next" button
-		And User click "Next" button
-		And User click "Publish" button
-		Then Survey "survey test" status should be "Active"
 
-	@TC-SURV-N029
-	Scenario: Publishing with a future Start Date sets the survey Scheduled
-		When User open survey "Future Survey"
-		And User set survey start date "31/12/2026"
-		And User click "Next" button
-		And User click "Next" button
-		And User click "Next" button
-		And User click "Publish" button
-		Then Survey "Future Survey" status should be "Scheduled"
-
-	@TC-SURV-N030
-	Scenario: A published survey cannot be reverted to Draft
-		When User open survey "No Revert"
-		Then Revert to Draft option should not be available
-
-	@TC-SURV-N034
-	Scenario: An authorised role can manually close an Active survey
-		When User open survey "Manual Close"
-		And User click "Close" button
-		And User click on "Close" in model window
-		Then Survey "Manual Close" status should be "Closed"
-		And Non-completed participants should be set to Closed
-
-	@TC-SURV-N035
-	Scenario: A plain participant cannot close a survey
-		Given Login as "sme1@prolaborate.com"
-		When User open repository
 		And User click on burger menu
 		And User click on the "Surveys" option under Repository Configuration
 		And User open "Manage Surveys" from the Survey sidebar
-		And User open survey "No Close For You"
-		Then Close option should not be available
+		And  User click the "Create Survey" card
+		And  User enter "TestSurvey" into "Survey Name *"
+		And  Select a To Date "Tomorrow"
+		And  User click "Next" button
+		And  User add a Q1 "Short Answer" question "What is your full name?"
+		And  User click "Next" button
+		And  User add participant "Admin User"
+		And  User click "Next" button
+		And  User click "Publish Survey" button
+		Then survey "TestSurvey" should have the following values
+			| Status | Active |
+
+	@TC-SURV-N029
+	Scenario: Publishing with a future Start Date sets the survey Scheduled
+
+		And  User click on burger menu
+		And  User click on the "Surveys" option under Repository Configuration
+		And  User open "Manage Surveys" from the Survey sidebar
+		And  User click the "Create Survey" card
+		And  User enter "TestSurvey" into "Survey Name *"
+		And  Select a From Date "Tomorrow"
+		And  Select a To Date "Tomorrow"
+		And  User click "Next" button
+		And  User add a Q1 "Short Answer" question "What is your full name?"
+		And  User click "Next" button
+		And  User add participant "Admin User"
+		And  User click "Next" button
+		And  User click "Publish Survey" button
+		Then survey "TestSurvey" should have the following values
+			| Status | Scheduled |
+
+	@TC-SURV-N030
+	Scenario: A published survey cannot be reverted to Draft
+
+		And  User click on burger menu
+		And  User click on the "Surveys" option under Repository Configuration
+		And  User open "Manage Surveys" from the Survey sidebar
+		And  User click the "Create Survey" card
+		And  User enter "TestSurvey" into "Survey Name *"
+		And  Select a From Date "Tomorrow"
+		And  Select a To Date "Tomorrow"
+		And  User click "Next" button
+		And  User add a Q1 "Short Answer" question "What is your full name?"
+		And  User click "Next" button
+		And  User add participant "Admin User"
+		And  User click "Next" button
+		And  User click "Publish Survey" button
+		And  User click Edit on action column of "TestSurvey" Survey
+		Then "Save Draft" button should not be visible
+
+	@TC-SURV-N034
+	Scenario: An authorised role can manually close an Active survey
+
+		And  User click on burger menu
+		And  User click on the "Surveys" option under Repository Configuration
+		And  User open "Manage Surveys" from the Survey sidebar
+		And  User click the "Create Survey" card
+		And  User enter "TestSurvey" into "Survey Name *"
+		And  Select a From Date "Tomorrow"
+		And  Select a To Date "Tomorrow"
+		And  User click "Next" button
+		And  User add a Q1 "Short Answer" question "What is your full name?"
+		And  User click "Next" button
+		And  User add participant "Admin User"
+		And  User click "Next" button
+		And  User click "Publish Survey" button
+		And  User click More on action column of "TestSurvey" Survey
+		And  User click "End Survey" button
+		And  User click "End Survey" in model window
+		Then survey "TestSurvey" should have the following values
+			| Status | Closed |
+		And  Sign out the user
+		And  Login as "adminuser@mail.com"
+		And  User click on burger menu
+		And  User click on the "Surveys" option under Repository Configuration
+		Then survey "TestSurvey" should have the following values
+			| My Status | Closed |
+
+	@TC-SURV-N035
+	Scenario: A plain participant cannot close a survey
+
+		And  User click on burger menu
+		And  User click on the "Surveys" option under Repository Configuration
+		And  User open "Manage Surveys" from the Survey sidebar
+		And  User click the "Create Survey" card
+		And  User enter "TestSurvey" into "Survey Name *"
+		And  Select a From Date "Today"
+		And  Select a To Date "Tomorrow"
+		And  User click "Next" button
+		And  User add a Q1 "Short Answer" question "What is your full name?"
+		And  User click "Next" button
+		And  User add participant "Admin User"
+		And  User click "Next" button
+		And  User click "Publish Survey" button
+		And  Sign out the user
+		And  Login as "adminuser@mail.com"
+		And  User click on burger menu
+		And  User click on the "Surveys" option under Repository Configuration
+		Then More option should not be visible
 
 	@TC-SURV-N036
 	Scenario: A Closed survey can be reopened and becomes Active
-		When User open survey "Reopen Me"
-		And User click "Reopen" button
-		Then Survey "Reopen Me" status should be "Active"
+
+		And  User click on burger menu
+		And  User click on the "Surveys" option under Repository Configuration
+		And  User open "Manage Surveys" from the Survey sidebar
+		And  User click the "Create Survey" card
+		And  User enter "TestSurvey" into "Survey Name *"
+		And  Select a To Date "Tomorrow"
+		And  User click "Next" button
+		And  User add a Q1 "Short Answer" question "What is your full name?"
+		And  User click "Next" button
+		And  User add participant "Admin User"
+		And  User click "Next" button
+		And  User click "Publish Survey" button
+		And  User click More on action column of "TestSurvey" Survey
+		And  User click "End Survey" button
+		And  User click "End Survey" in model window
+		Then survey "TestSurvey" should have the following values
+			| Status | Closed |
+		And  User click More on action column of "TestSurvey" Survey
+		And  User click "Reopen" button
+		Then survey "TestSurvey" should have the following values
+			| Status | Active |

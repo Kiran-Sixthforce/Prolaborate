@@ -326,11 +326,22 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitUntilVisible(cancelButton);
     }
 
-    @Then("Validate Discard window should be appeared")
-    public void validateDiscardWindowShouldBeAppeared() {
-        WebElement discardWindow = getDriver().findElement(By.xpath("//ngb-modal-window//h4[text()='Unsaved Changes']"));
-        assertTrue(discardWindow.isDisplayed(), "Discard window not displayed\n--TestCase Fail--");
-        System.out.println("Discard window not displayed\n--TestCase Pass--");
+    @Then("Discard window should be appeared")
+    public void discardWindowShouldBeAppeared() {
+        WebElement discardWindow = getDriver().findElement(
+                By.xpath("//ngb-modal-window//h4[normalize-space()='Unsaved Changes']"));
+
+        assertTrue(discardWindow.isDisplayed(),
+                "Discard window not displayed\n--TestCase Fail--");
+
+        WebElement confirmationMessage = getDriver().findElement(
+                By.xpath("//ngb-modal-window//p[contains(normalize-space(), 'The changes have not been saved yet')]"));
+
+        String actualMessage = confirmationMessage.getText().trim();
+
+        assertEquals(actualMessage,
+                "The changes have not been saved yet! Would you like to discard the changes or go back and save?",
+                "Proper warning message is not shown\n--->TestCase Fail<---");
     }
 
     @Then("Validate user should redirect to User Group Management page {string}")
@@ -445,6 +456,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("Associated repositories should be listed in repository page {string}")
     public void AssociatedRepositoriesShouldBeListedInRepositoryPage(String repositories) {
+        waitForAppReady();
         waitForCommonLoader();
 
         List<String> expectedRepositories = Arrays.stream(repositories.split(","))
@@ -565,7 +577,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-        scroll(getDriver().findElement(By.xpath("//fieldset/div[2]")));
+        scroll(By.xpath("//fieldset/div[2]"));
 
         sleep();
         List<WebElement> allCheckboxes = getDriver().findElements(By.xpath("//fieldset/div[2]//input[@type='checkbox']"));
@@ -655,7 +667,7 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void validateTooltipShouldBeAppearsWhenMouseHoverTheHelpIconOfAdministrativeAccessAndAdminAccess(String testCase) {
         waitForCommonLoader();
         System.out.println(testCase);
-        scroll(getDriver().findElement(By.xpath("//fieldset/div[2]")));
+        scroll(By.xpath("//fieldset/div[2]"));
         WebElement administrativeAccessHelpIcon = getDriver().findElement(By.xpath("//label[text()='Administrative Access']/following-sibling::app-helpicon"));
         WebElement adminAccessHelpIcon = getDriver().findElement(By.xpath("//label[text()='Admin Access']/following::app-helpicon[1]"));
         mouseHover(administrativeAccessHelpIcon);
@@ -781,13 +793,14 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Users list is shown properly in Create user group page\n---TestCase Pass---");
     }
 
-    @Then("Validate {string} user group check box should be disabled state {string}")
-    public void validateUserGroupCheckBoxShouldBeDisabledState(String userGroupName, String testCase) {
+    @Then("{string} checkbox should be disabled in table {string}")
+    public void verifyCheckboxDisabled(String entityName, String tableId) {
+
         waitForCommonLoader();
-        System.out.println(testCase);
-        boolean checkBoxState = getDriver().findElement(By.xpath("//span[text()='" + userGroupName + "']//preceding::td[1]//input")).isEnabled();//checkbox of respective user group
-        assertFalse(checkBoxState, "Checkbox of respective user group is not disabled\n--->TestCase Fail<---");
-        System.out.println("Checkbox of respective user group is disabled\n--->TestCase Pass<---");
+        WebElement checkbox = getDriver().findElement(
+                By.xpath("//tr[.//*[normalize-space()='" + entityName + "']]//input[@type='checkbox']"));
+
+        assertFalse(checkbox.isEnabled(), "Checkbox for '" + entityName + "' should be disabled.");
     }
 
     @Then("Validate {string} user group delete button should be disabled state {string}")
@@ -868,21 +881,6 @@ public class UserGroupManagementSteps extends BaseSteps {
         assertEquals(cancelButton, "Cancel", "Cancel button does not appear\n--->TestCase Fail<---");
         assertEquals(deleteButton, "Delete", "Delete button does not appear\n--->TestCase Fail<---");
         System.out.println("Delete & cancel button is shown\n--->TestCase Pass<---");
-    }
-
-    @Then("Validate user group should be deleted from user group management list {string} {string}")
-    public void validateUserGroupShouldBeDeletedFromUserGroupManagementList(String expectUserGroupName, String testCase) {
-        waitForCommonLoader();
-        System.out.println(testCase);
-        List<WebElement> userGroupNameList = getDriver().findElements(By.xpath("//app-portal-user-group-list//table//tbody//td[2]//a//span[text()]"));
-        List<String> userGroupNames = new ArrayList<>();
-        for (WebElement userGroupName : userGroupNameList) {
-            userGroupNames.add(userGroupName.getText().trim());
-        }
-        System.out.println(userGroupNames);
-        boolean a = userGroupNames.contains(expectUserGroupName);
-        assertFalse(a, "User group is not deleted\n--->TestCase Fail<---");
-        System.out.println("User Group is Delete from User Group Management\n--->TestCase Pass<---");
     }
 
     @Then("validate Delete button and user group checkbox should be disable state and UnClickable {string}")
@@ -977,45 +975,60 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Delete Anyway & cancel button is shown and Note Text is available\n--->TestCase Pass<---");
     }
 
-    @Then("Validate User Group Management page Table Headers, Alignment and Sorting should be shown {string}")
-    public void validateUserGroupManagementPageTableHeadersAlignmentAndSortingShouldBeShown(String testCase) {
+    @Then("User Group Management page Table Headers, Alignment and Sorting should be shown")
+    public void userGroupManagementPageTableHeadersAlignmentAndSortingShouldBeShown() {
         waitForCommonLoader();
-        System.out.println(testCase);
-        if (ConfigReader.get("application").equalsIgnoreCase("Prolaborate")) {
-            List<String> expectedHeadersWithSortOption = List.of(new String[]{"Group Name", "Associated Repositories", "Created Date", "Status"});
-            String[] expectedTableHeaders = {"Group Name", "Associated Repositories", "Created Date", "Status", "Actions"};
-            List<WebElement> tableHeaders = getDriver().findElements(By.xpath("//table//th//span[text()]"));
-            for (int i = 0; i < tableHeaders.size(); i++) {
-                boolean header = tableHeaders.get(i).getText().equals(expectedTableHeaders[i]);
-                assertTrue(header, "Header is Not Shown\n--TestCase Fail--");
-            }
-            System.out.println("All Headers is Shown\n--TestCase Pass--");
-            List<String> actualSortWithHeader = new ArrayList<>();
-            List<WebElement> sortIcon = getDriver().findElements(By.xpath("//th//p-sorticon"));
-            for (WebElement sort : sortIcon) {
-                String groupHeaderWithSortIcon = sort.findElement(By.xpath("./preceding-sibling::span")).getText().trim();
-                actualSortWithHeader.add(groupHeaderWithSortIcon);
-            }
-            assertEquals(actualSortWithHeader, expectedHeadersWithSortOption, "Sort Option not shown Properly\n---TestCase Fail---");
-            System.out.println("Sort Option is shown Properly\n---TestCase Pass---");
+
+        boolean isProlaborate = ConfigReader.get("application").equalsIgnoreCase("Prolaborate");
+
+        List<String> expectedHeadersWithSortOption;
+
+        if (isProlaborate) {
+            expectedHeadersWithSortOption = List.of(
+                    "Group Name",
+                    "Associated Repositories",
+                    "Created Date",
+                    "Status"
+            );
         } else {
-            List<String> expectedHeadersWithSortOption = List.of(new String[]{"Group Name", "Associated Repositories", "License Type", "Created Date", "Status"});
-            String[] expectedTableHeaders = {"Group Name", "Associated Repositories", "License Type", "Created Date", "Status", "Actions"};
-            List<WebElement> tableHeaders = getDriver().findElements(By.xpath("//table//th//span[text()]"));
-            for (int i = 0; i < tableHeaders.size(); i++) {
-                boolean header = tableHeaders.get(i).getText().equals(expectedTableHeaders[i]);
-                assertTrue(header, "Header is Not Shown\n--TestCase Fail--");
-            }
-            System.out.println("All Headers is Shown\n--TestCase Pass--");
-            List<String> actualSortWithHeader = new ArrayList<>();
-            List<WebElement> sortIcon = getDriver().findElements(By.xpath("//th//p-sorticon"));
-            for (WebElement webElement : sortIcon) {
-                String headerWithSort = webElement.findElement(By.xpath("./preceding-sibling::span")).getText().trim();
-                actualSortWithHeader.add(headerWithSort);
-            }
-            assertEquals(actualSortWithHeader, expectedHeadersWithSortOption, "Sort Option not shown Properly\n---TestCase Fail---");
-            System.out.println("Sort Option is shown Properly\n---TestCase Pass---");
+            expectedHeadersWithSortOption = List.of(
+                    "Group Name",
+                    "Associated Repositories",
+                    "License Type",
+                    "Created Date",
+                    "Status"
+            );
         }
+
+        List<String> expectedTableHeaders = new ArrayList<>(expectedHeadersWithSortOption);
+        expectedTableHeaders.add("Actions");
+
+        // Validate table headers
+        List<WebElement> tableHeaders = getDriver().findElements(By.xpath("//table//th//span[text()]"));
+
+        List<String> actualTableHeaders = tableHeaders.stream()
+                .map(WebElement::getText)
+                .map(String::trim)
+                .toList();
+
+        assertEquals(actualTableHeaders, expectedTableHeaders,
+                "Table headers are not shown properly\n--TestCase Fail--");
+
+        List<WebElement> sortIcons = getDriver().findElements(By.xpath("//th//p-sorticon"));
+
+        List<String> actualSortWithHeader = new ArrayList<>();
+
+        for (WebElement sortIcon : sortIcons) {
+            String header = sortIcon
+                    .findElement(By.xpath("./preceding-sibling::span"))
+                    .getText()
+                    .trim();
+
+            actualSortWithHeader.add(header);
+        }
+
+        assertEquals(actualSortWithHeader, expectedHeadersWithSortOption,
+                "Sort option is not shown properly\n--TestCase Fail--");
     }
 
     @Then("Validate user should be redirected to the edit user group page")
@@ -1639,16 +1652,14 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Created Date and Time shown Properly\n--->TestCase Pass<---");
     }
 
-    @Then("Validate In Name field should have copied group name along with Copy in suffix {string} {string}")
-    public void validateInNameFieldShouldHaveCopiedGroupNameAlongWithCopyInSuffix(String userGroupName, String testCase) {
+    @Then("In Name field should have copied group name along with Copy in suffix {string}")
+    public void inNameFieldShouldHaveCopiedGroupNameAlongWithCopyInSuffix(String userGroupName) {
         waitForCommonLoader();
-        System.out.println(testCase);
+
         WebElement name = getDriver().findElement(By.xpath("//label[normalize-space(text())='Name *']/following::input[1]"));
         String groupName = name.getAttribute("value");
         System.out.println("Group Name in input Field - " + groupName);
         assertEquals(groupName, userGroupName + "-Copy", "Group Name not properly as Expected\n--->TestCase Fail<---");
-        System.out.println("Group Name properly as Expected\n--->TestCase Pass<---");
-
     }
 
     @Then("Validate all configurations should retained from original group {string}")

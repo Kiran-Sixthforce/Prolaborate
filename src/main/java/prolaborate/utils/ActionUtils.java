@@ -1,5 +1,6 @@
 package prolaborate.utils;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
@@ -36,9 +37,15 @@ public class ActionUtils {
                 .perform();
     }
 
+    public static void scroll(By locator) {
+        scroll(getDriver().findElement(locator));
+    }
+
     public static void scroll(WebElement element) {
-        JavascriptExecutor js = (JavascriptExecutor) getDriver();
-        js.executeScript("arguments[0].scrollIntoView(true);", element);
+        ((JavascriptExecutor) getDriver())
+                .executeScript(
+                        "arguments[0].scrollIntoView({block:'center', inline:'nearest'});",
+                        element);
     }
 
     public static void mouseHoverUsingJS(WebElement element) {

@@ -41,7 +41,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "Module1"
@@ -70,7 +70,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "Module1,ProlTask1,ProlTask2"
@@ -99,7 +99,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "Module1"
@@ -128,7 +128,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "ProlTask2,ProlTask1,Module1"
@@ -157,7 +157,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "Module1"
@@ -186,7 +186,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "ProlTask2"
@@ -215,7 +215,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "ProlTask1"
@@ -244,7 +244,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then bubble chart should display following values:
@@ -277,7 +277,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then bubble chart should display following values:
@@ -310,7 +310,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then bubble chart should display following values:
@@ -343,7 +343,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then bubble chart should display following values:
@@ -376,7 +376,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then bubble chart should display labels:
@@ -409,7 +409,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then bubble chart should display labels:
@@ -452,7 +452,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then bubble chart should display following count values:
@@ -484,7 +484,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Proper message should be shown for the maximum limit reached "TC20 Check if the proper message is showed for the maximum limit reached"
@@ -513,7 +513,7 @@ Feature: Bubble chart widget TestCases
 			| Size of Bubble based on Property Name |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User redirects to detailed reports page by click element "Module1" in "Bubble" chart

@@ -53,9 +53,9 @@ public class CustomizedAccessSteps extends BaseSteps {
     }
 
     @Then("^(Customized|Single) Access should be selected$")
-    public void accessPermissionShouldBeSelected(String radioButtonLable) {
+    public void accessPermissionShouldBeSelected(String radioButtonLabel) {
 
-        boolean radioButton = getDriver().findElement(By.id(radioButtonLable)).isSelected();
+        boolean radioButton = getDriver().findElement(By.id(radioButtonLabel)).isSelected();
         assertTrue(radioButton);
     }
 

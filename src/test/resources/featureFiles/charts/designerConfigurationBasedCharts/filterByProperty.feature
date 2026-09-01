@@ -83,7 +83,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And User select from dropdown "Name"
 		And  User click "Next" button
 		And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -121,7 +121,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And User select from dropdown "Name"
 		And  User click "Next" button
 		And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -159,7 +159,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And User select from dropdown "Name"
 		And  User click "Next" button
 		And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -194,7 +194,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And  User select from dropdown "Name"
     And  User click "Next" button
     And  User click "Next" button
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar

@@ -86,6 +86,7 @@ public class Hooks extends BaseSteps {
         DatabaseService dbService = DatabaseFactory.getDatabaseService();
         dbService.updateDemoValueFor14036();
         dbService.updateDemoValueFor13775();
+        dbService.updateDemoValueFor12159();
     }
 
     @After(order = 0)

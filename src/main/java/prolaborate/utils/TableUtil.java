@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
 
@@ -28,5 +29,28 @@ public class TableUtil {
         }
 
         return index + 1; // for XPath (1-indexed)
+    }
+
+    public static List<String> getColumnValues(String tableName, int columnNo) {
+
+        List<WebElement> cells = getDriver().findElements(
+                By.xpath("//tbody/tr/td[" + columnNo + "]"));
+
+        return cells.stream()
+                .map(e -> e.getText().trim())
+                .collect(Collectors.toList());
+    }
+
+    public static String getTableColumnValue(String rowIdentifier, String columnName) {
+
+        int columnIndex = TableUtil.getColumnIndex(columnName);
+
+        return getDriver()
+                .findElement(By.xpath(
+                        "//tr[.//span[normalize-space(text())='" + rowIdentifier + "']]" +
+                                "/td[" + columnIndex + "]"
+                ))
+                .getText()
+                .trim();
     }
 }

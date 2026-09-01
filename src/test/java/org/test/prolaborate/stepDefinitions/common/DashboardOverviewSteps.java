@@ -115,6 +115,8 @@ public class DashboardOverviewSteps extends BaseSteps {
             String tooltipText = tooltip.getText()
                     .replace("●", "")
                     .trim();
+            System.out.println("Expected : " + elementName);
+            System.out.println("Actual   : " + tooltipText);
 
             if (tooltipText.equalsIgnoreCase(elementName)) {
 

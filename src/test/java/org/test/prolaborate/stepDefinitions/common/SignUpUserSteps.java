@@ -1,5 +1,6 @@
 package org.test.prolaborate.stepDefinitions.common;
 
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;

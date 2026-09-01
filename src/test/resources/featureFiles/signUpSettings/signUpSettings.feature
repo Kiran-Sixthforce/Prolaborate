@@ -88,8 +88,7 @@ Feature: Validating SignUp Setting Scenarios
 		And  User open Select Profile dropdown
 		And  User select from dropdown "Demo_ACP"
 		And  User click "Cancel" button
-		Then Validate Discard window should be appeared
-		Then Validate proper confirmation message should displayed in discard window in Signup settings "TC15 check if confirmation popup window able to view the confirmation text properly shown go back and discard button visible to the user"
+		Then Discard window should be appeared
 
   @TC16
   Scenario: TC16 Check if the user can able to edit and unable to Save button and Reload to verify the data is updated or Default (exist) data shown
@@ -152,7 +151,7 @@ Feature: Validating SignUp Setting Scenarios
 		And  User click on burger menu
 		And  User click on the "Access Control Profiles" option under Portal Settings
 		And  User click Delete on action column of "Demo_ACP" ACP
-		And  User click on "Delete" in model window
+		And  User click "Delete" in model window
 		And  Note All the ACP
 		And  User click on burger menu
 		And  User click on the "Sign Up Settings" option under Portal Settings

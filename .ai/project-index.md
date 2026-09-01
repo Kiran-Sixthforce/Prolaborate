@@ -31,12 +31,12 @@
 `src/test/java/org/test/prolaborate/base/BaseSteps.java` — Base for **all** step-definition classes; holds a ThreadLocal `PageObjectManager`.
 - `void initPage()`
 - `void clearPages()`
-- Protected page accessors for subclasses: `loginPage()`, `accessPermissionPage()`, `topNavigationBar()`, `createDashboardPage()`, `repositoryPage()`, `myProfilePage()`, `artifactPropertiesPage()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`, `createSurveyPage()`, `surveyDetailPage()`.
+- Protected page accessors for subclasses: `loginPage()`, `accessPermissionPage()`, `topNavigationBar()`, `createDashboardPage()`, `repositoryPage()`, `myProfilePage()`, `artifactPropertiesPage()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`, `createSurveyPage()`, `surveyDetailPage()`, `surveyRespondPage()`, `surveyTemplatesPage()`.
 
 ### PageObjectManager — `org.test.prolaborate.base.PageObjectManager`
 `src/test/java/org/test/prolaborate/base/PageObjectManager.java` — `final`; lazy-instantiating registry of page objects, constructed with a `WebDriver`.
 - `PageObjectManager(WebDriver driver)`
-- `loginPage()`, `accessPermissionPage()`, `artifactPropertiesPage()`, `topNavigationBar()`, `createDashboardPage()`, `repositoryPage()`, `myProfilePage()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`, `createSurveyPage()`, `surveyDetailPage()`
+- `loginPage()`, `accessPermissionPage()`, `artifactPropertiesPage()`, `topNavigationBar()`, `createDashboardPage()`, `repositoryPage()`, `myProfilePage()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`, `createSurveyPage()`, `surveyDetailPage()`, `surveyRespondPage()`, `surveyTemplatesPage()`
 
 ### Hooks — `org.test.prolaborate.hooks.Hooks`
 `src/test/java/org/test/prolaborate/hooks/Hooks.java` — `extends BaseSteps`. Cucumber lifecycle; ThreadLocal `Scenario` + DB timestamp; DB restore via `DatabaseFactory`.
@@ -103,10 +103,10 @@
 |---|---|---|
 | `ConfigReader` | `utils/ConfigReader.java` | `static String get(String)`, `static int getInt(String)`, `static boolean getBoolean(String)` — loads `config.properties` + `testdata.properties` |
 | `FeatureUtil` | `utils/FeatureUtil.java` | `static void extractFeatureData(Scenario)`; public static fields `moduleName`, `featureName`, `featureFile` |
-| `MailUtil` | `utils/MailUtil.java` | `static String getActivationLink()`, `static String getInviteLink()`, `static void deleteAllMails()` — Mailpit REST (`localhost:8025`) |
+| `MailUtil` | `utils/MailUtil.java` | `static String getActivationLink()`, `static String getInviteLink()`, `static void deleteAllMails()`; recipient-scoped (Mailpit `/search`): `static int getMailCountFor(String)`, `static boolean waitForMailFor(String, int)`, `static String getLatestMailSubjectFor(String)`, `static String getLatestMailBodyFor(String)` — Mailpit REST (`localhost:8025`) |
 | `MFAUtil` | `utils/MFAUtil.java` | `static void saveSecretToJson(String user, String secret)`, `static String readSecretFromJson(String user)` |
 | `QueryReader` | `utils/QueryReader.java` | `static String getQuery(String keyName)` — from `queryFilePath` JSON |
-| `FileUtil` | `utils/FileUtil.java` | `static boolean isFileDownloaded(String, int)`, `static void validatePdf(String)` (PDFBox); XLSX (dependency-free zip/XML): `static List<String> readXlsxStrings(String)`, `static boolean xlsxContainsColumns(String, List<String>)`, `static boolean xlsxHasSheet(String, String)` |
+| `FileUtil` | `utils/FileUtil.java` | `static boolean isFileDownloaded(String, int)`, `static boolean deleteDownloadedFile(String)`, `static long millisUntilDownloaded(String, int)`, `static void validatePdf(String)` (PDFBox); XLSX (dependency-free zip/XML): `static List<String> readXlsxStrings(String)`, `static boolean xlsxContainsColumns(String, List<String>)`, `static boolean xlsxHasSheet(String, String)` |
 | `TableUtil` | `utils/TableUtil.java` | `static int getColumnIndex(String columnName)` |
 | `MFAQRUtil` | `utils/MFAQRUtil.java` | `static String resolveMFASecretStrict(WebDriver)`, `static String resolveMFASecret(WebDriver)` — ZXing QR decode |
 | `ActionUtils` | `utils/ActionUtils.java` | `mouseHover`, `doubleClick`, `leftClick`, `enter`, `paste`, `scroll`, `mouseHoverUsingJS` (all `static void`, take `WebElement`) |
@@ -163,12 +163,14 @@ All extend `BasePage` and take a `WebDriver` in the constructor. Access them via
 ### MySurveysPage — `prolaborate.pages.MySurveysPage`
 `src/main/java/prolaborate/pages/MySurveysPage.java`
 - `boolean isPageDisplayed()`, `boolean isTitleDisplayed()`, `boolean isNoDataDisplayed()`, `String getNoDataMessage()`
+- Assigned-survey row reads: `boolean isSurveyListed(String)`, `String getMyStatus(String)`, `void openSurvey(String)`
 
 ### ManageSurveysPage — `prolaborate.pages.ManageSurveysPage`
 `src/main/java/prolaborate/pages/ManageSurveysPage.java`
 - `void clickTemplateCard(String name)`
 - `boolean isPageDisplayed()`, `boolean isTitleDisplayed()`, `boolean areTemplateCardsDisplayed()`, `boolean isCreateSurveyCardDisplayed()`, `boolean isManagementTableDisplayed()`, `boolean isNoSurveysMessageDisplayed()`, `String getNoSurveysHint()`
 - `List<String> getTableColumnHeaders()`, `void filterByStatus(String status)`, `List<String> getListedSurveyStatuses()`, `boolean isSurveyListed(String name)`, `String getSurveyStatus(String name)`, `boolean isDeleteOptionVisibleForSurvey(String name)`, `void openSurvey(String name)`, `void copySurvey(String name)`
+- `String getStatusBadgeClass(String name)`, `boolean hasSortOrFilterControl(String columnName)`
 
 ### CreateSurveyPage — `prolaborate.pages.CreateSurveyPage`
 `src/main/java/prolaborate/pages/CreateSurveyPage.java` — multi-step survey wizard (Design / Invite / Preview).
@@ -178,6 +180,8 @@ All extend `BasePage` and take a `WebDriver` in the constructor. Access them via
 - Preview: `isPreviewStepDisplayed()`, `isPreviewModeBadgeDisplayed()`, `getPreviewBadgeText()`, `isPreviewReadOnly()`, `getPreviewSurveyName()`, `getPreviewDueDate()`, `getPreviewQuestionCount()`, `getPreviewQuestionTexts()`, `getPreviewQuestionText(int)`, `isPreviewQuestionRequired(int)`, `getRenderedAnswerType(int)`, `isAnswerControlDisabled(int)`
 - Question authoring / validation: `String getSurveyNameError()`, `int getQuestionCount()`, `void addQuestion(String type, String text)`, `void addChoiceQuestion(String type, String text, List<String> options)`, `boolean isPublishSuccessful()`, `String getChoiceValidationMessage()`, `void dragQuestionAbove(String source, String target)`, `List<String> getQuestionOrder()`, `boolean isAddQuestionEnabled()`
 - Template / participants / dates: `boolean isQuestionEditable(int index)`, `void selectStartDate(String date)`, `void addParticipantGroup(String group)`, `List<String> getParticipantNames()`, `boolean isAdGroupDirectlySelectable(String group)`, `String getCoAuthorParticipantConflictError()`
+- Validation / locked controls / attribute modal: `String getDateValidationError(String field)`, `boolean isDiscardDialogDisplayed()`, `boolean isWizardControlDisabled(String control)`, `String getWizardControlTooltip(String control)`, `List<String> getQuestionTypeOptions()`, `void openAttributeModal()`, `boolean isAttributeTypeSelectable(String type)`, `boolean isAttributeTypeListed(String type)`, `String getGeneratedQuestionType(int index)`, `String getQuestionSourceBadge(int index)`
+  - `isWizardControlDisabled` / `getWizardControlTooltip` accept: `Template selector`, `Email notifications`, `Add Question`, `Gather Input`, `Question type selector`, `Delete question`
 
 ### SurveyDetailPage — `prolaborate.pages.SurveyDetailPage`
 `src/main/java/prolaborate/pages/SurveyDetailPage.java` — Overview / Responses tabs, export, close/reopen/revert reads. Reached via `surveyDetailPage()` accessor (registered in `PageObjectManager` + `BaseSteps`).
@@ -185,7 +189,21 @@ All extend `BasePage` and take a `WebDriver` in the constructor. Access them via
 - `List<String> getOverviewCardTitles()`, `boolean hasDueDateDaysLeftSubLabel()`
 - `String getRecommendation(String questionTitle)`
 - `boolean isResponsesTabAvailable()`, `boolean isExportAvailable()`, `boolean isCloseOptionAvailable()`, `boolean isRevertToDraftAvailable()`
-- `List<String> getParticipantStatuses()`
+- `List<String> getParticipantStatuses()`, `String getCurrentEaValue(String questionTitle)`
+
+### SurveyRespondPage — `prolaborate.pages.SurveyRespondPage`
+`src/main/java/prolaborate/pages/SurveyRespondPage.java` — participant Respond screen (answer / save progress / submit). Reached via `surveyRespondPage()`.
+- `boolean isPageDisplayed()`, `boolean isReadOnly()`, `int getQuestionCount()`, `boolean isQuestionDisplayed(String)`
+- `String getHeaderBadgeText()`, `String getProgressText()`, `String getBannerMessage()`
+- `String getAnswer(String questionText)`, `void enterAnswer(String questionText, String value)`
+> Answering itself stays on the shipped `User answers the survey:` step in `SurveyManagerSteps`; `enterAnswer` exists only because Cucumber trims DataTable cells (whitespace-only case).
+
+### SurveyTemplatesPage — `prolaborate.pages.SurveyTemplatesPage`
+`src/main/java/prolaborate/pages/SurveyTemplatesPage.java` — Templates screen (System + Custom sections, preview modal). Reached via `surveyTemplatesPage()`.
+- `boolean isPageDisplayed()`, `boolean isTitleDisplayed()`, `boolean isSystemSectionDisplayed()`, `boolean isCustomSectionDisplayed()`
+- `List<String> getSystemTemplateNames()`, `List<String> getCustomTemplateNames()`, `boolean isTemplateListed(String)`, `int countCustomTemplate(String)`
+- `void openTemplatePreview(String)`, `void deleteTemplate(String)`, `boolean isDeleteAvailableForTemplate(String)`
+- Preview modal: `boolean isPreviewDisplayed()`, `String getPreviewHeaderText()`, `int getPreviewQuestionCount()`, `List<String> getPreviewQuestionRows()`
 
 ---
 
@@ -194,6 +212,7 @@ All extend `BasePage` and take a `WebDriver` in the constructor. Access them via
 ### TopNavigationBar — `prolaborate.pages.components.TopNavigationBar` (extends `BasePage`)
 `src/main/java/prolaborate/pages/components/TopNavigationBar.java`
 - `clickHeaderLogo()`, `clickHomeButton()`, `clickProfileIcon()`, `clickTopNavigationBarBackButton()`, `openTopMenu(String ariaLabel)`, `isTopMenuVisible(String menuName)`
+- In-app notifications (header bell): `openNotificationPanel()`, `List<String> getNotificationTexts()`, `boolean hasNotificationContaining(String)`, `boolean isNotificationPanelDisplayed()`
 
 ### Dropdown (enum) — `prolaborate.pages.components.Dropdown`
 `src/main/java/prolaborate/pages/components/Dropdown.java` — `String getUiValue()`. Used by `CommonUiSteps` `{dropdown}` param type.
@@ -201,7 +220,7 @@ Constants: `SYMBOL`, `PREFIX_SUFFIX`, `DEFAULT_DASHBOARD`, `USER_GROUPS`, `SELEC
 
 ### Toggle (enum) — `prolaborate.pages.components.Toggle`
 `src/main/java/prolaborate/pages/components/Toggle.java` — `String getId()`, `static Toggle fromDisplayName(String)`.
-Constants incl.: `CHART_LEGEND`, `CHART_INFO_ON_HOVER`, `CHART_LEGEND_ELLIPSIS`, `CHART_CLICK_THROUGH_CAPABILITY`, `CHART_TIMELINE`, `CHART_SEPARATORS`, `CHART_EDIT_AUTO_GENERATED_QUERY`, `CHART_LEGEND_FILTER`, `EXPAND_PARENT`, `MANDATE_MFA_FOR_ALL_USERS`, `MFA_ENFORCED`, `MAKE_SUPER_ADMIN`, `USER_STATUS`, `GROUP_STATUS`, `FULLY_QUALIFIED_NAME`, `FULLY_QUALIFIED_NAME_LEVEL_1`, `CONNECTOR_STEREOTYPE_FULLY_QUALIFIED_NAME`, `USE_DEFAULT_COLOR_FROM_COLOR_PALETTE_CONFIGURATION`, `MDG_BUTTON`, `CHART_DESIGNER_SUBREPORT`, `ADD_MDG_ACTIVE`, `REQUIRE_STATUS`, `DASHBOARD_STATUS`, `EDIT_DESIGNER_FROM_REFERENCE`, `TECHNOLOGY_PROPERTIES_GROUP`, `CHOOSE_CUSTOM_COLORS`, `OCA`, `APPLY_RECURSIVELY`, `SURVEY_EMAIL_NOTIFICATIONS`.
+Constants incl.: `CHART_LEGEND`, `CHART_INFO_ON_HOVER`, `CHART_LEGEND_ELLIPSIS`, `CHART_CLICK_THROUGH_CAPABILITY`, `CHART_TIMELINE`, `CHART_SEPARATORS`, `CHART_EDIT_AUTO_GENERATED_QUERY`, `CHART_LEGEND_FILTER`, `EXPAND_PARENT`, `MANDATE_MFA_FOR_ALL_USERS`, `MFA_ENFORCED`, `MAKE_SUPER_ADMIN`, `USER_STATUS`, `GROUP_STATUS`, `FULLY_QUALIFIED_NAME`, `FULLY_QUALIFIED_NAME_LEVEL_1`, `CONNECTOR_STEREOTYPE_FULLY_QUALIFIED_NAME`, `USE_DEFAULT_COLOR_FROM_COLOR_PALETTE_CONFIGURATION`, `MDG_BUTTON`, `CHART_DESIGNER_SUBREPORT`, `ADD_MDG_ACTIVE`, `REQUIRE_STATUS`, `DASHBOARD_STATUS`, `EDIT_DESIGNER_FROM_REFERENCE`, `TECHNOLOGY_PROPERTIES_GROUP`, `CHOOSE_CUSTOM_COLORS`, `OCA`, `APPLY_RECURSIVELY`, `SURVEY_EMAIL_NOTIFICATIONS`, and the survey notification-event switches `SURVEY_NOTIFY_INVITED` (`"Invited"`), `SURVEY_NOTIFY_SCOPE_MODIFIED` (`"Scope Modified"`), `SURVEY_NOTIFY_COMPLETED` (`"Completed"`), `SURVEY_NOTIFY_EXPIRY_REMINDER` (`"Expiry Reminder"`), `SURVEY_NOTIFY_CO_AUTHOR_ADDED` (`"Co-Author Added"`).
 
 ### RadioButton (enum) — `prolaborate.pages.components.RadioButton`
 `src/main/java/prolaborate/pages/components/RadioButton.java` — `String getId()`, `static RadioButton fromDisplayName(String)`. Constants: `CUSTOMIZED_ACCESS`, `SINGLE_ACCESS`, `SUM`, `COUNT`. Used by `CommonUiSteps` `{radioButton}` param type.
@@ -414,49 +433,83 @@ Defines `@ParameterType` converters: `dropdown` (`.+`) and `radioButton` (`.+`).
 ### 7.2 Feature-specific steps
 
 #### SurveyManagerSteps — `surveyManager/SurveyManagerSteps.java`
+> Verified against source. (An earlier revision of this index listed steps that do not exist —
+> `User copy survey`, `Survey {string} should not be listed in the Manage Surveys table`,
+> `Responses tab should not be available`, `Export option should not be available`,
+> `Survey question order should be {string}`, `Revert to Draft option should not be available`
+> and others. They are gone; the list below is the real one.)
 - `@Then("the {string} menu should be displayed in the header")`
 - `@Then("the Survey sidebar should list the following options:")`
 - `@When("User open {string} from the Survey sidebar")` — Manage Surveys / My Surveys / Templates
-- `@Then("the Survey sidebar should list only {string}")`
 - `@Then("Permission Denied page should be displayed")`
-- `@When("User open survey {string}")`
 - `@Then("Manage Surveys table should contain columns:")`
 - `@Then("Survey template cards should be displayed")`
 - `@When("User filter surveys by status {string}")`
 - `@Then("Survey list should show only {string} surveys")`
-- `@Then("Survey {string} should not be listed in the Manage Surveys table")`
-- `@Then("Delete option should not be shown for survey {string}")`
-- `@When("User copy survey {string}")`
-- `@Then("Survey {string} status should be {string}")`
+- `@Then("Manager Survey page should display message {string}")`
+- `@Then("survey {string} should have the following values")` — DataTable; supports `Status`, `Description`, `My Status`
+- `@Then("In Name field should have copied survey name along with Copy in suffix {string}")`
+- `@Then("Header panel Surveys dropdown should show actions {string}")`
 - `@Then("Survey name error should be {string}")`
-- `@When("User add a {string} question {string}")`
-- `@When("User add a {string} question {string} with options:")`
+- `@When("User add a Q{int} {string} question {string}")`
+- `@When("User add a Q{int} {string} question {string} with options:")`
 - `@Then("Survey should contain {int} questions")`
-- `@Then("No-questions message should be displayed {string}")`
-- `@Then("Survey should be published successfully")`
-- `@Then("Choice question validation message should be {string}")`
 - `@When("User drag survey question {string} above {string}")`
-- `@Then("Survey question order should be {string}")`
+- `@Then("survey questions should be displayed in the following order")`
 - `@Then("Add question control should be disabled")`
 - `@Then("Survey questions should be editable")`
-- `@When("User add participant {string}")`
-- `@When("User add participant group {string}")`
+- `@When("User add participant {string}")` · `@When("User add participant group {string}")`
 - `@Then("Participant list should contain {string}")`
-- `@Then("AD group {string} should not be directly selectable as participant")`
-- `@When("User search invite user {string}")`
-- `@Then("User {string} should not be available as a participant")`
-- `@Then("Co-author and participant conflict error should be displayed {string}")`
-- `@When("User set survey start date {string}")`
-- `@Then("Revert to Draft option should not be available")`
-- `@Then("Non-completed participants should be set to Closed")`
-- `@Then("Close option should not be available")`
+- `@Then("User group {string} should not be listed in the User Groups panel")`
+- `@Then("User {string} should not be listed in the Individual Users panel")`
 - `@Then("Survey Detail should show {string} and {string} tabs")`
 - `@Then("Overview should show info cards:")`
 - `@Then("Due Date card should show a days-left sub-label")`
-- `@Then("Response recommendation for {string} should be {string}")`
-- `@Then("Responses tab should not be available")`
-- `@Then("Export option should not be available")`
+- `@And("User answers the survey:")` — DataTable `Question | Answer`; drives all 7 answer controls
+- `@Then("Recommendation percentage should be calculated correctly for {string}")`
 - `@Then("Downloaded survey file {string} should have sheet {string} with columns:")`
+
+#### SurveyWizardSteps — `surveyManager/SurveyWizardSteps.java` (N044, N069-N071, N077-N079, N082-N085, N088, N090, N096, N100)
+- `@When("User enter survey description {string}")` · `@When("User enter a survey name of {int} characters")`
+- `@Then("Survey date error should be {string}")` · `@Then("Survey {string} date error should be {string}")`
+- `@Then("Discard changes confirmation dialog should be displayed")` · `@Then("Create Survey wizard should still be displayed")`
+- `@Then("Survey wizard control {string} should be disabled")` · `@Then("Survey wizard control {string} tooltip should be {string}")`
+- `@Then("Question type selector should offer only:")` · `@Then("Question type selector should not offer:")`
+- `@When("User open the element attribute modal")` · `@Then("Attribute modal should offer the following tagged value types:")` · `@Then("Generated questions should be:")`
+- `@Then("Survey {string} should not be listed in the Manage Surveys table")`
+- `@Then("survey {string} status badge should use style {string}")`
+- `@Then("Manage Surveys column {string} should not offer sort or filter control")`
+- `@Then("Responses tab should not be available")` · `@Then("Current EA Value for {string} should be {string}")`
+- `@When("User clears the downloaded file {string}")` · `@Then("Downloaded survey file {string} should be available within {int} seconds")`
+- `@Then("PB Alert message {string} should not be displayed")` · `@Then("No validation error should be displayed on the survey wizard")`
+
+#### SurveyRespondSteps — `surveyManager/SurveyRespondSteps.java` (N046, N048-N053, N070, N080, N081, N097)
+- `@Then("My Surveys should list the following surveys:")` — DataTable `Survey Name | My Status`
+- `@Then("Survey {string} should not be listed in My Surveys")`
+- `@Then("Survey response should be read-only")` · `@Then("Survey respond page should display message {string}")`
+- `@Then("Respond header badge should be {string}")` · `@Then("Respond progress should be {string}")`
+- `@When("User enters only spaces in question {string}")`
+- `@Then("Survey answers should be retained:")` · `@Then("Survey answers should be empty for:")`
+
+#### SurveyTemplateSteps — `surveyManager/SurveyTemplateSteps.java` (N055-N058)
+- `@Then("Templates page should list system templates:")` · `@Then("System Templates section should be displayed")` · `@Then("Custom Templates section should be displayed")`
+- `@When("User open template {string} preview")` · `@Then("Template preview should be displayed for {string}")` · `@Then("Template preview should contain {int} questions")` · `@Then("Template preview should list questions:")`
+- `@When("User delete template {string}")` · `@Then("Template {string} should be listed")` · `@Then("Template {string} should not be listed")`
+- `@Then("Custom Templates section should list {string} exactly {int} time")`
+- `@Then("Delete option should (not )?be available for template {string}")` (two separate steps)
+
+#### SurveyNotificationSteps — `surveyManager/SurveyNotificationSteps.java` (N047, N059-N062, N065, N066)
+- `@When("User enter invite message {string}")` · `@When("User clears the mail inbox")`
+- `@When("User open the notification panel")` · `@Then("In-app notification {string} should (not )?be received")` (two steps) · `@Then("In-app notifications should be received by:")`
+- `@Then("Participant {string} should receive an invitation email")` · `@Then("No invitation email should be sent to {string}")`
+- `@Then("Invitation email to {string} should contain {string}")` · `@Then("Invitation email to {string} subject should be {string}")`
+- `@When("User open Notification Settings")` · `@When("User open the {string} notification category")`
+> The five per-event switches reuse the generic `User (enable|disable) the "{toggle}" toggle` step via the `SURVEY_NOTIFY_*` `Toggle` constants — no per-event step exists.
+
+#### SurveyUiSteps — `surveyManager/SurveyUiSteps.java` (N075, N076, N087)
+- `@Then("Loading spinner should disappear after data loads")`
+- `@Then("PB Alert message {string} should be displayed with severity {string}")`
+- `@When("User change the application language to {string}")` · `@Then("Survey module labels should not be in English:")` · `@Then("Page layout direction should be {string}")`
 
 #### SignUpSettingsSteps — `signUpSettings/SignUpSettingsSteps.java`
 - `@Then("It shown header font size is similar but font style of all the settings page is different")`
@@ -659,15 +712,20 @@ Defines `@ParameterType` converters: `dropdown` (`.+`) and `radioButton` (`.+`).
 
 ### surveyManager
 - `SurveyMenuVisibility.feature` — *Survey Manager menu visibility* (2 — TC-SURV-N001, N002)
-- `CreateSurvey.feature` — *Create Survey validation* (2 — TC-SURV-N015, N013)
+- `CreateSurvey.feature` — *Create Survey validation* (6 — TC-SURV-N013, N015, N077, N082, N093, N095)
 - `SurveyAccess.feature` — *Survey Manager access and permissions* (3 — TC-SURV-N003, N004, N006)
-- `ManageSurveys.feature` — *Manage Surveys* (5 — TC-SURV-N007, N008, N009, N010, N011)
-- `SurveyQuestions.feature` — *Survey question authoring and publishing rules* (6 — TC-SURV-N016, N018, N019, N020, N021, N022)
-- `SurveyParticipants.feature` — *Survey templates, participants and co-authors* (5 — TC-SURV-N023, N024, N025, N026, N027)
+- `ManageSurveys.feature` — *Manage Surveys* (8 — TC-SURV-N007 … N011, N079, N085, N100)
+- `SurveyQuestions.feature` — *Survey question authoring and publishing rules* (10 — TC-SURV-N016, N018 … N022, N078, N083, N084, N088)
+- `SurveyParticipants.feature` — *Survey templates, participants and co-authors* (7 — TC-SURV-N023 … N027, N069, N070)
 - `SurveyLifecycle.feature` — *Survey publish, status and close lifecycle* (6 — TC-SURV-N028, N029, N030, N034, N035, N036)
-- `SurveyDetail.feature` — *Survey Detail page — overview, responses and export* (6 — TC-SURV-N038, N039, N040, N041, N042, N043)
+- `SurveyDetail.feature` — *Survey Detail page — overview, responses and export* (10 — TC-SURV-N038 … N044, N071, N090, N091)
+- `SurveyRespond.feature` — *Survey respond — My Surveys, answering, save progress and submit* (10 — TC-SURV-N046, N048 … N053, N080, N081, N097)
+- `SurveyTemplates.feature` — *Survey Templates — system and custom templates* (4 — TC-SURV-N055, N056, N057, N058)
+- `SurveyNotifications.feature` — *Survey invitation, completion and reminder notifications* (7 — TC-SURV-N047, N059 … N062, N065, N066)
+- `SurveyUi.feature` — *Survey UI behaviour — loaders, toasts and localisation* (3 — TC-SURV-N075, N076, N087)
 
-> Dropped from the UI suite (no UI surface — scheduler jobs): TC-SURV-N032, N033, N037. Deferred fragments: N028 in-app notifications, N036 respondent submission, N040 seeded multi-type response aggregation.
+> Dropped from the UI suite (no UI surface — scheduler / deployment / audit-schema): TC-SURV-N032, N033, N037, N045, N063, N064, N072, N086, N092. Skipped by Type=API: TC-SURV-N005, N014, N073, N260. Absent from the source workbook: TC-SURV-N054, N067, N068, N074, N089, N094, N098, N099.
+> Deferred fragments: N028 in-app notifications, N036 respondent submission, N040 seeded multi-type response aggregation, N051 HTTP-422 status assertion (UI half only).
 
 ### typesOfWidgets
 - `ReportWidget.feature` — *Add EA Report widget TestCase* (12)

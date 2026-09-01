@@ -23,7 +23,7 @@ Feature: Multi Dashboard Filters
 		"""
 select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -51,7 +51,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		"""
 select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -139,7 +139,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		"""
 select name, author as Owner, object_type, stereotype as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -163,7 +163,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		"""
 select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1') and object_id IN (Select object_id from t_objectproperties where property = 'demo' and value ='2')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -194,7 +194,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		"""
 select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -206,7 +206,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Apply" button
 		And  User click "Edit" button
 		And  User click on configure of Widget "Widget1"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		Then Applied filter chips should be empty
 
@@ -220,7 +220,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		"""
 select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -231,7 +231,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		"""
 select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1') and stereotype = 'Module'
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -247,7 +247,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		"""
 select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -281,7 +281,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		"""
 select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -314,7 +314,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User selects "Multiple_Stereotype" from the Report selection popup
 		And  User click "Use Report" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown

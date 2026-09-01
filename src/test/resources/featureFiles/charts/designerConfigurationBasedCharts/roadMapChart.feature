@@ -42,7 +42,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "Module1"
@@ -83,7 +83,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "Module1,ProlTask1,ProlTask2"
@@ -124,7 +124,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "Module1"
@@ -165,7 +165,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "Module1,ProlTask1,ProlTask2"
@@ -206,7 +206,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "Module1"
@@ -247,7 +247,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "ProlTask2"
@@ -288,7 +288,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "ProlTask1"
@@ -329,7 +329,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "Module1"
@@ -385,7 +385,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then RoadMap chart should be displayed error message for invalid date format "TC11 Check if the user is shown proper error message on executing invalid date format which do not have results to show"
@@ -426,7 +426,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            | Stereotype                    |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then RoadMap chart should be displayed based on Basic Properties chosen "TC13 Check if the chart items are Group Roadmap Items By using basic property"
@@ -467,7 +467,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            | demo                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then RoadMap chart should be displayed based on Tagged value chosen "TC14 Check if the chart items are Group Roadmap Items By using Tagged value"
@@ -529,7 +529,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then RoadMap chart should be displayed error message for invalid date format "TC17 Check if the items Invalid start date value is not shown in chart"
@@ -570,7 +570,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then RoadMap chart should be displayed error message for invalid date format "TC17 Check if the items Invalid start date value is not shown in chart"
@@ -610,7 +610,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "FMS"
@@ -650,7 +650,7 @@ Feature: RoadMap chart widget TestCases
       | Group Roadmap Items By Property Name            |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then RoadMap chart should be displayed error message for end date is prior to start date "TC20 Check if the item with end date prior to the start date is shown in the chart"
@@ -683,7 +683,7 @@ Feature: RoadMap chart widget TestCases
     And User enter dependency mapping query "dependencyQuery"
     And  User click "Next" button
     And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar

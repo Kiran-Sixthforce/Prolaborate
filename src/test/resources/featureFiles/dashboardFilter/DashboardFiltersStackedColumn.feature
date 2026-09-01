@@ -39,9 +39,9 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 		And  User click "Filters" button
 		Then Filter panel should be visible
 		Then Filter panel should have all the appropriate fields
@@ -80,7 +80,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -113,7 +113,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -150,7 +150,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 #		Then apply button should be visible and disabled in filters panel
@@ -187,7 +187,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -229,7 +229,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -266,7 +266,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -297,7 +297,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -334,7 +334,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		Then Applied filter chips should be empty
 		And  User click "Filters" button
@@ -364,9 +364,9 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                                                                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"
@@ -406,7 +406,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                                                                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -447,7 +447,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                                                                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -488,7 +488,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                                                                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -529,7 +529,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                                                                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -565,7 +565,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                                                                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -602,7 +602,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                                                                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -641,7 +641,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                                                                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -681,11 +681,11 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                                                                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click Edit on action column of "ktest user" User
+		And  User click Edit on action column of "Registered User" User
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -699,7 +699,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Apply" button
 		And  User navigate to incognito browser and get "https://localhost/Account/Login?"
 		And  Switch to incognito window
-		And  Login as "ktestuser@mail.com"
+		And  Login as "registereduser@mail.com"
 		Then Chart should render based on following "ADFS,Activation System,Alert DB,AttorneyNet,AuditMax,BYOD,Billing System,CRM,Cognos,Customer Management,Data Relationship,Decision Log System,FMS,Genesys,Hyperion,Identity Management,Insight,Invoicing System,Jira,LDAP,Law Actual,MIDAS - App,Management Information,PPM,Product Catalog,Remedy,RentalAX,SAM,SAML,SAP FI,SAP FSCM,Self Service Portal,Service Desk,TMS,TalNexus,Ultimo"
 
 	@TC112
@@ -725,7 +725,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                                                                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click chart
 		And  User click "Filters" button
@@ -759,7 +759,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -800,7 +800,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -848,7 +848,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "General Settings" option under Portal Settings
@@ -900,7 +900,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -938,11 +938,11 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click Edit on action column of "ktest user" User
+		And  User click Edit on action column of "Registered User" User
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
@@ -959,7 +959,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Copy" icon
 		And  User navigate to incognito browser and get "CopiedURL"
 		And  Switch to incognito window
-		And  Login as "ktestuser@mail.com"
+		And  Login as "registereduser@mail.com"
 		Then Chart should render based on following "PPM,SAM,TMS"
 
 	@TC220
@@ -985,7 +985,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -1025,7 +1025,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User redirects to detailed reports page by click element "PPM" in "Stacked Column" chart
 		And  User click "Filters" button
@@ -1059,7 +1059,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User redirects to detailed reports page by click element "PPM" in "Stacked Column" chart
 		And  User click "Filters" button
@@ -1100,7 +1100,7 @@ Feature: Dashboard Filter Scenarios
 			| Y-Axis Property Name                 |                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button

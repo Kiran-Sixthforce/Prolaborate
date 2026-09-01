@@ -18,7 +18,7 @@ Feature: Multi Dashboard Filters
 
 		And  User click on "Text" widget plus icon
 		And  User enter "Testing" in Text widget
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		Then Filter button should be Disable
 		Then Filter button tooltip should be "No filterable widgets on this dashboard"
@@ -28,7 +28,7 @@ Feature: Multi Dashboard Filters
 
 		And  User click on "Images" widget plus icon
 		And  User uploads image "test.png" in Image Widget
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		Then Filter button should be Disable
 		Then Filter button tooltip should be "No filterable widgets on this dashboard"
@@ -38,7 +38,7 @@ Feature: Multi Dashboard Filters
 
 		And  User click on "Rich Text" widget plus icon
 		And  User enter "Testing" in Text widget
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		Then Filter button should be Disable
 		Then Filter button tooltip should be "No filterable widgets on this dashboard"
@@ -48,7 +48,7 @@ Feature: Multi Dashboard Filters
 
 		And  User click on "Hyperlinks" widget plus icon
 		And  User select "Enterprise Architecture Model" from repository browser
-		And  User click on "Select" in model window
+		And  User click "Select" in model window
 		And  User click "Save" button
 		Then Filter button should be Disable
 		Then Filter button tooltip should be "No filterable widgets on this dashboard"
@@ -60,7 +60,7 @@ Feature: Multi Dashboard Filters
 		And  User expand the "Enterprise Architecture Model"
 		And  User expand the "Charts1"
 		And  User select "Package1" from repository browser
-		And  User click on "Select" in model window
+		And  User click "Select" in model window
 		And  User click "Save" button
 		Then Filter button should be Disable
 		Then Filter button tooltip should be "No filterable widgets on this dashboard"
@@ -74,7 +74,7 @@ Feature: Multi Dashboard Filters
 		And  User select "Charts1" from source selection
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		Then Filter button should be Disable
 		Then Filter button tooltip should be "No filterable widgets on this dashboard"
@@ -105,7 +105,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                                                                                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -154,7 +154,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -193,7 +193,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -231,7 +231,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -338,7 +338,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -387,7 +387,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -430,7 +430,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -472,7 +472,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -514,7 +514,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -558,7 +558,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -597,7 +597,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -637,7 +637,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -655,7 +655,7 @@ Feature: Multi Dashboard Filters
 		And  User click the applied filter chip edit icon
 		And  User click "Clear All" button
 		Then Confirmation modal should be displayed for Clear All
-		And  User click on "Confirm" in model window
+		And  User click "Confirm" in model window
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "Module"
 		And  User click "Apply" button
@@ -689,7 +689,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -793,7 +793,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -810,19 +810,19 @@ Feature: Multi Dashboard Filters
 
 		And  User click on "Text" widget plus icon
 		And  User enter "Testing" in Text widget
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
 		And  User click on "Images" widget plus icon
 		And  User uploads image "test.png" in Image Widget
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
 		And  User click on "Rich Text" widget plus icon
 		And  User enter "Testing" in Text widget
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		Then Filter button should be Disable
 		Then Filter button tooltip should be "No filterable widgets on this dashboard"
@@ -853,7 +853,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
@@ -880,7 +880,7 @@ Feature: Multi Dashboard Filters
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget3"
@@ -907,7 +907,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget4"
@@ -934,7 +934,7 @@ Feature: Multi Dashboard Filters
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget5"
@@ -955,7 +955,7 @@ Feature: Multi Dashboard Filters
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget6"
@@ -976,7 +976,7 @@ Feature: Multi Dashboard Filters
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -1025,7 +1025,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
@@ -1052,7 +1052,7 @@ Feature: Multi Dashboard Filters
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget3"
@@ -1079,7 +1079,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget4"
@@ -1106,7 +1106,7 @@ Feature: Multi Dashboard Filters
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget5"
@@ -1127,7 +1127,7 @@ Feature: Multi Dashboard Filters
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget6"
@@ -1148,7 +1148,7 @@ Feature: Multi Dashboard Filters
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -1169,7 +1169,7 @@ Feature: Multi Dashboard Filters
 		Then "Donut" Chart in "Widget6" widget should render based on following "ProlTask1"
 		And  User click the applied filter chip edit icon
 		And  User click "Clear All" button
-		And  User click on "Confirm" in model window
+		And  User click "Confirm" in model window
 		Then "Bar" Chart in "Widget1" widget should render based on following "Module1,ProlTask1,ProlTask2"
 		Then "Column" Chart in "Widget2" widget should render based on following "ProlTask1,ProlTask2"
 		Then "Stacked Bar" Chart in "Widget3" widget should render based on following "ProlTask1,ProlTask2"
@@ -1203,7 +1203,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
 		Then Dashboard common dropdown should display following tagged values:
@@ -1244,7 +1244,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
@@ -1271,7 +1271,7 @@ Feature: Multi Dashboard Filters
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget3"
@@ -1298,7 +1298,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget4"
@@ -1325,7 +1325,7 @@ Feature: Multi Dashboard Filters
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget5"
@@ -1346,7 +1346,7 @@ Feature: Multi Dashboard Filters
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget6"
@@ -1367,7 +1367,7 @@ Feature: Multi Dashboard Filters
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -1410,7 +1410,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
@@ -1437,7 +1437,7 @@ Feature: Multi Dashboard Filters
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget3"
@@ -1464,7 +1464,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget4"
@@ -1491,7 +1491,7 @@ Feature: Multi Dashboard Filters
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget5"
@@ -1512,7 +1512,7 @@ Feature: Multi Dashboard Filters
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget6"
@@ -1533,7 +1533,7 @@ Feature: Multi Dashboard Filters
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -1583,7 +1583,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -1625,7 +1625,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
@@ -1644,7 +1644,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
 		And  User select from dropdown "Author"
@@ -1677,7 +1677,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -1691,7 +1691,7 @@ Feature: Multi Dashboard Filters
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "Module"
 		Then Confirmation modal should be displayed for changing stereotype
-		And  User click on "Cancel" in model window
+		And  User click "Cancel" in model window
 		Then Selected property should be displayed in dropdown field "demo"
 		Then Selected condition should be displayed in dropdown field "Includes"
 		Then selected filter values "2" should be displayed as tags
@@ -1722,7 +1722,7 @@ Feature: Multi Dashboard Filters
 			| X-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -1747,7 +1747,7 @@ Feature: Multi Dashboard Filters
 		And  User selects "testDashboard" from the Dashboard selection popup
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click inner Dashboard of dashboard
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"

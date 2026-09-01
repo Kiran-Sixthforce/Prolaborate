@@ -22,7 +22,7 @@ Feature: Add EA Report widget TestCase
 
 		And  User click "Use Report" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -52,7 +52,7 @@ Feature: Add EA Report widget TestCase
 			| Condition               |                                                    |
 			| Filter Value(s)         |                                                    |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -76,7 +76,7 @@ Feature: Add EA Report widget TestCase
 		"""
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -100,7 +100,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		"""
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -125,7 +125,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		"""
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -137,7 +137,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		"""
 select name, author as hide_Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Validate table should be contain "Name,Object_type,Series" columns "TC08 Check if the columns used in the query is not shown in the report when hide_ prefix"
@@ -166,7 +166,7 @@ select name, author as hide_Owner, object_type, stereotype as series , ea_guid a
 			| Condition               |                                                                                       |
 			| Filter Value(s)         |                                                                                       |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -190,7 +190,7 @@ select name, author as hide_Owner, object_type, stereotype as series , ea_guid a
 		"""
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -217,7 +217,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
 		And  User enter chart name "test"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -243,7 +243,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		"""
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -270,7 +270,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		"""
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -301,7 +301,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Condition               |                               |
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -328,7 +328,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		"""
 		And  User enter subreport query in respective field "query_2"
 		And  User enter chart name "test"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar

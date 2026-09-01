@@ -50,15 +50,16 @@ public class UserGroupSteps extends BaseSteps {
     @And("^(Give|Revoke) Admin access to group$")
     public void AdminAccessToGroup(@NonNull String action) {
         sleep();
-        WebElement adminAccess = getDriver().findElement(By.id("FeatureSetGroup"));
+        By adminAccess = By.id("FeatureSetGroup");
         scroll(adminAccess);
+        WebElement adminAccessCheckbox = getDriver().findElement(adminAccess);
         if (action.equals("Give")) {
-            if (!adminAccess.isSelected()) {
-                adminAccess.click();
+            if (!adminAccessCheckbox.isSelected()) {
+                adminAccessCheckbox.click();
             }
         } else if (action.equals("Revoke")) {
-            if (adminAccess.isSelected()) {
-                adminAccess.click();
+            if (adminAccessCheckbox.isSelected()) {
+                adminAccessCheckbox.click();
             }
         } else {
             System.out.println("Undefined Action");
@@ -78,7 +79,7 @@ public class UserGroupSteps extends BaseSteps {
     public void TheInAdministrativeAccess(String action, String NeedToUncheck) {
         sleep();
         System.out.println("User " + action + " " + NeedToUncheck + " Feature set");
-        scroll(getDriver().findElement(By.xpath("//fieldset/div[2]")));
+        scroll(By.xpath("//fieldset/div[2]"));
         sleep(500);
         getDriver().findElement(By.xpath("//input[@aria-label='" + NeedToUncheck + "']")).click();
     }

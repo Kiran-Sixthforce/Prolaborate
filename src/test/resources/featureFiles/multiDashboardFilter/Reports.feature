@@ -29,7 +29,7 @@ Feature: Multi Dashboard Filters
 			| Condition               |                               |
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -63,7 +63,7 @@ Feature: Multi Dashboard Filters
 			| Condition               |                               |
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -147,11 +147,11 @@ Feature: Multi Dashboard Filters
 		And  User click on "Reports" widget plus icon
 		And  User close the choose report window
 		And  User click "Skip to Query" button
-		And  Enter the query level "1"
+		And  Enter the Report widget Query
 		"""
 select name, author as Owner, object_type, stereotype as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -181,7 +181,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 			| Condition               |                               |
 			| Filter Value(s)         | 2                             |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -218,7 +218,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 			| Condition               |                               |
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -231,7 +231,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User click "Edit" button
 		And  User click on configure of Widget "Widget1"
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		Then Applied filter chips should be empty
 
@@ -251,7 +251,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 			| Condition               |                               |
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -262,8 +262,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User select from dropdown "Module"
 		And  User open "Stereotype" dropdown 1 in designer configuration level 0
 		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -285,7 +284,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 			| Condition               |                               |
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -325,7 +324,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 			| Condition               |                               |
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -358,7 +357,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User selects "Multiple_Stereotype" from the Report selection popup
 		And  User click "Use Report" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -371,17 +370,19 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
 		Then Applied filter chip 1 should display "Name Equals ProlTask1"
 		Then Report table should contain following artifacts "ProlTask1"
+
 		And  User click "View all" button
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
 		Then Applied filter chip 1 should display "Name Equals ProlTask1"
 		Then Report table should contain following artifacts "ProlTask1"
+
 		And  User click the applied filter chip edit icon
 		And  Select a Property Name in add filter model window "Name"
 		And  Select a Condition "Equals"
 		And  Enter the Filter Value in add filter model window "ProlTask2"
 		And  User click "Apply" button
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
-		Then Applied filter chip 1 should display "Name Equals ProlTask2"
+		Then Applied filter chip 1 should display "Name Equals ProlTask1, ProlTask2"
 		And  User click "testDashboard" in breadcrumbs
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
 		Then Applied filter chip 1 should display "Name Equals ProlTask1"

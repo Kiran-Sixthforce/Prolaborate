@@ -72,7 +72,7 @@ public class selectAllLevels extends BaseSteps  {
         sleep();
         System.out.println(testCase);
         List<String> checkBoxes = new ArrayList<>();
-        scroll(getDriver().findElement(By.xpath("//li[@aria-label='" + elementName + "']//button")));
+        scroll(By.xpath("//li[@aria-label='" + elementName + "']//button"));
         getDriver().findElement(By.xpath("//li[@aria-label='" + elementName + "']//button")).click();//expend the child element
         List<WebElement> children = getDriver().findElements(By.xpath("//li[@aria-label='" + elementName + "']/child::ul//li"));
         for (int i = 1; i <= children.size(); i++) {
@@ -209,7 +209,7 @@ public class selectAllLevels extends BaseSteps  {
     public void validateTheChildElementOfTheChildElementShouldBeSelectedRow(String childElement, String testCase) {
         sleep();
         System.out.println(testCase);
-        scroll(getDriver().findElement(By.xpath("//li[@aria-label='" + childElement + "']//button")));
+        scroll(By.xpath("//li[@aria-label='" + childElement + "']//button"));
         getDriver().findElement(By.xpath("//li[@aria-label='" + childElement + "']//button")).click();//expend button
         String artifactState = getDriver().findElement(By.xpath("//li[@aria-label='" + childElement + "']/child::ul//li")).getAttribute("aria-checked");
         System.out.println(artifactState);
@@ -280,9 +280,9 @@ public class selectAllLevels extends BaseSteps  {
     public void validateUserShouldAbleToRemoveSelectedPackageAndChildrenThroughBrowserRow(String packageName, String testCase) {
         sleep();
         System.out.println(testCase);
-        WebElement parentPackage = getDriver().findElement(By.xpath("//li[@aria-label='" + packageName + "']/div"));
+        By parentPackage = By.xpath("//li[@aria-label='" + packageName + "']/div");
         scroll(parentPackage);
-        parentPackage.click();//remove selected package
+        getDriver().findElement(parentPackage).click();//remove selected package
         List<String> artifacts = new ArrayList<>();
         List<WebElement> children = getDriver().findElements(By.xpath("//li[@aria-label='" + packageName + "']/child::ul//li"));
         for (WebElement child : children) {

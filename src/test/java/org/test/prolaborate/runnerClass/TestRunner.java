@@ -4,7 +4,7 @@ import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
-        features = "src/test/resources/featureFiles/charts/dynamicChats/dynamicBarChart.feature",
+        features = "src/test/resources/featureFiles/surveyManager/SurveyTemplates.feature",
 
         glue = {"org.test.prolaborate.stepDefinitions",
                 "org.test.prolaborate.hooks"},

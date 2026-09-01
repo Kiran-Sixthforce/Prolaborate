@@ -65,7 +65,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And  User click "Next" button
 		And  User disable the "Chart Info On Hover" toggle
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -101,7 +101,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "End Date"
     And  User click "Next" button
     And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -137,7 +137,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "End Date"
     And  User click "Next" button
     And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -178,7 +178,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "demo"
     And  User click "Next" button
     And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -219,7 +219,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "demo"
     And  User click "Next" button
     And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -260,7 +260,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "demo"
     And  User click "Next" button
     And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -298,7 +298,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
 		And  User disable the "Use default color from Color Palette Configuration" toggle
     And User select color range "Theme-2"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -341,7 +341,7 @@ Feature: RoadMap chart Settings TestCases
 		And  User disable the "Use default color from Color Palette Configuration" toggle
     And User select color range "Theme-2"
     And User set color for specific data "Module"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -384,7 +384,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
 		And  User disable the "Use default color from Color Palette Configuration" toggle
     And User select color range "Theme-2"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -421,7 +421,7 @@ Feature: RoadMap chart Settings TestCases
     And User click on "Road Map Settings" in chart settings
 		And  User open Font Family dropdown
 		And  User select from dropdown "Sans serif"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -457,7 +457,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
 		And  User enter "15" into "Font Size"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -493,7 +493,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
     And User select the text color "#fff500"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -529,7 +529,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
 		And  User enter "25" into "Height"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -594,7 +594,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "End Date"
     And  User click "Next" button
     And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -630,7 +630,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
 		And  User disable the "Chart Click Through Capability" toggle
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -670,11 +670,11 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And  User click "Next" button
     #Legend Filter Off
-		And  User disable the "Chart Legend Filter" toggle
+		And  User disable the "Chart Legend" toggle
     And User click on "Road Map Settings" in chart settings
     #Expand Parent Off
 		And  User disable the "Expand Parent" toggle
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -713,7 +713,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Stereotype"
     And  User click "Next" button
     And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -753,11 +753,11 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And  User click "Next" button
     #Legend Filter Off
-		And  User disable the "Chart Legend Filter" toggle
+		And  User disable the "Chart Legend" toggle
     And User click on "Road Map Settings" in chart settings
     #Expand Parent Off
 		And  User disable the "Expand Parent" toggle
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -824,7 +824,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Timeline" in chart settings
 		And  User disable the "Chart Timeline" toggle
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -858,9 +858,9 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "End Date"
     And  User click "Next" button
     And  User click "Next" button
-    And User click on "Timeline" in chart settings
-    And User select start date "8/Aug/2022"
-    And User click on "Save" in model window
+    And  User click on "Timeline" in chart settings
+    And  User select start date "8/Aug/2022"
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -896,7 +896,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Timeline" in chart settings
     And User select end date "20/Aug/2022"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -934,7 +934,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Sunset Date"
     And  User click "Next" button
     And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -972,7 +972,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Sunset Date"
     And  User click "Next" button
     And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1007,7 +1007,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "End Date"
     And  User click "Next" button
     And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1045,7 +1045,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Sunset Date"
     And  User click "Next" button
     And  User click "Next" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1083,7 +1083,7 @@ Feature: RoadMap chart Settings TestCases
     And User click on "Timeline" in chart settings
 		And  User open Display Date Format dropdown
 		And  User select from dropdown "dd/MM/yy"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1194,7 +1194,7 @@ Feature: RoadMap chart Settings TestCases
     And User click on "Timeline" in chart settings
     #Separator toggle OFF
 		And  User disable the "Chart Separators" toggle
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1235,7 +1235,7 @@ Feature: RoadMap chart Settings TestCases
     And User click on "Timeline" in chart settings
     #Separator
 		And  User enter "0.5" into "Width"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1276,7 +1276,7 @@ Feature: RoadMap chart Settings TestCases
     And User click on "Timeline" in chart settings
     #Separator
 		And  User enter "2" into "Width"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1317,7 +1317,7 @@ Feature: RoadMap chart Settings TestCases
     And User click on "Timeline" in chart settings
     #Separator
     And User choose separator color
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1354,7 +1354,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test" and date "15/Aug/2022"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1394,7 +1394,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test" and date "14/Feb/2016"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1434,7 +1434,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test" and date "5/Feb/2016"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1472,7 +1472,7 @@ Feature: RoadMap chart Settings TestCases
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test" and date "5/Feb/2016"
     And User change the color of milestone "1" as "#fff500"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1513,7 +1513,7 @@ Feature: RoadMap chart Settings TestCases
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test1" and date "5/Feb/2016"
     And User add milestone "2" with name "test2" and date "10/Feb/2016"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1554,7 +1554,7 @@ Feature: RoadMap chart Settings TestCases
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test1" and date "5/Feb/2016"
     And User add milestone "2" with name "test2" and date "10/Feb/2016"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     And  User click on burger menu
@@ -1565,7 +1565,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Milestones" in chart settings
     And User delete milestone "2"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     Then Milestone should be shown in road map chart with milestone name "test1" "TC48 Check if we can remove any of the milestone from the chart"
@@ -1605,7 +1605,7 @@ Feature: RoadMap chart Settings TestCases
     And User click on "Milestones" in chart settings
     And User add milestone "1" with name "test1" and date "5/Feb/2016"
     And User add milestone "2" with name "test2" and date "10/Feb/2016"
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     And  User click on burger menu
@@ -1616,7 +1616,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Milestones" in chart settings
     And User click "Clear all" button
-    And User click on "Save" in model window
+    And  User click "Save" in model window
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     Then Milestone should not be shown in road map chart "TC48 Check if we can remove any of the milestone from the chart"

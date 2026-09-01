@@ -10,9 +10,7 @@ import org.testng.asserts.SoftAssert;
 
 import java.time.Duration;
 import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
-import java.util.Set;
 
 import static org.openqa.selenium.support.ui.ExpectedConditions.numberOfWindowsToBe;
 import static org.testng.Assert.*;
@@ -121,17 +119,6 @@ public class SignUpSettingsSteps extends BaseSteps  {
         WebElement value = dropdownField.findElement(By.xpath("./div/div"));
         assertEquals(value.getText(), expectedACP, "Assigned ACP is not shown\n--->TestCase Fail<---");
         System.out.println("Assigned ACP is shown\n--->TestCase Pass<---");
-    }
-
-    @Then("Validate proper confirmation message should displayed in discard window in Signup settings {string}")
-    public void validateProperConfirmationMessageShouldDisplayedInDiscardWindowInSignupSettings(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        WebElement confirmationMessage1 = getDriver().findElement(By.xpath("(//ngb-modal-window//div//p)[1]"));
-        System.out.println(confirmationMessage1.getText());
-        assertEquals(confirmationMessage1.getText().trim(), "The changes have not been saved yet! Would you like to discard the changes or go back and save?", "Proper warning message is not shown\n--->TestCase Fail<---");
-        System.out.println("Proper warning message is shown\n--->TestCase Pass<---");
-
     }
 
     @Then("Validate if ACP name exceed maximum length it should warped {string}")

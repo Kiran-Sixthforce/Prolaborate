@@ -204,8 +204,8 @@ Feature: Add Life Cycle Road Map chart TestCase
 			| BusinessActor            |
 			| BusinessRole             |
 			| Capability               |
-			| Application              |
-			| Feature                  |
+			| APM_Application          |
+			| TEA_Application          |
 
 	@TC019
 	Scenario: TC019 Check if the stereotype  full  Technology  shown when the user Enable Fully Qualified name option
@@ -231,7 +231,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 			| Re-metamodel::BusinessRole             |
 			| Re-metamodel::Capability               |
 			| TEA::TEA_Application                   |
-			| APM::APM_Feature                       |
+			| APM::APM_Application                   |
 
 	@TC023
 	Scenario: TC023 Check if the Stereotypes are showing based on Source
@@ -272,10 +272,10 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "TEA_Application"
-		Then Selected stereotype should be shown in specify stereotype field "Application" "TC024 Check if able to select specify stereotype"
+		Then Selected stereotype should be shown in specify stereotype field "TEA_Application" "TC024 Check if able to select specify stereotype"
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "APM_Application"
-		Then Selected stereotype should be shown in specify stereotype field "Feature" "TC025 Check if able to select multiple stereotypes in Specify stereotype dropdown"
+		Then Selected stereotype should be shown in specify stereotype field "APM_Application" "TC025 Check if able to select multiple stereotypes in Specify stereotype dropdown"
 
 	@TC026 @TC027 @TC028
 	Scenario: Validating Filter By property Section
@@ -336,11 +336,30 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "Tagged Values"
 		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
 		Then "Filter by Property" dropdown should list
-			| Active      |
-			| End Of Life |
-			| Go Live     |
-			| Plan        |
-			| Sunset      |
+			| Active                  |
+			| End Of Life             |
+			| Go Live                 |
+			| Plan                    |
+			| Sunset                  |
+			| Application Complexity  |
+			| Application Type        |
+			| Audience Type           |
+			| Business Value          |
+			| Criticality             |
+			| Data Classification     |
+			| Environment             |
+			| Functional Fit          |
+			| Hosting Type            |
+			| Lifecycle               |
+			| Management Strategy     |
+			| Number of Users         |
+			| Outlook                 |
+			| Region                  |
+			| Single Sign On          |
+			| Technical Fit           |
+			| Technology Risk         |
+			| Total Cost of Ownership |
+			| Vendor                  |
   #for closing purposes
 		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
@@ -538,7 +557,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -565,7 +584,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -595,7 +614,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -626,7 +645,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter filter value for filter by property level 1 "2023-07-01"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -657,7 +676,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter filter value for filter by property level 1 "1"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -688,7 +707,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter filter value for filter by property level 1 "BusinessRole1"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -714,7 +733,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -740,7 +759,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -788,7 +807,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		Then Legend toggle option should be shown in chart settings page "TC066 Check if the Legend Toggle is available"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -815,7 +834,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User disable the "Chart Legend" toggle
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -842,7 +861,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		Then Information on Hover toggle option should be shown in chart settings page "TC072 Check if the Information on Hover Toggle is available"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -869,11 +888,11 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User disable the "Chart Info On Hover" toggle
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Information should not shown in rendering chart when hover the road bar "TC074 Check if the Information is not shown hover over the chart when Information on Hover disable"
+		Then Information should not shown in rendering chart when hover the road bar
 
 	@TC075 @TC076
 	Scenario: TC075 TC076 Check if the Legend Ellipsis Toggle is available and its should be enable state by default
@@ -896,7 +915,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		Then Legend ellipsis toggle option should be shown in chart settings page "TC075 Check if the Legend Ellipsis Toggle is available and its should be enable state by default"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -973,7 +992,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User open Legend Position dropdown
 		And  User select from dropdown "Bottom"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1001,7 +1020,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 #    And User open Legend Position dropdown
 #    And User select "Bottom" from opened dropdown
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1053,7 +1072,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click on "Lifecycle Road Map Settings" in chart settings
 		And  User open Font Family dropdown
 		And  User select from dropdown "Sans serif"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1104,7 +1123,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click on "Lifecycle Road Map Settings" in chart settings
 		And  User enter "14" into "Font Size"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1155,7 +1174,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click on "Lifecycle Road Map Settings" in chart settings
 		And  User select the text color "#fff500"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1207,7 +1226,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click on "Lifecycle Road Map Settings" in chart settings
 		And  User enter "30" into "Height"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1281,7 +1300,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1309,11 +1328,11 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click on "Lifecycle Road Map Settings" in chart settings
 		And  User disable the "Chart Click Through Capability" toggle
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Lifecycle road map bar should not be clickable and not shown property window after click "TC103 Check if the Property window is not  opened when disable the click through capability option"
+		Then Lifecycle road map bar should not be clickable and not shown property window after click
 
 	@TC105 @TC106
 	Scenario: TC105 Check if the TimeLine Option is available and TC106 Check if able to Enable disable the timeLine option
@@ -1359,7 +1378,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And   User select from dropdown "BusinessRole"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1387,7 +1406,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click on "Timeline" in chart settings
 		And  User disable the "Chart Timeline" toggle
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1441,7 +1460,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click on "Timeline" in chart settings
 		And  User select start date "5/Jul/2023"
 		And  User select end date "6/Jul/2023"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1494,7 +1513,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click on "Timeline" in chart settings
 		And  User open Display Date Format dropdown
 		And  User select from dropdown "dd/MM/yy"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1569,7 +1588,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1597,7 +1616,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click on "Timeline" in chart settings
 		And  User disable the "Chart Separators" toggle
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1671,8 +1690,8 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Timeline" in chart settings
-		And  User enter "2" into "Separators"
-		And  User click on "Save" in model window
+		And  User enter "2" into "Width"
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1746,7 +1765,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click on "Timeline" in chart settings
 		And  User choose separator color
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1780,7 +1799,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "ADD" button
 		Then Enter data and date field should be displayed "TC135 Check if the Enter data and date field is shown when click add milestone option"
 		Then Validate enter data and date field should be writeable and chosen-able "TC137 Check if able add data and date in MileStone"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1793,10 +1812,10 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click on "Milestones" in chart settings
 		Then Validate user should be able to remove milestone "TC139 Check if able to remove the MileStone"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Milestone should be removed from the chart "TC140 Check if the MileStone is Removed  in Rendering chart when the user remove the milestone in settings page"
+		Then Milestone should be removed from the chart
 
 	@TC141 @TC142 @TC145
 	Scenario: Validating Color option and milestone color
@@ -1822,7 +1841,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And User add milestone "1" with name "test" and date "5/Jul/2023"
 		Then Milestones color option should be shown in milestone settings "TC141 Check if the color Option is available"
 		And User change the color of milestone "1" as "#fff500"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1835,10 +1854,10 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click on "Milestones" in chart settings
 		And  User click "Clear all" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Milestone should be removed from the chart "TC145 Check if  all the MileStone is removed  in Rendering chart  when the user click clear all option"
+		Then Milestone should be removed from the chart
 
 	@TC147
 	Scenario: TC147 Check if the Refresh chart preview option shown in chart settings page
@@ -1881,7 +1900,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
-		Then Previous button should be appeared "TC149 Check if the previous option is available"
+		Then Previous button should be appeared
 		And  User click "Prev" button
 		Then Previous page should be navigated when click previous button "TC150 Check if the page is changed when click previous option"
 
@@ -1927,7 +1946,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Maximize" on the "Widget1" widget toolbar
@@ -1960,7 +1979,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Maximize" on the "Widget1" widget toolbar
@@ -1987,7 +2006,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Maximize" on the "Widget1" widget toolbar
@@ -2019,7 +2038,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Maximize" on the "Widget1" widget toolbar
@@ -2047,7 +2066,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -2088,7 +2107,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -2118,7 +2137,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -2151,10 +2170,10 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And User select from dropdown "Application"
+		And User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -2185,7 +2204,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessActor"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -2211,7 +2230,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessActor"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -2259,7 +2278,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -2285,7 +2304,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -2312,7 +2331,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User disable the "Chart Legend" toggle
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -2414,7 +2433,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "Name"
 		And  User enter filter value for filter by property level 1 "test"
 		And  User select "BusinessRole1" from source selection
-		And  User click on "Retain" in model window
+		And  User click "Retain" in model window
 		Then Source selection should be add new selected item and designer configuration should be retain the first selected values "TC191 Check if the designer configuration values are retained when click retain button in popup"
 
 	@TC192
@@ -2442,7 +2461,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "Name"
 		And  User enter filter value for filter by property level 1 "test"
 		And  User select "BusinessRole1" from source selection
-		And  User click on "Reset" in model window
+		And  User click "Reset" in model window
 		Then Source selection should be add new selected item and designer configuration should be cleared "TC192 Check all entered data get cleared in designer configuration when user click reset button in popup"
 
 	@TC193
@@ -2622,7 +2641,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User do keyboard action "ENTER"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -2656,7 +2675,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User do keyboard action "ENTER"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -2690,7 +2709,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User do keyboard action "ENTER"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -2726,7 +2745,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User do keyboard action "ENTER"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar

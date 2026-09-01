@@ -37,9 +37,9 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 		Then Filter button tooltip should be "Filters"
 		And  User click "Filters" button
 		Then Filter panel should be visible
@@ -72,7 +72,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -109,7 +109,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Edit" button
 		And  User click "Add Widget" icon
@@ -117,14 +117,14 @@ Feature: Multi Dashboard Filters
 		And  Enter the widget title "Widget2"
 		And  User click on "Text" widget plus icon
 		And  User enter "Testing" in Text widget
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 		And  User click "Filters" button
 		Then Filter panel should be visible
 		And  User click "Edit" button
 		And  Delete widget "Widget1"
-		And  User click on "Delete" in model window
+		And  User click "Delete" in model window
 		And  User click "Save" button
 		Then Filter button should be Disable
 		Then Filter button tooltip should be "No filterable widgets on this dashboard"
@@ -168,7 +168,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                           |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		Then Stereotype "ArchiMate_ApplicationComponent" should be selected by default in the Filter Panel
@@ -215,7 +215,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -260,7 +260,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -275,7 +275,7 @@ Feature: Multi Dashboard Filters
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ArchiMate_ApplicationCollaboration"
 		Then Confirmation modal should be displayed for changing stereotype
-		And  User click on "Continue" in model window
+		And  User click "Continue" in model window
 		And  User click "Apply" button
 		Then Nested chart render based on following
 			| parentPath             | level | children                                              |
@@ -318,7 +318,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
@@ -343,7 +343,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -351,7 +351,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Apply" button
 		And  User click "Edit" button
 		And  Delete widget "Widget2"
-		And  User click on "Delete" in model window
+		And  User click "Delete" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -396,7 +396,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -477,7 +477,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		Then Dashboard should not contain common dropdown
 
@@ -520,7 +520,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -573,7 +573,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -654,7 +654,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                             |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -716,7 +716,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -729,7 +729,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 		And  User open "Filter bySStereotype" dropdown 1 in designer configuration level 2
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -774,7 +774,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -839,7 +839,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -921,7 +921,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                             |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown

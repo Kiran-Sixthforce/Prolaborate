@@ -63,7 +63,7 @@ Feature: This is for Access Permission
 		And  User click "Next" button
 		Then Repository browser section should shown "LifeCycleRoadMap"
 		And  User click "Cancel" button
-		And  User click on "Discard" in model window
+		And  User click "Discard" in model window
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
 		And  User click "Create Dashboard" button
@@ -74,18 +74,18 @@ Feature: This is for Access Permission
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		Then Repository browser section should shown "Enterprise Architecture Model"
-		And  User click on "Cancel" in model window
+		And  User click "Cancel" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  User click on "Reports" widget plus icon
 		And  User close the choose report window
 		Then Repository browser section should shown "Enterprise Architecture Model"
-		And  User click on "Cancel" in model window
+		And  User click "Cancel" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  User click on "Hyperlinks" widget plus icon
 		Then Repository browser section should shown "Enterprise Architecture Model"
-		And  User click on "Cancel" in model window
+		And  User click "Cancel" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  User click on "Diagrams" widget plus icon

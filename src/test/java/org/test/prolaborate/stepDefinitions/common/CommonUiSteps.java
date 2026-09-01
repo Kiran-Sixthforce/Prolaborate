@@ -1,6 +1,7 @@
 package org.test.prolaborate.stepDefinitions.common;
 
 import io.cucumber.java.ParameterType;
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -13,10 +14,7 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.test.prolaborate.base.BaseSteps;
 import prolaborate.core.driver.DriverFactory;
-import prolaborate.pages.components.Card;
-import prolaborate.pages.components.Dropdown;
-import prolaborate.pages.components.RadioButton;
-import prolaborate.pages.components.Toggle;
+import prolaborate.pages.components.*;
 import prolaborate.utils.ConfigReader;
 import prolaborate.utils.MailUtil;
 import prolaborate.utils.TableUtil;
@@ -30,8 +28,7 @@ import java.time.Duration;
 import java.util.*;
 import java.util.List;
 
-import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.*;
 import static prolaborate.base.BaseClass.getTitle;
 import static prolaborate.base.BaseClass.getUrl;
 import static prolaborate.core.driver.DriverManager.getDriver;
@@ -104,7 +101,7 @@ public class CommonUiSteps extends BaseSteps {
         By dropdown = By.xpath("//label[.//span[normalize-space()='" + uiLabel + "'] or normalize-space()='" + uiLabel + "']" +
                 "//following::span[@class='ng-arrow-wrapper'][1]");
 
-        scroll(waitUntilVisible(dropdown));
+        scroll(dropdown);
         waitForClickable(dropdown).click();
     }
 
@@ -311,8 +308,8 @@ public class CommonUiSteps extends BaseSteps {
         System.out.println(actionType + " key pressed");
     }
 
-    @And("User click on {string} in model window")
-    public void userClickOnInModelWindow(String elementText) {
+    @And("User click {string} in model window")
+    public void userClickInModelWindow(String elementText) {
         waitForAppReady();
         waitForCommonLoader();
         getDriver().findElement(By.xpath("//ngb-modal-window//span[text()='" + elementText + "']")).click();
@@ -392,10 +389,13 @@ public class CommonUiSteps extends BaseSteps {
         getDriver().findElement(By.xpath("//div[contains(@class,'repo-browser-body')]//li[@aria-label='" + artifactName + "']/div | //li[@aria-label='" + artifactName + "']/div")).click();
     }
 
-    @When("User click on Header Profile icon")
-    public void user_click_on_Profile_icon() {
-        By userIcon = By.xpath("//img[contains(@class,'user-icon')]");
-        waitForClickable(userIcon).click();
+    @When("^User click on Header (Profile|Notification) icon$")
+    public void userClickOnHeaderIcons(String action) {
+
+        switch (action) {
+            case "Profile" -> topNavigationBar().clickProfileIcon();
+            case "Notification" -> topNavigationBar().openNotificationPanel();
+        }
     }
 
     @And("Invite user via email")
@@ -582,7 +582,7 @@ public class CommonUiSteps extends BaseSteps {
      * @param action1 button name in Actions column
      * @param action2 in which table
      */
-    @And("^User click (Edit|Delete|Copy|More|Remove) on action column of \"([^\"]*)\" (User|Group|ACP|Repository|MDG|Profile|ReportConfiguration|Dashboards)$")
+    @And("^User click (Edit|Delete|Copy|More|Remove) on action column of \"([^\"]*)\" (User|Group|ACP|Repository|MDG|Profile|ReportConfiguration|Dashboards|Survey)$")
     public void userClickOnActionColumnOf(String action1, @NonNull String string, @NonNull String action2) {
         waitForAppReady();
         waitForCommonLoader();
@@ -602,6 +602,7 @@ public class CommonUiSteps extends BaseSteps {
             case "MDG" -> headerIndexForName = TableUtil.getColumnIndex("Modeling Language Name");
             case "ReportConfiguration" -> headerIndexForName = TableUtil.getColumnIndex("Name");
             case "Dashboards" -> headerIndexForName = TableUtil.getColumnIndex("Dashboard Name");
+            case "Survey" -> headerIndexForName = TableUtil.getColumnIndex("Survey Name");
         }
         if (headerIndexForName <= 0) {
             throw new IllegalStateException("Name column is not available for table type: " + action2);
@@ -769,8 +770,8 @@ public class CommonUiSteps extends BaseSteps {
         switch (user) {
             case "Admin" -> loginPage().login("admin@prolaborate.com", "Welcome@1234");
             case "inviteUser" -> loginPage().login("test@prolaborate.local", "Welcome@1234");
-            case "AD user" -> loginPage().login("Autotestuser", "Welcome@123");
-            case "AD groupuser" -> loginPage().login("Autotestgroupuser", "Welcome@123");
+            case "AD user" -> loginPage().login("Autotestuser", "Welcome@1234");
+            case "AD groupuser" -> loginPage().login("Autotestgroupuser", "Welcome@1234");
             case "testuser" -> loginPage().login("testuser@mail.com", "Welcome@1234");
             case "SAML User" -> {
                 getDriver().findElement(By.xpath("//a[text()='LOG IN WITH SSO']")).click();
@@ -834,6 +835,81 @@ public class CommonUiSteps extends BaseSteps {
 
     @When("User select {string} tab")
     public void userSelectTab(String tabName) {
-        waitForClickable(By.xpath("//a[.//span[normalize-space()='"+tabName+"']]")).click();
+        waitForClickable(By.xpath("//a[@role='tab' and normalize-space()='"+tabName+"']")).click();
+    }
+
+    @Then("{string} should not exist in table {string} column {int}")
+    public void verifyItemNotPresent(String values, String tableName, int columnNo) {
+
+        waitForCommonLoader();
+
+        List<String> actualValues = TableUtil.getColumnValues(tableName, columnNo);
+
+        for (String expected : values.split(",")) {
+            assertFalse(
+                    actualValues.contains(expected.trim()),
+                    "'" + expected + "' is still present in table '" + tableName + "'"
+            );
+        }
+    }
+
+    @Then("{string} button should not be visible")
+    public void buttonShouldNotBeVisible(String buttonName) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<WebElement> buttons = getDriver().findElements(By.xpath(
+                        "//button[normalize-space()='" + buttonName + "']"));
+
+        boolean isVisible = buttons.stream().anyMatch(WebElement::isDisplayed);
+
+        assertFalse(isVisible,
+                "Button '" + buttonName + "' is visible \n ---> TestCase Fail");
+    }
+
+    @Then("{string} button should be visible")
+    public void buttonShouldBeVisible(String buttonName) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='"+buttonName+"']"));
+        assertTrue(addFilterDropdown.isDisplayed(), "DropDown is Not Displayed \n ---> TestCase Fail");
+    }
+
+    @Then("More option should not be visible")
+    public void moreOptionShouldNotBeVisible() {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        boolean isVisible = getDriver()
+                .findElements(By.xpath("//*[normalize-space()='More']"))
+                .stream()
+                .anyMatch(WebElement::isDisplayed);
+
+        assertFalse(isVisible,
+                "Option 'More' should not be visible \n ---> TestCase Fail");
+    }
+
+    @Then("{string} button should be disable")
+    public void buttonShouldBeDisable(String buttonName) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<WebElement> buttons = getDriver().findElements(By.xpath(
+                "//button[normalize-space()='" + buttonName + "']"));
+
+        boolean isVisible = buttons.stream().anyMatch(WebElement::isEnabled);
+
+        assertFalse(isVisible,
+                "Button '" + buttonName + "' is Disable \n ---> TestCase Fail");
+    }
+
+    @And("Mailpit inbox is cleared")
+    public void mailpitInboxIsCleared() throws IOException {
+        MailUtil.deleteAllMails();
     }
 }

@@ -25,6 +25,7 @@ public enum Dropdown {
     EA_DATE_FORMAT("EA Date Format"),
     SELECT_USER_GROUPS("Select User Groups"),
     USER_GROUP_MEMBERSHIP("User Group Membership"),
+    NUMBER_OF_ROWS_TO_SHOW_BY_DEFAULT("Number of rows to show by default"),
     CO_AUTHORS("Co-Authors");
 
 

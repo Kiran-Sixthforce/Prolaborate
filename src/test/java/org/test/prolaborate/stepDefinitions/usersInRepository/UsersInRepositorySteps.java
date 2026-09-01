@@ -307,22 +307,6 @@ public class UsersInRepositorySteps extends BaseSteps {
         assertEquals(pageTest2, "Please contact your administrator", "User is not restricted to proper page\n<---TestCase Fail--->");
     }
 
-    @Then("Users should be removed from list in table {string}")
-    public void users_should_be_removed_from_list_in_table(String usersName) {
-        waitForCommonLoader();
-        String[] expected = usersName.split(",");
-        List<String> expectedList = new ArrayList<>(Arrays.asList(expected));
-        List<String> names = new ArrayList<>();
-        List<WebElement> namesList = getDriver().findElements(By.xpath("//td[2]//span[text()][1]"));
-        for (WebElement name : namesList) {
-            names.add(name.getText().trim());
-        }
-        System.out.println("List Of User in Table - " + names);
-        for (String expect : expectedList) {
-            assertFalse(names.contains(expect), "User not Removed\n--->TestCase Fail<---");
-        }
-    }
-
     @Then("Admin user should able to delete admin user {string}")
     public void admin_user_should_able_to_delete_admin_user(String user) {
         waitForAppReady();
@@ -1188,8 +1172,4 @@ public class UsersInRepositorySteps extends BaseSteps {
         }
 
     }
-
 }
-
-
-

@@ -5861,7 +5861,7 @@ Feature: Multi-Factor Authentication Scenarios
   Scenario: Validating Security page
 
     When Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     Then Security option must be available in My profile page
@@ -5874,7 +5874,7 @@ Feature: Multi-Factor Authentication Scenarios
   Scenario: Check if the EYE Icon working Properly when click Eye Icon after enter Password
 
     When Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     And  User click "Security" link
@@ -5884,7 +5884,7 @@ Feature: Multi-Factor Authentication Scenarios
   Scenario: Validating the Verify button in Security page
 
     When Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     And  User click "Security" link
@@ -5897,7 +5897,7 @@ Feature: Multi-Factor Authentication Scenarios
   Scenario: Validating ChangePassword page
 
     When Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     And  User click "Security" link
@@ -5912,7 +5912,7 @@ Feature: Multi-Factor Authentication Scenarios
   Scenario: Check if the "Invalid Login Attempt. 2 attempts remaining." Text appears when use Invalid password in Verify it's you page
 
     When Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     And  User click "Security" link
@@ -5924,7 +5924,7 @@ Feature: Multi-Factor Authentication Scenarios
   Scenario: Check if the Remove MFA Configuration/Configure MFA Option available In security Page for Non Admin user
 
     When Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     And  User click "Security" link
@@ -5940,7 +5940,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User enable the "Mandate MFA for all users" toggle
 		And  User click "Save" button
     And  Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click "Set up Now" link
     And  Get the manual entry key "NonAdminSecretKey"
     And  User click "Verify" link
@@ -5959,7 +5959,7 @@ Feature: Multi-Factor Authentication Scenarios
   Scenario: Check if the MFA configuration window shown when the user click Configure MFA option in security page
 
     When Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     And  User click "Security" link
@@ -5972,7 +5972,7 @@ Feature: Multi-Factor Authentication Scenarios
   Scenario: Check if the user can login with MFA when the Non-admin user enables the Configure MFA option for himself Login
 
     When Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     And  User click "Security" link
@@ -5987,14 +5987,14 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     Then Authenticate MFA window should be shown
 
   @TC620 @TC621
   Scenario: Check if the MFA configuration is removed when the user click Remove MFA Configuration button
 
     When Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     And  User click "Security" link
@@ -6009,7 +6009,7 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User enter the OTP verification code "NonAdminSecretKey"
     And  User click "Continue" button
     And  User click on Header Profile icon
@@ -6020,7 +6020,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click RemoveMFA in Security Page
 		Then PB Alert message "MFA Configuration Removed!" should be displayed
     And  Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     Then User should be navigate to the "Dashboard - Prolaborate - Start Here | Prolaborate" page
 
   @TC622
@@ -6031,7 +6031,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User disable the "Mandate MFA for all users" toggle
 		And  User click "Save" button
     And  Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     And  User click "Security" link
@@ -6050,8 +6050,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
 		Then MFA Enforced column should be shown "No" for users
-			|ktest user|
-		And  User click Edit on action column of "ktest user" User
+			|Registered User|
+		And  User click Edit on action column of "Registered User" User
 		Then MFA Enforced toggle state label should be No
 
   @TC623
@@ -6062,7 +6062,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User disable the "Mandate MFA for all users" toggle
 		And  User click "Save" button
     And  Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     And  User click "Security" link
@@ -6081,8 +6081,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
 		Then MFA Enforced column should be shown "No" for users
-			|ktest user|
-		And  User click Edit on action column of "ktest user" User
+			|Registered User|
+		And  User click Edit on action column of "Registered User" User
 		Then MFA Enforced toggle state label should be No
 
   @TC624 @TC625
@@ -6091,10 +6091,10 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click Edit on action column of "Administrators" Group
-		And  Add user in group "ktest user"
+		And  Add user in group "Registered User"
 		And  User click "Save" button
 		And  Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     And  User click "Security" link
@@ -6112,10 +6112,10 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
 		Then MFA Enforced column should be shown "No" for users
-			|ktest user|
+			|Registered User|
 		Then MFA Configured column should be shown "Yes" for users
-			|ktest user|
-		And  User click Edit on action column of "ktest user" User
+			|Registered User|
+		And  User click Edit on action column of "Registered User" User
 		Then MFA Enforced toggle state label should be No
 		Then MFA Configured toggle state label should be Yes
 
@@ -6123,7 +6123,7 @@ Feature: Multi-Factor Authentication Scenarios
   Scenario: Check if the "Go Back To My profile" option available in security page
 
     When Sign out the user
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     And  User click "Security" link
