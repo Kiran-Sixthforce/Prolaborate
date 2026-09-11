@@ -114,12 +114,6 @@ public class SurveyTemplatesPage extends BasePage {
                 .trim();
     }
 
-    public String getPreviewMetadata() {
-        return WaitUtils.waitUntilVisible(previewMetadata)
-                .getText()
-                .trim();
-    }
-
     public String getPreviewMetadataAriaLabel() {
         return WaitUtils.waitUntilVisible(previewMetadata)
                 .getAttribute("aria-label");

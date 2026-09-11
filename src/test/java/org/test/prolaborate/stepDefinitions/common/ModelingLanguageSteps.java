@@ -11,6 +11,7 @@ import java.util.List;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.sleep;
+import static prolaborate.utils.WaitUtils.waitUntilVisible;
 
 public class ModelingLanguageSteps extends BaseSteps {
 
@@ -32,8 +33,30 @@ public class ModelingLanguageSteps extends BaseSteps {
 
     @And("User hides specific property {string} in form designer")
     public void userHidesSpecificPropertyInFormDesigner(String propertyName) {
-        sleep();
-        getDriver().findElement(By.xpath("//div[text()[normalize-space()='" + propertyName + "']]/..//following-sibling::td[3]")).click();
+        waitUntilVisible(
+                By.xpath("//input[contains(@data-test,'mdgprofile-prop-visibility-toggle') " +
+                        "and @data-test-id='"+propertyName+"']/ancestor::app-switch-with-text")).click();
+    }
+
+    @And("User unhides specific property {string} in form designer")
+    public void userUnhidesSpecificPropertyInFormDesigner(String propertyName) {
+        waitUntilVisible(
+                By.xpath("//input[contains(@data-test,'mdgprofile-prop-visibility-toggle') " +
+                        "and @data-test-id='"+propertyName+"']/ancestor::app-switch-with-text")).click();
+    }
+
+    @And("User gives write access to specific property {string} in form designer")
+    public void userGivesWriteAccessToSpecificPropertyInFormDesigner(String propertyName) {
+        waitUntilVisible(
+                By.xpath("//input[contains(@data-test,'mdgprofile-prop-readwrite-toggle') " +
+                        "and @data-test-id='"+propertyName+"']/ancestor::app-switch-with-text")).click();
+    }
+
+    @And("User removes write access from specific property {string} in form designer")
+    public void userRemovesWriteAccessFromSpecificPropertyInFormDesigner(String propertyName) {
+        waitUntilVisible(
+                By.xpath("//input[contains(@data-test,'mdgprofile-prop-readwrite-toggle') " +
+                        "and @data-test-id='"+propertyName+"']/ancestor::app-switch-with-text")).click();
     }
 
     @And("User remove {string} from Form designer")

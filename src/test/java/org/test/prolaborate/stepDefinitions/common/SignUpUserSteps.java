@@ -1,5 +1,6 @@
 package org.test.prolaborate.stepDefinitions.common;
 
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import org.openqa.selenium.By;
@@ -7,6 +8,8 @@ import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 import prolaborate.core.driver.DriverFactory;
 import prolaborate.utils.MailUtil;
+
+import java.util.Map;
 
 import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
@@ -26,19 +29,29 @@ public class SignUpUserSteps extends BaseSteps {
         }
     }
 
-    @And("Create User with details and click Create Account")
-    public void createUserWithDetailsAndClickCreateAccount() throws Exception {
+    @And("Create User with details and click Create Account:")
+    public void createUserWithDetailsAndClickCreateAccount(DataTable dataTable) throws Exception {
+
+        Map<String, String> userDetails = dataTable.asMap(String.class, String.class);
+
+        String firstName = userDetails.get("First Name");
+        String lastName = userDetails.get("Last Name");
+        String email = userDetails.get("Email");
+
         sleep();
         MailUtil.deleteAllMails();
-        getDriver().findElement(By.xpath("//input[@id='firstName']")).sendKeys("Signup");
-        getDriver().findElement(By.xpath("//input[@id='lastName']")).sendKeys("user");
-        getDriver().findElement(By.id("email")).sendKeys("test@prolaborate.local");
+        getDriver().findElement(By.id("firstName")).sendKeys(firstName);
+        getDriver().findElement(By.id("lastName")).sendKeys(lastName);
+        getDriver().findElement(By.id("email")).sendKeys(email);
         getDriver().findElement(By.id("Password")).sendKeys("Welcome@1234");
+
         getDriver().findElement(By.xpath("//button[text()='CREATE ACCOUNT']")).click();
+
         sleep();
+
         WebElement validationMessage = getDriver().findElement(By.xpath("//h4[text()=' Verify your email address']"));
         assertTrue(validationMessage.isDisplayed(), "SignUp Form is not setup properly\n--->TestCase Fail<---");
-        System.out.println("Activation Link sent successfully to entered MailAddress");
+
     }
 
     @And("Activate the invite user account")

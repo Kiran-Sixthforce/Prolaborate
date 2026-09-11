@@ -3761,7 +3761,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
 		And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3776,7 +3779,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3794,7 +3800,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3811,7 +3820,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3828,7 +3840,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3849,7 +3864,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3870,7 +3888,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3889,7 +3910,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3906,7 +3930,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3925,7 +3952,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3943,7 +3973,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3967,7 +4000,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3987,7 +4023,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4002,7 +4041,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4021,7 +4063,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4040,7 +4085,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4071,7 +4119,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4095,7 +4146,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4120,7 +4174,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4145,7 +4202,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4190,7 +4250,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4225,7 +4288,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4261,7 +4327,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4297,7 +4366,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4336,7 +4408,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4375,7 +4450,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4417,7 +4495,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4456,7 +4537,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4496,7 +4580,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4524,7 +4611,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4539,7 +4629,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4556,7 +4649,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4573,7 +4669,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4590,7 +4689,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4611,7 +4713,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4632,7 +4737,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4651,7 +4759,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4668,7 +4779,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4687,7 +4801,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4705,7 +4822,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4729,7 +4849,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4749,7 +4872,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4768,7 +4894,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4787,7 +4916,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4818,7 +4950,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4842,7 +4977,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4867,7 +5005,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4892,7 +5033,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4937,7 +5081,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4972,7 +5119,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5004,7 +5154,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5036,7 +5189,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5068,7 +5224,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5097,7 +5256,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5126,7 +5288,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5167,7 +5332,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5194,7 +5362,10 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5217,7 +5388,10 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Save" button
     And  Sign out the user
 		And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"

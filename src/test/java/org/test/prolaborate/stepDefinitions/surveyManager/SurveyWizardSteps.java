@@ -103,15 +103,6 @@ public class SurveyWizardSteps extends BaseSteps {
                 "Question type selector is missing " + expected + ". Offered: " + offered);
     }
 
-    @Then("Question type selector should not offer:")
-    public void questionTypeSelectorShouldNotOffer(DataTable table) {
-        List<String> offered = createSurveyPage().getQuestionTypeOptions();
-        for (String type : table.asList()) {
-            assertFalse(offered.contains(type),
-                    "Out-of-scope question type '" + type + "' is offered. Offered: " + offered);
-        }
-    }
-
     // --- Element attribute modal & smart generation (N083, N084) ---
 
     @When("User open the element attribute modal")
@@ -500,8 +491,195 @@ public class SurveyWizardSteps extends BaseSteps {
         }
 
         WebElement applyButton = card.findElement(By.xpath(".//button[normalize-space()='Apply to Model']"));
-
+        ActionUtils.scroll(applyButton);
         WaitUtils.waitForClickable(applyButton).click();
+    }
+
+    // --- Additions for testcase automation (N103, N137, N138, N139, N141, N142, N192, N193,
+    //     N197, N204, N210, N231, N255-N258, N330, N339) ---
+    //
+    // Reuse-first: every click, input, dropdown, date and card interaction in these scenarios
+    // comes from the existing common steps; only the wizard reads with no reusable equivalent
+    // are added here, and each delegates to CreateSurveyPage.
+
+    // --- Step 1: discard prompt, field persistence, placeholders, template grouping ---
+
+    /** Negative counterpart of the shipped {@code Discard window should be appeared}. */
+    @Then("Discard window should not be appeared")
+    public void discardWindowShouldNotBeAppeared() {
+        assertFalse(isDisplayed(By.xpath("//ngb-modal-window//*[contains(normalize-space(),'Discard')]")),
+                "The discard-changes prompt must not appear when no data was entered");
+    }
+
+    @Then("Step 1 fields should be restored:")
+    public void stepOneFieldsShouldBeRestored(DataTable table) {
+        waitForAppReady();
+        Map<String, String> expected = table.asMap(String.class, String.class);
+        Map<String, String> actual = createSurveyPage().getStep1Values();
+
+        for (Map.Entry<String, String> field : expected.entrySet()) {
+            String found = actual.get(field.getKey());
+            assertEquals(found, field.getValue(),
+                    "Step 1 field '" + field.getKey() + "' was not restored. All values: " + actual);
+        }
+    }
+
+    @Then("Survey wizard control {string} placeholder should be {string}")
+    public void surveyWizardControlPlaceholderShouldBe(String control, String expected) {
+        String actual = createSurveyPage().getControlPlaceholder(control);
+        assertEquals(actual, expected,
+                "Placeholder mismatch on the '" + control + "' control");
+    }
+
+    @Then("Template selector should group {string} under {string}")
+    public void templateSelectorShouldGroupUnder(String template, String group) {
+        waitForAppReady();
+        waitForCommonLoader();
+        String actual = createSurveyPage().getTemplateGroupFor(template).toLowerCase();
+        assertTrue(actual.contains(group.toLowerCase()),
+                "Template '" + template + "' sits under '" + actual + "', expected '" + group + "'");
+    }
+
+    // --- Step 3: participant picker ---
+
+    @When("User search participants for {string}")
+    public void userSearchParticipantsFor(String text) {
+        createSurveyPage().searchInviteUser(text);
+    }
+
+    @Then("Participant picker should list only:")
+    public void participantPickerShouldListOnly(DataTable table) {
+        List<String> expected = table.asList();
+        List<String> actual = createSurveyPage().getPickerNames();
+
+        for (String name : expected) {
+            assertTrue(actual.contains(name),
+                    "Picker should list '" + name + "'. Listed: " + actual);
+        }
+        assertEquals(actual.size(), expected.size(),
+                "Picker should list exactly " + expected + " but listed " + actual);
+    }
+
+    @Then("Participant picker should show sections:")
+    public void participantPickerShouldShowSections(DataTable table) {
+        List<String> actual = createSurveyPage().getPickerSectionNames();
+        for (String section : table.asList()) {
+            assertTrue(actual.contains(section),
+                    "Picker section '" + section + "' is missing. Found: " + actual);
+        }
+    }
+
+    @Then("Participant picker should show the no-match empty state")
+    public void participantPickerShouldShowTheNoMatchEmptyState() {
+        assertTrue(createSurveyPage().isPickerEmptyStateShown(),
+                "The participant picker should show its no-match empty state");
+    }
+
+    @Then("Participant {string} should have type {string}")
+    public void participantShouldHaveType(String name, String type) {
+        String actual = createSurveyPage().getParticipantType(name);
+        assertEquals(actual, type,
+                "Selected invitee '" + name + "' should be typed as '" + type + "'");
+    }
+
+    // --- Step 4: preview and summary ---
+
+    @Then("Step 4 preview should be read-only")
+    public void stepFourPreviewShouldBeReadOnly() {
+        assertTrue(createSurveyPage().isPreviewReadOnly(),
+                "Every Step 4 preview control must render read-only inside a disabled fieldset");
+    }
+
+    @Then("Step 4 preview badge should be {string}")
+    public void stepFourPreviewBadgeShouldBe(String expected) {
+        assertEquals(createSurveyPage().getPreviewBadgeText(), expected,
+                "Step 4 preview badge mismatch");
+    }
+
+    @Then("Step 4 preview header should not overflow")
+    public void stepFourPreviewHeaderShouldNotOverflow() {
+        assertFalse(createSurveyPage().isPreviewHeaderOverflowing(),
+                "A 250-character survey name must render in the preview header without breaking layout");
+    }
+
+    // --- Step 2 element modal: search, badges, attribute metadata ---
+
+    @When("User filter elements by type {string} and stereotype {string}")
+    public void userFilterElementsByTypeAndStereotype(String type, String stereotype) {
+        createSurveyPage().filterElements(type, stereotype);
+    }
+
+    @Then("Element results should contain:")
+    public void elementResultsShouldContain(DataTable table) {
+        waitForCommonLoader();
+        List<String> actual = createSurveyPage().getElementResults();
+        for (String element : table.asList()) {
+            assertTrue(actual.contains(element),
+                    "Element '" + element + "' is not in the results. Found: " + actual);
+        }
+    }
+
+    @Then("Element search filters should be cleared")
+    public void elementSearchFiltersShouldBeCleared() {
+        assertTrue(createSurveyPage().getElementSearchText().isEmpty(),
+                "Clear Filters should reset the element search text");
+    }
+
+    @Then("Selected elements should be shown as badges:")
+    public void selectedElementsShouldBeShownAsBadges(DataTable table) {
+        List<String> actual = createSurveyPage().getSelectedElementBadges();
+        for (String element : table.asList()) {
+            assertTrue(actual.stream().anyMatch(b -> b.contains(element)),
+                    "Badge for '" + element + "' is missing. Badges: " + actual);
+        }
+    }
+
+    @Then("Attribute list should be identical for elements:")
+    public void attributeListShouldBeIdenticalForElements(DataTable table) {
+        List<String> elements = table.asList();
+        assertTrue(elements.size() >= 2,
+                "Provide at least two elements to compare attribute lists");
+
+        List<String> reference = createSurveyPage().getAttributeNamesForElement(elements.get(0));
+        for (int i = 1; i < elements.size(); i++) {
+            List<String> other = createSurveyPage().getAttributeNamesForElement(elements.get(i));
+            assertEquals(other, reference,
+                    "Elements of the same stereotype must expose an identical attribute list. '"
+                            + elements.get(0) + "' -> " + reference + " but '"
+                            + elements.get(i) + "' -> " + other);
+        }
+    }
+
+    @Then("Attribute {string} should be listed")
+    public void attributeShouldBeListed(String attribute) {
+        assertTrue(createSurveyPage().isAttributeListed(attribute),
+                "Tagged value '" + attribute + "' should be visible to this MDG access group");
+    }
+
+    @Then("Attribute {string} should not be listed")
+    public void attributeShouldNotBeListed(String attribute) {
+        assertFalse(createSurveyPage().isAttributeListed(attribute),
+                "Tagged value '" + attribute + "' must be hidden from this MDG access group");
+    }
+
+    @Then("Attribute {string} should show type badge {string}")
+    public void attributeShouldShowTypeBadge(String attribute, String badge) {
+        String actual = createSurveyPage().getAttributeTypeBadge(attribute);
+        assertTrue(actual.contains(badge),
+                "Attribute '" + attribute + "' badge was '" + actual + "', expected '" + badge + "'");
+    }
+
+    @Then("Attribute summary should group attributes by element type:")
+    public void attributeSummaryShouldGroupAttributesByElementType(DataTable table) {
+        Map<String, String> expected = table.asMap(String.class, String.class);
+        Map<String, List<String>> actual = createSurveyPage().getAttributeSummaryByType();
+
+        for (Map.Entry<String, String> row : expected.entrySet()) {
+            List<String> attributes = actual.get(row.getKey());
+            assertTrue(attributes != null && attributes.contains(row.getValue()),
+                    "Summary group '" + row.getKey() + "' should contain '" + row.getValue()
+                            + "'. Actual grouping: " + actual);
+        }
     }
 
     private WebElement findGeneratedResponseCard(String source, String attribute) {

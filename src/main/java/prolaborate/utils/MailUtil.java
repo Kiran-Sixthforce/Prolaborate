@@ -101,6 +101,7 @@ public class MailUtil {
      * where the wait doubles as the settle time before declaring the inbox empty.
      */
     public static boolean waitForMailFor(String recipient, int timeoutSeconds) throws Exception {
+
         long endTime = System.currentTimeMillis() + timeoutSeconds * 1000L;
         while (System.currentTimeMillis() < endTime) {
             if (getMailCountFor(recipient) > 0) {
@@ -184,6 +185,25 @@ public class MailUtil {
     }
 
     public static void deleteAllMails() throws IOException {
+
+        // Refresh/read current Mailpit inbox
+        Request getRequest = new Request.Builder()
+                .url(MAILPIT_API + "/messages")
+                .get()
+                .build();
+
+        try (Response getResponse = client.newCall(getRequest).execute()) {
+            if (getResponse.isSuccessful()) {
+                System.out.println("Mailpit inbox refreshed successfully.");
+            } else {
+                System.err.println(
+                        "Failed to refresh Mailpit inbox. Status code: "
+                                + getResponse.code()
+                );
+                return;
+            }
+        }
+
         Request request = new Request.Builder()
                 .url(MAILPIT_API + "/messages")
                 .delete()

@@ -119,41 +119,50 @@ public class CommonUiSteps extends BaseSteps {
     }
 
     private void selectFromNgSelect(String optionText) {
-        Duration defaultWait = Duration.ofSeconds(10);
-        getDriver().manage().timeouts().implicitlyWait(Duration.ofSeconds(0));
+
+        getDriver().manage().timeouts().implicitlyWait(Duration.ZERO);
 
         try {
             JavascriptExecutor js = (JavascriptExecutor) getDriver();
 
             WebElement panel = waitUntilVisible(By.cssSelector("ng-dropdown-panel.ng-dropdown-panel"));
+
             WebElement container = panel.findElement(By.cssSelector(".scroll-host, .scrollable-content"));
 
             long lastScrollTop = -1;
 
             for (int i = 0; i < 12; i++) {
+
                 List<WebElement> options = panel.findElements(By.cssSelector(".ng-option"));
+
                 for (WebElement opt : options) {
+
                     if (opt.getText().trim().equalsIgnoreCase(optionText.trim())) {
+
                         js.executeScript("arguments[0].scrollIntoView({block:'center'});", opt);
+
                         js.executeScript("arguments[0].click();", opt);
+
                         return;
                     }
                 }
 
                 js.executeScript("arguments[0].scrollTop += 220;", container);
+
                 Thread.sleep(70);
 
                 long newScrollTop = ((Number) js.executeScript("return arguments[0].scrollTop;", container)).longValue();
-                if (newScrollTop == lastScrollTop) {
-                    break;
-                }
+
+                if (newScrollTop == lastScrollTop) break;
+
                 lastScrollTop = newScrollTop;
             }
 
             throw new NoSuchElementException("Option not found: " + optionText);
-        } catch (InterruptedException ignored) {
-        } finally {
-            getDriver().manage().timeouts().implicitlyWait(defaultWait);
+
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException("Interrupted while selecting: " + optionText, e);
         }
     }
 
@@ -182,11 +191,18 @@ public class CommonUiSteps extends BaseSteps {
     @And("User (select|unselect) from dropdown \"([^\"]*)\"$")
     public void userSelectFromDropdown(String action, String optionText) {
 
-        System.out.println(action + " - " + optionText);
+        System.out.println("START dropdown: " + optionText);
+
         if (isNgSelectDropdownPresent()) {
+            System.out.println("NG Select detected");
+
             selectFromNgSelect(optionText);
+
         } else if (isBootstrapDropdownPresent()) {
+            System.out.println("Bootstrap dropdown detected");
+
             selectFromBootstrapDropdown(optionText);
+
         } else {
             throw new IllegalStateException("No supported dropdown is open");
         }
@@ -910,6 +926,7 @@ public class CommonUiSteps extends BaseSteps {
 
     @And("Mailpit inbox is cleared")
     public void mailpitInboxIsCleared() throws IOException {
+        sleep(2000);
         MailUtil.deleteAllMails();
     }
 }

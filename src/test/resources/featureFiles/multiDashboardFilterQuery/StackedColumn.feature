@@ -1056,7 +1056,7 @@ select name, author as series, object_type, name as owner, name as groupname, st
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ArchiMate_ApplicationComponent"
 		And  User click "Apply" button
-		Then Chart should render based on following "E1,E3,E3"
+		Then Chart should render based on following "E1,E2,E3"
 
 	@TC-MPDF-N022
 	Scenario: Verify that adding a new widget on the same stereotype does wipe the dashboard's saved filters

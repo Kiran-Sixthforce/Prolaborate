@@ -3,6 +3,23 @@ name: automation-script
 description: Generate Prolaborate Cucumber automation from Excel testcases by creating feature files and separate step definition classes, reusing existing steps first and adding only missing steps.
 ---
 
+## Purpose of This Skill
+
+This file contains AUTOMATION GENERATION RULES only.
+
+It is NOT a complete inventory of the automation framework.
+
+For current classes, methods, step definitions, Page Objects,
+utilities, helpers, enums, and other framework inventory,
+use `.ai/project-index.md`.
+
+Do not update this skill merely because a new class, method,
+step, or Page Object was added.
+
+Update this skill only when a framework change introduces,
+modifies, or removes a RULE that affects how automation should
+be generated.
+
 # Automation Script
 
 ## Use This Skill When
@@ -38,7 +55,7 @@ Production code — `src/main/java/prolaborate/`
 - `core/context/ScenarioContext.java` — per-scenario `put/get/contains/clear`
 - `core/driver/{DriverManager, DriverFactory}` — thread-local driver (parallel-safe)
 - `core/db/{DatabaseService, DatabaseFactory, MySqlDatabaseUtils, MsSqlDatabaseUtils}`
-- `pages/{BasePage, LoginPage, RepositoryPage, AccessPermissionPage, CreateDashboardPage, MyProfilePage, ArtifactPropertiesPage, MySurveysPage, ManageSurveysPage, SurveyManagerPage, CreateSurveyPage, SurveyDetailPage, SurveyRespondPage, SurveyTemplatesPage}`
+- `pages/{BasePage, LoginPage, RepositoryPage, AccessPermissionPage, CreateDashboardPage, MyProfilePage, ArtifactPropertiesPage, MySurveysPage, ManageSurveysPage, SurveyManagerPage, CreateSurveyPage, SurveyDetailPage, SurveyResponsesPage, SurveyRespondPage, SurveyTemplatesPage}` — the current class list is maintained in `.ai/project-index.md`; check it there before assuming a page is missing
 - `pages/components/{TopNavigationBar, Dropdown, RadioButton, Toggle, Card}` — Dropdown/RadioButton/Toggle/Card are **enums**; `TopNavigationBar` is NOT an enum — it is a page object (`extends BasePage`) reached via the `topNavigationBar()` accessor (methods: `clickHeaderLogo`, `clickHomeButton`, `clickProfileIcon`, `clickTopNavigationBarBackButton`, `openTopMenu(ariaLabel)`, `isTopMenuVisible(menuName)`, `openNotificationPanel()`, `getNotificationTexts()`, `hasNotificationContaining(text)`, `isNotificationPanelDisplayed()`)
 - `utils/{WaitUtils, ClickUtils, ActionUtils, TableUtil, ConfigReader, MailUtil, MFAUtil, MFAQRUtil, QueryReader, FeatureUtil, FileUtil}`
 
@@ -50,7 +67,7 @@ Test code — `src/test/java/org/test/prolaborate/`
 - `stepDefinitions/` — nested sub-packages: `common/`, `charts/designerConfigurationBasedCharts/`, `charts/dynamicCharts/`, `typesOfWidgets/`, `dashboardFilters/`, `accessPermission/`, `multiFactorAuthentication/`, `userGroupInRepository/`, `usersInRepository/`, `userGroupManagement/`, `usersAndLicenseManagement/`, `signUpSettings/`, `surveyManager/`
     - `accessPermission/` holds two classes: `SingleAccessSteps` and `CustomizedAccessSteps` (search both when reusing access-permission steps).
     - `dashboardFilters/` holds two classes: `DashboardFilterSteps` and `MultiDashboardFilter` (search both — searching only `DashboardFilterSteps` misses half the package).
-    - `surveyManager/` holds **five** classes: `SurveyManagerSteps`, `SurveyWizardSteps`, `SurveyRespondSteps`, `SurveyTemplateSteps`, `SurveyNotificationSteps` (search ALL five — see Survey Manager Module Standards).
+    - `surveyManager/` holds **eight** classes: `SurveyManagerSteps`, `SurveyWizardSteps`, `SurveyRespondSteps`, `SurveyTemplateSteps`, `SurveyNotificationSteps`, `SurveyListSteps`, `SurveyQuestionEditSteps`, `SurveyResponsesSteps` (search ALL eight — see Survey Manager Module Standards).
 
 ### Reusable steps live outside their "obvious" package
 A step's package does not always match the module that uses it. Confirmed cross-package reuse in current features — search these before declaring a step missing:
@@ -69,7 +86,7 @@ Also note `src/test/resources/templates/FilterTemplates.feature` exists.
 
 ## BaseSteps / PageObjectManager Rules (Mandatory)
 - Every step-definition class (and every helper class) MUST `extends BaseSteps`.
-- Never instantiate page objects directly in a step. Access them only through `BaseSteps` protected accessors (e.g. `loginPage()`, `repositoryPage()`, `accessPermissionPage()`, `createDashboardPage()`, `myProfilePage()`, `artifactPropertiesPage()`, `topNavigationBar()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`, `createSurveyPage()`, `surveyDetailPage()`, `surveyRespondPage()`, `surveyTemplatesPage()`).
+- Never instantiate page objects directly in a step. Access them only through `BaseSteps` protected accessors (e.g. `loginPage()`, `repositoryPage()`, `accessPermissionPage()`, `createDashboardPage()`, `myProfilePage()`, `artifactPropertiesPage()`, `topNavigationBar()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`, `createSurveyPage()`, `surveyDetailPage()`, `surveyResponsesPage()`, `surveyRespondPage()`, `surveyTemplatesPage()`). The complete accessor list is in `.ai/project-index.md` §1 — confirm there before concluding that a page has no accessor.
 - Page objects are created lazily and cached per thread by `PageObjectManager` (thread-local, set via `initPage()` in `Hooks`).
 - Adding a NEW page object requires TWO registrations, or it will not be reachable:
     1. Add a private field + lazy getter in `PageObjectManager`.
@@ -139,23 +156,11 @@ A **single-screen** Page Object should typically contain:
 - 10–15 reusable business methods
 - Only the locators required by those methods
 
-If a single-screen Page Object exceeds this size, split it into multiple page classes or move one-time validations into Step Definitions.
+If a single-screen Page Object exceeds this size, re-check that its methods belong to one cohesive concern. Move one-time validations into Step Definitions, and split into multiple page classes only when the class is genuinely covering more than one screen or distinct responsibility.
 
 **Wizard pages are exempt.** A multi-stage wizard is one page object per wizard, not one per stage — splitting it would fragment shared stage-navigation state. `CreateSurveyPage` spans four stages (Basic Details → Design → Invite → Preview) in one class and is the intended shape; do not split it, and do not refuse to add a genuinely stage-scoped method to it because of the 10–15 guideline.
 
-Measured sizes (public methods, excluding constructors) — every survey page currently sits **at or under** the guideline, so the ceiling describes reality rather than being an exception everywhere:
-
-| Page | Methods |
-|---|---|
-| `CreateSurveyPage` (wizard, exempt) | 23 |
-| `SurveyTemplatesPage` | 15 |
-| `ManageSurveysPage` | 6 |
-| `SurveyRespondPage` | 5 |
-| `SurveyManagerPage` | 5 |
-| `SurveyDetailPage` | 3 |
-| `MySurveysPage` | 1 |
-
-Treat these counts as a snapshot, not a contract — `.ai/project-index.md` is the maintained inventory. Re-check the class before quoting a number.
+**The 10–15 guideline is a design prompt, not a hard limit.** `ManageSurveysPage` legitimately exceeds it because a list screen can accumulate search, filter, sort, pagination and data-seeding capabilities that all belong to the same concern. Before adding a method, inspect the current Page Object and its concerns in `.ai/project-index.md`. Do not split a cohesive Page Object solely to satisfy the numeric guideline, and do not quote a method count from this file — `.ai/project-index.md` is the maintained inventory.
 
 ### Reuse Existing Framework
 
@@ -180,102 +185,35 @@ If an existing reusable step exists, DO NOT create a new Page Object method.
 Always prefer exact text reuse from existing steps/features before creating new lines.
 If an existing feature already contains a full setup flow for the same area (for example dashboard creation, chart creation, filter opening, save flow), reuse that exact flow structure and wording instead of summarizing it.
 
-## Canonical Common Step Library (Use These First)
-Exact annotations as they exist today. Match this wording exactly.
+## Common Step Reuse Rules (Use Existing Steps First)
 
-> The `stepDefinitions/common/` package now holds ~20 step classes (not just `CommonUiSteps` and `BurgerMenuSteps`). Search ALL of them for reuse. Current common classes and their focus:
-> - `CommonUiSteps` — clicks, inputs, components, tables, browser/window, assertions
-> - `BurgerMenuSteps` — burger menu + repository-configuration options
-> - `RepositorySteps` — `User open repository`, open specific repository, note repositories, `Create Repository with:`
-> - `ChartSteps` — choose chart type, single-level chart config, `User configures Level {int} filter with:`, query level, report widget query/subreport, link condition
-> - `WidgetConfigurationSteps` — widget plus icon, widget title, source selection, fully qualified name, milestones/colors, dependency mapping query, `User config level {int} Report with:`, text/image widget
-> - `DashboardOverviewSteps` — click chart, widget toolbar actions, click element in chart, chart burger menu
-> - `DashboardFilterPanelSteps` — add-filter model window, filter value, condition, from/to date, min/max, remove filter
-> - `DashboardSteps`, `UserSteps`, `UserGroupSteps`, `MFASteps`, `SecuritySteps`, `AccessPermissionsSteps`, `SignUpUserSteps`, `DownloadReportsSteps`, `ResourcesManagerSteps`, `ModelingLanguageSteps`, `LifecycleConfigurationSteps`, `SectionSteps`, `PropertiesWindowSteps`
->
-> Note: there is NO bare generic `User click on {string}` step. Only qualified variants exist — `User click on {string} in model window` (`CommonUiSteps`), and `User click on {string} widget plus icon` / `User click on {string} widget` / `User click on {string} in chart settings` (`WidgetConfigurationSteps`). For a generic button/icon click use `User click "{button}" (button|icon)`. Do not emit `User click on "X"` on its own — it has no glue and produces an undefined step.
+> **The authoritative current step list is §7 of `.ai/project-index.md`.** Search the index before creating a step. Never generate or reuse a step phrase unless its existence has been confirmed in the current index or source. This skill deliberately does **not** keep a second copy of the step-definition inventory — a phrase quoted here that no longer exists in the glue produces an undefined step.
 
-Navigation / auth:
-- `Login as {string}`
-- `User open repository`
-- `User click on burger menu`
-- `User click on the "{option}" option under (Repository Configuration|Portal Settings|License Configuration)`
-- `User open top menu {string}`  (note: "open", not "opens")
-- `User click in top menu {string}`
-- `User click prolaborate header`
-- `User click Home Button`
-- `User click application back button`
-- `Sign out the user`
+### Where to search
+The `stepDefinitions/common/` package holds ~20 step classes — far more than `CommonUiSteps` and `BurgerMenuSteps`. Search **all** of them. Their concerns:
 
-Clicks / inputs:
-- `User click "{button}" (button|icon)`  (single combined step — button and icon are NOT separate steps; this is the generic click)
-- `User click on {string} in model window` / `User click on {string} widget plus icon` / `User click on {string} widget` / `User click on {string} in chart settings`  (qualified variants only — there is NO bare `User click on {string}`)
-- `User click {string} link`
-- `User click on dashboard {string} name`
-- `User click {string} in breadcrumbs`
-- `User click {string} in data table`
-- `User enter {string} into {string}`
-- `User do keyboard action {string}`  (SPACE|ENTER|F5|TAB|ESC|BACKSPACE|DELETE|ARROW_DOWN|ARROW_UP)
+| Class | Concern |
+|---|---|
+| `CommonUiSteps` | clicks, inputs, components, tables, browser/window control, generic assertions |
+| `BurgerMenuSteps` | burger menu + repository-configuration / portal-settings options |
+| `RepositorySteps` | repository open / listing / creation |
+| `ChartSteps` | chart-type selection, single-level chart config, query levels, report widget query/subreport |
+| `WidgetConfigurationSteps` | widget creation and configuration, source selection, milestones/colors, text/image widgets |
+| `DashboardOverviewSteps` | chart interaction on a rendered dashboard, widget toolbar, chart burger menu |
+| `DashboardFilterPanelSteps` | add-filter modal, filter values, conditions, date pickers, min/max, filter removal |
+| `DashboardSteps`, `UserSteps`, `UserGroupSteps`, `MFASteps`, `SecuritySteps`, `AccessPermissionsSteps`, `SignUpUserSteps`, `DownloadReportsSteps`, `ResourcesManagerSteps`, `ModelingLanguageSteps`, `LifecycleConfigurationSteps`, `SectionSteps`, `PropertiesWindowSteps` | their named areas |
 
-Components (see Component Enum Standards):
-- `User open {dropdown} dropdown`
-- `User (select|unselect) from dropdown "{value}"`  (was `User select from dropdown` — now supports unselect + ng-select/bootstrap)
-- `User (enable|disable) the "{toggle}" toggle`
-- `User select {radioButton} radio button`  (custom `{radioButton}` ParameterType, not `{string}`)
-- `User click the {string} card`
+### Composition rules that govern these steps
+These are **rules**, not inventory — they hold regardless of how the step list evolves:
 
-Tables:
-- `User click (Edit|Delete|Copy|More|Remove) on action column of "{name}" (User|Group|ACP|Repository|MDG|Profile|ReportConfiguration|Dashboards|Survey)`  (the `Survey` entity is supported — use it for Manage Surveys row actions)
-- `User selects checkbox for {string} in the table`
-- `User select checkbox of "{string}" in table`
-- `User click filter icon of (Status|Group Name|Associated Repositories) column`
-- `User click (AssociatedRepositories|RepositoryMembership) (edit|view) icon of "{name}" (Group|User)`
-
-Browser / windows / URL:
-- `User performs browser action (Refresh|Back|Forward)`  (was Refresh-only)
-- `Switch to window {int}`
-- `Switch to (incognito|normal) window`
-- `User navigate get {string}`
-- `Copy current URL` / `User navigate to copied URL`
-- `User navigate to incognito browser and get {string}`
-- `User select {string} from repository browser`
-
-Assertions:
-- `PB Alert message {string} should be displayed`
-- `{string} button should be visible`
-- `{string} button should not be visible`
-- `{string} button should be disable`
-- `More option should not be visible`
-- `{string} should not exist in table {string} column {int}`  (all above in `CommonUiSteps`)
-- `Breadcrumbs should shown {string}`  (in `userGroupManagement/UserGroupManagementSteps` — reused across modules)
-
-Tabs / dates / windows / user config (newer reusable common steps — reuse before creating):
-- `User select {string} tab`
-- `User open {string} from the {string} table`
-- `User click on Header (Profile|Notification) icon`  (single combined step — the `Notification` variant opens the header bell panel; do NOT create a separate notification-icon step)
-- `User select start date {string}`
-- `User select end date {string}`
-- `Close Configure window`
-- `User close Pop Up model window`
-- `User close {string} window`
-- `Invite user via email`
-- `Get the invite link from mail`
-- `Fill the porlaborate registration`
-- `Get copy url link`
-- `Set password to the user`
-- `Mailpit inbox is cleared`  (clears the Mailpit inbox before an email-assertion scenario — use this instead of any new mail-cleanup step; all above in `CommonUiSteps`)
-- `Assign Access Control Profile {string}`
-- `Select User Group Membership {string}`
-- `Select Default Dashboard {string}`
-- `User click bulk select check box`
-- `^Select AD (user|group) with (AccessProfile|UserGroupMembership) "{value}"$`  (all five in `common/UserSteps` — note this is a **different** step from the `usersInRepository` `Select AD (user|group)` variants listed above)
-
-Filters / reports (also in `common/`, easily missed):
-- `User expand filter row {int}`
-- `User click the applied filter chip edit icon`
-- `Remove filter value {string} in Filter by Conditions window`  (all three in `DashboardFilterPanelSteps`)
-- `User initiates report download with file name {string}`
-- `User downloads the completed report {string}`  (both in `DownloadReportsSteps`)
+- **Generic click:** use the single combined `(button|icon)` click step — button and icon are **not** separate steps. There is **no bare `User click on {string}`**: it has no glue, and emitting it produces an undefined step. Only qualified variants exist (`… in model window`, `… widget plus icon`, `… widget`, `… in chart settings`).
+- **Dropdowns are two lines** — open, then select/unselect (stated in full under Feature Line Generation Pattern and Reuse-First Rules).
+- **Components go through the enum-backed generic steps** — dropdown, toggle, radio button and card. See Component Enum Standards.
+- **Action-column row actions** use the generic action-column step; the `Survey` entity is supported there — use it for Manage Surveys row actions rather than creating a survey-specific row-action step.
+- **Mail assertions:** clear the Mailpit inbox with the existing inbox-clearing step before an email-assertion scenario. Do not create a new mail-cleanup step.
+- **Dates:** the shared filter-panel From/To date steps cover date selection. Do **not** create survey-specific (or any module-specific) date steps.
+- **Cross-module steps are normal.** A step's package does not always match the module that uses it — breadcrumb assertions live in `userGroupManagement`, AD-selection steps in `usersInRepository`, and both are reused by other modules. Confirm absence across the whole index before declaring a step missing.
+- **Negative counterparts may live in a different class** from the positive form. Search for both wordings before adding one.
 
 ## Navigation Understanding Rules (Hamburger Menu)
 "Open the X menu / Open X" from a repository context means the **hamburger (burger) menu**, NOT the top navigation dropdown. Use the existing canonical burger-menu steps — never invent module-open steps.
@@ -312,26 +250,30 @@ Rules:
 - Always search existing navigation step definitions (`BurgerMenuSteps`, then all `stepDefinitions/**`) before creating a new navigation step. These burger-menu steps already exist and cover every option via the free `{option}` capture — do not duplicate them.
 
 ## Survey Manager Module Standards
-The Survey Manager module (step package `stepDefinitions/surveyManager/`, feature folder `surveyManager/`) is backed by **seven** page objects:
+
+### Page objects and ownership boundaries
+The Survey Manager module (step package `stepDefinitions/surveyManager/`, feature folder `surveyManager/`) is backed by **eight** page objects. This table exists to decide **where a new interaction belongs** — it is not a method inventory. Read the class (or `.ai/project-index.md`) before assuming a method exists.
 
 | Page object | Accessor | Owns |
 |---|---|---|
-| `SurveyManagerPage` | `surveyManagerPage()` | sidebar navigation (`navigateToManageSurveys/MySurveys/Templates`), `isSidebarItemVisible(name)`, `isPermissionDeniedDisplayed()` |
-| `ManageSurveysPage` | `manageSurveysPage()` | template cards, management table headers, status filter, `isSurveyListed(name)`, `hasSortOrFilterControl(column)` |
-| `MySurveysPage` | `mySurveysPage()` | assigned-survey row lookup — `isSurveyListed(name)` only |
+| `SurveyManagerPage` | `surveyManagerPage()` | Survey sidebar navigation and the permission-denied gate |
+| `ManageSurveysPage` | `manageSurveysPage()` | management table, template cards, search/filter/sort concerns, pagination, and the bulk seeding used for pagination scenarios |
+| `MySurveysPage` | `mySurveysPage()` | assigned-survey list — search, filtering, sorting, pagination, row actions |
 | `CreateSurveyPage` | `createSurveyPage()` | Create Survey wizard (all four stages) |
-| `SurveyDetailPage` | `surveyDetailPage()` | `isTabDisplayed(tab)`, `getOverviewCardTitles()`, `isResponsesTabAvailable()` |
-| `SurveyRespondPage` | `surveyRespondPage()` | participant Respond screen — header badge, progress text, `getAnswer` / `getReadOnlyAnswer` / `enterAnswer` |
-| `SurveyTemplatesPage` | `surveyTemplatesPage()` | Templates screen — System/Custom sections, template preview modal, delete availability |
+| `SurveyDetailPage` | `surveyDetailPage()` | Survey Detail **Overview tab** — overview information and the participant table within it |
+| `SurveyResponsesPage` | `surveyResponsesPage()` | Survey Detail **Responses tab** |
+| `SurveyRespondPage` | `surveyRespondPage()` | participant Respond screen |
+| `SurveyTemplatesPage` | `surveyTemplatesPage()` | Templates screen — System/Custom sections, preview modal, delete availability |
 
-Read the page class before assuming a method exists; these pages are deliberately small and reads that a generic step can resolve are kept in the step definitions.
+- `SurveyDetailPage` and `SurveyResponsesPage` are **two page objects behind one route**: Overview and Responses are separate screens. Route a new Detail-page interaction to the tab that owns it; do not merge them and do not create a third.
+- `SurveyResponsesPage` already exists and is registered in **both** `PageObjectManager` and `BaseSteps` (`surveyResponsesPage()`). Do not create it again.
 
-The Survey sidebar lists **three** options: **Manage Surveys, My Surveys, Templates** (`survey-sidebar-manage-link`, `survey-sidebar-my-surveys-link`, `survey-sidebar-templates-link`). **Create Survey is a card on the Manage Surveys page, not a sidebar option** — reach it with `User click the "Create Survey" card` (`Card.Create_Survey`), never with a sidebar step.
+The Survey sidebar lists **three** options: **Manage Surveys, My Surveys, Templates**. **Create Survey is a card on the Manage Surveys page, not a sidebar option** — reach it with the generic card step (`Card.Create_Survey`), never with a sidebar step.
 
-`CreateSurveyPage` models a multi-step **wizard page-object pattern** (stages: Basic Details → Design → Invite → Preview). It follows reuse-first strictly: wizard buttons (Next / Save Draft / Cancel) use `User click "{button}" (button|icon)`; Survey Name uses `User enter {string} into {string}`; the Template and Co-Authors ng-selects use the component dropdown steps (`Dropdown.TEMPLATE` / `Dropdown.CO_AUTHORS`); the Email Notifications toggle uses the toggle step (`Toggle.SURVEY_EMAIL_NOTIFICATIONS`). Only genuinely non-reusable reads/actions are promoted onto the page object, and the page's javadoc records each deliberate non-reuse with its reason (Description / Invite-message `<textarea>`, datepicker popups, ngb-nav tabs, per-row Add buttons). Do not invent new survey wizard steps when a generic step or component enum already covers the interaction.
+`CreateSurveyPage` models a multi-step **wizard page-object pattern** (stages: Basic Details → Design → Invite → Preview). It follows reuse-first strictly: wizard buttons (Next / Save Draft / Cancel) use the generic `(button|icon)` click step; Survey Name uses the generic input step; the Template and Co-Authors ng-selects use the component dropdown steps (`Dropdown.TEMPLATE` / `Dropdown.CO_AUTHORS`); the Email Notifications toggle uses the toggle step (`Toggle.SURVEY_EMAIL_NOTIFICATIONS`). Only genuinely non-reusable reads/actions are promoted onto the page object, and the page's javadoc records each deliberate non-reuse with its reason (Description / Invite-message `<textarea>`, datepicker popups, ngb-nav tabs, per-row Add buttons). Do not invent new survey wizard steps when a generic step or component enum already covers the interaction.
 
-### Survey steps that already exist (reuse before creating anything new)
-The survey glue is spread across **five** classes in `surveyManager/`. Searching only `SurveyManagerSteps` misses more than half of it. Match the wording exactly.
+### Survey step-definition search scope (reuse before creating anything new)
+The survey glue is spread across **eight** classes in `surveyManager/`. Searching only `SurveyManagerSteps` misses most of it. Search **all eight**, then confirm exact wording in `.ai/project-index.md` §7.2 before writing a line.
 
 | Class | Concern |
 |---|---|
@@ -339,134 +281,25 @@ The survey glue is spread across **five** classes in `surveyManager/`. Searching
 | `SurveyWizardSteps` | wizard validation, question-type selector, element/attribute modal, table column controls, download lifecycle |
 | `SurveyTemplateSteps` | Templates page — System/Custom sections, preview modal, delete |
 | `SurveyRespondSteps` | participant Respond screen, My Surveys listing, answer retention |
-| `SurveyNotificationSteps` | invite message, in-app bell notifications, Mailpit email assertions |
+| `SurveyNotificationSteps` | invite message, co-author removal, in-app bell notifications, Mailpit email assertions |
+| `SurveyListSteps` | Manage/My Surveys search, filtering, sorting, pagination, row-action enablement |
+| `SurveyQuestionEditSteps` | Step-2 structural edit rules, option editing |
+| `SurveyResponsesSteps` | Overview participant table, Responses tab |
 
-#### `SurveyManagerSteps`
+Composition rules for this module:
+- Answering a survey, Save Progress / Submit, toasts and participant status all reuse existing steps — answering has a DataTable step of its own, the buttons use the generic `(button|icon)` click, the toast uses the generic alert assertion, and status uses the survey-values DataTable step. Do not add steps for these.
+- Saving a survey as a template is composed **entirely from existing generic steps** in the feature file (row More menu → dropdown → name input → Save). Do not create a "save as template" step.
+- Do not create survey-specific date steps — use the shared filter-panel From/To date steps.
 
-Navigation / access:
-- `User open {string} from the Survey sidebar`  (values: `Manage Surveys`, `My Surveys`, `Templates`)
-- `Permission Denied page should be displayed`
-- `Header panel Surveys dropdown should show actions {string}`
-
-Manage Surveys page:
-- `Manage Surveys table should contain columns:`  (DataTable)
-- `Survey template cards should be displayed`
-- `User filter surveys by status {string}`
-- `Survey list should show only {string} surveys`
-- `survey {string} should have the following values`  (DataTable)
-- `Manager Survey page should display message {string}`
-- `In Name field should have copied survey name along with Copy in suffix {string}`
-
-Create Survey wizard — questions:
-- `Survey name error should be {string}`
-- `User add a Q{int} {string} question {string}`
-- `User update a Q{int} question {string}`
-- `User add a Q{int} {string} question {string} with options:`  (DataTable)
-- `Survey should contain {int} questions`
-- `User drag survey question {string} above {string}`
-- `survey questions should be displayed in the following order`  (DataTable)
-- `Add question control should be disabled`
-- `Survey questions should be editable`
-
-Create Survey wizard — participants / co-authors:
-- `User add participant {string}`
-- `User add participant group {string}`
-- `Participant list should contain {string}`
-- `User group {string} should not be listed in the User Groups panel`
-- `User {string} should not be listed in the Individual Users panel`
-
-Survey Detail / responses / export:
-- `Survey Detail should show {string} and {string} tabs`
-- `Overview should show info cards:`  (DataTable)
-- `Due Date card should show a days-left sub-label`
-- `User answers the survey:`  (DataTable)
-- `Recommendation percentage should be calculated correctly for {string}`
-- `Recommendation percentage should be calculated correctly for source {string} attribute {string}`
-- `Downloaded survey file {string} should have sheet {string} with columns:`  (DataTable; backed by `FileUtil` xlsx helpers)
-
-#### `SurveyWizardSteps`
-
-Wizard input / validation:
-- `User enter survey description {string}`  (Description is a `<textarea>` — the generic input step cannot reach it)
-- `User enter a survey name of {int} characters`
-- `Survey {string} date error should be {string}`
-- `Create Survey wizard should still be displayed`
-- `Survey wizard control {string} should be disabled`
-- `Survey wizard control {string} tooltip should be {string}`
-
-Question types / element attributes:
-- `Question type selector should offer only:`  (DataTable)
-- `Question type selector should not offer:`  (DataTable)
-- `User open the element attribute modal`
-- `Attribute modal should offer the following tagged value types:`  (DataTable)
-- `Generated questions should be:`  (DataTable)
-- `User select element {string}`
-- `User select element {string} with type {string} and stereotype {string}`
-- `User select attributes for element {string}:`  (DataTable)
-- `User applies recommended value to model for source {string} attribute {string}`
-
-Manage Surveys table / detail assertions:
-- `Survey {string} should not be listed in the Manage Surveys table`
-- `survey {string} status badge should use style {string}`
-- `Manage Surveys column {string} should not offer sort or filter control`
-- `Responses tab should not be available`
-- `PB Alert message {string} should not be displayed`  (negative counterpart of the `CommonUiSteps` positive form)
-
-Download lifecycle:
-- `User clears the downloaded file {string}`  (run before an export scenario; backed by `FileUtil.deleteDownloadedFile`)
-- `Downloaded survey file {string} should be available within {int} seconds`  (backed by `FileUtil.millisUntilDownloaded`)
-
-#### `SurveyTemplateSteps`
-- `Templates page should list system templates:`  (DataTable)
-- `System Templates section should be displayed`
-- `Custom Templates section should be displayed`
-- `User open template {string} preview`
-- `Template preview should be displayed for {string}`
-- `Template preview should show {int} questions and primary type {string}`
-- `Template preview should contain {int} questions`
-- `Template preview should list questions:`  (DataTable)
-- `Template {string} should be listed`
-- `Template {string} should not be listed`
-- `User delete template {string}`
-- `Custom Templates section should list {string} exactly {int} time`
-- `Delete option should be available for template {string}`
-- `Delete option should not be available for template {string}`
-
-Note: saving a survey as a template is composed **entirely from existing generic steps** in the feature file (row More menu → dropdown → name input → Save). Do not create a "save as template" step.
-
-#### `SurveyRespondSteps`
-- `My Surveys should list the following surveys:`  (DataTable)
-- `Survey {string} should not be listed in My Surveys`
-- `completed survey should be in read-only mode`
-- `My Survey page should display message {string} when hover in survey name {string}`
-- `Respond header badge should be {string}`
-- `Respond progress should be {string}`
-- `User enters only spaces in question {string}`
-- `Survey answers should be retained:`  (DataTable)
-- `Completed survey answers should be:`  (DataTable)
-
-Note: answering itself reuses `User answers the survey:` from `SurveyManagerSteps`; Save Progress / Submit use `User click "{button}" (button|icon)`; the toast uses `PB Alert message {string} should be displayed`; participant status uses `survey {string} should have the following values` with a `My Status` row.
-
-#### `SurveyNotificationSteps`
-- `User enter invite message {string}`  (Invite message is a `<textarea>`; delegates to `CreateSurveyPage.enterInviteMessage`)
-- `In-app notification {string} should be received`
-- `In-app notification {string} should not be received`
-- `survey invitation email should be received for {string}`
-- `survey invitation email should be received for {string} with the following details:`  (DataTable)
-- `survey invitation email should not be received for {string}`
-
-Cross-module entry points reused by survey features:
-- Entry point (burger menu): `And User click on the "Surveys" option under Repository Configuration`
-- Header top-menu visibility: `Then the {string} menu should be displayed in the header`  (backed by `topNavigationBar().isTopMenuVisible(...)`)
-- Sidebar option list (DataTable): `Then the Survey sidebar should list the following options:`
-- Open a survey from the table: `User open {string} from the "Manage Surveys" table`  (`CommonUiSteps`)
-- Row actions: `User click More on action column of "{name}" Survey`
-- Dates: `Select a (From|To) Date "{value}"`  (`DashboardFilterPanelSteps` — do NOT create survey-specific date steps)
+### Cross-module entry points reused by survey features
+- Entry point (burger menu): the `"Surveys"` option under **Repository Configuration**.
+- Header top-menu visibility and in-app bell notifications go through the `TopNavigationBar` page object — a step class must not own the bell locator.
+- Opening a survey from the table and row actions use the generic table/action-column steps (the action-column step supports the `Survey` entity).
+- **Apply-to-Model verification:** apply via `SurveyWizardSteps`, then verify with the generic common step `In element overview page attribute value of {string} should be {string}` (`common/PropertiesWindowSteps`). **Do not create survey-specific Apply-to-Model assertion steps** — Apply-to-Model verification must use the generic element-overview attribute validation step.
 
 Pattern notes:
-- Survey feature files **do use `Background`** — 9 of 11 open with `Background: Given Login as "admin@prolaborate.com"` followed by the repository → burger menu → Surveys → `User open "Manage Surveys" from the Survey sidebar` navigation. `SurveyAccess.feature` and `SurveyMenuVisibility.feature` are the exceptions (per-scenario logins because each scenario logs in as a different user). Follow the shape of the file you are extending.
-- Header / top-menu interactions go through the `TopNavigationBar` page object (`openTopMenu`, `isTopMenuVisible`), not a burger-menu step. In-app bell notifications go through the same page object (`openNotificationPanel`, `getNotificationTexts`, `hasNotificationContaining`) — a step class must not own the bell locator.
-- The survey suite is the house exemplar for **DataTable-driven steps** (`User answers the survey:`, `Overview should show info cards:`, `Manage Surveys table should contain columns:`). When a step needs a list or a set of rows, take a `DataTable` instead of inventing one step per value.
+- Survey feature files **do use `Background`** — most open with `Background: Given Login as "admin@prolaborate.com"` followed by the repository → burger menu → Surveys → sidebar navigation. `SurveyAccess.feature` and `SurveyMenuVisibility.feature` are the exceptions (per-scenario logins, because each scenario logs in as a different user). Follow the shape of the file you are extending.
+- The survey suite is the house exemplar for **DataTable-driven steps**. When a step needs a list or a set of rows, take a `DataTable` instead of inventing one step per value.
 
 ## Concrete Flow Reuse Rules (Very Important)
 - Prefer concrete existing feature lines over abstract intent summaries.
@@ -572,7 +405,7 @@ Feature: <Module Feature Name>
 - Place new step in module-specific class, not in `common`, unless explicitly requested.
 
 ### Which class does a new module step go in?
-A module package may hold **several** step classes split by concern — `surveyManager/` holds five. Prefer adding a **new peer class in the same package** over growing the shipped module class when the new steps form their own concern (a distinct screen, a distinct assertion layer). Rationale, recorded in `SurveyWizardSteps`:
+A module package may hold **several** step classes split by concern — `surveyManager/` holds eight. Prefer adding a **new peer class in the same package** over growing the shipped module class when the new steps form their own concern (a distinct screen, a distinct assertion layer). Rationale, recorded in `SurveyWizardSteps`:
 
 > *"Kept separate from `SurveyManagerSteps` so the shipped survey glue is left untouched; Cucumber scans the whole `stepDefinitions` package, so no runner change is needed."*
 
@@ -756,13 +589,13 @@ Use these exact lines whenever the testcase describes the same user flow.
 - Handle loader/page readiness before interaction (see WaitUtils Conventions).
 - Assert visible outcomes with clear failure messages.
 - Keep methods focused: one behavior per step.
-- **Open every new step class with a "Reuse-first:" javadoc block.** This is the house convention — all four survey step classes follow it. The block names the existing steps the feature reuses, and records each deliberate non-reuse with its reason. Example from `SurveyNotificationSteps`: *"the five per-event notification toggles were added as `Toggle` constants so they reuse that same step rather than getting steps of their own"*; from `SurveyWizardSteps`: *"Description is a `<textarea>`, so the generic `User enter {string} into {string}` step cannot reach it — it resolves `following::input[1]`"*. A new step with no recorded justification is a review failure.
+- **Open every new step class with a "Reuse-first:" javadoc block.** This is the house convention — every survey step class added after the shipped `SurveyManagerSteps` follows it. The block names the existing steps the feature reuses, and records each deliberate non-reuse with its reason. Example from `SurveyNotificationSteps`: *"the five per-event notification toggles were added as `Toggle` constants so they reuse that same step rather than getting steps of their own"*; from `SurveyWizardSteps`: *"Description is a `<textarea>`, so the generic `User enter {string} into {string}` step cannot reach it — it resolves `following::input[1]`"*. A new step with no recorded justification is a review failure.
 
 ### Notification and email assertion layer
 Survey notifications span three mechanisms — use the existing one for each, and create no new steps:
 - **Settings toggles** → `Toggle.SURVEY_NOTIFY_*` constants driven by `User (enable|disable) the "{toggle}" toggle`.
 - **In-app (bell)** → `TopNavigationBar` (`openNotificationPanel`, `getNotificationTexts`, `hasNotificationContaining`, `isNotificationPanelDisplayed`), reached with `User click on Header Notification icon`. Assert with `In-app notification {string} should (not )?be received`.
-- **Email** → `MailUtil` (Mailpit). Assert with `survey invitation email should (not )?be received for {string}`, optionally with the DataTable variant.
+- **Email** → `MailUtil` (Mailpit). Assert with the existing survey email steps (a plain recipient form and a DataTable detail form both exist) — confirm the current wording in `.ai/project-index.md` §7.2 rather than inventing a phrase, and clear the inbox first with the existing inbox-clearing step.
 
 ## WaitUtils Usage (Current API)
 Static-import `prolaborate.utils.WaitUtils.*`. Available methods:
@@ -775,7 +608,7 @@ Static-import `prolaborate.utils.WaitUtils.*`. Available methods:
 - `isDisplayed(By)` — guarded visibility check that returns `false` instead of throwing (use for optional/negative assertions)
 - `waitUntil(BooleanSupplier)` — wait for a custom condition
 - `safeClick(WebElement)` — app-ready + scroll + retry click
-- `sleep(int ms)` — last resort only. There is **no no-arg `sleep()` overload**; `sleep()` will not compile.
+- `sleep(int ms)` and a no-arg `sleep()` (defaults to 1300 ms) — last resort only.
 
 Conventions:
 - Before interacting after a navigation/action, call `waitForAppReady()` and, when a loader can appear, `waitForCommonLoader()`.
@@ -799,7 +632,8 @@ Second example: the Survey cards were added as `Card` constants and reuse the ex
 
 ## DOM & Planning Inputs
 - `.ai/dom/*.html` holds captured DOM snapshots of the screens being automated (`survey-manager.html`, `manage-survey.html`, `create-survey.html`, `create-survey step 2|3|4.html`, `DashboardViewPage.html`). Read the relevant snapshot before designing locators — it is the source for `data-test` / `id` / `aria-label` values, and it is how the locator preference order above is actually satisfied.
-- **Snapshot gaps.** Three screens have shipped page objects but **no snapshot**: the participant Respond page (`SurveyRespondPage`), the Templates page (`SurveyTemplatesPage`), and Notification Settings (the `Toggle.SURVEY_NOTIFY_*` controls). For these, derive locators from the existing page class first, and capture a snapshot into `.ai/dom/` before adding new locators rather than guessing.
+- **Snapshot gaps.** Several screens have shipped page objects but **no snapshot**: the participant Respond page (`SurveyRespondPage`), the Templates page (`SurveyTemplatesPage`), Notification Settings (the `Toggle.SURVEY_NOTIFY_*` controls), and **Survey Detail / Responses tab** (`SurveyDetailPage`, `SurveyResponsesPage`). For these, derive locators from the existing page class first, and capture a snapshot into `.ai/dom/` before adding new locators rather than guessing.
+- **Provisional locators.** Where `.ai/project-index.md` marks a locator or selector as **PROVISIONAL**, verify it against the live application before extending or relying on it for new automation, and recapture/update the relevant DOM snapshot as part of the change when required. Do not treat a PROVISIONAL locator as a verified locator.
 - `.ai/skills/page-object-planning.md` is the companion skill: given a DOM snapshot it returns a **plan only** (required page classes, elements, best locators, existing reusable methods, `PageObjectManager` / `BaseSteps` updates) and writes no Java. Use it before adding a page object; it reads this file for its rules.
 - If a snapshot and the live app disagree, the live app wins — recapture rather than coding against a stale snapshot.
 
@@ -813,6 +647,7 @@ Second example: the Survey cards were added as `Card` constants and reuse the ex
 `hooks/Hooks.java` drives the DB lifecycle around each scenario — respect these when authoring:
 - DB smart-restore runs in `@After` and is gated by config `db.restore.enabled` (via `ConfigReader.getBoolean`). Do not add manual cleanup steps that duplicate this.
 - Tag a scenario `@EA_DB_Update` when it needs the EA demo-data pre-update hook (`@After(value = "@EA_DB_Update")`). Use this tag instead of inventing DB-seeding steps.
+- **EA object seeding is generic.** To seed an EA object property for a scenario, tag the scenario `@EA_DB_Update` and add the required `dbService.updateObjectProperty(objectId, propertyName, value)` call to `Hooks.eaDataBaseUpdate()`. **Never add a testcase-specific method to `DatabaseService` or its implementations for a new EA seed** — the per-testcase `updateDemoValueFor…` pattern was removed in favour of this one generic call.
 - A DB timestamp is captured in `@Before`; restore targets only tables modified during the scenario. Keep scenarios self-contained so restore stays correct.
 - The DB provider is selected via `DatabaseFactory` (`DatabaseService` backed by `MySqlDatabaseUtils` or `MsSqlDatabaseUtils`); restore assets exist for both engines under `src/test/resources/` — MSSQL: `ms_ea_db.sql`, `ms_prolaborate.sql`, `ms_prolaborateSurvey.sql`; MySQL: `my_ea_db.sql`, `my_prolaborate.sql`, `my_prolaborate_with serverAD.sql`. Do not hardcode a specific DB engine in steps.
 
@@ -834,6 +669,7 @@ Second example: the Survey cards were added as `Card` constants and reuse the ex
 - List of reused step phrases.
 - List of newly added steps.
 - The `test-compile` command for the user to run (or its result, if the user asked for the build to be run).
+- **The `TestRunner` change required to execute the generated scenario.** The checked-in runner is pinned to one feature file and one testcase tag, so a newly generated feature or tag does **not** execute automatically. State the required `features` and `tags` values. Do **not** silently modify `TestRunner.java` unless explicitly asked. (This is separate from glue: a new step class in an existing `stepDefinitions` sub-package needs no glue change — see "Which class does a new module step go in?".)
 
 ## Guardrails
 - Do not modify unrelated files.

@@ -316,6 +316,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ProlTask"
@@ -324,6 +325,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  Select a Condition "Equals"
 		And  Enter the Filter Value in add filter model window "ProlTask1"
 		And  User click "Apply" button
+
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
 		Then Applied filter chip 1 should display "Name Equals ProlTask1"
 		Then Report table should contain following artifacts "ProlTask1"
@@ -331,7 +333,9 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
 		Then Applied filter chip 1 should display "Name Equals ProlTask1"
 		Then Report table should contain following artifacts "ProlTask1"
+
 		And  User click the applied filter chip edit icon
+		And  Select a Property Name in add filter model window "Author"
 		And  Select a Property Name in add filter model window "Name"
 		And  Select a Condition "Equals"
 		And  Enter the Filter Value in add filter model window "ProlTask2"

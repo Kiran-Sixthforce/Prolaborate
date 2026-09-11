@@ -20,6 +20,7 @@ public final class PageObjectManager {
     private ManageSurveysPage manageSurveysPageInstance;
     private CreateSurveyPage createSurveyPageInstance;
     private SurveyDetailPage surveyDetailPageInstance;
+    private SurveyResponsesPage surveyResponsesPageInstance;
     private SurveyRespondPage surveyRespondPageInstance;
     private SurveyTemplatesPage surveyTemplatesPageInstance;
 
@@ -109,6 +110,13 @@ public final class PageObjectManager {
             surveyDetailPageInstance = new SurveyDetailPage(driver);
         }
         return surveyDetailPageInstance;
+    }
+
+    public SurveyResponsesPage surveyResponsesPage() {
+        if (surveyResponsesPageInstance == null) {
+            surveyResponsesPageInstance = new SurveyResponsesPage(driver);
+        }
+        return surveyResponsesPageInstance;
     }
 
     public SurveyRespondPage surveyRespondPage() {

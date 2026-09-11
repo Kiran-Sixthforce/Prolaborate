@@ -75,6 +75,10 @@ public class BaseSteps {
         return pages().surveyDetailPage();
     }
 
+    protected SurveyResponsesPage surveyResponsesPage() {
+        return pages().surveyResponsesPage();
+    }
+
     protected SurveyRespondPage surveyRespondPage() {
         return pages().surveyRespondPage();
     }

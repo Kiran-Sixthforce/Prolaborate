@@ -501,21 +501,21 @@ public class UsersInRepositorySteps extends BaseSteps {
         System.out.println("Search Properly working\nTestCase Pass");
     }
 
-    @Then("Validate the user can able to change pagination value {string}")
-    public void validate_the_user_can_able_to_change_pagination_value_rowNo(String testCase) {
+    @Then("Validate the user can able to change pagination value")
+    public void validate_the_user_can_able_to_change_pagination_value_rowNo() {
         sleep();
-        System.out.println(testCase);
+
         getDriver().findElement(By.xpath("//p-select")).click();
-        getDriver().findElement(By.xpath("//span[text()=20]")).click();
+        getDriver().findElement(By.xpath("//span[text()=10]")).click();
         String displayedValue = getDriver().findElement(By.xpath("//p-select/span")).getText();
-        assertEquals(displayedValue, "20");
+        assertEquals(displayedValue, "10");
         System.out.println("User can change the pagination value\nTestCase Pass");
     }
 
-    @Then("Validate the user limit is reached {int} then balance user is shown in next page {string}")
-    public void validate_the_user_limit_is_reached_then_balance_user_is_shown_in_next_page_rowNo(Integer numberOfUser, String testCase) {
+    @Then("Validate the user limit is reached {int} then balance user is shown in next page")
+    public void validate_the_user_limit_is_reached_then_balance_user_is_shown_in_next_page_rowNo(Integer numberOfUser) {
         sleep();
-        System.out.println(testCase);
+
         String[] dateParsed = getDriver().findElement(By.xpath("//p-paginator//span[1]")).getText().split(" ");
         int totalNumberOfUser = Integer.parseInt(dateParsed[5].trim());
         System.out.println("Total Number of users - " + totalNumberOfUser);
@@ -526,8 +526,8 @@ public class UsersInRepositorySteps extends BaseSteps {
         System.out.println("Entries Count is shown properly\nTestCase Pass");
     }
 
-    @Then("Validate Next and previous should be shown {string}")
-    public void validate_Next_and_previous_should_be_shown(String testCase) {
+    @Then("Validate Next and previous should be shown")
+    public void validate_Next_and_previous_should_be_shown() {
         waitForAppReady();
         waitForCommonLoader();
         boolean prevIcon = getDriver().findElement(By.xpath("//p-paginator//button[contains(@class,'prev')]")).isDisplayed();
@@ -536,10 +536,9 @@ public class UsersInRepositorySteps extends BaseSteps {
         System.out.println("Next and previous button is shown\nTestCase Pass");
     }
 
-    @Then("Validate next and previous button redirect to respective page {string}")
-    public void validate_next_and_previous_button_redirect_to_respective_page(String testCase) {
+    @Then("Validate next and previous button redirect to respective page")
+    public void validate_next_and_previous_button_redirect_to_respective_page() {
         sleep();
-        System.out.println(testCase);
 
         getDriver().findElement(By.xpath("//p-paginator//button[contains(@class,'next')]")).click();
         waitForCommonLoader();
@@ -1058,19 +1057,18 @@ public class UsersInRepositorySteps extends BaseSteps {
         }
     }
 
-    @Then("The pagination should be by default {string} {string}")
-    public void the_pagination_should_be_by_default(String expectedValue, String testCase) {
+    @Then("The pagination should be by default {string}")
+    public void the_pagination_should_be_by_default(String expectedValue) {
         sleep();
-        System.out.println(testCase);
+
         String actualValue = getDriver().findElement(By.xpath("//p-select/span")).getText();
         assertEquals(actualValue,expectedValue);
         System.out.println("Pagination default value shown properly\nTestCase Pass");
     }
 
-    @Then("Validate if user select pagination option {int},user list shown based on pagination {string}")
-    public void validate_if_user_select_pagination_option_user_list_shown_based_on_pagination(Integer selectedRowsPerPage, String testCase) {
+    @Then("Validate if user select pagination option {int},user list shown based on pagination")
+    public void validate_if_user_select_pagination_option_user_list_shown_based_on_pagination(Integer selectedRowsPerPage) {
         sleep();
-        System.out.println(testCase);
 
         getDriver().findElement(By.xpath("(//p-select//div)[2]")).click();
         getDriver().findElement(By.xpath("//span[text()=" + selectedRowsPerPage + "]")).click();

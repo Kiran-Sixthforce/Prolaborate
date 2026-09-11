@@ -338,21 +338,6 @@ public class MsSqlDatabaseUtils implements DatabaseService {
         throw new RuntimeException("Unable to connect to MSSQL database.", lastException);
     }
 
-    @Override
-    public void updateDemoValueFor14036() throws Exception {
-        updateDemoValue("14036", "2");
-    }
-
-    @Override
-    public void updateDemoValueFor13775() throws Exception {
-        updateDemoValue("13775", "4");
-    }
-
-    @Override
-    public void updateDemoValueFor12159() throws Exception {
-        updateDemoValue("12159", "2");
-    }
-
     private static void updateDemoValue(String objectId, String value) throws Exception {
         // NOTE: MSSQL sometimes requires the schema prefix, like 'dbo.'
         String query = "UPDATE ea_db.dbo.t_objectproperties SET Value = ? WHERE Property = 'demo' AND Object_ID = ? AND Value != ?";
@@ -362,6 +347,35 @@ public class MsSqlDatabaseUtils implements DatabaseService {
             ps.setString(2, objectId);
             ps.setString(3, value);
             ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public void updateObjectProperty(String objectId, String propertyName, String value) throws Exception {
+
+        String query =
+                "UPDATE ea_db.dbo.t_objectproperties " +
+                        "SET Value = ? " +
+                        "WHERE Property = ? " +
+                        "AND Object_ID = ? " +
+                        "AND Value <> ?";
+
+        try (Connection conn = getConnectionWithRetry(ea_url);
+             PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setString(1, value);
+            ps.setString(2, propertyName);
+            ps.setString(3, objectId);
+            ps.setString(4, value);
+
+            int rows = ps.executeUpdate();
+
+            System.out.println(
+                    "Rows updated for Object_ID=" + objectId +
+                            ", Property=" + propertyName +
+                            ", Value=" + value +
+                            " : " + rows
+            );
         }
     }
 }

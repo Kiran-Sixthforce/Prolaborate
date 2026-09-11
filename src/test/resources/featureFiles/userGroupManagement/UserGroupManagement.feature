@@ -134,7 +134,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		Then User Group should be listed in User Group Management table "testUserGroup"
 		And  User click Edit on action column of "testUserGroup" Group
-		Then Validate added users should be selected "Autotest user,Autotest groupuser,test user" "Verify that a user can add all types of users to a user group."
+		Then Validate added users should be selected "Autotest user,Autotest groupuser,test user"
 
 	@TC15 @TC16 @High
 	Scenario: Validating Admin access of User Group

@@ -6,7 +6,6 @@ import io.cucumber.java.en.When;
 import org.test.prolaborate.base.BaseSteps;
 
 import java.util.List;
-import java.util.Map;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
@@ -89,50 +88,6 @@ public class SurveyTemplateSteps extends BaseSteps {
     public void templatePreviewShouldContainQuestions(int expected) {
         assertEquals(surveyTemplatesPage().getPreviewQuestionCount(), expected,
                 "Template preview question count mismatch");
-    }
-
-    @Then("Template preview should list questions:")
-    public void templatePreviewShouldListQuestions(DataTable table) {
-
-        List<String> actualRows =
-                surveyTemplatesPage().getPreviewQuestionRows();
-
-        List<Map<String, String>> expectedRows =
-                table.asMaps(String.class, String.class);
-
-        assertEquals(
-                actualRows.size(),
-                expectedRows.size(),
-                "Template preview question count mismatch. Actual: " + actualRows
-        );
-
-        for (int i = 0; i < expectedRows.size(); i++) {
-
-            Map<String, String> expected = expectedRows.get(i);
-            String actual = actualRows.get(i);
-
-            String expectedQuestion = expected.get("Question");
-            boolean expectedRequired =
-                    Boolean.parseBoolean(expected.get("Required"));
-
-            assertTrue(
-                    actual.contains(expectedQuestion),
-                    "Question text mismatch at Q" + (i + 1) +
-                            ". Expected: " + expectedQuestion +
-                            ". Actual: " + actual
-            );
-
-            boolean actualRequired =
-                    actual.toLowerCase().contains("required");
-
-            assertEquals(
-                    actualRequired,
-                    expectedRequired,
-                    "Required indicator mismatch at Q" + (i + 1) +
-                            ". Expected: " + expectedRequired +
-                            ". Actual: " + actual
-            );
-        }
     }
 
     // --- Custom vs system template deletion (N057, N058) ---

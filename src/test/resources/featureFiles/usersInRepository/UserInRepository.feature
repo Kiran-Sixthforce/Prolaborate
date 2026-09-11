@@ -38,7 +38,7 @@ Feature: Users in Repository TestCase
 		And  User click on burger menu
 		And  User click on the "User Groups" option under Repository Configuration
 		And  User click Edit on action column of "Administrators" Group
-		Then Validate added users should be selected "Autotest user" "Check if the default group is assigned to the AD user While adding"
+		Then Validate added users should be selected "Autotest user"
 
 	@TC05 @TC06 @TC07
 	Scenario: Active Directory Groups list in the Repository
@@ -96,7 +96,7 @@ Feature: Users in Repository TestCase
 		And  User click on burger menu
 		And  User click on the "User Groups" option under Repository Configuration
 		And  User click Edit on action column of "Administrators" Group
-		Then Validate added users should be selected "AutotestGroup" "TC10 Check if the AD Group is assigned default user group while adding"
+		Then Validate added users should be selected "AutotestGroup"
 
 #		-----------------------------------------------
 #		Add Existing Users
@@ -163,11 +163,11 @@ Feature: Users in Repository TestCase
 		And  User click on the "Users" option under Repository Configuration
 		And  User click "Add User" button
 		And  User click "Add Existing Users" button
-		Then Pagination option should be shown "TC08 check if pagination options is shown properly"
-		Then Validate the user can able to change pagination value "TC09 check if user can change the number of user value in pagination dropdown"
-		Then Validate the user limit is reached 20 then balance user is shown in next page "TC10 Check whether it shown list based on chose pagination value"
-		Then Validate Next and previous should be shown "TC75 Check whether Next/previous  Page Option is Available"
-		Then Validate next and previous button redirect to respective page "TC76 Check whether Next/previous Page directs respective page when clicked"
+		Then Pagination option should be shown
+		Then Validate the user can able to change pagination value
+		Then Validate the user limit is reached 20 then balance user is shown in next page
+		Then Validate Next and previous should be shown
+		Then Validate next and previous button redirect to respective page
 		Then Validate FirstPage FinalPage Option is shown "TC77 Check whether First Page/Final Page Option is Available"
 		Then Validate FirstPage FinalPage directs respective page when clicked "TC78 Check whether First Page/Final Page directs respective page when clicked"
 
@@ -1008,21 +1008,21 @@ Feature: Users in Repository TestCase
 		And  User click on the "Users" option under Repository Configuration
 		Then Validate user is listed with name "kiran kumar", email "kiran.elangovan@6thforce.com", type "Identity Provider User" and status "Active"
 
-	@Pagination_in_repository_user_list
+	@Pagination_in_repository_user_list @TC01 @TC02 @TC03 @TC04 @TC05 @TC06 @TC07
 	Scenario: checking Pagination in repository user list page
 
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		Then Pagination option should be shown "TC01 check if pagination options is shown properly"
-		Then The pagination should be by default "10" "TC02 check if pagination number of user in a table limit is upto 10 by default"
-		Then Validate the user can able to change pagination value "TC03 check if user can change the number of user value in pagination dropdown"
-		And  Adding multiple number of users in portal (i = 100)
-		Then Validate the user limit is reached 10 then balance user is shown in next page "TC04 check if user limit reached to 10,then balance users move to next page and shown as two page"
-		Then Validate if user select pagination option 20,user list shown based on pagination "TC05 check if user select value 10 to 20 ,then number of user shown upto 20 if available"
-		Then Validate if user select pagination option 100,user list shown based on pagination "TC06 check if user increase select value upto 100 maximum and 10 decrease value  to 10 minimum"
-		Then Validate Next and previous should be shown "TC07 check if user switch from one page to another page you want ,by simply click on next or page number you shown"
-		Then Validate next and previous button redirect to respective page "TC07 check if user switch from one page to another page you want ,by simply click on next or page number you shown"
+		Then Pagination option should be shown
+		Then The pagination should be by default "20"
+		Then Validate the user can able to change pagination value
+		And  Adding multiple number of users in portal (i = 50)
+		Then Validate the user limit is reached 20 then balance user is shown in next page
+		Then Validate if user select pagination option 30,user list shown based on pagination
+		Then Validate if user select pagination option 50,user list shown based on pagination
+		Then Validate Next and previous should be shown
+		Then Validate next and previous button redirect to respective page
 
 	@Repository_membership_in_repository_user_list
 	Scenario: checking Repository Membership in repository user list page

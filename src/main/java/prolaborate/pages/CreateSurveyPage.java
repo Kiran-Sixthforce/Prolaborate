@@ -9,7 +9,9 @@ import prolaborate.utils.ActionUtils;
 import prolaborate.utils.WaitUtils;
 
 import java.time.Duration;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
@@ -79,6 +81,7 @@ public class CreateSurveyPage extends BasePage {
     public void clickAddForUser(String name) {
 
         WebElement user = getDriver().findElement(By.xpath("//div[normalize-space(text())='" + name + "']"));
+        waitUntilVisible(By.xpath("//div[normalize-space(text())='" + name + "']"));
         ActionUtils.mouseHover(user);
         waitForClickable(By.xpath("//div[normalize-space(text())='" + name + "']/following::span[1]")).click();// add user in review
     }
@@ -206,8 +209,11 @@ public class CreateSurveyPage extends BasePage {
 
     /** Names in the selected-participants (right) list. */
     public List<String> getParticipantNames() {
-        return driver.findElements(By.xpath(
-                        "//div[@aria-label='Selected Participants']//span[contains(@class,'flex')]")).stream()
+        return driver.findElements(By.cssSelector(
+                        "app-create-survey-step-three "
+                                + "div[aria-label='Selected Participants'] "
+                                + "div[role='listitem'] > span.flex-grow-1"
+                )).stream()
                 .map(e -> e.getText().trim())
                 .filter(t -> !t.isEmpty())
                 .collect(Collectors.toList());
@@ -301,12 +307,6 @@ public class CreateSurveyPage extends BasePage {
         return !getDriver().findElements(typeLocator).isEmpty();
     }
 
-    private By attributeTypeRow(String type) {
-        return By.xpath("//ngb-modal-window//*[contains(@class,'attribute-row')"
-                + " or self::tr][.//*[contains(@class,'type-badge')][normalize-space()='" + type + "']"
-                + " or .//*[normalize-space()='" + type + "']]");
-    }
-
     private By wizardControl(String control) {
         return switch (control) {
             case "Template selector" -> By.cssSelector("[data-test='survey-step1-template-dropdown']");
@@ -319,8 +319,440 @@ public class CreateSurveyPage extends BasePage {
             case "Question type selector" ->
                     By.cssSelector("input[aria-label='Question 1 short answer']");
             case "Delete question" -> By.cssSelector("span[data-test='survey-step2-question-delete-button-1']");
+            case "Co-Authors" -> By.cssSelector("[data-test='survey-step1-coauthors-multiselect']");
+            case "Participants" -> By.cssSelector("[data-test='survey-step3-user-search-input']");
             default -> throw new IllegalArgumentException("Unknown survey wizard control: " + control);
         };
+    }
+
+    // --- Additions for testcase automation (N103, N116, N137, N139, N141, N142, N192, N193,
+    //     N197, N204, N231, N282-N287, N322-N324, N330, N339) ---
+    //
+    // Wizard-stage readers and option editing. Per the page-object rules a multi-stage wizard is
+    // exempt from the size guideline and may expose stage-scoped readers even for a single
+    // scenario: the locators below are scoped by wizard stage, question index or modal, so
+    // hoisting them into step definitions would leak the wizard's internal structure.
+
+    // --- Step 2: per-question structural edit rules (N282-N286) ---
+
+    /**
+     * True when the question at the given 1-based index offers its Type dropdown. Only custom
+     * questions in Add mode or in a Draft expose it; template-sourced, EA-sourced and any
+     * question on a non-Draft survey must not.
+     */
+    public boolean isTypeSelectorVisible(int questionNum) {
+        return !driver.findElements(By.cssSelector(
+                "ng-select[data-test='survey-step2-question-type-dropdown-" + questionNum + "']")).isEmpty();
+    }
+
+    /** True when the option rows of a choice question are editable (Add Option link enabled). */
+    public boolean areOptionsEditable(int questionNum) {
+        List<WebElement> addLinks = driver.findElements(
+                By.cssSelector("[data-test='survey-step2-add-option-link-" + questionNum + "']"));
+        if (addLinks.isEmpty()) {
+            return false;
+        }
+        WebElement link = addLinks.get(0);
+        String cls = link.getAttribute("class");
+        return link.isEnabled() && (cls == null || !cls.contains("disable"));
+    }
+
+    /** True when the Required toggle of the given question can be changed. */
+    public boolean isRequiredToggleEditable(int questionNum) {
+        List<WebElement> toggles = driver.findElements(
+                By.cssSelector("[data-test='survey-step2-question-required-toggle-" + questionNum + "'] input,"
+                        + " [data-test='survey-step2-question-required-toggle-" + questionNum + "']"));
+        if (toggles.isEmpty()) {
+            return false;
+        }
+        WebElement toggle = toggles.get(0);
+        return toggle.isEnabled() && toggle.getAttribute("disabled") == null;
+    }
+
+    /** Toggles the Required switch of the given question. */
+    public void setQuestionRequired(int questionNum, boolean required) {
+        WebElement toggle = WaitUtils.waitForClickable(By.cssSelector(
+                "[data-test='survey-step2-question-required-toggle-" + questionNum + "'] input"));
+        if (toggle.isSelected() != required) {
+            ActionUtils.scroll(toggle);
+            toggle.click();
+        }
+    }
+
+    // --- Step 2: option add / remove on an existing question (N322-N324) ---
+
+    /** Appends a new option row to a choice question and fills it. */
+    public void addOption(int questionNum, String value) {
+        // Count the existing rows BEFORE adding: the new row lands at existingRows + 1, and the
+        // option inputs are 1-indexed in their data-test attribute.
+        int newRowIndex = optionInputs(questionNum).size() + 1;
+
+        WebElement addOption = getDriver().findElement(
+                By.cssSelector("[data-test='survey-step2-add-option-link-" + questionNum + "']"));
+        ActionUtils.scroll(addOption);
+        WaitUtils.waitForClickable(addOption).click();
+
+        WebElement input = WaitUtils.waitUntilVisible(By.cssSelector(
+                "input[data-test='survey-step2-option-input-" + questionNum + "-" + newRowIndex + "']"));
+        input.clear();
+        input.sendKeys(value);
+    }
+
+    /** Removes the option row holding the given value from a choice question. */
+    public void removeOption(int questionNum, String value) {
+        List<WebElement> options = optionInputs(questionNum);
+        for (int i = 0; i < options.size(); i++) {
+            if (value.equals(options.get(i).getAttribute("value"))) {
+                WebElement remove = getDriver().findElement(By.cssSelector(
+                        "[data-test='survey-step2-remove-option-link-"
+                                + questionNum + "-" + (i + 1) + "']"));
+                ActionUtils.scroll(remove);
+                WaitUtils.waitForClickable(remove).click();
+                return;
+            }
+        }
+        throw new IllegalArgumentException(
+                "Option '" + value + "' not found on question " + questionNum);
+    }
+
+    /** Current option values of a choice question, in display order. */
+    public List<String> getOptions(int questionNum) {
+        return optionInputs(questionNum).stream()
+                .map(e -> e.getAttribute("value"))
+                .filter(v -> v != null && !v.trim().isEmpty())
+                .map(String::trim)
+                .collect(Collectors.toList());
+    }
+
+    private List<WebElement> optionInputs(int questionNum) {
+        return driver.findElements(By.cssSelector(
+                "input[data-test^='survey-step2-option-input-" + questionNum + "-']"));
+    }
+
+    // --- Step 2: design preview interactivity (N116) ---
+
+    /**
+     * True when the Design-step preview control of a question accepts input. The author must not
+     * be able to answer their own survey from Step 2, so this must be false for every type.
+     */
+    public boolean isDesignPreviewInputInteractive(String questionText) {
+        WebElement card = driver.findElement(By.xpath(
+                "//app-create-survey-step-two//div[contains(@class,'question-item')]"
+                        + "[.//input[@value='" + questionText + "']]"));
+        List<WebElement> previews = card.findElements(By.cssSelector(
+                ".question-preview input, .question-preview textarea, .preview-control input"));
+        return previews.stream()
+                .anyMatch(e -> e.isEnabled() && e.getAttribute("readonly") == null);
+    }
+
+    // --- Step 4: preview & summary (N141, N142, N210, N330) ---
+
+    /** True when every Step-4 preview control renders read-only inside a disabled fieldset. */
+    public boolean isPreviewReadOnly() {
+        WaitUtils.waitForAppReady();
+
+        List<WebElement> controls = driver.findElements(By.cssSelector(
+                "app-create-survey-step-four input,"
+                        + " app-create-survey-step-four textarea,"
+                        + " app-create-survey-step-four ng-select"
+        ));
+
+        if (controls.isEmpty()) return false;
+
+        for (WebElement control : controls) {
+
+            WebElement fieldset = null;
+
+            try {
+                fieldset = control.findElement(By.xpath("./ancestor::fieldset[1]"));
+            } catch (Exception ignored) {
+            }
+
+            boolean insideDisabledFieldset =
+                    fieldset != null &&
+                            fieldset.getAttribute("disabled") != null;
+
+            boolean readonly =
+                    "true".equalsIgnoreCase(control.getAttribute("readonly"));
+
+            boolean ariaDisabled =
+                    "true".equalsIgnoreCase(control.getAttribute("aria-disabled"));
+
+            boolean ngSelectDisabled =
+                    control.getAttribute("class") != null &&
+                            control.getAttribute("class").contains("ng-select-disabled");
+
+            boolean nativeDisabled =
+                    control.getAttribute("disabled") != null;
+
+            if (!insideDisabledFieldset
+                    && !readonly
+                    && !ariaDisabled
+                    && !ngSelectDisabled
+                    && !nativeDisabled) {
+
+                System.out.println(
+                        "Editable control found: "
+                                + control.getTagName()
+                                + " | type=" + control.getAttribute("type")
+                                + " | aria-label=" + control.getAttribute("aria-label")
+                                + " | class=" + control.getAttribute("class")
+                );
+
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /** Badge shown on the Step-4 preview header, e.g. "Preview (read-only)". */
+    public String getPreviewBadgeText() {
+        return WaitUtils.waitUntilVisible(
+                By.cssSelector("app-create-survey-step-four .badge")).getText().trim();
+    }
+
+    /** Summary values rendered on Step 4, keyed by their label. */
+    public Map<String, String> getSummaryValues() {
+        WaitUtils.waitForAppReady();
+        Map<String, String> summary = new LinkedHashMap<>();
+        for (WebElement row : driver.findElements(By.cssSelector(
+                "app-create-survey-step-four .summary-item, app-create-survey-step-four .summary-row"))) {
+            List<WebElement> parts = row.findElements(By.cssSelector("span, div"));
+            if (parts.size() >= 2) {
+                summary.put(parts.get(0).getText().trim(), parts.get(1).getText().trim());
+            }
+        }
+        return summary;
+    }
+
+    /** True when the Step-4 preview header overflows its container (name too long to render). */
+    public boolean isPreviewHeaderOverflowing() {
+        WebElement header = WaitUtils.waitUntilVisible(By.cssSelector("app-create-survey-step-four .survey-header h5"));
+
+        Long scrollWidth = (Long) ((JavascriptExecutor) driver)
+                .executeScript("return arguments[0].scrollWidth;", header);
+
+        Long clientWidth = (Long) ((JavascriptExecutor) driver)
+                .executeScript("return arguments[0].clientWidth;", header);
+
+        return scrollWidth > clientWidth;
+    }
+
+    // --- Step 1: field persistence, placeholders, template grouping (N197, N204, N231, N339) ---
+
+    /** Step-1 field values as currently rendered, keyed by field label. */
+    public Map<String, String> getStep1Values() {
+        WaitUtils.waitForAppReady();
+        Map<String, String> values = new LinkedHashMap<>();
+        values.put("Survey Name", attributeOf(By.cssSelector("[data-test='survey-step1-name-input']"), "value"));
+        values.put("Description", attributeOf(descriptionArea, "value"));
+        values.put("Start Date", attributeOf(By.cssSelector("[controlname='startDate'] input"), "value"));
+        values.put("End Date", attributeOf(By.cssSelector("[controlname='endDate'] input"), "value"));
+        values.put("Template", textOf(By.cssSelector("[data-test='survey-step1-template-dropdown'] .ng-value-label")));
+        values.put("Co-Authors", textOf(By.cssSelector("[data-test='survey-step1-coauthor-dropdown'] .ng-value-label")));
+        List<WebElement> toggle = driver.findElements(By.cssSelector("[data-test='survey-step1-email-toggle']"));
+        values.put("Email Notifications", toggle.isEmpty() ? "" : String.valueOf(toggle.get(0).isSelected()));
+        return values;
+    }
+
+    /** Placeholder text of a named Step-1 control (co-author / participant selectors). */
+    public String getControlPlaceholder(String control) {
+
+        WebElement element = WaitUtils.waitUntilVisible(wizardControl(control));
+
+        String placeholder = element.getAttribute("placeholder");
+
+        if (placeholder == null || placeholder.trim().isEmpty()) {
+            List<WebElement> placeholderElement =
+                    element.findElements(By.cssSelector(".ng-placeholder"));
+
+            placeholder = placeholderElement.isEmpty()
+                    ? ""
+                    : placeholderElement.get(0).getText();
+        }
+
+        return placeholder == null ? "" : placeholder.trim();
+    }
+
+    /** Optgroup heading a template sits under in the Step-1 template selector. */
+    public String getTemplateGroupFor(String templateName) {
+
+        WebElement option = WaitUtils.waitUntilVisible(By.xpath(
+                "//ng-dropdown-panel//span[normalize-space()='" + templateName + "']"));
+        WebElement group = option.findElement(By.xpath(
+                "./preceding::div[contains(@class,'ng-optgroup')][1]"));
+        return group.getText().trim();
+    }
+
+    /** True when the wizard opened against an existing survey rather than a blank Create. */
+    public boolean isEditModeFor(String surveyName) {
+        try {
+            String value = WaitUtils.waitUntilVisible(
+                    By.cssSelector("[data-test='survey-step1-name-input']")).getAttribute("value");
+            return surveyName.equals(value == null ? "" : value.trim());
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    // --- Step 3: participant picker (N137, N192, N193) ---
+
+    /** Names currently offered by the available-participants picker. */
+    public List<String> getPickerNames() {
+        WaitUtils.waitForAppReady();
+        return driver.findElements(By.cssSelector(
+                        "app-create-survey-step-three div[role='listitem'] div[aria-hidden='true']")).stream()
+                .map(e -> e.getText().trim())
+                .filter(t -> !t.isEmpty())
+                .collect(Collectors.toList());
+    }
+
+    /** Section headings the picker groups its options under ("Users", "User Groups"). */
+    public List<String> getPickerSectionNames() {
+        WaitUtils.waitForAppReady();
+        return driver.findElements(By.cssSelector(
+                        ".invite-panel a[data-test^='survey-step3-']")).stream()
+                .map(e -> e.getText().trim())
+                .filter(t -> !t.isEmpty())
+                .collect(Collectors.toList());
+    }
+
+    /** True when the picker shows its no-match empty state. */
+    public boolean isPickerEmptyStateShown() {
+        return isElementDisplayed(By.xpath(
+                "//app-create-survey-step-three"
+                        + "//app-nodata"
+                        + "//div[normalize-space()='No users match your search']"
+        ));
+    }
+
+    /** Type ("User" / "User Group") recorded against a selected invitee. */
+    public String getParticipantType(String name) {
+        WebElement row = WaitUtils.waitUntilVisible(By.xpath(
+                "//div[@aria-label='Selected Participants']"
+                        + "//div[@role='listitem']"
+                        + "[.//span[normalize-space()='" + name + "']]"
+        ));
+
+        List<WebElement> badge = row.findElements(
+                By.cssSelector(".badge")
+        );
+
+        return badge.isEmpty() ? "User" : badge.get(0).getText().trim();
+    }
+
+    // --- Step 2 element modal: search, badges, attribute metadata (N138, N139, N255-N258, N264) ---
+
+    /** Types a name/alias into the element search field of the attribute modal. */
+    public void searchElements(String nameOrAlias) {
+        WebElement box = WaitUtils.waitUntilVisible(
+                By.cssSelector("[data-test='survey-attr-element-search-input']"));
+        box.clear();
+        box.sendKeys(nameOrAlias);
+    }
+
+    /** Selects a Type and a Stereotype in the element search filters. */
+    public void filterElements(String type, String stereotype) {
+        selectNgOption("[data-test='survey-attr-element-type-dropdown']", type);
+        selectNgOption("[data-test='survey-attr-element-stereotype-dropdown']", stereotype);
+    }
+
+    /** Element names currently listed by the modal's result datatable. */
+    public List<String> getElementResults() {
+        WaitUtils.waitForCommonLoader();
+        return driver.findElements(By.cssSelector(
+                        "[data-test='survey-attr-element-table'] tbody tr td:nth-child(2)")).stream()
+                .map(e -> e.getText().trim())
+                .filter(t -> !t.isEmpty())
+                .collect(Collectors.toList());
+    }
+
+    /** Current text held by the element search field (empty after Clear Filters). */
+    public String getElementSearchText() {
+        String value = WaitUtils.waitUntilVisible(
+                By.cssSelector("[data-test='survey-attr-element-search-input']")).getAttribute("value");
+        return value == null ? "" : value.trim();
+    }
+
+    /** Labels of the selected-element badges shown above the modal's attribute step. */
+    public List<String> getSelectedElementBadges() {
+        return driver.findElements(By.cssSelector(
+                        "[data-test='survey-attr-selected-badge'], .selected-elements .badge")).stream()
+                .map(e -> e.getText().trim())
+                .filter(t -> !t.isEmpty())
+                .collect(Collectors.toList());
+    }
+
+    /** Attribute names offered for one element in the modal's Attributes step. */
+    public List<String> getAttributeNamesForElement(String elementName) {
+        expandElement(elementName);
+        return driver.findElements(By.cssSelector(
+                        "input[data-test='survey-attr-attribute-checkbox']")).stream()
+                .map(e -> e.getAttribute("data-test-name"))
+                .filter(n -> n != null && !n.trim().isEmpty())
+                .collect(Collectors.toList());
+    }
+
+    /** True when a tagged value with the given name is listed at all (MDG read access). */
+    public boolean isAttributeListed(String attributeName) {
+        waitForAppReady();
+        waitForCommonLoader();
+        return !driver.findElements(By.cssSelector(
+                "input[data-test-name='" + attributeName + "']")).isEmpty();
+    }
+
+    /** Type badge text rendered beside a tagged value in the attribute modal. */
+    public String getAttributeTypeBadge(String attributeName) {
+        WebElement row = WaitUtils.waitUntilVisible(By.xpath(
+                "//input[@data-test-name='" + attributeName + "']/ancestor::*[self::tr or self::div][1]"));
+        return row.findElement(By.cssSelector("[aria-label^='type:'], .type-badge")).getText().trim();
+    }
+
+    /** Attribute names grouped by element type on the modal's Summary step. */
+    public Map<String, List<String>> getAttributeSummaryByType() {
+        Map<String, List<String>> summary = new LinkedHashMap<>();
+        for (WebElement group : driver.findElements(By.cssSelector(
+                "[data-test='survey-attr-summary-group'], .summary-group"))) {
+            String type = group.findElement(By.cssSelector(".group-title, h6")).getText().trim();
+            List<String> attributes = group.findElements(By.cssSelector(".summary-attribute, li")).stream()
+                    .map(e -> e.getText().trim())
+                    .filter(t -> !t.isEmpty())
+                    .collect(Collectors.toList());
+            summary.put(type, attributes);
+        }
+        return summary;
+    }
+
+    /**
+     * True when the attribute modal rendered without an error banner. A single failing FQName
+     * tagged-value fetch must be treated as empty rather than aborting the whole modal.
+     */
+    public boolean isAttributeModalHealthy() {
+        waitForAppReady();
+        return isElementDisplayed(By.cssSelector("ngb-modal-window"))
+                && driver.findElements(By.cssSelector(
+                        "ngb-modal-window .error-state, ngb-modal-window .alert-danger")).isEmpty();
+    }
+
+    private void selectNgOption(String dropdownSelector, String value) {
+        WaitUtils.waitForClickable(By.cssSelector(dropdownSelector)).click();
+        WaitUtils.waitForClickable(By.xpath(
+                "//ng-dropdown-panel//span[normalize-space()='" + value + "']")).click();
+    }
+
+    private String attributeOf(By locator, String attribute) {
+        List<WebElement> found = driver.findElements(locator);
+        if (found.isEmpty()) {
+            return "";
+        }
+        String value = found.get(0).getAttribute(attribute);
+        return value == null ? "" : value.trim();
+    }
+
+    private String textOf(By locator) {
+        List<WebElement> found = driver.findElements(locator);
+        return found.isEmpty() ? "" : found.get(0).getText().trim();
     }
 
     // --- Private Helper ---

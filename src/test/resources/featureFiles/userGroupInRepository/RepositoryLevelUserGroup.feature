@@ -288,7 +288,7 @@ Feature: UserGroup - Repository level TestCase
 		And  Add user in group "test user17"
 		And  User click "Save" button
 		And  User click Edit on action column of "testUserGroupTC17" Group
-		Then Validate added users should be selected "test user17" "TC17 Verify New Users Can Be Added to a User Group"
+		Then Validate added users should be selected "test user17"
 
 	@TC19 @TC23
 	Scenario: Verify 'Save' and 'Cancel' Options Are Available on User Group create & edit Page

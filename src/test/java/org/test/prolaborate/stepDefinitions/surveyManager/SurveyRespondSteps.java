@@ -1,11 +1,13 @@
 package org.test.prolaborate.stepDefinitions.surveyManager;
 
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
+import org.test.prolaborate.stepDefinitions.common.CommonUiSteps;
 import prolaborate.utils.ActionUtils;
 import prolaborate.utils.TableUtil;
 
@@ -86,7 +88,7 @@ public class SurveyRespondSteps extends BaseSteps {
 
     @Then("completed survey should be in read-only mode")
     public void completedSurveyShouldBeInReadOnlyMode() {
-
+        waitForAppReady();
         List<WebElement> questionCards = getDriver().findElements(By.cssSelector(".respond-questions .question-card"));
 
         assertFalse(questionCards.isEmpty(), "No survey question cards found");
@@ -231,4 +233,25 @@ public class SurveyRespondSteps extends BaseSteps {
         }
     }
 
+    @And("View the answers of user {string}")
+    public void viewTheAnswersOfUser(String userName) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        int actions = TableUtil.getColumnIndex("Actions");
+        int headerIndexForName = TableUtil.getColumnIndex("Participant Name");
+        List<WebElement> rows = getDriver().findElements(By.xpath("//tbody//tr"));
+        for (int row = 1; row <= rows.size(); row++) {
+            List<WebElement> nameCells = getDriver().findElements(By.xpath("//tbody//tr[" + row + "]//td[" + headerIndexForName + "]"));
+            if (nameCells.isEmpty()) continue;
+
+            String actualName = nameCells.get(0).getText().trim();
+            if (!actualName.equalsIgnoreCase(userName)) continue;
+
+            By actionLocator = By.xpath(
+                    "//tbody//tr[" + row + "]//td[" + actions + "]" +
+                            "//*[self::span or self::a or self::button][normalize-space()='View']");
+            waitForClickable(actionLocator).click();
+        }
+    }
 }

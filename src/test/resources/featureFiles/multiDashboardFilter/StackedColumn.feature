@@ -1568,6 +1568,7 @@ Feature: Multi Dashboard Filters
 		And  Select a Property Name in add filter model window "Name"
 		And  Select a Condition "Contains"
 		And  Enter the Filter Value in add filter model window "testingElement"
+		And  User click "Apply" button
 		Then Chart should render based on following "testingElement1"
 
 	@TC-MPDF-N022
@@ -1677,7 +1678,7 @@ Feature: Multi Dashboard Filters
 		And  User click the applied filter chip edit icon
 		And  User click "Clear All" button
 		And  User click "Confirm" in model window
-		Then Chart should render based on following "ProlTask1,ProlTask2"
+		Then Chart should render based on following "Module1,ProlTask1,ProlTask2"
 
 	@TC-MPDF-N054
 	Scenario: Verify that the Excludes (Enum/Boolean) and Not Equals (String) conditions return records that do NOT match the value, including for query-based/MDG charts

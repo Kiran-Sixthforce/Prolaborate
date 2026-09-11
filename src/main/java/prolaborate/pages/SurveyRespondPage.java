@@ -6,6 +6,7 @@ import org.openqa.selenium.WebElement;
 import prolaborate.utils.WaitUtils;
 
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * Survey Respond page — the participant-facing screen reached from My Surveys or from
@@ -57,48 +58,88 @@ public class SurveyRespondPage extends BasePage {
      * Current answer held by the question whose text matches, whatever control renders it.
      * Used to assert that partial answers survived Save Progress or a survey close.
      */
-    public String getAnswer(String questionText) {
-        WebElement card = getQuestionCard(questionText);
+    public String getAnswer(String question) {
 
+        WebElement card = getQuestionCard(question);
+
+        // 1. Text input answers - editable mode
         List<WebElement> inputs = card.findElements(
-                By.cssSelector("[data-test^='survey-respond-answer-input'] input, input"));
+                By.cssSelector("input[data-test^='survey-respond-answer-input']")
+        );
+
         if (!inputs.isEmpty()) {
             String value = inputs.get(0).getAttribute("value");
+
             if (value != null && !value.trim().isEmpty()) {
                 return value.trim();
             }
         }
 
+        // 2. Textarea answers
         List<WebElement> areas = card.findElements(By.tagName("textarea"));
+
         if (!areas.isEmpty()) {
             String value = areas.get(0).getAttribute("value");
+
             if (value != null && !value.trim().isEmpty()) {
                 return value.trim();
             }
         }
 
+        // 3. Radio / checkbox answers
         List<WebElement> checked = card.findElements(
-                By.cssSelector("input[type='radio']:checked, input[type='checkbox']:checked"));
+                By.cssSelector(
+                        "input[type='radio']:checked, " +
+                                "input[type='checkbox']:checked"
+                )
+        );
+
         if (!checked.isEmpty()) {
+
             StringBuilder selected = new StringBuilder();
+
             for (WebElement box : checked) {
+
                 if (selected.length() > 0) {
                     selected.append(",");
                 }
+
                 selected.append(labelFor(card, box));
             }
+
             return selected.toString();
         }
 
-        List<WebElement> chosen = card.findElements(By.cssSelector(".ng-select .ng-value-label"));
+        // 4. Multi-select answers
+        List<WebElement> chosen = card.findElements(
+                By.cssSelector(".ng-select .ng-value-label")
+        );
+
         if (!chosen.isEmpty()) {
-            return chosen.get(0).getText().trim();
+            return chosen.stream()
+                    .map(e -> e.getText().trim())
+                    .collect(Collectors.joining(","));
         }
 
+        // 5. Star rating
         List<WebElement> filledStars = card.findElements(
-                By.cssSelector("[data-test^='survey-respond-star'].filled, [data-test^='survey-respond-star'].active"));
+                By.cssSelector(
+                        "[data-test^='survey-respond-star'].filled, " +
+                                "[data-test^='survey-respond-star'].active"
+                )
+        );
+
         if (!filledStars.isEmpty()) {
             return String.valueOf(filledStars.size());
+        }
+
+        // 6. Read-only / retained answers
+        List<WebElement> viewAnswers = card.findElements(
+                By.cssSelector(".view-answer-box")
+        );
+
+        if (!viewAnswers.isEmpty()) {
+            return viewAnswers.get(0).getText().trim();
         }
 
         return "";
@@ -176,8 +217,11 @@ public class SurveyRespondPage extends BasePage {
 
     private WebElement getQuestionCard(String questionText) {
         WaitUtils.waitForAppReady();
-        return driver.findElements(questionCards).stream()
-                .filter(c -> c.findElement(By.cssSelector(".q-body")).getText().trim().equals(questionText))
+        return driver.findElements(questionCards)
+                .stream()
+                .filter(c ->
+                        c.findElement(By.cssSelector(".q-body"))
+                                .getText().trim().equals(questionText))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException(
                         "Question not found on the respond page: " + questionText));
@@ -194,11 +238,4 @@ public class SurveyRespondPage extends BasePage {
         return control.getAttribute("value") == null ? "" : control.getAttribute("value").trim();
     }
 
-    private boolean isElementDisplayed(By locator) {
-        try {
-            return WaitUtils.waitUntilVisible(locator).isDisplayed();
-        } catch (Exception e) {
-            return false;
-        }
-    }
 }

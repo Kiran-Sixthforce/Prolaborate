@@ -177,10 +177,10 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Input field validation message is shown properly \n--->TestCase Pass<---");
     }
 
-    @Then("Validate added users should be selected {string} {string}")
-    public void validateAddedUsersShouldBeSelected(@NonNull String usersName, String testCase) {
+    @Then("Validate added users should be selected {string}")
+    public void validateAddedUsersShouldBeSelected(@NonNull String usersName) {
         waitForCommonLoader();
-        System.out.println(testCase);
+
         String[] expected = usersName.split(",");
         for (String nameOfGroup : expected) {
             boolean userCheckBox = Objects.requireNonNull(getDriver().findElement(By.xpath("//div[contains(@class,'user-groups-user-list')]//ul//span[text()=' " + nameOfGroup + " ']/following-sibling::span/button")).getAttribute("class")).contains("success");
@@ -1550,13 +1550,13 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Assigned Group is Removed\n--->TestCase Pass<---");
     }
 
-    @Then("Pagination option should be shown {string}")
-    public void paginationOptionShouldBeShown(String testCase) {
+    @Then("Pagination option should be shown")
+    public void paginationOptionShouldBeShown() {
         waitForAppReady();
         waitForCommonLoader();
-        System.out.println(testCase);
-        boolean pagination = getDriver().findElement(By.xpath("//p-select")).isDisplayed();
-//        boolean pagination = getDriver().findElement(By.xpath("//p-dropdown")).isDisplayed();
+
+         boolean pagination = getDriver().findElement(By.xpath("//p-select")).isDisplayed();
+
         assertTrue(pagination, "Pagination option is not shown\n--->TestCase Fail<---");
         System.out.println("Pagination option is shown\n--->TestCase Pass<---");
     }

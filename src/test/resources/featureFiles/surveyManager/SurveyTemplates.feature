@@ -31,7 +31,7 @@ Feature: Survey Templates - system and custom templates
 		And "Cancel" button should be visible
 		And "Use Template" button should be visible
 
-	@TC-SURV-N057
+	@TC-SURV-N057 @TC-SURV-N117
 	Scenario: Saving a custom template with a duplicate name is rejected
 
 		And  User open "Manage Surveys" from the Survey sidebar
@@ -78,3 +78,81 @@ Feature: Survey Templates - system and custom templates
 		Then Template "Cloud Q3" should not be listed
 		And  Templates page should list system templates:
 			| Lifecycle Assessment |
+
+	@TC-SURV-N118
+	Scenario: A custom template deleted by one admin disappears for other survey managers
+
+		And  User open "Manage Surveys" from the Survey sidebar
+		And  User click the "Create Survey" card
+		And  User enter "Shared Template" into "Survey Name *"
+		And  Select a To Date "Tomorrow"
+		And  User click "Next" button
+		And  User add a Q1 "Short Answer" question "What is your full name?"
+		And  User click "Next" button
+		And  User add participant "Admin User"
+		And  User click "Next" button
+		And  User click "Publish Survey" button
+		And  User click More on action column of "Shared Template" Survey
+		And  User select from dropdown "Save as Template"
+
+		And  Sign out the user
+		And  Login as "adminuser@mail.com"
+		And  User click on burger menu
+		And  User click on the "Surveys" option under Repository Configuration
+		And  User open "Templates" from the Survey sidebar
+		Then Template "Shared Template" should be listed
+
+		When Sign out the user
+		And  Login as "admin@prolaborate.com"
+		And  User open repository
+		And  User click on burger menu
+		And  User click on the "Surveys" option under Repository Configuration
+		And  User open "Templates" from the Survey sidebar
+		And  User delete template "Shared Template"
+		And  User click "Delete" in model window
+
+		And  Sign out the user
+		And  Login as "adminuser@mail.com"
+		And  User click on burger menu
+		And  User click on the "Surveys" option under Repository Configuration
+		And  User open "Templates" from the Survey sidebar
+		Then Template "Shared Template" should not be listed
+
+	@TC-SURV-N335
+	Scenario: A survey can be saved as a template when the same name exists in another repository
+
+		And  User open "Manage Surveys" from the Survey sidebar
+		And  User click the "Create Survey" card
+		And  User enter "Annual Review" into "Survey Name *"
+		And  Select a To Date "Tomorrow"
+		And  User click "Next" button
+		And  User add a Q1 "Short Answer" question "What is your full name?"
+		And  User click "Next" button
+		And  User add participant "Admin User"
+		And  User click "Next" button
+		And  User click "Publish Survey" button
+		And  User click More on action column of "Annual Review" Survey
+		And  User select from dropdown "Save as Template"
+
+		And  User click prolaborate header
+		And  User click on burger menu
+		And  User click on the "Repositories" option under Portal Settings
+		And  User open "Test Repository2" Repository in Repositories page
+		And  User click on burger menu
+		And  User click on the "Surveys" option under Repository Configuration
+		And  User open "Manage Surveys" from the Survey sidebar
+		And  User click the "Create Survey" card
+		And  User enter "Annual Review" into "Survey Name *"
+		And  Select a To Date "Tomorrow"
+		And  User click "Next" button
+		And  User add a Q1 "Short Answer" question "What is your full name?"
+		And  User click "Next" button
+		And  User add participant group "Administrators"
+		And  User click "Next" button
+		And  User click "Publish Survey" button
+		And  User click More on action column of "Annual Review" Survey
+		And  User select from dropdown "Save as Template"
+
+		Then PB Alert message "Survey saved as a custom template successfully." should be displayed
+		When User open "Templates" from the Survey sidebar
+		Then Template "Annual Review" should be listed
