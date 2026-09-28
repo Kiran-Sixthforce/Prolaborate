@@ -168,6 +168,24 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("User Group is Available in Table\n--->TestCase Pass<---");
     }
 
+    @Then("^User Group should not be listed in (User Group|User Group Management|Add Existing User Group) table \"([^\"]*)\"$")
+    public void userGroupShouldNotBeListedInTable(String action, String expectUserGroupName) {
+        waitForAppReady();
+        waitForCommonLoader();
+        System.out.println("Checking in " + action + " table");
+
+        List<WebElement> userGroupNameList = getDriver().findElements(By.xpath("//td[2]//a//span[text()]"));
+
+        List<String> foundUserGroups = new ArrayList<>();
+        for (WebElement userGroupName : userGroupNameList) {
+            foundUserGroups.add(userGroupName.getText().trim());
+        }
+        System.out.println(foundUserGroups);
+
+        assertFalse(foundUserGroups.contains(expectUserGroupName), "User group is Available\n--->TestCase Fail<---");
+        System.out.println("User Group is not Available in Table\n--->TestCase Pass<---");
+    }
+
     @Then("User Group name input field should displayed error message {string}")
     public void userGroupNameInputFieldShouldDisplayedErrorMessage(String expectedError) {
         waitForCommonLoader();

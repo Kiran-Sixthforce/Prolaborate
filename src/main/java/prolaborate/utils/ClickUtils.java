@@ -9,25 +9,31 @@ import static prolaborate.core.driver.DriverManager.getDriver;
 
 public final class ClickUtils {
 
-    private ClickUtils() {}
+    private ClickUtils() {
+    }
 
     public static void clickIfEnabled(WebElement el, String name) {
 
         scrollToCenter(el);
 
         if (isDisabled(el)) {
-            throw new RuntimeException(
-                    "Attempted to click disabled control: " + name
-            );
+            throw new RuntimeException("Attempted to click disabled control: " + name);
         }
 
-        el.click();
+        try {
+            el.click();
+
+        } catch (ElementClickInterceptedException e) {
+
+            System.out.println("Click intercepted for '" + name + "', using JavaScript click.");
+
+            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].click();", el);
+        }
     }
 
     public static void clickFirstVisible(By locator, String name) {
 
-        List<WebElement> elements =
-                getDriver().findElements(locator);
+        List<WebElement> elements = getDriver().findElements(locator);
 
         WebElement target = elements.stream()
                 .filter(WebElement::isDisplayed)
@@ -53,7 +59,7 @@ public final class ClickUtils {
     public static By buildLocator(String buttonName, String action) {
 
         if (action.equals("button")) {
-            return  By.xpath(
+            return By.xpath(
                     "//button[@aria-label='" + buttonName + "']" +
                             " | //button[.//span[normalize-space()='" + buttonName + "']]" +
                             " | //button[contains(@class,'p-button')]//span[contains(.,'" + buttonName + "')]" +

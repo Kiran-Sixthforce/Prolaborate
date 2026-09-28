@@ -1,7 +1,6 @@
 package org.test.prolaborate.stepDefinitions.surveyManager;
 
 import io.cucumber.datatable.DataTable;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -20,7 +19,8 @@ import java.time.format.TextStyle;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 
-import static org.test.prolaborate.stepDefinitions.common.DashboardFilterPanelSteps.selectedToDate;
+import static org.test.prolaborate.stepDefinitions.common.CommonUiSteps.resolveDate;
+import static org.test.prolaborate.stepDefinitions.common.CommonUiSteps.selectedToDate;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
@@ -194,8 +194,8 @@ public class SurveyManagerSteps extends BaseSteps {
         }
     }
 
-    @Then("Due Date card should show a days-left sub-label")
-    public void dueDateCardShouldShowDaysLeftSubLabel() {
+    @Then("Due Date card should show a days-left sub-label {string}")
+    public void dueDateCardShouldShowDaysLeftSubLabel(String date) {
         waitForAppReady();
         waitForCommonLoader();
 
@@ -203,7 +203,9 @@ public class SurveyManagerSteps extends BaseSteps {
 
         int actualDays = Integer.parseInt(text.replaceAll("\\D+", ""));
 
-        long expectedDays = ChronoUnit.DAYS.between(LocalDate.now(), selectedToDate);
+        LocalDate expectedDate = resolveDate(date);
+
+        long expectedDays = ChronoUnit.DAYS.between(LocalDate.now(), expectedDate);
 
         assertEquals(actualDays, expectedDays,
                 "Incorrect days left displayed.");

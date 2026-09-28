@@ -14,19 +14,19 @@ import java.util.Map;
 import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.sleep;
+import static prolaborate.utils.WaitUtils.waitForAppReady;
 
 public class SignUpUserSteps extends BaseSteps {
 
     String activationLink;
 
-    @And("^User (Enable|Disable) Sign Up Settings$")
-    public void userSignUpSettings(String action) {
-        sleep();
-        if (action.equals("Enable")) {
-            getDriver().findElement(By.xpath("//app-switchbtn//label[normalize-space(text())='Enable']")).click();
-        } else {
-            getDriver().findElement(By.xpath("//app-switchbtn//label[normalize-space(text())='Disable']")).click();
-        }
+    @And("^User (Enable|Disable) (Sign Up Settings|Mailer Configuration)$")
+    public void userSignUpSettings(String action, String page) {
+        waitForAppReady();
+        By switchOption = By.xpath(
+                "//app-switchbtn//label[normalize-space()='" + action + "']");
+
+        getDriver().findElement(switchOption).click();
     }
 
     @And("Create User with details and click Create Account:")

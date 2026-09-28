@@ -56,7 +56,7 @@ Production code — `src/main/java/prolaborate/`
 - `core/driver/{DriverManager, DriverFactory}` — thread-local driver (parallel-safe)
 - `core/db/{DatabaseService, DatabaseFactory, MySqlDatabaseUtils, MsSqlDatabaseUtils}`
 - `pages/{BasePage, LoginPage, RepositoryPage, AccessPermissionPage, CreateDashboardPage, MyProfilePage, ArtifactPropertiesPage, MySurveysPage, ManageSurveysPage, SurveyManagerPage, CreateSurveyPage, SurveyDetailPage, SurveyResponsesPage, SurveyRespondPage, SurveyTemplatesPage}` — the current class list is maintained in `.ai/project-index.md`; check it there before assuming a page is missing
-- `pages/components/{TopNavigationBar, Dropdown, RadioButton, Toggle, Card}` — Dropdown/RadioButton/Toggle/Card are **enums**; `TopNavigationBar` is NOT an enum — it is a page object (`extends BasePage`) reached via the `topNavigationBar()` accessor (methods: `clickHeaderLogo`, `clickHomeButton`, `clickProfileIcon`, `clickTopNavigationBarBackButton`, `openTopMenu(ariaLabel)`, `isTopMenuVisible(menuName)`, `openNotificationPanel()`, `getNotificationTexts()`, `hasNotificationContaining(text)`, `isNotificationPanelDisplayed()`)
+- `pages/components/{TopNavigationBar, Dropdown, RadioButton, Toggle, Card}` — Dropdown/RadioButton/Toggle/Card are **enums**; `TopNavigationBar` is NOT an enum — it is a page object (`extends BasePage`) reached via the `topNavigationBar()` accessor (methods: `clickHeaderLogo`, `clickHomeButton`, `clickProfileIcon`, `clickTopNavigationBarBackButton`, `openTopMenu(ariaLabel)`, `clickTopMenuItem(ariaLabel)`, `isTopMenuVisible(menuName)`, `openNotificationPanel()`, `getNotificationTexts()`, `hasNotificationContaining(text)`, `isNotificationPanelDisplayed()`)
 - `utils/{WaitUtils, ClickUtils, ActionUtils, TableUtil, ConfigReader, MailUtil, MFAUtil, MFAQRUtil, QueryReader, FeatureUtil, FileUtil}`
 
 Test code — `src/test/java/org/test/prolaborate/`
@@ -64,7 +64,7 @@ Test code — `src/test/java/org/test/prolaborate/`
 - `hooks/Hooks.java` — `@Before`/`@After` lifecycle + DB restore
 - `runnerClass/TestRunner.java` — glue = `org.test.prolaborate.stepDefinitions` + `org.test.prolaborate.hooks`
 - `helpers/{charts/ChartConfigurationHelper, reports/ReportConfigurationHelper}` — reusable multi-step flow orchestration
-- `stepDefinitions/` — nested sub-packages: `common/`, `charts/designerConfigurationBasedCharts/`, `charts/dynamicCharts/`, `typesOfWidgets/`, `dashboardFilters/`, `accessPermission/`, `multiFactorAuthentication/`, `userGroupInRepository/`, `usersInRepository/`, `userGroupManagement/`, `usersAndLicenseManagement/`, `signUpSettings/`, `surveyManager/`
+- `stepDefinitions/` — nested sub-packages: `common/`, `charts/designerConfigurationBasedCharts/`, `charts/dynamicCharts/`, `typesOfWidgets/`, `dashboardFilters/`, `accessPermission/`, `multiFactorAuthentication/`, `userGroupInRepository/`, `usersInRepository/`, `userGroupManagement/`, `usersAndLicenseManagement/`, `signUpSettings/`, `surveyManager/`, `reviews/` (the current package list is maintained in `.ai/project-index.md` §7 — check it there before assuming a package is missing)
     - `accessPermission/` holds two classes: `SingleAccessSteps` and `CustomizedAccessSteps` (search both when reusing access-permission steps).
     - `dashboardFilters/` holds two classes: `DashboardFilterSteps` and `MultiDashboardFilter` (search both — searching only `DashboardFilterSteps` misses half the package).
     - `surveyManager/` holds **eight** classes: `SurveyManagerSteps`, `SurveyWizardSteps`, `SurveyRespondSteps`, `SurveyTemplateSteps`, `SurveyNotificationSteps`, `SurveyListSteps`, `SurveyQuestionEditSteps`, `SurveyResponsesSteps` (search ALL eight — see Survey Manager Module Standards).
@@ -82,6 +82,7 @@ Do not assume a 1:1 mapping. Confirmed divergences:
 - feature `charts/dynamicChats/` (existing typo "Chats") ↔ step pkg `charts/dynamicCharts/`
 - feature `multiDashboardFilter/`, `multiDashboardFilterQuery/`, `dashboardFilter/` have no direct 1:1 package
 - feature `surveyManager/` ↔ step pkg `surveyManager/` (Survey Manager module — new)
+- feature `reviews/create/` (nested sub-folder) ↔ step pkg `reviews/` — Reviews feature files do not sit directly under `featureFiles/<module>/`; add new Reviews features to the existing sub-folder that matches their area
 Also note `src/test/resources/templates/FilterTemplates.feature` exists.
 
 ## BaseSteps / PageObjectManager Rules (Mandatory)
@@ -194,13 +195,13 @@ The `stepDefinitions/common/` package holds ~20 step classes — far more than `
 
 | Class | Concern |
 |---|---|
-| `CommonUiSteps` | clicks, inputs, components, tables, browser/window control, generic assertions |
+| `CommonUiSteps` | clicks, inputs, components, tables, browser/window control, top-menu navigation, date pickers, generic email assertions, generic assertions |
 | `BurgerMenuSteps` | burger menu + repository-configuration / portal-settings options |
 | `RepositorySteps` | repository open / listing / creation |
 | `ChartSteps` | chart-type selection, single-level chart config, query levels, report widget query/subreport |
 | `WidgetConfigurationSteps` | widget creation and configuration, source selection, milestones/colors, text/image widgets |
 | `DashboardOverviewSteps` | chart interaction on a rendered dashboard, widget toolbar, chart burger menu |
-| `DashboardFilterPanelSteps` | add-filter modal, filter values, conditions, date pickers, min/max, filter removal |
+| `DashboardFilterPanelSteps` | add-filter modal, filter values, conditions, min/max, filter removal (date selection lives in `CommonUiSteps`) |
 | `DashboardSteps`, `UserSteps`, `UserGroupSteps`, `MFASteps`, `SecuritySteps`, `AccessPermissionsSteps`, `SignUpUserSteps`, `DownloadReportsSteps`, `ResourcesManagerSteps`, `ModelingLanguageSteps`, `LifecycleConfigurationSteps`, `SectionSteps`, `PropertiesWindowSteps` | their named areas |
 
 ### Composition rules that govern these steps
@@ -210,8 +211,9 @@ These are **rules**, not inventory — they hold regardless of how the step list
 - **Dropdowns are two lines** — open, then select/unselect (stated in full under Feature Line Generation Pattern and Reuse-First Rules).
 - **Components go through the enum-backed generic steps** — dropdown, toggle, radio button and card. See Component Enum Standards.
 - **Action-column row actions** use the generic action-column step; the `Survey` entity is supported there — use it for Manage Surveys row actions rather than creating a survey-specific row-action step.
-- **Mail assertions:** clear the Mailpit inbox with the existing inbox-clearing step before an email-assertion scenario. Do not create a new mail-cleanup step.
-- **Dates:** the shared filter-panel From/To date steps cover date selection. Do **not** create survey-specific (or any module-specific) date steps.
+- **Mail assertions:** clear the Mailpit inbox with the existing inbox-clearing step before an email-assertion scenario. Do not create a new mail-cleanup step. Survey features assert email with the existing `survey …` email steps (`SurveyNotificationSteps`); **every other module** uses the generic `CommonUiSteps` email steps (`Email notification should be received for {string} with the following details:` / `Email notification should not be received for {string}`). Do **not** create a module-specific email step.
+- **Dates:** the single shared date step in `CommonUiSteps` — `^Select a (From|To|ApprovalStart|ApprovalEnd) Date "([^"]*)"$` — covers every date picker (filter panel From/To, review/approval dates). Do **not** create survey-specific, review-specific or any module-specific date steps; if a new date picker cannot be reached, extend this step rather than adding a new one.
+- **Date values:** the date step resolves its value through `CommonUiSteps.resolveDate`, which accepts `Today`, `Tomorrow`, `Yesterday`, `<n> days from now` (case-insensitive, e.g. `"4 Days From Now"`), `dd/MMM/yyyy` and `dd/MM/yyyy`. When a testcase describes a date relative to today (future due date, "earlier than start date", etc.), use a relative value rather than a hardcoded calendar date so the scenario does not go stale.
 - **Cross-module steps are normal.** A step's package does not always match the module that uses it — breadcrumb assertions live in `userGroupManagement`, AD-selection steps in `usersInRepository`, and both are reused by other modules. Confirm absence across the whole index before declaring a step missing.
 - **Negative counterparts may live in a different class** from the positive form. Search for both wordings before adding one.
 
@@ -248,6 +250,21 @@ Rules:
 - Do NOT generate `User open top menu "{module}"` for hamburger menu navigation — that step is only for the top navigation bar, not the burger menu.
 - Always identify which section the target belongs to — **Portal Settings** or **Repository Configuration** (or **License Configuration**) — and place the option under that exact section text.
 - Always search existing navigation step definitions (`BurgerMenuSteps`, then all `stepDefinitions/**`) before creating a new navigation step. These burger-menu steps already exist and cover every option via the free `{option}` capture — do not duplicate them.
+
+## Navigation Understanding Rules (Top Navigation Bar)
+The header (top navigation bar) has **two different** steps. They are not interchangeable — pick by what the header element does:
+
+| Step | What it does | Use when |
+|---|---|---|
+| `User click top menu "<label>"` | clicks the header link itself (`header a[aria-label='<label>']`) and **navigates directly** to that module | the module is reached from a header link — e.g. `User click top menu "Reviews"`, `User click top menu "Diagrams"` |
+| `User open top menu "<label>"` | clicks the caret next to the header link and **opens that header dropdown** | the scenario needs the header dropdown itself — e.g. `User open top menu "Dashboards"`, `User open top menu "Surveys"` (then assert or pick from the dropdown) |
+
+Both go through `TopNavigationBar` (`clickTopMenuItem(ariaLabel)` / `openTopMenu(ariaLabel)`); a step class must not own header locators.
+
+Rules:
+- Reuse the entry point the module's existing feature files already use. Surveys are entered through the **burger menu** (`"Surveys"` option under Repository Configuration) even though a Surveys header dropdown exists; Reviews are entered with `User click top menu "Reviews"`.
+- Do not use `User open top menu` to navigate to a module page, and do not use `User click top menu` to open a header dropdown.
+- Do not create module-specific header-navigation steps (`User opens Reviews page`, etc.) — the `"<label>"` capture covers every header item.
 
 ## Survey Manager Module Standards
 
@@ -289,7 +306,7 @@ The survey glue is spread across **eight** classes in `surveyManager/`. Searchin
 Composition rules for this module:
 - Answering a survey, Save Progress / Submit, toasts and participant status all reuse existing steps — answering has a DataTable step of its own, the buttons use the generic `(button|icon)` click, the toast uses the generic alert assertion, and status uses the survey-values DataTable step. Do not add steps for these.
 - Saving a survey as a template is composed **entirely from existing generic steps** in the feature file (row More menu → dropdown → name input → Save). Do not create a "save as template" step.
-- Do not create survey-specific date steps — use the shared filter-panel From/To date steps.
+- Do not create survey-specific date steps — use the shared `CommonUiSteps` date step `Select a (From|To|ApprovalStart|ApprovalEnd) Date "<date>"` (see Composition rules → Dates).
 
 ### Cross-module entry points reused by survey features
 - Entry point (burger menu): the `"Surveys"` option under **Repository Configuration**.
@@ -580,7 +597,7 @@ Use these exact lines whenever the testcase describes the same user flow.
 
 ## Step Definition Rules
 - Every step class `extends BaseSteps`; get pages via accessors (never `new` a page).
-- For steps with several fixed variants, follow the house pattern of regex annotations with capture groups/alternations anchored by `^...$` (e.g. `@And("^User (Enable|Disable) Sign Up Settings$")`) instead of creating separate steps per variant.
+- For steps with several fixed variants, follow the house pattern of regex annotations with capture groups/alternations anchored by `^...$` (e.g. `@And("^User (Enable|Disable) (Sign Up Settings|Mailer Configuration)$")`) instead of creating separate steps per variant.
 - Prefer robust locators with stable attributes (`id`, `aria-*`, strong labels) and the app's Angular/PrimeNG structures (`p-datatable`, `ng-select`, `ng-dropdown-panel`, `ngb-modal-window`, `p-paginator`, `fa-icon`).
 - Reuse centralized helpers instead of hand-rolling: `ClickUtils` (`buildLocator`, `clickIfEnabled`, `clickFirstVisible`, `isDisabled`, `scrollToCenter`), `ActionUtils` (`mouseHover`, `mouseHoverUsingJS`, `scroll`, `doubleClick`, `leftClick`, `enter`, `paste`).
 - `TableUtil` for header-driven table reads: `getColumnIndex(header)`, `getColumnValues(tableName, columnNo)`, `getTableColumnValue(rowIdentifier, columnName)` — use these instead of index-hardcoded XPaths.
@@ -594,8 +611,8 @@ Use these exact lines whenever the testcase describes the same user flow.
 ### Notification and email assertion layer
 Survey notifications span three mechanisms — use the existing one for each, and create no new steps:
 - **Settings toggles** → `Toggle.SURVEY_NOTIFY_*` constants driven by `User (enable|disable) the "{toggle}" toggle`.
-- **In-app (bell)** → `TopNavigationBar` (`openNotificationPanel`, `getNotificationTexts`, `hasNotificationContaining`, `isNotificationPanelDisplayed`), reached with `User click on Header Notification icon`. Assert with `In-app notification {string} should (not )?be received`.
-- **Email** → `MailUtil` (Mailpit). Assert with the existing survey email steps (a plain recipient form and a DataTable detail form both exist) — confirm the current wording in `.ai/project-index.md` §7.2 rather than inventing a phrase, and clear the inbox first with the existing inbox-clearing step.
+- **In-app (bell)** → `TopNavigationBar` (`openNotificationPanel`, `getNotificationTexts`, `hasNotificationContaining`, `isNotificationPanelDisplayed`), reached with `User click on Header Notification icon`. Assert with the two separate steps `In-app notification {string} should be received` and `In-app notification {string} should not be received` (these are Cucumber expressions — there is no `(not )?` regex form).
+- **Email** → `MailUtil` (Mailpit). Assert with the existing survey email steps (a plain recipient form and a DataTable detail form both exist) — confirm the current wording in `.ai/project-index.md` §7.2 rather than inventing a phrase, and clear the inbox first with the existing inbox-clearing step. For email assertions **outside** the survey module, use the generic `CommonUiSteps` email steps instead (see Composition rules → Mail assertions).
 
 ## WaitUtils Usage (Current API)
 Static-import `prolaborate.utils.WaitUtils.*`. Available methods:
@@ -631,8 +648,9 @@ Worked example (canonical): the five `SURVEY_NOTIFY_*` toggles above drive five 
 Second example: the Survey cards were added as `Card` constants and reuse the existing `User click the {string} card` step.
 
 ## DOM & Planning Inputs
-- `.ai/dom/*.html` holds captured DOM snapshots of the screens being automated (`survey-manager.html`, `manage-survey.html`, `create-survey.html`, `create-survey step 2|3|4.html`, `DashboardViewPage.html`). Read the relevant snapshot before designing locators — it is the source for `data-test` / `id` / `aria-label` values, and it is how the locator preference order above is actually satisfied.
-- **Snapshot gaps.** Several screens have shipped page objects but **no snapshot**: the participant Respond page (`SurveyRespondPage`), the Templates page (`SurveyTemplatesPage`), Notification Settings (the `Toggle.SURVEY_NOTIFY_*` controls), and **Survey Detail / Responses tab** (`SurveyDetailPage`, `SurveyResponsesPage`). For these, derive locators from the existing page class first, and capture a snapshot into `.ai/dom/` before adding new locators rather than guessing.
+- `.ai/dom/` is the location for captured DOM snapshots (`*.html`) of the screens being automated. **Snapshots may be absent** — the directory can be empty, and `.ai/project-index.md` §9 records what is currently present. Never assume a snapshot exists; check the directory first.
+- When a snapshot for the target screen exists, read it before designing locators — it is the source for `data-test` / `id` / `aria-label` values, and it is how the locator preference order above is actually satisfied.
+- **When no snapshot exists** for the target screen: derive locators from the existing page class (and the step classes that already touch that screen) first. If new locators are still needed, capture a snapshot into `.ai/dom/` before adding them rather than guessing.
 - **Provisional locators.** Where `.ai/project-index.md` marks a locator or selector as **PROVISIONAL**, verify it against the live application before extending or relying on it for new automation, and recapture/update the relevant DOM snapshot as part of the change when required. Do not treat a PROVISIONAL locator as a verified locator.
 - `.ai/skills/page-object-planning.md` is the companion skill: given a DOM snapshot it returns a **plan only** (required page classes, elements, best locators, existing reusable methods, `PageObjectManager` / `BaseSteps` updates) and writes no Java. Use it before adding a page object; it reads this file for its rules.
 - If a snapshot and the live app disagree, the live app wins — recapture rather than coding against a stale snapshot.

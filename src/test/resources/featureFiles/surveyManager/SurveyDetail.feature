@@ -36,7 +36,7 @@ Feature: Survey Detail page - overview, responses and export
 			| IN PROGRESS  |
 			| OPEN         |
 			| DUE DATE     |
-		And Due Date card should show a days-left sub-label
+		And Due Date card should show a days-left sub-label "Tomorrow"
 
 	@TC-SURV-N040
 	Scenario: Responses tab applies the recommendation logic per question type

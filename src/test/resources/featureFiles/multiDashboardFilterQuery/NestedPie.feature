@@ -233,21 +233,21 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  User click "Continue" in model window
 		And  User click "Apply" button
 		Then Nested chart render based on following
-			| parentPath             | level | children                                              |
-			| ApplicationComponent4  | 2     | ApplicationCollaboration6,ApplicationCollaboration5   |
-			| ApplicationComponent13 | 2     |                                                       |
-			| ApplicationComponent8  | 2     | ApplicationCollaboration10,ApplicationCollaboration11 |
-			| ApplicationComponent12 | 2     |                                                       |
-			| ApplicationComponent7  | 2     | ApplicationCollaboration8,ApplicationCollaboration9   |
-			| ApplicationComponent6  | 2     | ApplicationCollaboration7                             |
-			| ApplicationComponent10 | 2     |                                                       |
-			| ApplicationComponent1  | 2     | ApplicationCollaboration2,ApplicationCollaboration3   |
-			| ApplicationComponent14 | 2     |                                                       |
-			| ApplicationComponent3  | 2     |                                                       |
-			| ApplicationComponent2  | 2     | ApplicationCollaboration4                             |
-			| ApplicationComponent11 | 2     |                                                       |
-			| ApplicationComponent5  | 2     |                                                       |
-			| ApplicationComponent9  | 2     | ApplicationCollaboration11                            |
+			| parentPath             | parentLevel | childLevel | children                                              |
+			| ApplicationComponent4  | 1           | 2          | ApplicationCollaboration6,ApplicationCollaboration5   |
+			| ApplicationComponent13 | 1           | 2          |                                                       |
+			| ApplicationComponent8  | 1           | 2          | ApplicationCollaboration10,ApplicationCollaboration11 |
+			| ApplicationComponent12 | 1           | 2          |                                                       |
+			| ApplicationComponent7  | 1           | 2          | ApplicationCollaboration8,ApplicationCollaboration9   |
+			| ApplicationComponent6  | 1           | 2          | ApplicationCollaboration7                             |
+			| ApplicationComponent10 | 1           | 2          |                                                       |
+			| ApplicationComponent1  | 1           | 2          | ApplicationCollaboration2,ApplicationCollaboration3   |
+			| ApplicationComponent14 | 1           | 2          |                                                       |
+			| ApplicationComponent3  | 1           | 2          |                                                       |
+			| ApplicationComponent2  | 1           | 2          | ApplicationCollaboration4                             |
+			| ApplicationComponent11 | 1           | 2          |                                                       |
+			| ApplicationComponent5  | 1           | 2          |                                                       |
+			| ApplicationComponent9  | 1           | 2          | ApplicationCollaboration11                            |
 
 	@TC018
 	Scenario: A saved stereotype no longer present in any widget is omitted from the dropdown
@@ -339,21 +339,21 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  Enter Max value 12 in filter block
 		And  User click "Apply" button
 		Then Nested chart render based on following
-			| parentPath             | level | children                   |
-			| ApplicationComponent4  | 2     |                            |
-			| ApplicationComponent13 | 2     |                            |
-			| ApplicationComponent8  | 2     | ApplicationCollaboration10 |
-			| ApplicationComponent12 | 2     |                            |
-			| ApplicationComponent7  | 2     |                            |
-			| ApplicationComponent6  | 2     |                            |
-			| ApplicationComponent10 | 2     |                            |
-			| ApplicationComponent1  | 2     |                            |
-			| ApplicationComponent14 | 2     |                            |
-			| ApplicationComponent3  | 2     |                            |
-			| ApplicationComponent2  | 2     |                            |
-			| ApplicationComponent11 | 2     |                            |
-			| ApplicationComponent5  | 2     |                            |
-			| ApplicationComponent9  | 2     |                            |
+			| parentPath             | parentLevel | childLevel | children                   |
+			| ApplicationComponent4  | 1           | 2          |                            |
+			| ApplicationComponent13 | 1           | 2          |                            |
+			| ApplicationComponent8  | 1           | 2          | ApplicationCollaboration10 |
+			| ApplicationComponent12 | 1           | 2          |                            |
+			| ApplicationComponent7  | 1           | 2          |                            |
+			| ApplicationComponent6  | 1           | 2          |                            |
+			| ApplicationComponent10 | 1           | 2          |                            |
+			| ApplicationComponent1  | 1           | 2          |                            |
+			| ApplicationComponent14 | 1           | 2          |                            |
+			| ApplicationComponent3  | 1           | 2          |                            |
+			| ApplicationComponent2  | 1           | 2          |                            |
+			| ApplicationComponent11 | 1           | 2          |                            |
+			| ApplicationComponent5  | 1           | 2          |                            |
+			| ApplicationComponent9  | 1           | 2          |                            |
 
 	@TC049
 	Scenario: "Choose a Layer" dropdown is hidden when dashboard has only query-based or report widgets
@@ -425,8 +425,8 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  Enter the Filter Value in add filter model window "ApplicationComponent1"
 		And  User click "Apply" button
 		Then Nested chart render based on following
-			| parentPath            | level | children                                            |
-			| ApplicationComponent1 | 2     | ApplicationCollaboration2,ApplicationCollaboration3 |
+			| parentPath            | parentLevel | childLevel | children                                            |
+			| ApplicationComponent1 | 1           | 2          | ApplicationCollaboration2,ApplicationCollaboration3 |
 
 	@TC087
 	Scenario: Filter on L2 targets Level 2 only; L1 parents and matching L3 children rendered
@@ -465,21 +465,22 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  Enter the Filter Value in add filter model window "ApplicationCollaboration4"
 		And  User click "Apply" button
 		Then Nested chart render based on following
-			| parentPath             | level | children                  |
-			| ApplicationComponent1  | 2     |                           |
-			| ApplicationComponent10 | 2     |                           |
-			| ApplicationComponent11 | 2     |                           |
-			| ApplicationComponent12 | 2     |                           |
-			| ApplicationComponent13 | 2     |                           |
-			| ApplicationComponent14 | 2     |                           |
-			| ApplicationComponent2  | 2     | ApplicationCollaboration4 |
-			| ApplicationComponent3  | 2     |                           |
-			| ApplicationComponent4  | 2     |                           |
-			| ApplicationComponent5  | 2     |                           |
-			| ApplicationComponent6  | 2     |                           |
-			| ApplicationComponent7  | 2     |                           |
-			| ApplicationComponent8  | 2     |                           |
-			| ApplicationComponent9  | 2     |                           |
+			| parentPath             | parentLevel | childLevel | children                  |
+			| ApplicationComponent1  | 1           | 2          |                           |
+			| ApplicationComponent10 | 1           | 2          |                           |
+			| ApplicationComponent11 | 1           | 2          |                           |
+			| ApplicationComponent12 | 1           | 2          |                           |
+			| ApplicationComponent13 | 1           | 2          |                           |
+			| ApplicationComponent14 | 1           | 2          |                           |
+			| ApplicationComponent2  | 1           | 2          | ApplicationCollaboration4 |
+			| ApplicationComponent3  | 1           | 2          |                           |
+			| ApplicationComponent4  | 1           | 2          |                           |
+			| ApplicationComponent5  | 1           | 2          |                           |
+			| ApplicationComponent6  | 1           | 2          |                           |
+			| ApplicationComponent7  | 1           | 2          |                           |
+			| ApplicationComponent8  | 1           | 2          |                           |
+			| ApplicationComponent9  | 1           | 2          |                           |
+
 
 	@TC088
 	Scenario: Filter on L3 leaves L1 and L2 unfiltered and shows only matching L3
@@ -530,17 +531,17 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  Enter the Filter Value in add filter model window "ApplicationInteraction1"
 		And  User click "Apply" button
 		Then Nested chart render based on following
-			| parentPath                | level | children                                     |
-			| Component1                | 2     | Collaboration1,Collaboration2,Collaboration3 |
-			| Component2                | 2     | Collaboration4                               |
-			| Component3                | 2     | Collaboration4                               |
-			| Component4                | 2     | Collaboration1,Collaboration2,Collaboration3 |
-			| Component1>Collaboration1 | 3     | ApplicationInteraction1                      |
-			| Component1>Collaboration2 | 3     | ApplicationInteraction1                      |
-			| Component1>Collaboration3 | 3     | ApplicationInteraction1                      |
-			| Component4>Collaboration1 | 3     | ApplicationInteraction1                      |
-			| Component4>Collaboration2 | 3     | ApplicationInteraction1                      |
-			| Component4>Collaboration3 | 3     | ApplicationInteraction1                      |
+			| parentPath                | parentLevel | childLevel | children                                     |
+			| Component1                | 1           | 2          | Collaboration1,Collaboration2,Collaboration3 |
+			| Component2                | 1           | 2          | Collaboration4                               |
+			| Component3                | 1           | 2          | Collaboration4                               |
+			| Component4                | 1           | 2          | Collaboration1,Collaboration2,Collaboration3 |
+			| Component1>Collaboration1 | 2           | 3          | ApplicationInteraction1                      |
+			| Component1>Collaboration2 | 2           | 3          | ApplicationInteraction1                      |
+			| Component1>Collaboration3 | 2           | 3          | ApplicationInteraction1                      |
+			| Component4>Collaboration1 | 2           | 3          | ApplicationInteraction1                      |
+			| Component4>Collaboration2 | 2           | 3          | ApplicationInteraction1                      |
+			| Component4>Collaboration3 | 2           | 3          | ApplicationInteraction1                      |
 
 	@TC139
 	Scenario: Replacing a widget's stereotype forces a mismatch empty-state when filter stereotype no longer matches
@@ -638,8 +639,8 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		Then Applied filter chips should show stereotype "Stereotype: ArchiMate_ApplicationComponent"
 		Then Applied filter chip 1 should display "Name Equals ApplicationComponent1"
 		Then Nested chart render based on following
-			| parentPath            | level | children                                            |
-			| ApplicationComponent1 | 2     | ApplicationCollaboration2,ApplicationCollaboration3 |
+			| parentPath            | parentLevel | childLevel | children                                            |
+			| ApplicationComponent1 | 1           | 2          | ApplicationCollaboration2,ApplicationCollaboration3 |
 
 	@TC-MPDF-N031
 	Scenario: Verify that a private share link with OCA enabled shows the recipient the filtered view
@@ -692,8 +693,8 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		Then Applied filter chips should show stereotype "Stereotype: ArchiMate_ApplicationComponent"
 		Then Applied filter chip 1 should display "Name Equals ApplicationComponent1"
 		Then Nested chart render based on following
-			| parentPath            | level | children                                            |
-			| ApplicationComponent1 | 2     | ApplicationCollaboration2,ApplicationCollaboration3 |
+			| parentPath            | parentLevel | childLevel | children                                            |
+			| ApplicationComponent1 | 1           | 2          | ApplicationCollaboration2,ApplicationCollaboration3 |
 
 	@TC-MPDF-DV035
 	Scenario: Verify that for a Nested Pie with different stereotypes per level, the filter applies on the matching-stereotype level and the rings render correctly
@@ -745,12 +746,12 @@ ON ( c.start_object_id = o.object_id OR c.end_object_id = o.object_id ) AND c.co
 		And  Enter the Filter Value in add filter model window "Collaboration1"
 		And  User click "Apply" button
 		Then Nested chart render based on following
-			| parentPath                | level | children                                        |
-			| Component1                | 2     | Collaboration1                                  |
-			| Component2                | 2     |                                                 |
-			| Component3                | 2     |                                                 |
-			| Component4                | 2     | Collaboration1                                  |
-			| Component1>Collaboration1 | 3     | ApplicationInteraction1,ApplicationInteraction2 |
-			| Component4>Collaboration1 | 3     | ApplicationInteraction1,ApplicationInteraction2 |
+			| parentPath                | parentLevel | childLevel | children                                        |
+			| Component1                | 1           | 2          | Collaboration1                                  |
+			| Component2                | 1           | 2          |                                                 |
+			| Component3                | 1           | 2          |                                                 |
+			| Component4                | 1           | 2          | Collaboration1                                  |
+			| Component1>Collaboration1 | 2           | 3          | ApplicationInteraction1,ApplicationInteraction2 |
+			| Component4>Collaboration1 | 2           | 3          | ApplicationInteraction1,ApplicationInteraction2 |
 
 

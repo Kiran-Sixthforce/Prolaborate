@@ -752,7 +752,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click Remove on action column of "testUserGroup" Group
 		Then Remove Confirmation window should be shown for User Group
 		And  User click "Remove" in model window
-		Then User Group should be not listed in User Group table "testUserGroup"
+		Then User Group should not be listed in User Group table "testUserGroup"
 
 	@TC73
 	Scenario: if user group removed ,users from the group are also removed if they not in a different group within the repository
@@ -851,7 +851,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add User Group" button
 		And  User click "Add Existing User Group" button
 		Then User should navigate to Add Existing User Group Page
-		Then Pagination option should be shown "Verify Pagination is Displayed on the Existing User Group Page"
+		Then Pagination option should be shown
 		Then Add button should be disabled in Add Existing User Group Page
 		And  User selects checkbox for "testUserGroup" in the table
 		Then Add button should be in enabled in Add Existing User Group Page

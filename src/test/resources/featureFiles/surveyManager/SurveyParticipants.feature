@@ -33,7 +33,7 @@ Feature: Survey templates, participants and co-authors
 		And  User add participant "Registered User"
 		And  User add participant group "Administrators"
 		Then Participant list should contain "Registered User"
-		And  Participant list should contain "Administrators"
+		Then Participant list should contain "Administrators"
 
 	@TC-SURV-N025
 	Scenario: An AD group cannot be added directly as a participant

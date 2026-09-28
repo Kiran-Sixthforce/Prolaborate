@@ -1,10 +1,11 @@
 package org.test.prolaborate.stepDefinitions.common;
 
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.ParameterType;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.jsoup.Jsoup;
 import org.jspecify.annotations.NonNull;
 import org.openqa.selenium.*;
 import org.openqa.selenium.NoSuchElementException;
@@ -25,8 +26,14 @@ import java.awt.datatransfer.DataFlavor;
 import java.awt.datatransfer.UnsupportedFlavorException;
 import java.io.IOException;
 import java.time.Duration;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.TextStyle;
 import java.util.*;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static org.testng.Assert.*;
 import static prolaborate.base.BaseClass.getTitle;
@@ -40,6 +47,9 @@ import static prolaborate.utils.WaitUtils.*;
 public class CommonUiSteps extends BaseSteps {
     public static String selectedArtifactText;
     public static String copiedURl;
+
+    public static LocalDate selectedFromDate;
+    public static LocalDate selectedToDate;
 
     @ParameterType(".+")
     public Dropdown dropdown(String value) {
@@ -227,20 +237,21 @@ public class CommonUiSteps extends BaseSteps {
 
                 // ---------- Special cases ----------
                 if (buttonName.equalsIgnoreCase("Copy")) {
-                    clickFirstVisible(By.xpath("//*[@aria-label='Copy Link' or @id='copyCode']"), buttonName);
+                    clickFirstVisible(
+                            By.xpath("//*[@aria-label='Copy Link' or @id='copyCode']"), buttonName);
                     return;
                 }
                 if (buttonName.equalsIgnoreCase("Add New")) {
                     clickFirstVisible(
-                            By.xpath("//a[contains(@class,'dropdown-item')]//span[normalize-space()='Add New']"),
-                            buttonName
-                    );
+                            By.xpath("//a[contains(@class,'dropdown-item')]" +
+                                    "//span[normalize-space()='Add New']"),
+                            buttonName);
                     return;
                 }
                 if (buttonName.equalsIgnoreCase("Add Widget")&&action.equals("icon")) {
-                    clickFirstVisible(By.xpath("//a[@class='dropdown-toggle cursor-pointer btn btn-theme' or @class='dropdown-toggle btn btn-theme']"),
-                            buttonName
-                    );
+                    clickFirstVisible(By.xpath(
+                                    "//app-button-theme-circle-floating-more" +
+                                            "//a[@aria-label='Dropdown menu']"), buttonName);
                     return;
                 }
 
@@ -248,6 +259,7 @@ public class CommonUiSteps extends BaseSteps {
                 By locator = buildLocator(buttonName, action);
 
                 WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
+
                 List<WebElement> elements =
                         wait.until(ExpectedConditions.presenceOfAllElementsLocatedBy(locator));
 
@@ -262,27 +274,14 @@ public class CommonUiSteps extends BaseSteps {
 
                 // ---------- HARD STOP: disabled ----------
                 if (isDisabled(target)) {
-                    throw new RuntimeException(
-                            "Attempted to click disabled control: " + buttonName
-                    );
+                    throw new RuntimeException("Attempted to click disabled control: " + buttonName);
                 }
 
                 wait.until(ExpectedConditions.elementToBeClickable(target));
 
-                try {
+                clickIfEnabled(target, buttonName);
 
-                    target.click();
-
-                } catch (ElementClickInterceptedException e) {
-
-                    System.out.println("Click intercepted for: " + buttonName);
-
-                    JavascriptExecutor js = (JavascriptExecutor) getDriver();
-
-                    js.executeScript("arguments[0].click();", target);
-                }
-
-                System.out.println("Clicked button: " + buttonName);
+                System.out.println("Clicked " + action + ": " + buttonName);
 
                 waitForAppReady();
                 return;
@@ -290,8 +289,7 @@ public class CommonUiSteps extends BaseSteps {
             } catch (StaleElementReferenceException e) {
                 retry++;
                 System.out.println(
-                        "Stale element detected for '" + buttonName + "', retrying... (" + retry + ")"
-                );
+                        "Stale element detected for '" + buttonName + "', retrying... (" + retry + ")");
             }
         }
 
@@ -593,6 +591,13 @@ public class CommonUiSteps extends BaseSteps {
         topNavigationBar().openTopMenu(menuName);
     }
 
+    @And("User click top menu {string}")
+    public void userClickInTopMenu(String ariaLabel) {
+        waitForAppReady();
+        waitForCommonLoader();
+        topNavigationBar().clickTopMenuItem(ariaLabel);
+    }
+
     /**
      * @param string  Dashboard/user/userGroup Name
      * @param action1 button name in Actions column
@@ -829,11 +834,6 @@ public class CommonUiSteps extends BaseSteps {
         waitForClickable(xpath).click();
     }
 
-    @And("User click in top menu {string}")
-    public void userClickInTopMenu(String ariaLabel) {
-        WaitUtils.waitForClickable(By.xpath("//a[@aria-label='" + ariaLabel + "']")).click();
-    }
-
     @Then("PB Alert message {string} should be displayed")
     public void pb_alert_message_should_be_displayed(String expectedMessage) {
 
@@ -921,6 +921,21 @@ public class CommonUiSteps extends BaseSteps {
         boolean isVisible = buttons.stream().anyMatch(WebElement::isEnabled);
 
         assertFalse(isVisible,
+                "Button '" + buttonName + "' is Enable \n ---> TestCase Fail");
+    }
+
+    @Then("{string} button should be enable")
+    public void buttonShouldBeEnable(String buttonName) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<WebElement> buttons = getDriver().findElements(By.xpath(
+                "//button[normalize-space()='" + buttonName + "']"));
+
+        boolean isVisible = buttons.stream().anyMatch(WebElement::isEnabled);
+
+        assertTrue(isVisible,
                 "Button '" + buttonName + "' is Disable \n ---> TestCase Fail");
     }
 
@@ -929,4 +944,170 @@ public class CommonUiSteps extends BaseSteps {
         sleep(2000);
         MailUtil.deleteAllMails();
     }
+
+    private By getDatePicker(String dateType) {
+
+        int index = switch (dateType.toLowerCase().trim()) {
+            case "from" -> 1;
+            case "to" -> 2;
+            case "approvalstart" -> 3;
+            case "approvalend" -> 4;
+            default -> throw new IllegalArgumentException(
+                    "Unknown date type: " + dateType
+            );
+        };
+
+        return By.xpath("(//app-date-picker | //app-reactive-date-picker)[" + index + "]");
+    }
+
+    @And("^Select a (From|To|ApprovalStart|ApprovalEnd) Date \"([^\"]*)\"$")
+    public void selectDate(String dateType, String date) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        LocalDate selectedDate = resolveDate(date);
+
+        By datePicker = getDatePicker(dateType);
+        // Store selected date
+        if ("From".equalsIgnoreCase(dateType) || dateType.contains("Start")) {
+            selectedFromDate = selectedDate;
+        } else {
+            selectedToDate = selectedDate;
+        }
+
+        waitForClickable(datePicker).click();
+
+        // Select date from calendar
+        String ariaLabel = selectedDate.format(
+                DateTimeFormatter.ofPattern(
+                        "EEEE, MMMM d, yyyy",
+                        Locale.ENGLISH
+                )
+        );
+
+        By dateLocator = By.xpath("//div[@aria-label='" + ariaLabel + "']");
+
+        waitForClickable(dateLocator).click();
+    }
+
+    public static LocalDate resolveDate(String date) {
+
+        String value = date.trim();
+
+        if ("Today".equalsIgnoreCase(value)) return LocalDate.now();
+
+        if ("Tomorrow".equalsIgnoreCase(value)) return LocalDate.now().plusDays(1);
+
+        if ("Yesterday".equalsIgnoreCase(value)) return LocalDate.now().minusDays(1);
+
+        Matcher matcher = Pattern.compile("(\\d+)\\s+days?\\s+from\\s+now", Pattern.CASE_INSENSITIVE)
+                .matcher(value);
+
+        if (matcher.matches()) {
+            int days = Integer.parseInt(matcher.group(1));
+            return LocalDate.now().plusDays(days);
+        }
+
+        // Explicit date
+        DateTimeFormatter[] formatters = {
+                DateTimeFormatter.ofPattern("dd/MMM/yyyy", Locale.ENGLISH),
+                DateTimeFormatter.ofPattern("dd/MM/yyyy")
+        };
+
+        for (DateTimeFormatter formatter : formatters) {
+            try {
+                return LocalDate.parse(value, formatter);
+            } catch (DateTimeParseException ignored) {
+                // Try next format
+            }
+        }
+
+        throw new IllegalArgumentException(
+                "Invalid date format: " + date
+                        + ". Supported formats: Today, Tomorrow, Yesterday, "
+                        + "N days from now, dd/MMM/yyyy, dd/MM/yyyy"
+        );
+    }
+
+    @Then("Email notification should be received for {string} with the following details:")
+    public void emailNotificationShouldBeReceivedFor(String recipient, DataTable dataTable) throws Exception {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        // Wait for email
+        boolean mailReceived = MailUtil.waitForMailFor(recipient, 10);
+
+        assertTrue(mailReceived, "Email notification was not received for: " + recipient);
+
+        // Get latest email
+        String subject = MailUtil.getLatestMailSubjectFor(recipient);
+        String body = MailUtil.getLatestMailBodyFor(recipient);
+
+        // Convert HTML body to plain text
+        String bodyText = Jsoup.parse(body)
+                .text()
+                .replaceAll("\\*", "")
+                .replaceAll("\\s+", " ")
+                .replaceAll("\"\\s*([^\"\\n]+?)\\s*\"", "\"$1\"")
+                .trim();
+
+        System.out.println("Email Recipient: " + recipient);
+        System.out.println("Email Subject: " + subject);
+        System.out.println("Email Body: " + bodyText);
+
+        // Validate expected values
+        Map<String, String> expectedValues = dataTable.asMap(String.class, String.class);
+
+        for (Map.Entry<String, String> entry : expectedValues.entrySet()) {
+
+            String field = entry.getKey();
+            String expectedValue = entry.getValue();
+
+            validateEmailField(field, expectedValue, subject, bodyText);
+        }
+    }
+
+    private void validateEmailField(String field, String expectedValue, String subject, String bodyText) {
+
+        switch (field.toLowerCase()) {
+
+            case "subject":
+                assertTrue(
+                        subject.contains(expectedValue),
+                        "Email subject mismatch. Expected to contain: '"
+                                + expectedValue
+                                + "', Actual: '"
+                                + subject
+                                + "'"
+                );
+                break;
+
+            case "body":
+            case "message":
+            case "content":
+                assertTrue(
+                        bodyText.contains(expectedValue),
+                        "Email body does not contain expected value: '" + expectedValue);
+                break;
+
+            default:
+                // Treat any unknown field as a body field
+                assertTrue(bodyText.contains(expectedValue),
+                        "Email body does not contain expected " + field + ": '" + expectedValue);
+        }
+    }
+
+    @Then("Email notification should not be received for {string}")
+    public void emailNotificationShouldNotBeReceivedFor(String recipient) throws Exception {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        boolean mailReceived = MailUtil.waitForMailFor(recipient, 10);
+
+        assertFalse(mailReceived, "Email notification was unexpectedly received for: " + recipient);
+    }
+
 }

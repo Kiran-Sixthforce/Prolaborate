@@ -80,8 +80,16 @@ public class TopNavigationBar extends BasePage {
         return By.xpath("//a[@aria-label='" + ariaLabel + "']/following::a[1]");
     }
 
+    private By topMenuItemByAriaLabel(String ariaLabel) {
+        return By.cssSelector("header a[aria-label='"+ariaLabel+"']");
+    }
+
     public void openTopMenu(String ariaLabel) {
         wait.until(ExpectedConditions.elementToBeClickable(topMenuByAriaLabel(ariaLabel))).click();
+    }
+
+    public void clickTopMenuItem(String ariaLabel) {
+        wait.until(ExpectedConditions.elementToBeClickable(topMenuItemByAriaLabel(ariaLabel))).click();
     }
 
     public boolean isTopMenuVisible(String menuName) {

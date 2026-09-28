@@ -24,7 +24,8 @@
 | `commons-validator`, `commons-email`, `ashot`, `snakeyaml`, `commons-configuration2`, `jcommander`, `slf4j-simple`, `log4j-to-slf4j` | — | declared in `pom.xml` |
 
 > ⚠ **OkHttp** (`okhttp3.*`) is imported by `prolaborate.utils.MailUtil` but is **not declared** in `pom.xml`; it resolves transitively through `mailslurp-client-java`. Removing mailslurp breaks `MailUtil`.
-> Not referenced anywhere in `src/`: `ashot`, `commons-email`, `snakeyaml`, `commons-configuration2`, `webdrivermanager`, `mailslurp` (API usage), `commons-validator`.
+> Not referenced anywhere in `src/`: `ashot`, `commons-email`, `snakeyaml`, `commons-configuration2`, `webdrivermanager`, `mailslurp` (API usage).
+> `commons-validator` **is** used: `org.apache.commons.validator.GenericValidator` is imported by `LifeCycleRoadMapSteps` and `RoadMapChartSettingsSteps`.
 
 **Source layout**
 - Framework (main): `src/main/java/prolaborate/...` — pages, components, utils, base, core (driver/db/context).
@@ -37,7 +38,7 @@
 - All step-definition classes extend `org.test.prolaborate.base.BaseSteps` (gives them lazy `PageObjectManager` page accessors).
 - All page classes extend `prolaborate.pages.BasePage`.
 
-**Scale:** 53 step-definition classes · 1,116 step annotations · 15 page classes (incl. `BasePage`) + 5 component classes (`TopNavigationBar` + 4 enums) · 11 utils · 78 feature files · 2,610 scenarios.
+**Scale:** 54 step-definition classes · 1,159 step annotations · 16 page classes (incl. `BasePage`) + 5 component classes (`TopNavigationBar` + 4 enums) · 11 utils · 83 feature files · 2,688 scenarios.
 
 ---
 
@@ -54,12 +55,12 @@
 `src/test/java/org/test/prolaborate/base/BaseSteps.java` — Base for **all** step-definition classes; holds a ThreadLocal `PageObjectManager`.
 - `void initPage()`
 - `void clearPages()`
-- **15** protected page accessors: `loginPage()`, `accessPermissionPage()`, `topNavigationBar()`, `createDashboardPage()`, `repositoryPage()`, `myProfilePage()`, `artifactPropertiesPage()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`, `createSurveyPage()`, `surveyDetailPage()`, `surveyResponsesPage()`, `surveyRespondPage()`, `surveyTemplatesPage()`
+- **16** protected page accessors: `loginPage()`, `accessPermissionPage()`, `topNavigationBar()`, `createDashboardPage()`, `repositoryPage()`, `myProfilePage()`, `artifactPropertiesPage()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`, `createSurveyPage()`, `surveyDetailPage()`, `surveyResponsesPage()`, `surveyRespondPage()`, `surveyTemplatesPage()`, `reviewPage()`
 
 ### PageObjectManager — `org.test.prolaborate.base.PageObjectManager`
 `src/test/java/org/test/prolaborate/base/PageObjectManager.java` — `final`; lazy-instantiating registry of page objects, constructed with a `WebDriver`.
 - `PageObjectManager(WebDriver driver)`
-- Same **15** accessors as `BaseSteps`, in this declaration order: `loginPage()`, `accessPermissionPage()`, `artifactPropertiesPage()`, `topNavigationBar()`, `createDashboardPage()`, `repositoryPage()`, `myProfilePage()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`, `createSurveyPage()`, `surveyDetailPage()`, `surveyResponsesPage()`, `surveyRespondPage()`, `surveyTemplatesPage()`
+- Same **16** accessors as `BaseSteps`, in this declaration order: `loginPage()`, `accessPermissionPage()`, `artifactPropertiesPage()`, `topNavigationBar()`, `createDashboardPage()`, `repositoryPage()`, `myProfilePage()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`, `createSurveyPage()`, `surveyDetailPage()`, `surveyResponsesPage()`, `surveyRespondPage()`, `surveyTemplatesPage()`, `reviewPage()`
 
 ### Hooks — `org.test.prolaborate.hooks.Hooks`
 `src/test/java/org/test/prolaborate/hooks/Hooks.java` — `extends BaseSteps`. ThreadLocal `Scenario` + DB timestamp; DB restore via `DatabaseFactory`.
@@ -74,11 +75,11 @@
 
 Current `@CucumberOptions` **as checked in** — note it is narrowed to a single feature file and a single tag:
 ```java
-features = "src/test/resources/featureFiles/surveyManager/SurveyParticipants.feature"
+features = "src/test/resources/featureFiles/reviews/create/FillReview.feature"
 glue     = {"org.test.prolaborate.stepDefinitions", "org.test.prolaborate.hooks"}
 plugin   = {"pretty", "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"}
 dryRun   = false
-tags     = "@TC-SURV-N308"
+tags     = "@TC13"
 ```
 > To run anything else, widen `features` (e.g. to `src/test/resources/featureFiles`) and change `tags`. Newly generated feature files will **not** execute under the configuration above.
 
@@ -337,7 +338,7 @@ Survey Detail → **Responses tab**. Split from `SurveyDetailPage` deliberately:
 Participant Respond screen. **5 methods.**
 - `String getHeaderBadgeText()`
 - `String getProgressText()`
-- `String getAnswer(String questionText)`
+- `String getAnswer(String question)`
 - `String getReadOnlyAnswer(String questionText)`
 - `void enterAnswer(String questionText, String value)`
 
@@ -360,13 +361,47 @@ Templates screen (System + Custom sections, preview modal). **14 methods.**
 - `int getPreviewQuestionCount()`
 - `List<String> getPreviewQuestionRows()`
 
+### ReviewPage — `prolaborate.pages.ReviewPage`
+`src/main/java/prolaborate/pages/ReviewPage.java` — Reviews: review list actions, review details, contributors (picker, roles, Moderator), review items. **23 methods.** Backs `ReviewsSteps`.
+
+*Review list / details*
+- `void openReviewActions(String reviewName)`
+- `void clickReview(String reviewName)`
+- `String getReviewState(String reviewName)`
+- `void enterDescription(String description)`
+
+*Contributors — picker*
+- `void searchContributor(String text)`
+- `void clickAddForContributor(String contributorName)`
+- `void addContributorGroup(String group)` — switches to the User Groups tab and adds a group as a Contributor
+- `List<String> getPickerNames()` — names currently available in the contributor picker
+
+*Contributors — selected list, role, Moderator*
+- `void selectContributor(String contributorName)`
+- `void removeContributor(String contributorName)`
+- `boolean isContributorRemovable(String contributorName)`
+- `void selectContributorRole(String contributorName, String role)`
+- `String getContributorRole(String contributorName)`
+- `void markContributorAsModerator(String contributorName)`
+- `boolean isContributorModeratorChecked(String contributorName)`
+- `boolean isContributorModeratorEditable(String contributorName)`
+- `boolean isModeratorTooltipDisplayed(String contributorName)`
+- `boolean isRemoveIconTooltipDisplayed(String contributorName)`
+- `List<String> getContributorNames()` — names from the selected-contributor list
+
+*Review items / creation summary*
+- `void removeItem(String itemName)`
+- `List<String> getReviewItemNames()`
+- `List<String> getReviewContributorNames()`
+- `void verifyReviewCreatedSuccessfully(String expectedItems, String expectedContributors)`
+
 ---
 
 ## 5. Components (enums & widgets) — `prolaborate.pages.components.*`
 
 ### TopNavigationBar — `prolaborate.pages.components.TopNavigationBar` (extends `BasePage`)
 - `void clickHeaderLogo()`, `void clickHomeButton()`, `void clickProfileIcon()`, `void clickTopNavigationBarBackButton()`
-- `void openTopMenu(String ariaLabel)`, `boolean isTopMenuVisible(String menuName)`
+- `void openTopMenu(String ariaLabel)`, `void clickTopMenuItem(String ariaLabel)`, `boolean isTopMenuVisible(String menuName)`
 - In-app notifications (header bell): `void openNotificationPanel()`, `List<String> getNotificationTexts()`, `boolean hasNotificationContaining(String text)`, `boolean isNotificationPanelDisplayed()`
 
 ### Dropdown (enum) — `prolaborate.pages.components.Dropdown`
@@ -379,6 +414,7 @@ Chart: `CHART_LEGEND`, `CHART_INFO_ON_HOVER`, `CHART_LEGEND_ELLIPSIS`, `CHART_CL
 Users/MFA: `MANDATE_MFA_FOR_ALL_USERS`, `MFA_ENFORCED`, `MAKE_SUPER_ADMIN`, `USER_STATUS`, `GROUP_STATUS`.
 Naming/designer: `FULLY_QUALIFIED_NAME`, `FULLY_QUALIFIED_NAME_LEVEL_1`, `CONNECTOR_STEREOTYPE_FULLY_QUALIFIED_NAME`, `USE_DEFAULT_COLOR_FROM_COLOR_PALETTE_CONFIGURATION`, `MDG_BUTTON`, `CHART_DESIGNER_SUBREPORT`, `ADD_MDG_ACTIVE`, `REQUIRE_STATUS`, `DASHBOARD_STATUS`, `EDIT_DESIGNER_FROM_REFERENCE`, `TECHNOLOGY_PROPERTIES_GROUP`, `CHOOSE_CUSTOM_COLORS`, `OCA`, `APPLY_RECURSIVELY`.
 Survey: `SURVEY_EMAIL_NOTIFICATIONS` (`"Email Notifications"`), and the five Notification-Settings event switches `SURVEY_NOTIFY_INVITED` (`"Invited"`), `SURVEY_NOTIFY_SCOPE_MODIFIED` (`"Scope Modified"`), `SURVEY_NOTIFY_COMPLETED` (`"Completed"`), `SURVEY_NOTIFY_EXPIRY_REMINDER` (`"Expiry Reminder"`), `SURVEY_NOTIFY_CO_AUTHOR_ADDED` (`"Co-Author Added"`).
+Invite / notifications / reviews: `INVITE` (`"Invite"`), `NOTIFICATIONS` (`"Notifications"`), `REVIEW_WORKFLOW_TOGGLE` (`"Review and Approval process start on different dates"`).
 
 ### RadioButton (enum) — `prolaborate.pages.components.RadioButton`
 Lombok `@Getter` on `displayName` / `id`; `static RadioButton fromDisplayName(String)`. Backs the `{radioButton}` `@ParameterType`.
@@ -408,13 +444,14 @@ Constants: `Create_Survey`, `Cloud_Readiness_Assessment`, `Lifecycle_Assessment`
 
 ## 7. Step Definitions — Reusable Steps
 
-53 classes, 1,116 step annotations. All extend `BaseSteps`. Steps are the primary reuse surface — **prefer an existing step over writing a new one.**
+54 classes, 1,159 step annotations. All extend `BaseSteps`. Steps are the primary reuse surface — **prefer an existing step over writing a new one.**
 Some steps are declared as regex (`"([^"]*)"`, `^…$`) rather than Cucumber expressions; the regex form is reproduced verbatim below where it is used.
 
 ### 7.1 Common steps — `org.test.prolaborate.stepDefinitions.common.*` (20 classes)
 
-#### CommonUiSteps — `common/CommonUiSteps.java` (53 steps)
+#### CommonUiSteps — `common/CommonUiSteps.java` (57 steps)
 Defines `@ParameterType(".+")` converters: `dropdown` and `radioButton`.
+Public static members reused by other step classes: `static LocalDate resolveDate(String date)` (accepts `Today` / `Tomorrow` / `Yesterday` / `<n> days from now` / `dd/MMM/yyyy` / `dd/MM/yyyy`), and fields `selectedFromDate`, `selectedToDate` (set by the date-picker step).
 - `@And("User open {dropdown} dropdown")`
 - `@And("User select {radioButton} radio button")`
 - `@And("User click the {string} card")`
@@ -441,7 +478,7 @@ Defines `@ParameterType(".+")` converters: `dropdown` and `radioButton`.
 - `@And("^User click (AssociatedRepositories|RepositoryMembership) (edit|view) icon of \"([^\"]*)\" (Group|User)$")`
 - `@And("^User (enable|disable) the \"([^\"]*)\" toggle$")` — driven by the `Toggle` enum
 - `@And("User select start date {string}")` · `@And("User select end date {string}")`
-- `@And("User open top menu {string}")` · `@And("User click in top menu {string}")`
+- `@And("User open top menu {string}")` · `@And("User click top menu {string}")`
 - `@And("^User click (Edit|Delete|Copy|More|Remove) on action column of \"([^\"]*)\" (User|Group|ACP|Repository|MDG|Profile|ReportConfiguration|Dashboards|Survey)$")`
 - `@And("User click {string} in data table")`
 - `@And("Sign out the user")`
@@ -458,9 +495,12 @@ Defines `@ParameterType(".+")` converters: `dropdown` and `radioButton`.
 - `@When("User select {string} tab")`
 - `@Then("{string} should not exist in table {string} column {int}")`
 - `@Then("{string} button should be visible")` · `@Then("{string} button should not be visible")`
-- `@Then("{string} button should be disable")`
+- `@Then("{string} button should be disable")` · `@Then("{string} button should be enable")`
 - `@Then("More option should not be visible")`
+- `@And("^Select a (From|To|ApprovalStart|ApprovalEnd) Date \"([^\"]*)\"$")` — date values resolved by `resolveDate`
 - `@And("Mailpit inbox is cleared")` — clears the Mailpit inbox before an email assertion
+- `@Then("Email notification should be received for {string} with the following details:")` — DataTable field/value; `subject` checks the subject, `body` / `message` / `content` (and any other field) check the body
+- `@Then("Email notification should not be received for {string}")`
 
 #### ChartSteps — `common/ChartSteps.java` (8 steps)
 Chart-type selection and query/level configuration. Delegates into `ChartConfigurationHelper` / `ReportConfigurationHelper`.
@@ -509,13 +549,12 @@ Chart-type selection and query/level configuration. Delegates into `ChartConfigu
 - `@And("User redirects to detailed reports page by click element {string} in {string} chart")`
 - `@And("User click burger icon in chart")` · `@And("User click {string} from burger menu in chart window")`
 
-#### DashboardFilterPanelSteps — `common/DashboardFilterPanelSteps.java` (10 steps)
+#### DashboardFilterPanelSteps — `common/DashboardFilterPanelSteps.java` (9 steps)
 - `@And("Select a Property Name in add filter model window {string}")`
 - `@And("^(Enter|Select|Remove) the Filter Value in add filter model window \"([^\"]*)\"$")`
 - `@And("User click the applied filter chip edit icon")`
 - `@And("Remove filter value {string} in Filter by Conditions window")`
 - `@And("Select a Condition {string}")`
-- `@And("^Select a (From|To) Date \"([^\"]*)\"$")`
 - `@And("User expand filter row {int}")` · `@And("User Remove filter {int}")`
 - `@And("^Enter (Min|Max) value (\\d+) in filter block$")`
 - `@And("User click remove icon of filter block {int}")`
@@ -558,7 +597,7 @@ Chart-type selection and query/level configuration. Delegates into `ChartConfigu
 - `@And("^User click on the \"([^\"]*)\" option under (Repository Configuration|Portal Settings|License Configuration)$")`
 
 #### SignUpUserSteps — `common/SignUpUserSteps.java` (3 steps)
-- `@And("^User (Enable|Disable) Sign Up Settings$")`
+- `@And("^User (Enable|Disable) (Sign Up Settings|Mailer Configuration)$")`
 - `@And("Create User with details and click Create Account:")` — DataTable
 - `@And("Activate the invite user account")`
 
@@ -631,7 +670,7 @@ Chart-type selection and query/level configuration. Delegates into `ChartConfigu
 - `@Then("User {string} should not be listed in the Individual Users panel")`
 - `@Then("Survey Detail should show {string} and {string} tabs")`
 - `@Then("Overview should show info cards:")`
-- `@Then("Due Date card should show a days-left sub-label")`
+- `@Then("Due Date card should show a days-left sub-label {string}")`
 - `@And("User answers the survey:")` — DataTable `Question | Answer`; drives all answer controls
 - `@Then("{string} responses should be:")`
 - `@Then("Recommendation percentage should be calculated correctly for {string}")`
@@ -748,7 +787,7 @@ Manage Surveys / My Surveys list behaviour. Backed by `ManageSurveysPage` and `M
 - `@Then("My Surveys should show {int} rows")` · `@When("User go to My Surveys page {int}")`
 - `@Then("My Surveys action {string} should be enabled for survey {string}")` · `@Then("My Surveys action {string} should be disabled for survey {string}")`
 - `@Then("My Surveys action {string} tooltip for survey {string} should contain {string}")`
-> ⚠ The search-box, sortable-header and paginator locators behind these steps are PROVISIONAL — `.ai/dom/manage-survey.html` was captured on an empty table.
+> ⚠ The search-box, sortable-header and paginator locators behind these steps are PROVISIONAL — there is no DOM snapshot of a populated Manage Surveys table (`.ai/dom/` is empty).
 
 #### SurveyQuestionEditSteps — `surveyManager/SurveyQuestionEditSteps.java` (10 steps)
 Step-2 structural edit rules and option editing. Backed by `CreateSurveyPage`.
@@ -788,6 +827,50 @@ Overview participant table + Responses tab. Backed by `SurveyDetailPage` and `Su
 - `@Then("Validate select profile dropdown in sign up settings should be listed properly {string}")`
 - `@And("Note All the ACP")`
 
+#### Reviews
+
+**ReviewsSteps — `reviews/ReviewsSteps.java` (41 steps — complete list)**
+Backed by `ReviewPage`. Review date fields use the `CommonUiSteps` step `Select a (From|To|ApprovalStart|ApprovalEnd) Date "<date>"`; the review-workflow switch is the `REVIEW_WORKFLOW_TOGGLE` `Toggle` constant.
+
+*Review list / open / actions*
+- `@When("User open actions for review {string}")`
+- `@And("Open review {string}")`
+- `@And("User selects the following review {string}")`
+- `@When("User clicks on review action dropdown")`
+- `@Then("Review {string} should be listed")`
+- `@Then("Review {string} status should be {string}")`
+- `@Then("Change Status option should be displayed")` · `@Then("Change Status option should not be displayed")`
+- `@Then("Invite Approver dialog should be displayed")`
+
+*Review details, dates and validation*
+- `@And("User enter review description {string}")`
+- `@Then("Review Name mandatory validation message should be displayed")`
+- `@Then("Review start date field should be disabled")` · `@Then("Approval start date field should be disabled")`
+- `@Then("Validation message {string} should be shown for Review Start Date")` · `@Then("Validation message {string} should be shown for Review End Date")`
+- `@Then("Validation message {string} should be shown for Approval Start Date")` · `@Then("Validation message {string} should be shown for Approval End Date")`
+- `@Then("Validation message should be shown when Approval End Date is earlier than Approval Start Date")`
+- `@Then("{string} date of Review should be {string} shown in Field")`
+- `@Then("Review created successfully message should be displayed with {string} total items and {string} contributors")`
+
+*Contributors*
+- `@When("User add contributor {string}")` · `@When("User add contributor group {string}")`
+- `@When("User select contributor {string}")`
+- `@When("User select role {string} for contributor {string}")` · `@Then("Contributor {string} should have role {string}")`
+- `@When("User mark contributor {string} as Moderator")`
+- `@Then("Moderator checkbox for {string} should be checked")` · `@Then("Moderator checkbox for {string} should not be editable")`
+- `@Then("Moderator checkbox tooltip should be displayed for {string}")` · `@Then("Remove icon tooltip should be displayed for {string}")`
+- `@Then("{string} should not be removable from review")`
+- `@And("User remove contributor from review {string}")`
+- `@Then("Cannot Remove Role popup should be displayed")`
+- `@Then("Contributors picker should list only:")` · `@Then("Contributors picker should list only following groups:")`
+- `@Then("Contributor should list only:")`
+- `@Then("User {string} should be added to review")` · `@Then("User {string} should be removed from review")`
+- `@Then("Validation message should be shown for filed in Invite Contributor PopUp {string}")`
+
+*Review items*
+- `@Then("Following review items should be list:")`
+- `@And("User remove item from review {string}")`
+
 #### Access permission
 
 **SingleAccessSteps — `accessPermission/SingleAccessSteps.java` (5 steps)**
@@ -818,7 +901,7 @@ Overview participant table + Responses tab. Backed by `SurveyDetailPage` and `Su
 
 #### Users & groups
 
-**UsersAndLicenseManagementSteps — `usersAndLicenseManagement/UsersAndLicenseManagementSteps.java` (9 steps)**
+**UsersAndLicenseManagementSteps — `usersAndLicenseManagement/UsersAndLicenseManagementSteps.java` (8 steps)**
 - `@Then("User should not get all admin access in menu")`
 - `@Then("^Status should be displayed (Active|Inactive) in table for user \"([^\"]*)\"$")`
 - `@Then("Error message should be displayed for trying login inactive user")`
@@ -827,7 +910,6 @@ Overview participant table + Responses tab. Backed by `SurveyDetailPage` and `Su
 - `@Then("Validate the repository membership window is disappeared when click close button")`
 - `@Then("Validate the user can able to login by temporary password {string}")`
 - `@Then("The toggle status of {string} in edit user page for {string} should be {string}")`
-- `@And("Open review {string}")`
 
 **UserGroupInRepositorySteps — `userGroupInRepository/UserGroupInRepositorySteps.java` (17 steps — complete list)**
 - `@Then("Access should be denied for unauthorized user")`
@@ -847,7 +929,7 @@ Overview participant table + Responses tab. Backed by `SurveyDetailPage` and `Su
 - `@Then("Verify Add Existing User Groups empty state page is displayed")`
 - `@Then("Unassociated User Groups should listed for repository {string}")`
 
-**UsersInRepositorySteps — `usersInRepository/UsersInRepositorySteps.java` (73 steps — representative below; see file for the full set)**
+**UsersInRepositorySteps — `usersInRepository/UsersInRepositorySteps.java` (72 steps — representative below; see file for the full set)**
 Add / list / search / sort / paginate repository users, invites, reviews, AD selection.
 - `@Then("Added User should be available in Table")` · `@Then("Added user should listed in Users table {string}")`
 - `@Then("Warning PopUp window should displayed for user is already exist in Prolaborate")`
@@ -857,7 +939,7 @@ Add / list / search / sort / paginate repository users, invites, reviews, AD sel
 - `@Then("^User and UserGroup dropdown in access permissions page should not list \"([^\"]*)\" (User Group|User)$")`
 - `@When("User enter the email without specified domain")` · `@Then("Email field error message should displayed for without domain")`
 - `@When("User navigate to create Review -Add Contributors tab")` · `@Then("User should be see added user in Add Contributors tab")`
-- `@When("User create one review with added user")` · `@Then("Added user should be removed from the existing Review")`
+- `@When("User create one review with added user")`
 - `@Then("Confirmation PopUp window should be displayed for Remove user from Repository")`
 - `@Then("User should be not listed in users table {string}")`
 - `@Then("User should redirected to default dashboard page {string}")` · `@Then("User should redirected to Welcome to Prolaborate Page")`
@@ -868,14 +950,15 @@ Add / list / search / sort / paginate repository users, invites, reviews, AD sel
 - `@Then("User Group Membership dropdown should list the groups which is associated with repository {string}")`
 - `@When("Select the active directory domain")`
 
-**UserGroupManagementSteps — `userGroupManagement/UserGroupManagementSteps.java` (119 steps, ~2,090 lines — representative below; see file for the full set)**
+**UserGroupManagementSteps — `userGroupManagement/UserGroupManagementSteps.java` (120 steps, ~2,100 lines — representative below; see file for the full set)**
 Portal user-group CRUD, admin access, repository membership, filters, pagination, ACP association.
 - `@Then("Portal settings tab should be contain user group management option")` · `@Then("Portal settings tab should not contain user group management option")`
 - `@Then("Breadcrumbs should shown {string}")` · `@Then("Portal settings overview page should be appeared")`
 - `@Then("User group management page should contain Create User Group button")` · `@Then("User should navigate to create user group page")`
 - `@Then("^User Group should be listed in (User Group|User Group Management|Add Existing User Group) table \"([^\"]*)\"$")`
+- `@Then("^User Group should not be listed in (User Group|User Group Management|Add Existing User Group) table \"([^\"]*)\"$")`
 - `@Then("User Group name input field should displayed error message {string}")`
-- `@Then("Validate added users should be selected {string} {string}")` · `@Then("Validate users listed in Edit User Group page should be {string} {string}")`
+- `@Then("Validate added users should be selected {string}")` · `@Then("Validate users listed in Edit User Group page should be {string} {string}")`
 - `@Then("Validate the Select All option is displayed {string}")` · `@Then("Validate all the users check box should be selected {string}")` · `@Then("Validate all the users check box should be Unselected {string}")`
 - `@Then("validate all repositories should be shown in under repository access section {string}")`
 - `@Then("Discard window should be appeared")` · `@Then("Validate user should redirect to User Group Management page {string}")`
@@ -1054,7 +1137,7 @@ Card widget wizard: choose-a-widget catalog validation, Designer/Query/Customize
 
 ## 8. Feature Files
 
-`src/test/resources/featureFiles/` — **78 files, 14 functional areas, 2,610 scenarios.**
+`src/test/resources/featureFiles/` — **83 files, 15 functional areas, 2,688 scenarios.**
 Several folders reuse the same `Feature:` title across files.
 Plus one file outside that tree: `src/test/resources/templates/FilterTemplates.feature`.
 
@@ -1091,6 +1174,13 @@ Plus one file outside that tree: `src/test/resources/templates/FilterTemplates.f
 
 ### multiFactorAuthentication — 1 file, 282 scenarios
 - `MultiFactorAuthentication.feature` — *Multi-Factor Authentication Scenarios* (282)
+
+### reviews/create — 5 files, 78 scenarios
+- `AddingContributorsToTheReview.feature` — *Adding Contributors To Review* (20)
+- `CreateCapability.feature` — *Review Create access Check* (4)
+- `EditReview.feature` — *Edit and Update Review* (30)
+- `FillReview.feature` — *Review Details Step 1 Filling* (15)
+- `InviteContributors.feature` — *Invite Contributors check* (9)
 
 ### signUpSettings — 1 file, 12 scenarios
 - `signUpSettings.feature` — *Validating SignUp Setting Scenarios* (12)
@@ -1137,20 +1227,20 @@ Source workbook: `.ai/testcases/Surveys_TestCase.xlsx`. Analysis of skipped / no
 
 ## 9. DOM snapshots & supporting `.ai` assets
 
-- `.ai/dom/` — `survey-manager.html`, `manage-survey.html`, `create-survey.html`, `create-survey step 2.html`, `create-survey step 3.html`, `create-survey step 4.html`, `DashboardViewPage.html`
+- `.ai/dom/` — directory exists but is currently **empty** (no DOM snapshots present)
 - `.ai/testcases/Surveys_TestCase.xlsx` — source testcase workbook
 - `.ai/reports/automation-script-validation.md` — automation coverage / exclusion analysis
 - `.ai/skills/automation-script.md`, `.ai/skills/page-object-planning.md`
 - `.ai/mcp/mcp.json`
 
-> No Responses-tab DOM snapshot exists; `SurveyResponsesPage` and the `SurveyListSteps` search/sort/paginator locators remain provisional.
+> No DOM snapshots exist in `.ai/dom/`; `SurveyResponsesPage` and the `SurveyListSteps` search/sort/paginator locators remain provisional.
 
 ---
 
 ## 10. Reuse Cheat-Sheet
 
-- **New page interaction?** Check the `PageObjectManager` accessors (15) first; extend the matching Page Object rather than adding a new one.
-- **New UI action step?** Check `CommonUiSteps` (53 steps) and `WidgetConfigurationSteps` (31) — most generic click/select/toggle/table/dropdown/button-visibility actions already exist.
+- **New page interaction?** Check the `PageObjectManager` accessors (16) first; extend the matching Page Object rather than adding a new one.
+- **New UI action step?** Check `CommonUiSteps` (57 steps) and `WidgetConfigurationSteps` (31) — most generic click/select/toggle/table/dropdown/button-visibility actions already exist.
 - **Chart type / query / level configuration?** `ChartSteps` owns chart-type selection and `(Enter|Update) the query level` / Report widget query steps — not `WidgetConfigurationSteps`.
 - **Dropdown / Toggle / RadioButton / Card by display name?** Add a constant to the matching enum in `pages/components/` instead of a new locator.
 - **Chart/report configuration?** Reuse `ChartConfigurationHelper` / `ReportConfigurationHelper` (driven by a data-table `Map`).
@@ -1158,4 +1248,4 @@ Source workbook: `.ai/testcases/Surveys_TestCase.xlsx`. Analysis of skipped / no
 - **DB restore / mail / MFA / config / query / files / tables?** Use `DatabaseFactory`, `MailUtil`, `MFAUtil`/`MFAQRUtil`, `ConfigReader`, `QueryReader`, `FileUtil`, `TableUtil`.
 - **Seeding an EA object property for a scenario?** Tag the scenario `@EA_DB_Update` and add a `DatabaseService.updateObjectProperty(objectId, propertyName, value)` call in `Hooks.eaDataBaseUpdate()` — there are no per-testcase DB methods any more.
 - **`BasePage` has no helpers** — it only wires `PageFactory`. Element access is per-page.
-- **Before running anything**, check `TestRunner` — `features` and `tags` are currently pinned to a single survey scenario (`SurveyParticipants.feature` / `@TC-SURV-N308`).
+- **Before running anything**, check `TestRunner` — `features` and `tags` are currently pinned to a single review scenario (`reviews/create/FillReview.feature` / `@TC13`).

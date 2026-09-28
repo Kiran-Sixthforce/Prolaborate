@@ -2,7 +2,6 @@ package prolaborate.pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import prolaborate.utils.WaitUtils;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
@@ -15,14 +14,9 @@ public class ArtifactPropertiesPage extends BasePage{
     private final By discussionInput = By.xpath("//app-property-window-discussion//app-input//input");
     private final By discussionTextArea = By.xpath("//div[@role='textbox']");
 
-    private final WebDriverWait wait;
-
     public ArtifactPropertiesPage(WebDriver driver) {
         super(driver);
-        this.wait = new WebDriverWait(driver, java.time.Duration.ofSeconds(10));
     }
-
-// --- Page Actions ---
 
     public void clickProperties() {
         WaitUtils.waitUntilVisible(propertiesButton).click();

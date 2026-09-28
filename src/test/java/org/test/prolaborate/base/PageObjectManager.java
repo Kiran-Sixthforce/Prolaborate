@@ -23,6 +23,7 @@ public final class PageObjectManager {
     private SurveyResponsesPage surveyResponsesPageInstance;
     private SurveyRespondPage surveyRespondPageInstance;
     private SurveyTemplatesPage surveyTemplatesPageInstance;
+    private ReviewPage reviewPageInstance;
 
     public PageObjectManager(WebDriver driver) {
         this.driver = driver;
@@ -131,6 +132,13 @@ public final class PageObjectManager {
             surveyTemplatesPageInstance = new SurveyTemplatesPage(driver);
         }
         return surveyTemplatesPageInstance;
+    }
+
+    public ReviewPage reviewPage() {
+        if (reviewPageInstance == null) {
+            reviewPageInstance = new ReviewPage(driver);
+        }
+        return reviewPageInstance;
     }
 
 }

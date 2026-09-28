@@ -1532,7 +1532,7 @@ Feature: User Group Management Scenarios
 
 		When User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
-		Then Pagination option should be shown "Check if pagination option shown or not"
+		Then Pagination option should be shown
 		And  Adding multiple number of user group in user group management for checking pagination option (i = 20)
 		Then Validate the page limit is reached 20 then balance is shown in next page "Check if based on pagination selection user group list shown or not"
 

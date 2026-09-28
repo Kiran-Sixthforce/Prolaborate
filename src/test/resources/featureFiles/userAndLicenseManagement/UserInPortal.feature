@@ -283,7 +283,7 @@ Feature: Users in UserManagement TestCases
 		And  User click on burger menu
 		And  User click on the "Reviews" option under Repository Configuration
 		And  Open review "demo"
-		Then Added user should be removed from the existing Review
+		Then User "test user" should be removed from review
 
 	@TC06
 	Scenario: TC06 Check if we are abe to delete multiple users from the portal

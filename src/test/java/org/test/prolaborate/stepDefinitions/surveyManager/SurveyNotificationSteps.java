@@ -109,10 +109,8 @@ public class SurveyNotificationSteps extends BaseSteps {
 
                 case "Subject":
                     assertTrue(subject.contains(expectedValue),
-                            "Email subject mismatch. Expected to contain: '" +
-                                    expectedValue +
-                                    "', Actual: '" + subject + "'"
-                    );
+                            "Email subject mismatch. Expected to contain: '"
+                                    + expectedValue + "', Actual: '" + subject + "'");
                     break;
 
                 case "Survey":

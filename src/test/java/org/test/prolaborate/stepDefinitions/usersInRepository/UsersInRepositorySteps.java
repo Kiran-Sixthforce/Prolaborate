@@ -282,14 +282,6 @@ public class UsersInRepositorySteps extends BaseSteps {
 
     }
 
-    @Then("Added user should be removed from the existing Review")
-    public void added_user_should_be_removed_from_the_existing_Review() {
-        sleep();
-        String testUser = ConfigReader.get("user.firstname") + " " + ConfigReader.get("user.lastname");
-        String contributorName = getDriver().findElement(By.xpath("//app-review-detail-view-charts-status-contributors//td[1]")).getText();
-        assertNotEquals(testUser, contributorName, "User is not Removed from Review\n TestCase Fail");
-    }
-
     @Then("User should redirected to default dashboard page {string}")
     public void userShouldRedirectedToDefaultDashboardPage(String expectedDashboardName) {
         waitForAppReady();

@@ -172,10 +172,4 @@ public class UsersAndLicenseManagementSteps extends BaseSteps {
 
         assertEquals(actualTextState, expectedState, toggleLabel + " toggle text mismatch for user: " + user);
     }
-
-    @And("Open review {string}")
-    public void openReview(String reviewName) {
-//        getDriver().findElement(By.xpath("//app-review-management-cards-list//h4/span[normalize-space(text())='"+reviewName+"']")).click();
-        waitUntilVisible(By.xpath("//div[starts-with(@class,'review-heading') and normalize-space(text())='"+reviewName+"']")).click();
-    }
 }

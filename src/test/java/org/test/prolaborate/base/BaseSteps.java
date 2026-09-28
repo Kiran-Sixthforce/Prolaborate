@@ -87,4 +87,6 @@ public class BaseSteps {
         return pages().surveyTemplatesPage();
     }
 
+    protected ReviewPage reviewPage() { return pages().reviewPage(); }
+
 }

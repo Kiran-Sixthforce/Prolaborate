@@ -209,7 +209,8 @@ public class CustomizedAccessSteps extends BaseSteps {
 
     @And("Select artifact in repository browser {string}")
     public void selectArtifactInRepositoryBrowser(String artifactName) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         waitForClickable(By.xpath("//li[@role='treeitem' and @aria-label='" + artifactName + "']/div")).click();
         selectedRepositoryBrowser = artifactName;
     }
