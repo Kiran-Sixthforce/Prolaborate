@@ -18,9 +18,10 @@ public class SignUpUserSteps extends BaseSteps {
 
     String activationLink;
 
-    @And("^User (Enable|Disable) (Sign Up Settings|Mailer Configuration)$")
-    public void userSignUpSettings(String action, String page) {
+    @And("^User (Enable|Disable) (SignUpSettings|MailerConfiguration|ReviewDefault)$")
+    public void userClickSwitch(String action, String page) {
         waitForAppReady();
+        System.out.println("Page on : "+page);
         By switchOption = By.xpath(
                 "//app-switchbtn//label[normalize-space()='" + action + "']");
 

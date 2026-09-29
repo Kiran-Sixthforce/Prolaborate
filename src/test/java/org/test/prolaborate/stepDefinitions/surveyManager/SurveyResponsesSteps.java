@@ -9,7 +9,9 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
-import static org.testng.Assert.*;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertFalse;
+import static org.testng.Assert.assertTrue;
 import static prolaborate.utils.WaitUtils.waitForAppReady;
 import static prolaborate.utils.WaitUtils.waitForCommonLoader;
 
@@ -17,10 +19,10 @@ import static prolaborate.utils.WaitUtils.waitForCommonLoader;
  * Survey Detail Overview participant table and the Responses tab — EA "Current Value" reads,
  * Apply-to-Model availability, individual participant responses and the Export tooltip
  * (TC-SURV-N123, N133, N144, N169-N172, N176, N198, N265-N268, N274, N276, N277, N309, N342).
- * <p>
+
  * Kept separate from {@link SurveyManagerSteps} so the shipped survey glue is left untouched;
  * Cucumber scans the whole {@code stepDefinitions} package, so no runner change is needed.
- * <p>
+
  * Reuse-first: opening the survey uses {@code User open {string} from the "Manage Surveys" table},
  * switching tabs uses {@code User select {string} tab}, Export uses
  * {@code User click "{button}" (button|icon)}, the download assertions stay on
@@ -111,7 +113,7 @@ public class SurveyResponsesSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
         String actual = surveyResponsesPage().getCurrentValue(question);
-        assertEquals(actual, expected);
+        assertEquals(actual,expected);
     }
 
     @Then("Attribute modal should render without error")

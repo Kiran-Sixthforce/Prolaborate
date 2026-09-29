@@ -7,8 +7,7 @@ public final class ConfigReader {
 
     private static final Properties properties = new Properties();
 
-    private ConfigReader() {
-    }
+    private ConfigReader() {}
 
     static {
         load("config.properties");

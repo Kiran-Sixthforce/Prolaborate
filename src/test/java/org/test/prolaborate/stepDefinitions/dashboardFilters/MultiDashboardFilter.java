@@ -1,8 +1,7 @@
 package org.test.prolaborate.stepDefinitions.dashboardFilters;
 
-import io.cucumber.java.en.And;
-import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
+import io.cucumber.java.PendingException;
+import io.cucumber.java.en.*;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
@@ -211,13 +210,16 @@ public class MultiDashboardFilter extends BaseSteps {
 
         switch (expectedState.toLowerCase()) {
 
-            case "disabled" -> assertTrue(isDisabled,
-                    "Add Filter button is enabled\n--->TestCase Fail<---");
+            case "disabled" ->
+                    assertTrue(isDisabled,
+                            "Add Filter button is enabled\n--->TestCase Fail<---");
 
-            case "enabled" -> assertFalse(isDisabled,
-                    "Add Filter button is disabled\n--->TestCase Fail<---");
+            case "enabled" ->
+                    assertFalse(isDisabled,
+                            "Add Filter button is disabled\n--->TestCase Fail<---");
 
-            default -> fail("Invalid expected state : " + expectedState);
+            default ->
+                    fail("Invalid expected state : " + expectedState);
         }
     }
 
@@ -466,8 +468,8 @@ public class MultiDashboardFilter extends BaseSteps {
         WebElement minInputField = waitUntilVisible(By.xpath("//label[normalize-space(text())='VALUE']/following::input[@placeholder='Min']"));
         WebElement maxInputField = waitUntilVisible(By.xpath("//label[normalize-space(text())='VALUE']/following::input[@placeholder='Max']"));
 
-        assertEquals(minInputField.getAttribute("type"), "number");
-        assertEquals(maxInputField.getAttribute("type"), "number");
+        assertEquals(minInputField.getAttribute("type"),"number");
+        assertEquals(maxInputField.getAttribute("type"),"number");
     }
 
     @Then("^Apply button should (disabled|enabled) in Filter panel$")
@@ -490,13 +492,16 @@ public class MultiDashboardFilter extends BaseSteps {
 
         switch (expectedState.toLowerCase()) {
 
-            case "disabled" -> assertTrue(isDisabled,
-                    "Add Filter button is enabled\n--->TestCase Fail<---");
+            case "disabled" ->
+                    assertTrue(isDisabled,
+                            "Add Filter button is enabled\n--->TestCase Fail<---");
 
-            case "enabled" -> assertFalse(isDisabled,
-                    "Add Filter button is disabled\n--->TestCase Fail<---");
+            case "enabled" ->
+                    assertFalse(isDisabled,
+                            "Add Filter button is disabled\n--->TestCase Fail<---");
 
-            default -> fail("Invalid expected state : " + expectedState);
+            default ->
+                    fail("Invalid expected state : " + expectedState);
         }
     }
 
@@ -526,7 +531,7 @@ public class MultiDashboardFilter extends BaseSteps {
         By guestFilterBanner = By.xpath("//div[contains(@class,'guest-filter-banner')]/span");
         String message = waitUntilVisible(guestFilterBanner).getText();
 
-        assertEquals(message, "You're viewing a shared dashboard. Filters are read-only.");
+        assertEquals(message,"You're viewing a shared dashboard. Filters are read-only.");
 
     }
 
@@ -535,7 +540,7 @@ public class MultiDashboardFilter extends BaseSteps {
 
         WebElement chipsBar = waitUntilVisible(chipsBarLocator);
 
-        List<WebElement> beforeFilterCount = chipsBar.findElements(
+        List <WebElement> beforeFilterCount = chipsBar.findElements(
                 By.xpath("//span[@class='chips-bar-chip chips-bar-chip-filter']"));
 
         int beforeCount = beforeFilterCount.size();
@@ -553,7 +558,7 @@ public class MultiDashboardFilter extends BaseSteps {
 
         moreChip.click();
 
-        List<WebElement> afterFilterCount = chipsBar.findElements(
+        List <WebElement> afterFilterCount = chipsBar.findElements(
                 By.xpath("//span[@class='chips-bar-chip chips-bar-chip-filter']"));
         int afterCount = afterFilterCount.size();
 
@@ -576,7 +581,7 @@ public class MultiDashboardFilter extends BaseSteps {
         WebElement showLess = chipsBar.findElement(
                 By.xpath(".//span[contains(text(),'Show less')]"));
 
-        List<WebElement> beforeFilterCount = chipsBar.findElements(
+        List <WebElement> beforeFilterCount = chipsBar.findElements(
                 By.xpath("//span[@class='chips-bar-chip chips-bar-chip-filter']"));
 
         int beforeCount = beforeFilterCount.size();
@@ -594,7 +599,7 @@ public class MultiDashboardFilter extends BaseSteps {
         int hiddenChipCount = Integer.parseInt(
                 moreChipText.replaceAll("[^0-9]", ""));
 
-        List<WebElement> afterFilterCount = chipsBar.findElements(
+        List <WebElement> afterFilterCount = chipsBar.findElements(
                 By.xpath("//span[@class='chips-bar-chip chips-bar-chip-filter']"));
         int afterCount = afterFilterCount.size();
 
@@ -618,7 +623,6 @@ public class MultiDashboardFilter extends BaseSteps {
                 By.xpath("//app-dashboard-filter-chips//span[contains(@class,'chips-bar-chip chips-bar-chip') and not(contains(@class,'more'))]")
         ).size();
     }
-
     private int getHiddenFilterChipCount() {
 
         try {

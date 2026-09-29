@@ -23,14 +23,14 @@ Feature: Multi-Factor Authentication Scenarios
 
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
-    And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
-    Then MFA Enforced toggle button should be On
+		And  User enable the "Mandate MFA for all users" toggle
+		And  User click "Save" button
+		Then MFA Enforced toggle button should be On
     Then MFA Enforced toggle state label should be Yes
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
-    Then PB Alert message "General Settings Updated Successfully!" should be displayed
-    Then MFA Enforced toggle button should be Off
+		And  User click "Save" button
+		Then PB Alert message "General Settings Updated Successfully!" should be displayed
+		Then MFA Enforced toggle button should be Off
     Then MFA Enforced toggle state label should be No
 
   @TC010
@@ -55,7 +55,7 @@ Feature: Multi-Factor Authentication Scenarios
 
     When User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    Then MFA Enforced column should be shown Not Applicable for Active Directory and Identity Provider
+		Then MFA Enforced column should be shown Not Applicable for Active Directory and Identity Provider
 
   @TC014 @TC015
   Scenario: Verify MFA Enforced and MFA Configured Column in Users Management page
@@ -69,11 +69,11 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    Then MFA Enforced should be Yes for all system users in User List table
-    Then MFA Configured should be No for all system users in User List table
+		Then MFA Enforced should be Yes for all system users in User List table
+		Then MFA Configured should be No for all system users in User List table
 
   @TC016 @TC017
   Scenario: Verify MFA Enforced and MFA Configured Column users page
@@ -87,14 +87,14 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
-    Then MFA Enforced should be Yes for all system users in User List table
-    Then MFA Configured should be No for all system users in User List table
+		Then MFA Enforced should be Yes for all system users in User List table
+		Then MFA Configured should be No for all system users in User List table
 
   @TC018
   Scenario: Check if the Admin User can able to edit the MFA Enforced toggle in UserManagement page
@@ -106,10 +106,10 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click Edit on action column of "Super Admin" User
-    And  User disable the "MFA Enforced" toggle
-    And  User click "Save" button
-    And  User click Edit on action column of "Super Admin" User
-    Then MFA Enforced toggle button should be Off
+		And  User disable the "MFA Enforced" toggle
+		And  User click "Save" button
+		And  User click Edit on action column of "Super Admin" User
+		Then MFA Enforced toggle button should be Off
 
   @TC020
   Scenario: Check if the Admin User can able to edit the MFA Enforced toggle in User page
@@ -123,11 +123,11 @@ Feature: Multi-Factor Authentication Scenarios
     And  User open repository
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
-    And  User click Edit on action column of "Super Admin" User
-    And  User disable the "MFA Enforced" toggle
-    And  User click "Save" button
-    And  User click Edit on action column of "Super Admin" User
-    Then MFA Enforced toggle button should be Off
+		And  User click Edit on action column of "Super Admin" User
+		And  User disable the "MFA Enforced" toggle
+		And  User click "Save" button
+		And  User click Edit on action column of "Super Admin" User
+		Then MFA Enforced toggle button should be Off
 
   @TC022
   Scenario: Check if the MFA toggle is enabled  when create new user in usermanagement page after enable MFA from general settings
@@ -151,8 +151,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
-    And  User disable the "MFA Enforced" toggle
-    Then MFA Enforced toggle button should be Off
+		And  User disable the "MFA Enforced" toggle
+		Then MFA Enforced toggle button should be Off
 
   @TC025
   Scenario: Check if the MFA Enforced toggle is  enabled  when create new user in users page after enable MFA from general settings
@@ -160,7 +160,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
@@ -175,15 +175,15 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
     And  User click "Add User" button
-    And  User disable the "MFA Enforced" toggle
-    Then MFA Enforced toggle button should be Off
+		And  User disable the "MFA Enforced" toggle
+		Then MFA Enforced toggle button should be Off
 
   @TC028
   Scenario: Check if the MFA Enforced Toggle Status is Yes in userManagement page after Disable MFA from general settings
@@ -191,7 +191,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
@@ -200,7 +200,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     Then All system users MFA Enforced options should be Yes state in userManagement edit user page
@@ -211,7 +211,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
@@ -220,7 +220,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     Then MFA Enforced should be Yes for all system users in User List table
@@ -231,7 +231,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
@@ -240,7 +240,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     Then All system users MFA Enforced options should be editable in userManagement
@@ -251,7 +251,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
@@ -260,11 +260,11 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User change all system user MFA Enforced status
-    Then MFA Enforced should be No for all system users in User List table
+		Then MFA Enforced should be No for all system users in User List table
 
   @TC032
   Scenario: Check if the MFA Enforced toggle default status is NO when create New user in userManagement page after disable MFA from general settings
@@ -272,7 +272,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
-    Then MFA Enforced toggle button should be Off
+		Then MFA Enforced toggle button should be Off
     Then MFA Enforced toggle state label should be No
 
   @TC033
@@ -284,20 +284,20 @@ Feature: Multi-Factor Authentication Scenarios
     And  User enter the user credentials
     And  User enable the "MFA Enforced" toggle
     And  User click "Save" button
-    Then MFA Enforced column should be shown "Yes" for users
-      | test user |
+		Then MFA Enforced column should be shown "Yes" for users
+				|test user|
 
-  @TC034
-  Scenario: Check if it is possible to create a new user without MFA Enforced
+	@TC034
+	Scenario: Check if it is possible to create a new user without MFA Enforced
 
-    When User click on burger menu
-    And  User click on the "User and License Management" option under Portal Settings
-    And  User click "Add User" button
-    And  User enter the user credentials
-    And  User disable the "MFA Enforced" toggle
-    And  User click "Save" button
-    Then MFA Enforced column should be shown "No" for users
-      | test user |
+		When User click on burger menu
+		And  User click on the "User and License Management" option under Portal Settings
+		And  User click "Add User" button
+		And  User enter the user credentials
+		And  User disable the "MFA Enforced" toggle
+		And  User click "Save" button
+		Then MFA Enforced column should be shown "No" for users
+			|test user|
 
   @TC035
   Scenario: Check if the MFA Enforced toggle default status is NO when create New user in Users page after disable MFA from general settings
@@ -306,8 +306,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
     And  User click "Add User" button
-    Then MFA Enforced toggle button should be Off
-    Then MFA Enforced toggle state label should be No
+		Then MFA Enforced toggle button should be Off
+		Then MFA Enforced toggle state label should be No
 
   @TC036
   Scenario: Check if it is possible to create a new user with and without MFA Enforced in users page
@@ -319,21 +319,21 @@ Feature: Multi-Factor Authentication Scenarios
     And  User enter the user credentials
     And  User enable the "MFA Enforced" toggle
     And  User click "Save" button
-    Then MFA Enforced column should be shown "Yes" for users
-      | test user |
+		Then MFA Enforced column should be shown "Yes" for users
+				|test user|
 
-  @TC037
-  Scenario: Check if it is possible to create a new user with and without MFA Enforced in users page
+	@TC037
+	Scenario: Check if it is possible to create a new user with and without MFA Enforced in users page
 
-    When User open repository
-    And  User click on burger menu
-    And  User click on the "Users" option under Repository Configuration
-    And  User click "Add User" button
-    And  User enter the user credentials
-    And  User disable the "MFA Enforced" toggle
-    And  User click "Save" button
-    Then MFA Enforced column should be shown "No" for users
-      | test user |
+		When User open repository
+		And  User click on burger menu
+		And  User click on the "Users" option under Repository Configuration
+		And  User click "Add User" button
+		And  User enter the user credentials
+		And  User disable the "MFA Enforced" toggle
+		And  User click "Save" button
+		Then MFA Enforced column should be shown "No" for users
+				|test user|
 
   @TC038
   Scenario: Check if the MFA dropdown is clickable when select bulk select check box after enable and disable MFA from general settings
@@ -347,17 +347,17 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click bulk select check box
     Then MFA dropdown button should be clickable
 
-  @TC048
-  Scenario: Check if the MFA dropdown is clickable when select bulk select check box after enable and disable MFA from general settings
+	@TC048
+	Scenario: Check if the MFA dropdown is clickable when select bulk select check box after enable and disable MFA from general settings
 
-    When User click on burger menu
-    And  User click on the "General Settings" option under Portal Settings
-    And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
-    And  User click on burger menu
-    And  User click on the "User and License Management" option under Portal Settings
-    And  User click bulk select check box
-    Then MFA dropdown button should be clickable
+		When User click on burger menu
+		And  User click on the "General Settings" option under Portal Settings
+		And  User disable the "Mandate MFA for all users" toggle
+		And  User click "Save" button
+		And  User click on burger menu
+		And  User click on the "User and License Management" option under Portal Settings
+		And  User click bulk select check box
+		Then MFA dropdown button should be clickable
 
 
   @TC040
@@ -372,17 +372,17 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click bulk select check box
     Then MFA configuration reset button should be visible
 
-  @TC049
-  Scenario: Check if the ReSet button is showing when select Bulk select check box in user management page after Disable MFA from general settings
+	@TC049
+	Scenario: Check if the ReSet button is showing when select Bulk select check box in user management page after Disable MFA from general settings
 
-    When User click on burger menu
-    And  User click on the "General Settings" option under Portal Settings
-    And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
-    And  User click on burger menu
-    And  User click on the "User and License Management" option under Portal Settings
-    And  User click bulk select check box
-    Then MFA configuration reset button should be visible
+		When User click on burger menu
+		And  User click on the "General Settings" option under Portal Settings
+		And  User disable the "Mandate MFA for all users" toggle
+		And  User click "Save" button
+		And  User click on burger menu
+		And  User click on the "User and License Management" option under Portal Settings
+		And  User click bulk select check box
+		Then MFA configuration reset button should be visible
 
 
   @TC041
@@ -391,13 +391,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click bulk select check box
     Then MFA configuration reset button should be appeared in enable state
 
-  @TC043 @TC044
+	@TC043 @TC044
   Scenario: Check if the MFA reset successfully for the selected users Pb alert showing when click Reset button with ON MFA mandate
 
     When User click on burger menu
@@ -408,20 +408,20 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on the "User and License Management" option under Portal Settings
     And  User click bulk select check box
     And  User click "Reset" button
-    Then PB Alert message "MFA reset successfully for the selected users" should be displayed
+		Then PB Alert message "MFA reset successfully for the selected users" should be displayed
 
-  @TC050
-  Scenario: Check if the MFA reset successfully for the selected users Pb alert showing when click Reset button with OFF MFA mandate
+	@TC050
+	Scenario: Check if the MFA reset successfully for the selected users Pb alert showing when click Reset button with OFF MFA mandate
 
-    When User click on burger menu
-    And  User click on the "General Settings" option under Portal Settings
-    And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
-    And  User click on burger menu
-    And  User click on the "User and License Management" option under Portal Settings
-    And  User click bulk select check box
-    And  User click "Reset" button
-    Then PB Alert message "MFA reset successfully for the selected users" should be displayed
+		When User click on burger menu
+		And  User click on the "General Settings" option under Portal Settings
+		And  User enable the "Mandate MFA for all users" toggle
+		And  User click "Save" button
+		And  User click on burger menu
+		And  User click on the "User and License Management" option under Portal Settings
+		And  User click bulk select check box
+		And  User click "Reset" button
+		Then PB Alert message "MFA reset successfully for the selected users" should be displayed
 
 
   @TC045
@@ -430,7 +430,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
@@ -443,7 +443,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
@@ -455,7 +455,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "Admin"
     And  User click "Set up Now" link
@@ -463,13 +463,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click More on action column of "Super Admin" User
     And  User click "MFA Reset" link
-    Then PB Alert message "Super Admin MFA reset successfully" should be displayed
+		Then PB Alert message "Super Admin MFA reset successfully" should be displayed
 
   @TC047
   Scenario: Check if the MFA dropdown button is shown when select bulk select check box after disable MFA from general settings
@@ -477,7 +477,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click bulk select check box
@@ -489,9 +489,9 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
@@ -504,7 +504,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
@@ -516,9 +516,9 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "Admin"
     And  User click "Set up Now" link
@@ -526,13 +526,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click More on action column of "Super Admin" User
     And  User click "MFA Reset" link
-    Then PB Alert message "Super Admin MFA reset successfully" should be displayed
+		Then PB Alert message "Super Admin MFA reset successfully" should be displayed
 
   @TC053
   Scenario: Check if the MFA Enforced toggle button label Name is available in add user page
@@ -560,7 +560,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User enter the user credentials
     And  User enable the "MFA Enforced" toggle
     And  User click "Save" button
-    Then PB Alert message "User added successfully!" should be displayed
+		Then PB Alert message "User added successfully!" should be displayed
 
   @TC056
   Scenario: Check if the MFA Enforced Column  status is "YES" When create users with MFA Enforced
@@ -571,8 +571,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User enter the user credentials
     And  User enable the "MFA Enforced" toggle
     And  User click "Save" button
-    Then MFA Enforced column should be shown "Yes" for users
-      | test user |
+		Then MFA Enforced column should be shown "Yes" for users
+				|test user|
 
   @TC057
   Scenario: Check if the Password Reset window are shown when the New user tries to Login with MFA Enforced ON
@@ -646,7 +646,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Login as "testuser@mail.com"
     And  Set password to the user
     And  User click "Set up Now" link
-    And  User click "Copy" icon
+		And  User click "Copy" icon
     Then Proper message should be shown for copied confirmation
     Then Manual entry code a copy must have been taken
 
@@ -668,13 +668,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Continue" button
-    Then User should be navigate to Repositories page
+		Then User should be navigate to Repositories page
 
   @TC067
   Scenario: Check if it's allow to access the Prolaborate after enter Manual entery code
@@ -694,13 +694,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Continue" button
-    Then User should be navigate to Repositories page
+		Then User should be navigate to Repositories page
 
   @TC068
   Scenario: Check if the Verify button is available in Set Up OTP Authenticator window
@@ -763,7 +763,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Set password to the user
     And  User click "Set up Now" link
     And  User click "Verify" link
-    Then Help icon tooltip text of "Enter 6 digit code *" field should be shown properly
+    Then Help icon tooltip text of "Enter 6 digit code  *" field should be shown properly
 
   @TC072
   Scenario: Check if the Verify & Back button available in Verify your device page
@@ -795,7 +795,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Set password to the user
     And  User click "Set up Now" link
     And  User click "Verify" link
-    And  User click "Back" button
+		And  User click "Back" button
     Then User should be navigated to set up otp authenticator window
 
   @TC075
@@ -832,7 +832,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     Then MFA configured successfully page should be appeared
 
   @TC077
@@ -871,7 +871,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     Then MFA configured successfully page must have click here link text
 
   @TC079
@@ -891,7 +891,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     Then User should be navigate to the "Repositories | Prolaborate" page
 
@@ -980,7 +980,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -1003,7 +1003,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -1026,7 +1026,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -1049,7 +1049,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -1072,7 +1072,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -1096,7 +1096,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -1120,7 +1120,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -1144,7 +1144,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -1167,7 +1167,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -1190,12 +1190,12 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
     And  User click "Use Recovery Code" link
-    Then User should be navigate to the "AuthenticateRecoveryMFA | Prolaborate" page
+		Then User should be navigate to the "AuthenticateRecoveryMFA | Prolaborate" page
 
   @TC108
   Scenario: Check if the 'Use previously generated 8 digit recovery code' tooltip shown in Recovery code page
@@ -1214,7 +1214,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -1239,14 +1239,14 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
-    And  User click on Header Profile icon
-    And  User click "My Profile" button
-    And  User click "Security" link
-    And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
-    And  User click "Generate new codes" button
+		And  User click on Header Profile icon
+		And  User click "My Profile" button
+		And  User click "Security" link
+		And  User enter "Welcome@1234" into "Prolaborate account password *"
+		And  User click "Verify" button
+		And  User click "Generate new codes" button
     And  Get the backup verification code
     And  User close "Backup Verification Codes" window
     And  Sign out the user
@@ -1254,7 +1254,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Use Recovery Code" link
     And  Enter MFA Authentication Recovery Code 1
     And  User click "Continue" button
-    Then User should be navigate to Repositories page
+		Then User should be navigate to Repositories page
 
   @TC110 @TC112
   Scenario: Validating Recovery Code
@@ -1274,14 +1274,14 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
-    And  User click "Generate new codes" button
+		And  User click "Verify" button
+		And  User click "Generate new codes" button
     And  Get the backup verification code
     And  User close "Backup Verification Codes" window
     And  Sign out the user
@@ -1315,20 +1315,20 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
-    And  User click "Generate new codes" button
+		And  User click "Verify" button
+		And  User click "Generate new codes" button
     And  Get the backup verification code
     And  User close "Backup Verification Codes" window
     And  Sign out the user
     And  Login as "testuser@mail.com"
     And  User click "Use Recovery Code" link
-    And  User enter "abcdefg" into "Recovery Code *"
+		And  User enter "abcdefg" into "Recovery Code *"
     And  User click "Continue" button
     Then Error message should be shown for invalid recovery code
 
@@ -1350,7 +1350,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -1358,7 +1358,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on the "User and License Management" option under Portal Settings
     And  User click More on action column of "test user" User
     And  User click "MFA Reset" link
-    Then PB Alert message "test user MFA reset successfully" should be displayed
+		Then PB Alert message "test user MFA reset successfully" should be displayed
 
   @TC114
   Scenario: Check if the MFA is RESET  while logging in after RESET the MFA in user Management page
@@ -1378,7 +1378,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -1389,7 +1389,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Sign out the user
     And  Login as "testuser@mail.com"
     Then OTP Authenticator set up now window should be shown
-
+		
   @TC115
   Scenario: Check if the MFA Reset for Multiple users when click Reset button after select multiple users
 
@@ -1410,7 +1410,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey1"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser2@mail.com"
@@ -1420,7 +1420,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey2"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -1432,7 +1432,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Sign out the user
     And  Login as "testuser1@mail.com"
     Then OTP Authenticator set up now window should be shown
-    And  User performs browser action Back
+		And  User navigate get "https://localhost/Account/Login?"
     And  Login as "testuser2@mail.com"
     Then OTP Authenticator set up now window should be shown
 
@@ -1456,7 +1456,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey1"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser2@mail.com"
@@ -1466,7 +1466,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey2"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -1475,9 +1475,9 @@ Feature: Multi-Factor Authentication Scenarios
     And  User select checkbox of "test user1" in table
     And  User select checkbox of "test user2" in table
     And  User click "Reset" button
-    Then MFA Enforced column should be shown "Yes" for users
-      | test user1 |
-      | test user2 |
+		Then MFA Enforced column should be shown "Yes" for users
+			|test user1|
+			|test user2|
 
   @TC117
   Scenario: Check if the MFA Enforced toggle status is YES when Reset the MFA configuration
@@ -1499,7 +1499,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey1"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser2@mail.com"
@@ -1509,7 +1509,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey2"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -1518,11 +1518,11 @@ Feature: Multi-Factor Authentication Scenarios
     And  User select checkbox of "test user1" in table
     And  User select checkbox of "test user2" in table
     And  User click "Reset" button
-    And  User click Edit on action column of "test user1" User
+		And  User click Edit on action column of "test user1" User
     Then MFA Enforced toggle state label should be Yes
-    And  User click "Cancel" button
-    And  User click Edit on action column of "test user2" User
-    Then MFA Enforced toggle state label should be Yes
+		And  User click "Cancel" button
+		And  User click Edit on action column of "test user2" User
+		Then MFA Enforced toggle state label should be Yes
 
   @TC118
   Scenario: Check if the MFA Configured status is NO when Reset the MFA configuration
@@ -1544,7 +1544,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey1"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser2@mail.com"
@@ -1554,7 +1554,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey2"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -1563,9 +1563,9 @@ Feature: Multi-Factor Authentication Scenarios
     And  User select checkbox of "test user1" in table
     And  User select checkbox of "test user2" in table
     And  User click "Reset" button
-    Then MFA Configured column should be shown "No" for users
-      | test user1 |
-      | test user2 |
+		Then MFA Configured column should be shown "No" for users
+			|test user1|
+			|test user2|
 
   @TC119
   Scenario: Check if the MFA Configured toggle status is NO when Reset the MFA configuration
@@ -1587,7 +1587,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey1"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser2@mail.com"
@@ -1597,7 +1597,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey2"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -1606,11 +1606,11 @@ Feature: Multi-Factor Authentication Scenarios
     And  User select checkbox of "test user1" in table
     And  User select checkbox of "test user2" in table
     And  User click "Reset" button
-    And  User click Edit on action column of "test user1" User
+		And  User click Edit on action column of "test user1" User
     Then MFA Configured toggle state label should be No
-    And  User click "Cancel" button
-    And  User click Edit on action column of "test user2" User
-    Then MFA Configured toggle state label should be No
+		And  User click "Cancel" button
+		And  User click Edit on action column of "test user2" User
+		Then MFA Configured toggle state label should be No
 
   @TC120
   Scenario: Check if the MFA Enforced column status is NO when click disable option using MFA Dropdown
@@ -1629,17 +1629,17 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Disable"
+		And  User open MFA dropdown
+		And  User select from dropdown "Disable"
     Then MFA Enforced column should be shown "No" for users
-      | test user |
+				|test user|
 
   @TC121
   Scenario: Check if the MFA Enforced column status is NO when click disable option using MFA Dropdown
@@ -1658,17 +1658,17 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Disable"
-    And  User click Edit on action column of "test user" User
-    Then MFA Enforced toggle state label should be No
+		And  User open MFA dropdown
+		And  User select from dropdown "Disable"
+		And  User click Edit on action column of "test user" User
+	  Then MFA Enforced toggle state label should be No
 
   @TC122
   Scenario: Check if the MFA Configured column status is YES when click disable option using MFA Dropdown
@@ -1687,17 +1687,17 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Disable"
-    Then MFA Configured column should be shown "Yes" for users
-      | test user |
+		And  User open MFA dropdown
+		And  User select from dropdown "Disable"
+		Then MFA Configured column should be shown "Yes" for users
+			|test user|
 
   @TC123
   Scenario: Check if the MFA Configured status is YES when click disable option using MFA Dropdown
@@ -1716,17 +1716,17 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Disable"
-    And  User click Edit on action column of "test user" User
-    Then MFA Configured toggle state label should be Yes
+		And  User open MFA dropdown
+		And  User select from dropdown "Disable"
+		And  User click Edit on action column of "test user" User
+		Then MFA Configured toggle state label should be Yes
 
   @TC124
   Scenario: Check if the MFA configuration is not shown when Reset the MFA after disable the MFA enforced Toggle
@@ -1746,20 +1746,20 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Disable"
+		And  User open MFA dropdown
+		And  User select from dropdown "Disable"
     And  User select checkbox of "test user" in table
     And  User click "Reset" button
     And  Sign out the user
     And  Login as "testuser@mail.com"
-    Then User should be navigate to Repositories page
+		Then User should be navigate to Repositories page
 
   @TC125
   Scenario: Check if the MFA configured is Reset when Reset the MFA after Enable the MFA enforced Toggle
@@ -1778,7 +1778,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -1799,10 +1799,10 @@ Feature: Multi-Factor Authentication Scenarios
     And  User enter the user credentials
     And  User click "Save" button
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Enable"
+		And  User open MFA dropdown
+		And  User select from dropdown "Enable"
     Then MFA Enforced column should be shown "Yes" for users
-      | test user |
+				|test user|
 
   @TC128
   Scenario: Check if the MFA Enforced Toggle  status is YES in userManagement page when Enable MFA using MFA Dropdown
@@ -1813,10 +1813,10 @@ Feature: Multi-Factor Authentication Scenarios
     And  User enter the user credentials
     And  User click "Save" button
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Enable"
-    And  User click Edit on action column of "test user" User
-    Then MFA Enforced toggle state label should be Yes
+		And  User open MFA dropdown
+		And  User select from dropdown "Enable"
+		And  User click Edit on action column of "test user" User
+		Then MFA Enforced toggle state label should be Yes
 
   @TC129
   Scenario: Check if the MFA configuration is shown when the Users login after MFA Enforced using MFA Dropdown
@@ -1827,8 +1827,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User enter the user credentials
     And  User click "Save" button
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Enable"
+		And  User open MFA dropdown
+		And  User select from dropdown "Enable"
     And  Sign out the user
     And  Login as "testuser@mail.com"
     And  Set password to the user
@@ -1843,8 +1843,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User enter the user credentials
     And  User click "Save" button
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Enable"
+		And  User open MFA dropdown
+		And  User select from dropdown "Enable"
     And  Sign out the user
     And  Login as "testuser@mail.com"
     And  Set password to the user
@@ -1853,14 +1853,14 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    Then MFA Configured column should be shown "Yes" for users
-      | test user |
+		Then MFA Configured column should be shown "Yes" for users
+			|test user|
 
   @TC131
   Scenario: Check if the MFA Enforced toggle and MFA enforced Column status is YES  when MFA enable from general settings
@@ -1868,14 +1868,14 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
     And  User enter the user credentials
     And  User click "Save" button
     Then MFA Enforced column should be shown "Yes" for users
-      | test user |
+				|test user|
 
   @TC132
   Scenario: Check if able to disable MFA Enforced toggle while creating User
@@ -1883,7 +1883,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
@@ -1891,7 +1891,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User disable the "MFA Enforced" toggle
     And  User click "Save" button
     Then MFA Enforced column should be shown "No" for users
-      | test user |
+				|test user|
 
   @TC133
   Scenario: Check if The MFA Configuration is not mandatory when the user login
@@ -1899,7 +1899,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
@@ -1917,7 +1917,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
@@ -1926,8 +1926,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Add User" button
     And  User enter the user credentials
     And  User click "Save" button
-    Then MFA Enforced column should be shown "Yes" for users
-      | test user |
+		Then MFA Enforced column should be shown "Yes" for users
+				|test user|
 
   @TC137
   Scenario: Check if able to create New user with MFA Disabled in users Page after MFA enable from General settings
@@ -1935,7 +1935,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
@@ -1945,8 +1945,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User enter the user credentials
     And  User disable the "MFA Enforced" toggle
     And  User click "Save" button
-    Then MFA Enforced column should be shown "No" for users
-      | test user |
+		Then MFA Enforced column should be shown "No" for users
+				|test user|
 
   @TC138
   Scenario: check if the Repository level user login with MFA configuration after enable MFA from general settings
@@ -1954,7 +1954,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
@@ -1971,7 +1971,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     Then User should be navigate to the "Dashboard - Prolaborate - Start Here | Prolaborate" page
 
@@ -1981,7 +1981,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
@@ -1998,7 +1998,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -2024,7 +2024,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -2033,7 +2033,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on the "Users" option under Repository Configuration
     And  User click More on action column of "test user" User
     And  User click "MFA Reset" link
-    Then PB Alert message "test user MFA reset successfully" should be displayed
+		Then PB Alert message "test user MFA reset successfully" should be displayed
 
   @TC141
   Scenario: Check if the MFA is RESET while logging in after RESET the MFA in user page
@@ -2053,7 +2053,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -2087,7 +2087,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey1"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser2@mail.com"
@@ -2097,7 +2097,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey2"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -2110,7 +2110,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Sign out the user
     And  Login as "testuser1@mail.com"
     Then OTP Authenticator set up now window should be shown
-    And  User performs browser action Back
+		And  User navigate get "https://localhost/Account/Login?"
     And  Login as "testuser2@mail.com"
     Then OTP Authenticator set up now window should be shown
 
@@ -2135,7 +2135,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey1"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser2@mail.com"
@@ -2145,7 +2145,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey2"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -2155,9 +2155,9 @@ Feature: Multi-Factor Authentication Scenarios
     And  User select checkbox of "test user1" in table
     And  User select checkbox of "test user2" in table
     And  User click "Reset" button
-    Then MFA Enforced column should be shown "Yes" for users
-      | test user1 |
-      | test user2 |
+		Then MFA Enforced column should be shown "Yes" for users
+			|test user1|
+			|test user2|
 
   @TC144
   Scenario: Check if the MFA Enforced toggle status is YES when Reset the MFA configuration
@@ -2180,7 +2180,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey1"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser2@mail.com"
@@ -2190,7 +2190,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey2"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -2200,11 +2200,11 @@ Feature: Multi-Factor Authentication Scenarios
     And  User select checkbox of "test user1" in table
     And  User select checkbox of "test user2" in table
     And  User click "Reset" button
-    And  User click Edit on action column of "test user1" User
-    Then MFA Enforced toggle state label should be Yes
-    And  User click "Cancel" button
-    And  User click Edit on action column of "test user2" User
-    Then MFA Enforced toggle state label should be Yes
+		And  User click Edit on action column of "test user1" User
+		Then MFA Enforced toggle state label should be Yes
+		And  User click "Cancel" button
+		And  User click Edit on action column of "test user2" User
+		Then MFA Enforced toggle state label should be Yes
 
   @TC145
   Scenario: Check if the MFA Configured column status is NO when Reset the MFA configuration
@@ -2227,7 +2227,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey1"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser2@mail.com"
@@ -2237,7 +2237,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey2"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -2247,9 +2247,9 @@ Feature: Multi-Factor Authentication Scenarios
     And  User select checkbox of "test user1" in table
     And  User select checkbox of "test user2" in table
     And  User click "Reset" button
-    Then MFA Configured column should be shown "No" for users
-      | test user1 |
-      | test user2 |
+		Then MFA Configured column should be shown "No" for users
+			|test user1|
+			|test user2|
 
   @TC146
   Scenario: Check if the MFA Configured toggle status is NO when Reset the MFA configuration
@@ -2272,7 +2272,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey1"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser2@mail.com"
@@ -2282,7 +2282,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey2"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -2292,11 +2292,11 @@ Feature: Multi-Factor Authentication Scenarios
     And  User select checkbox of "test user1" in table
     And  User select checkbox of "test user2" in table
     And  User click "Reset" button
-    And  User click Edit on action column of "test user1" User
-    Then MFA Configured toggle state label should be No
-    And  User click "Cancel" button
-    And  User click Edit on action column of "test user1" User
-    Then MFA Configured toggle state label should be No
+		And  User click Edit on action column of "test user1" User
+		Then MFA Configured toggle state label should be No
+		And  User click "Cancel" button
+		And  User click Edit on action column of "test user1" User
+		Then MFA Configured toggle state label should be No
 
   @TC147
   Scenario: Check if the MFA Enforced column status is NO when click disable option using MFA Dropdown
@@ -2316,7 +2316,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -2324,10 +2324,10 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Disable"
+		And  User open MFA dropdown
+		And  User select from dropdown "Disable"
     Then MFA Enforced column should be shown "No" for users
-      | test user |
+				|test user|
 
   @TC148
   Scenario: Check if the MFA Enforced Toggle status is NO when click disable option using MFA Dropdown
@@ -2347,7 +2347,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -2355,10 +2355,10 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Disable"
-    And  User click Edit on action column of "test user" User
-    Then MFA Enforced toggle state label should be No
+		And  User open MFA dropdown
+		And  User select from dropdown "Disable"
+		And  User click Edit on action column of "test user" User
+		Then MFA Enforced toggle state label should be No
 
   @TC149
   Scenario: Check if the MFA Configured column status is YES when click disable  option using MFA Dropdown
@@ -2378,7 +2378,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -2386,10 +2386,10 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Disable"
-    Then MFA Configured column should be shown "Yes" for users
-      | test user |
+		And  User open MFA dropdown
+		And  User select from dropdown "Disable"
+		Then MFA Configured column should be shown "Yes" for users
+			|test user|
 
   @TC150
   Scenario: Check if the MFA Configured  status is YES when click disable option using MFA Dropdown
@@ -2409,7 +2409,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -2417,10 +2417,10 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Disable"
-    And  User click Edit on action column of "test user" User
-    Then MFA Configured toggle state label should be Yes
+		And  User open MFA dropdown
+		And  User select from dropdown "Disable"
+		And  User click Edit on action column of "test user" User
+		Then MFA Configured toggle state label should be Yes
 
   @TC151
   Scenario: Check if the MFA configuration is not shown when Reset the MFA after disable the MFA enforced Toggle
@@ -2440,7 +2440,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -2448,8 +2448,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Disable"
+		And  User open MFA dropdown
+		And  User select from dropdown "Disable"
     And  User select checkbox of "test user" in table
     And  User click "Reset" button
     And  Sign out the user
@@ -2474,7 +2474,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -2493,7 +2493,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
@@ -2510,13 +2510,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Remove MFA Configuration button should be in "Disable" state
 
   @TC156
@@ -2537,13 +2537,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Remove MFA Configuration button should be in "Disable" state
 
   @TC159
@@ -2598,8 +2598,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  Login as "testuser@mail.com"
     And  Set password to the user
     And  User click "Set up Now" link
-    Then qrCode should be shown in set up authenticator window
-    Then ManualEntryCode should be shown in set up authenticator window
+		Then qrCode should be shown in set up authenticator window
+		Then ManualEntryCode should be shown in set up authenticator window
 
   @TC166
   Scenario: check if able to copy the Manual Entry code (when MFA Enforced is disabled)
@@ -2613,7 +2613,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Login as "testuser@mail.com"
     And  Set password to the user
     And  User click "Set up Now" link
-    And  User click "Copy" icon
+		And  User click "Copy" icon
     Then Manual entry code a copy must have been taken
 
   @TC169
@@ -2632,7 +2632,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     Then MFA configured successfully page must have click here link text
 
   @TC170
@@ -2722,7 +2722,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Set password to the user
     And  User click "Set up Now" link
     And  User click "Verify" link
-    And  User click "Back" button
+		And  User click "Back" button
     Then User should be navigated to set up otp authenticator window
 
   @TC177
@@ -2757,7 +2757,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     Then MFA configured successfully page should be appeared
 
   @TC179
@@ -2794,7 +2794,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     Then MFA configured successfully page must have click here link text
 
   @TC181
@@ -2813,7 +2813,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     Then User should be navigate to the "Repositories | Prolaborate" page
 
@@ -2884,7 +2884,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -2907,13 +2907,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Continue" button
-    Then User should be navigate to Repositories page
+		Then User should be navigate to Repositories page
 
   @TC197
   Scenario: Check if the User Name is shown in External TOTP Page
@@ -2931,7 +2931,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -2953,7 +2953,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -2975,7 +2975,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -2997,7 +2997,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -3020,7 +3020,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -3043,7 +3043,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -3066,7 +3066,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -3088,7 +3088,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -3110,12 +3110,12 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
     And  User click "Use Recovery Code" link
-    Then User should be navigate to the "AuthenticateRecoveryMFA | Prolaborate" page
+		Then User should be navigate to the "AuthenticateRecoveryMFA | Prolaborate" page
 
   @TC209
   Scenario: Check if the 'Use previously generated 8 digit recovery code' tooltip shown in Recovery code page
@@ -3133,7 +3133,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -3157,14 +3157,14 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
-    And  User click "Generate new codes" button
+		And  User click "Verify" button
+		And  User click "Generate new codes" button
     And  Get the backup verification code
     And  User close "Backup Verification Codes" window
     And  Sign out the user
@@ -3172,7 +3172,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Use Recovery Code" link
     And  Enter MFA Authentication Recovery Code 1
     And  User click "Continue" button
-    Then User should be navigate to Repositories page
+		Then User should be navigate to Repositories page
 
   @TC211 @TC213
   Scenario: Validating Recovery Code
@@ -3192,13 +3192,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click "Generate new codes" button
     And  Get the backup verification code
     And  User close "Backup Verification Codes" window
@@ -3233,20 +3233,20 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click "Generate new codes" button
     And  Get the backup verification code
     And  User close "Backup Verification Codes" window
     And  Sign out the user
     And  Login as "testuser@mail.com"
     And  User click "Use Recovery Code" link
-    And  User enter "abcdefg" into "Recovery Code *"
+		And  User enter "abcdefg" into "Recovery Code *"
     And  User click "Continue" button
     Then Error message should be shown for invalid recovery code
 
@@ -3267,12 +3267,12 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     Then MFA Enforced column should be shown "No" for users
-      | test user |
+				|test user|
 
   @TC215
   Scenario: Check if the MFA Enforced toggle status is NO when the user Login With MFA without admin Enforced
@@ -3291,12 +3291,12 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    And  User click Edit on action column of "test user" User
-    Then MFA Enforced toggle state label should be No
+		And  User click Edit on action column of "test user" User
+		Then MFA Enforced toggle state label should be No
 
   @TC216
   Scenario: Check if the MFA Configured Column status is YES when the user Login With MFA without admin Enforced
@@ -3315,12 +3315,12 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    Then MFA Configured column should be shown "Yes" for users
-      | test user |
+		Then MFA Configured column should be shown "Yes" for users
+			|test user|
 
   @TC217
   Scenario: Check if the MFA Configured status is YES when the user Login With MFA without admin Enforced
@@ -3339,12 +3339,12 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    And  User click Edit on action column of "test user" User
-    Then MFA Configured toggle state label should be Yes
+		And  User click Edit on action column of "test user" User
+		Then MFA Configured toggle state label should be Yes
 
   @TC218
   Scenario: Check if MFA configuration window is not shown when ReSet the MFA Configuration using ReSet Button
@@ -3363,7 +3363,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -3392,7 +3392,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -3400,8 +3400,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on the "User and License Management" option under Portal Settings
     And  User select checkbox of "test user" in table
     And  User click "Reset" button
-    Then MFA Configured column should be shown "No" for users
-      | test user |
+		Then MFA Configured column should be shown "No" for users
+			|test user|
 
   @TC220
   Scenario: Check if MFA configuration window is not shown when ReSet the MFA Configuration using More option Dropdown
@@ -3420,7 +3420,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -3449,7 +3449,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -3457,8 +3457,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on the "User and License Management" option under Portal Settings
     And  User click More on action column of "test user" User
     And  User click "MFA Reset" link
-    Then MFA Configured column should be shown "No" for users
-      | test user |
+		Then MFA Configured column should be shown "No" for users
+			|test user|
 
   @TC223
   Scenario: Check if the MFA Configured  Column status is YES when the user click disable option Using MFA Dropdown
@@ -3477,17 +3477,17 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Disable"
-    Then MFA Configured column should be shown "Yes" for users
-      | test user |
+		And  User open MFA dropdown
+		And  User select from dropdown "Disable"
+		Then MFA Configured column should be shown "Yes" for users
+			|test user|
 
   @TC224
   Scenario: Check if the MFA Configured status is YES when the user click disable option Using MFA Dropdown
@@ -3506,17 +3506,17 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User select checkbox of "test user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Disable"
-    And  User click Edit on action column of "test user" User
-    Then MFA Configured toggle state label should be Yes
+		And  User open MFA dropdown
+		And  User select from dropdown "Disable"
+		And  User click Edit on action column of "test user" User
+		Then MFA Configured toggle state label should be Yes
 
   @TC227
   Scenario: check if the Repository level user login with MFA configuration after disable MFA from general settings
@@ -3549,7 +3549,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "testuser@mail.com"
@@ -3574,13 +3574,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click "Generate new codes" button
     And  Get the backup verification code
     And  User close "Backup Verification Codes" window
@@ -3589,7 +3589,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Use Recovery Code" link
     And  Enter MFA Authentication Recovery Code 1
     And  User click "Continue" button
-    Then User should redirected to default dashboard page "Prolaborate - Start Here"
+	  Then User should redirected to default dashboard page "Prolaborate - Start Here"
 
   @TC230
   Scenario: Check if able to Remove MFA configuration in  My Profile page when the user login with MFA configuration without Admin MFA Enforced
@@ -3597,7 +3597,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
@@ -3615,13 +3615,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Remove MFA Configuration button should be in "Enable" state
 
   @TC231
@@ -3630,7 +3630,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
@@ -3648,15 +3648,15 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "testUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click RemoveMFA in Security Page
-    Then PB Alert message "MFA Configuration Removed!" should be displayed
+		Then PB Alert message "MFA Configuration Removed!" should be displayed
 
   @TC234
   Scenario: Check if the "Skip for now" link are shown in MFA OTP Authenticator window when the MFA Enforced toggle disabled user Login
@@ -3664,7 +3664,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
@@ -3685,7 +3685,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
@@ -3707,7 +3707,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
@@ -3718,14 +3718,14 @@ Feature: Multi-Factor Authentication Scenarios
     And  User disable the "MFA Enforced" toggle
     And  User click "Save" button
     And  Sign out the user
-    And  Login as "testuser@mail.com"
-    And  Set password to the user
-    And  User click "Skip for now" link
-    And  User click on Header Profile icon
-    And  User click "My Profile" button
-    And  User click "Security" link
-    And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  Login as "testuser@mail.com"
+		And  Set password to the user
+		And  User click "Skip for now" link
+		And  User click on Header Profile icon
+		And  User click "My Profile" button
+		And  User click "Security" link
+		And  User enter "Welcome@1234" into "Prolaborate account password *"
+		And  User click "Verify" button
     Then Multi-Factor Authentication block should be in disable state
 
   @TC237
@@ -3734,7 +3734,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
@@ -3758,10 +3758,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
-    And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Save" button
+		And  Sign out the user
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3773,15 +3776,19 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
     Then SetUp now button should be shown in OTP Authenticator window
     Then Set up now button should be clickable
+		And  User click "Set up Now" link
     Then User should be navigated to set up otp authenticator window
 
   @TC390 @TC391
@@ -3790,16 +3797,19 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
     And  User click "Set up Now" link
-    Then qrCode should be shown in set up authenticator window
-    Then ManualEntryCode should be shown in set up authenticator window
+		Then qrCode should be shown in set up authenticator window
+		Then ManualEntryCode should be shown in set up authenticator window
 
   @TC392
   Scenario: check if able to copy the Manual Entry code
@@ -3807,15 +3817,18 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
     And  User click "Set up Now" link
-    And  User click "Copy" icon
+		And  User click "Copy" icon
     Then Manual entry code a copy must have been taken
 
   @TC393
@@ -3824,10 +3837,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3836,7 +3852,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     Then MFA configured successfully page must have click here link text
 
   @TC395
@@ -3845,10 +3861,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3857,7 +3876,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     Then MFA configured successfully page must have click here link text
 
   @TC396 @TC397 @TC398
@@ -3866,10 +3885,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3885,16 +3907,19 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
     And  User click "Set up Now" link
     And  User click "Verify" link
-    Then Help icon tooltip text of "Enter 6 digit code *" field should be shown properly
+    Then Help icon tooltip text of "Enter 6 digit code  *" field should be shown properly
 
   @TC400 @TC401
   Scenario: Check if the Verify & Back button available in Verify your device page
@@ -3902,10 +3927,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3921,10 +3949,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3939,10 +3970,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3951,7 +3985,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     Then MFA configured successfully page should be appeared
     Then MFA configured successfully page must have click here link text
     And  User click "Click here" link
@@ -3963,10 +3997,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3983,10 +4020,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -3998,10 +4038,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4017,10 +4060,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4036,10 +4082,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4048,7 +4097,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "inviteUser"
@@ -4067,10 +4116,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4079,7 +4131,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "inviteUser"
@@ -4091,10 +4143,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4103,7 +4158,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "inviteUser"
@@ -4116,10 +4171,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4128,7 +4186,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "inviteUser"
@@ -4141,10 +4199,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4153,13 +4214,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click "Generate new codes" button
     And  Get the backup verification code
     And  User close "Backup Verification Codes" window
@@ -4167,11 +4228,11 @@ Feature: Multi-Factor Authentication Scenarios
     And  Login as "inviteUser"
     Then Authenticate MFA window must have recovery code link
     And  User click "Use Recovery Code" link
-    Then User should be navigate to the "AuthenticateRecoveryMFA | Prolaborate" page
+		Then User should be navigate to the "AuthenticateRecoveryMFA | Prolaborate" page
     Then Help icon tooltip text of "Recovery Code *" field should be shown properly
     And  Enter MFA Authentication Recovery Code 1
     And  User click "Continue" button
-    Then User should be navigate to the "Repositories | Prolaborate" page
+		Then User should be navigate to the "Repositories | Prolaborate" page
     And  Sign out the user
     And  Login as "inviteUser"
     And  User click "Use Recovery Code" link
@@ -4186,10 +4247,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4198,20 +4262,20 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click "Generate new codes" button
     And  Get the backup verification code
     And  User close "Backup Verification Codes" window
     And  Sign out the user
     And  Login as "inviteUser"
     And  User click "Use Recovery Code" link
-    And  User enter "abcdefg" into "Recovery Code *"
+		And  User enter "abcdefg" into "Recovery Code *"
     And  User click "Continue" button
     Then Error message should be shown for invalid recovery code
 
@@ -4221,10 +4285,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4233,7 +4300,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -4242,14 +4309,14 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     Then MFA Enforced column should be shown "Yes" for users
-      | Signup user |
-    And  User click Edit on action column of "Signup user" User
-    Then MFA Enforced toggle state label should be Yes
+				|Signup user|
+		And  User click Edit on action column of "Signup user" User
+		Then MFA Enforced toggle state label should be Yes
 
   @TC436
   Scenario: Check if the MFA Configured Column status and MFA Configured status is Yes when the Signup user login with MFA
@@ -4257,10 +4324,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4269,7 +4339,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -4278,13 +4348,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    Then MFA Configured column should be shown "Yes" for users
-      | Signup user |
-    And  User click Edit on action column of "Signup user" User
+		Then MFA Configured column should be shown "Yes" for users
+			|Signup user|
+		And  User click Edit on action column of "Signup user" User
     Then MFA Configured toggle state label should be Yes
 
   @TC437 @TC438
@@ -4293,10 +4363,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4305,7 +4378,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -4314,14 +4387,14 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User select checkbox of "Signup user" in table
     And  User click "Reset" button
-    Then MFA Configured column should be shown "No" for users
-      | Signup user |
+		Then MFA Configured column should be shown "No" for users
+			|Signup user|
     And  Sign out the user
     And  Login as "inviteUser"
     Then OTP Authenticator set up now window should be shown
@@ -4332,10 +4405,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4344,7 +4420,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -4353,14 +4429,14 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User click More on action column of "Signup user" User
     And  User click "MFA Reset" link
-    Then MFA Configured column should be shown "No" for users
-      | Signup user |
+		Then MFA Configured column should be shown "No" for users
+			|Signup user|
     And  Sign out the user
     And  Login as "inviteUser"
     Then OTP Authenticator set up now window should be shown
@@ -4371,10 +4447,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4383,7 +4462,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -4392,15 +4471,15 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User select checkbox of "Signup user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Disable"
+		And  User open MFA dropdown
+		And  User select from dropdown "Disable"
     Then MFA Enforced column should be shown "No" for users
-      | Signup user |
+				|Signup user|
     And  User click More on action column of "Signup user" User
     And  User click "MFA Reset" link
     And  Sign out the user
@@ -4413,10 +4492,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4425,7 +4507,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -4434,7 +4516,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
@@ -4442,9 +4524,9 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
     Then MFA Enforced column should be shown "Yes" for users
-      | Signup user |
-    Then MFA Configured column should be shown "Yes" for users
-      | Signup user |
+				|Signup user|
+		Then MFA Configured column should be shown "Yes" for users
+			|Signup user|
 
   @TC448
   Scenario: Check if it's allow to disable the MFA enforced toggle after the Sign up user login with MFA
@@ -4452,10 +4534,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4464,7 +4549,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -4473,18 +4558,18 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User open repository
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
-    And  User click Edit on action column of "Signup user" User
-    And  User disable the "MFA Enforced" toggle
-    And  User click "Save" button
+		And  User click Edit on action column of "Signup user" User
+		And  User disable the "MFA Enforced" toggle
+		And  User click "Save" button
 #    And  User select checkbox of "Signup user"
 #    And  User click MFA "Disable" in MFA dropdown
     Then MFA Enforced column should be shown "No" for users
-      | Signup user |
+				|Signup user|
 
   @TC449
   Scenario: Check if the Remove MFA Configure Option is not Clickable in security page after enable MFA from General settings
@@ -4492,10 +4577,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4504,13 +4592,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Remove MFA Configuration button should be in "Disable" state
 
 #Disable
@@ -4520,10 +4608,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4535,10 +4626,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4552,16 +4646,19 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
     And  User click "Set up Now" link
-    Then qrCode should be shown in set up authenticator window
-    Then ManualEntryCode should be shown in set up authenticator window
+		Then qrCode should be shown in set up authenticator window
+		Then ManualEntryCode should be shown in set up authenticator window
 
   @TC457
   Scenario: check if able to copy the Manual Entry code
@@ -4569,15 +4666,18 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
     And  User click "Set up Now" link
-    And  User click "Copy" icon
+		And  User click "Copy" icon
     Then Manual entry code a copy must have been taken
 
   @TC458
@@ -4586,10 +4686,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4598,7 +4701,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     Then MFA configured successfully page must have click here link text
 
   @TC460
@@ -4607,10 +4710,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4619,7 +4725,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     Then MFA configured successfully page must have click here link text
 
   @TC461 @TC462 @TC463
@@ -4628,10 +4734,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4647,16 +4756,19 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
     And  User click "Set up Now" link
     And  User click "Verify" link
-    Then Help icon tooltip text of "Enter 6 digit code *" field should be shown properly
+    Then Help icon tooltip text of "Enter 6 digit code  *" field should be shown properly
 
   @TC465 @TC466
   Scenario: Check if the Verify & Back button available in Verify your device page
@@ -4664,10 +4776,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4683,10 +4798,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4701,10 +4819,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4713,7 +4834,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     Then MFA configured successfully page should be appeared
     Then MFA configured successfully page must have click here link text
     And  User click "Click here" link
@@ -4725,10 +4846,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4745,10 +4869,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4764,10 +4891,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4783,10 +4913,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4795,7 +4928,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "inviteUser"
@@ -4814,10 +4947,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4826,7 +4962,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "inviteUser"
@@ -4838,10 +4974,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4850,7 +4989,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "inviteUser"
@@ -4863,10 +5002,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4875,7 +5017,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "inviteUser"
@@ -4888,10 +5030,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4900,13 +5045,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click "Generate new codes" button
     And  Get the backup verification code
     And  User close "Backup Verification Codes" window
@@ -4914,11 +5059,11 @@ Feature: Multi-Factor Authentication Scenarios
     And  Login as "inviteUser"
     Then Authenticate MFA window must have recovery code link
     And  User click "Use Recovery Code" link
-    Then User should be navigate to the "AuthenticateRecoveryMFA | Prolaborate" page
+		Then User should be navigate to the "AuthenticateRecoveryMFA | Prolaborate" page
     Then Help icon tooltip text of "Recovery Code *" field should be shown properly
     And  Enter MFA Authentication Recovery Code 1
     And  User click "Continue" button
-    Then User should be navigate to the "Repositories | Prolaborate" page
+		Then User should be navigate to the "Repositories | Prolaborate" page
     And  Sign out the user
     And  Login as "inviteUser"
     And  User click "Use Recovery Code" link
@@ -4933,10 +5078,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4945,20 +5093,20 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click "Generate new codes" button
     And  Get the backup verification code
     And  User close "Backup Verification Codes" window
     And  Sign out the user
     And  Login as "inviteUser"
     And  User click "Use Recovery Code" link
-    And  User enter "abcdefg" into "Recovery Code *"
+		And  User enter "abcdefg" into "Recovery Code *"
     And  User click "Continue" button
     Then Error message should be shown for invalid recovery code
 
@@ -4968,10 +5116,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -4980,7 +5131,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -4988,8 +5139,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on the "User and License Management" option under Portal Settings
     And  User select checkbox of "Signup user" in table
     And  User click "Reset" button
-    Then MFA Configured column should be shown "No" for users
-      | Signup user |
+		Then MFA Configured column should be shown "No" for users
+			|Signup user|
     And  Sign out the user
     And  Login as "inviteUser"
     Then User should be navigate to the "Repositories | Prolaborate" page
@@ -5000,10 +5151,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5012,7 +5166,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -5020,8 +5174,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on the "User and License Management" option under Portal Settings
     And  User click More on action column of "Signup user" User
     And  User click "MFA Reset" link
-    Then MFA Configured column should be shown "No" for users
-      | Signup user |
+		Then MFA Configured column should be shown "No" for users
+			|Signup user|
     And  Sign out the user
     And  Login as "inviteUser"
     Then User should be navigate to the "Repositories | Prolaborate" page
@@ -5032,10 +5186,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5044,19 +5201,19 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     And  User select checkbox of "Signup user" in table
-    And  User open MFA dropdown
-    And  User select from dropdown "Enable"
+		And  User open MFA dropdown
+		And  User select from dropdown "Enable"
     Then MFA Enforced column should be shown "Yes" for users
-      | Signup user |
-    And  User click Edit on action column of "Signup user" User
-    Then MFA Enforced toggle state label should be Yes
+				|Signup user|
+		And  User click Edit on action column of "Signup user" User
+		Then MFA Enforced toggle state label should be Yes
 
   @TC504
   Scenario: Check if the MFA enforced Column status and MFA Enforced toggle status is No when the Signup user login with MFA without Admin Enforced
@@ -5064,10 +5221,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5076,16 +5236,16 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
     Then MFA Enforced column should be shown "No" for users
-      | Signup user |
-    And  User click Edit on action column of "Signup user" User
-    Then MFA Enforced toggle state label should be No
+				|Signup user|
+		And  User click Edit on action column of "Signup user" User
+		Then MFA Enforced toggle state label should be No
 
   @TC505
   Scenario: Check if the MFA Configured Column status and MFA Configured status is Yes when the Signup user login with MFA
@@ -5093,10 +5253,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5105,16 +5268,16 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    Then MFA Configured column should be shown "Yes" for users
-      | Signup user |
-    And  User click Edit on action column of "Signup user" User
-    Then MFA Configured toggle state label should be Yes
+		Then MFA Configured column should be shown "Yes" for users
+			|Signup user|
+		And  User click Edit on action column of "Signup user" User
+		Then MFA Configured toggle state label should be Yes
 
   @TC506 @TC507
   Scenario: Validating MFA Enforced and Configured column status in Users page
@@ -5122,10 +5285,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5134,7 +5300,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -5150,12 +5316,12 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
     Then MFA Enforced column should be shown "No" for users
-      | Signup user |
-    Then MFA Configured column should be shown "Yes" for users
-      | Signup user |
-    And  User click Edit on action column of "Signup user" User
-    Then MFA Enforced toggle state label should be No
-    Then MFA Configured toggle state label should be Yes
+				|Signup user|
+		Then MFA Configured column should be shown "Yes" for users
+			|Signup user|
+		And  User click Edit on action column of "Signup user" User
+		Then MFA Enforced toggle state label should be No
+		Then MFA Configured toggle state label should be Yes
 
   @TC510
   Scenario: Check if able click Remove MFA Configuration option in my profile page when the MFA disabled user login with MFA configuration
@@ -5163,10 +5329,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5175,13 +5344,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "signUpUserSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Remove MFA Configuration button should be in "Enable" state
 
   @TC511 @TC512 @TC513
@@ -5190,10 +5359,13 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5201,10 +5373,10 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Skip for now" link
     Then User should be navigate to the "Repositories | Prolaborate" page
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Multi-Factor Authentication block should be in disable state
 
   @TC514
@@ -5215,8 +5387,11 @@ Feature: Multi-Factor Authentication Scenarios
     And  User disable the "Mandate MFA for all users" toggle
     And  User click "Save" button
     And  Sign out the user
-    And  User click "Sign Up" link
-    And  Create User with details and click Create Account
+		And  User click "Sign Up" link
+    And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
     And  Activate the invite user account
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
@@ -5230,7 +5405,7 @@ Feature: Multi-Factor Authentication Scenarios
   Scenario: Validating Security page
 
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     Then Security option must be available in My profile page
     And  User click "Security" link
     Then User should be navigate to the "Security | Prolaborate" page
@@ -5241,39 +5416,40 @@ Feature: Multi-Factor Authentication Scenarios
   Scenario: Check if the EYE Icon working Properly when click Eye Icon after enter Password
 
     When User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     Then Validate password EYE Icon working properly
 
   @TC521 @TC522
   Scenario: Validating the Verify button in Security page
 
-    When User click on Header Profile icon
-    And  User click "My Profile" button
+		When User click on Header Profile icon
+		And  User click "My Profile" button
     And  User click "Security" link
     Then Verify button must be available in security page "TC521 Check if the Verify Button is available in Verify It's you window"
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
+		And  User click "Continue" button
     Then User should be navigate to the "ChangePassword | Prolaborate" page
 
   @TC523
   Scenario: Check if the "Invalid Login Attempt. 2 attempts remaining." Text appears when use Invalid password in Verify it's you page
 
-    When User click on Header Profile icon
-    And  User click "My Profile" button
+		When User click on Header Profile icon
+		And  User click "My Profile" button
     And  User click "Security" link
-    And  User enter "Welcome@123" into "Prolaborate account password *"
+		And  User enter "Welcome@1234" into "Prolaborate account password *"
     And  User click "Verify" button
-    Then Validation message should be shown for invalid password "Login failed due to invalid email or password. Your account will be blocked after 2 consecutive failed attempts."
+    Then Validation message should be shown for invalid password "Invalid Login Attempt. 2 attempts remaining."
 
   @TC524 @TC525 @TC528
   Scenario: Validating ChangePassword page
 
-    When User click on Header Profile icon
-    And  User click "My Profile" button
+		When User click on Header Profile icon
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Change password section must be available in change password page "TC524 Check if the Change Password field is available in security page"
     Then Change password section should contains new password and confirm new password fields "TC525 Check if the New Password and Confirm New Password Field available in Security page"
     Then Note text must be available for password change "TC528 Check if the New Password Note are available under Change password field"
@@ -5281,11 +5457,11 @@ Feature: Multi-Factor Authentication Scenarios
   @TC529 @TC537
   Scenario: Check if the Remove MFA Configuration/Configure MFA Option available In security Page for Admin user & Check if the Backup verification Codes Text are available in MFA Recovery Option Field
 
-    When User click on Header Profile icon
-    And  User click "My Profile" button
+		When User click on Header Profile icon
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Remove MFA Configuration and Configure MFA Option available In security Page
 
   @TC530
@@ -5294,12 +5470,12 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Remove MFA Configuration button should be in "Disable" state
 
   @TC532 @TC533
@@ -5308,12 +5484,12 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Multi-Factor Authentication block should be in disable state
 
   @TC534
@@ -5322,12 +5498,12 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     Then OTP Authenticator set up now window should be shown
 
@@ -5337,7 +5513,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "Admin"
     Then OTP Authenticator set up now window should be shown
@@ -5348,7 +5524,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "Admin"
     And  User click "Set up Now" link
@@ -5356,13 +5532,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Help icon tooltip text of "MFA Recovery Options" field should be shown properly
 
   @TC538 @TC539 @TC540 @TC541 @TC542 @TC547
@@ -5371,7 +5547,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "Admin"
     And  User click "Set up Now" link
@@ -5379,13 +5555,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Generate new Codes Button must be available "TC538 Check if the Generate new Codes Button available in MFA recovery option field"
     And  User click "Generate new codes" button
     Then Backup verification codes window should be appeared "TC539 Check if the BackUp Verification Codes Window opened when click Generate New Codes Button"
@@ -5397,7 +5573,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "Admin"
     And  User click "Set up Now" link
@@ -5405,13 +5581,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click "Generate new codes" button
     And  User click "Download" button
     Then It shown download file "Prolaborate_MFA_Recovery_Codes.txt"
@@ -5422,7 +5598,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "Admin"
     And  User click "Set up Now" link
@@ -5430,13 +5606,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click "Generate new codes" button
     And  User click "Copy" button
     Then Proper message should be shown for copied confirmation
@@ -5447,7 +5623,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "Admin"
     And  User click "Set up Now" link
@@ -5455,13 +5631,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click "Generate new codes" button
     Then Backup verification codes window must be contain close button "TC548 Check if the Close Window Icon are shown in BackUp Verification codes window"
     And  User close "Backup Verification Codes" window
@@ -5473,7 +5649,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "Admin"
     And  User click "Set up Now" link
@@ -5481,13 +5657,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click "Generate new codes" button
     Then It should be shown you last time you generated new code "TC550 Check if the Last Active status Text are shown under generate New Codes option"
     And  Get the backup verification code
@@ -5501,7 +5677,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "Admin"
     And  User click "Set up Now" link
@@ -5509,13 +5685,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Multi-Factor Authentication section must be contain Reset button "TC552 Check if the ReSet Option is available in  Reset Multi-Factor Authentication Field"
     And  User click "Reset" button
     Then OTP Authenticator set up now window should be shown
@@ -5526,7 +5702,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "Admin"
     And  User click "Set up Now" link
@@ -5534,13 +5710,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click "Generate new codes" button
     And  Get the backup verification code
     And  User close "Backup Verification Codes" window
@@ -5550,7 +5726,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -5565,12 +5741,12 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     Then OTP Authenticator set up now window should be shown
 
@@ -5580,19 +5756,19 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "SuperAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
@@ -5604,31 +5780,31 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "SuperAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Continue" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click RemoveMFA in Security Page
-    Then PB Alert message "MFA Configuration Removed!" should be displayed
+		Then PB Alert message "MFA Configuration Removed!" should be displayed
     And  Sign out the user
     And  Login as "Admin"
     Then User should be navigate to the "Repositories | Prolaborate" page
@@ -5639,26 +5815,26 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "SuperAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    Then MFA Enforced column should be shown "No" for users
-      | Super Admin |
-    And  User click Edit on action column of "Super Admin" User
-    Then MFA Enforced toggle state label should be No
+		Then MFA Enforced column should be shown "No" for users
+			|Super Admin|
+		And  User click Edit on action column of "Super Admin" User
+		Then MFA Enforced toggle state label should be No
 
   @TC562
   Scenario: Check if the MFA Configured column status and MFA Configured  status is YES  when the User Login with MFA configuration using security page
@@ -5666,26 +5842,26 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "SuperAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    Then MFA Configured column should be shown "Yes" for users
-      | Super Admin |
-    And  User click Edit on action column of "Super Admin" User
-    Then MFA Configured toggle state label should be Yes
+		Then MFA Configured column should be shown "Yes" for users
+			|Super Admin|
+		And  User click Edit on action column of "Super Admin" User
+		Then MFA Configured toggle state label should be Yes
 
   @TC563
   Scenario: Check if the MFA Enforced column status and MFA enforced toggle status is NO  when the User Login with MFA configuration using security page
@@ -5693,27 +5869,27 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "SuperAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User open repository
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
-    Then MFA Enforced column should be shown "No" for users
-      | Super Admin |
-    And  User click Edit on action column of "Super Admin" User
-    Then MFA Enforced toggle state label should be No
+		Then MFA Enforced column should be shown "No" for users
+			|Super Admin|
+		And  User click Edit on action column of "Super Admin" User
+		Then MFA Enforced toggle state label should be No
 
   @TC564
   Scenario: Check if the MFA Configured column status and MFA Configured  status is YES  when the User Login with MFA configuration using security page
@@ -5721,27 +5897,27 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "SuperAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User open repository
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
-    Then MFA Configured column should be shown "Yes" for users
-      | Super Admin |
-    And  User click Edit on action column of "Super Admin" User
-    Then MFA Configured toggle state label should be Yes
+		Then MFA Configured column should be shown "Yes" for users
+			|Super Admin|
+		And  User click Edit on action column of "Super Admin" User
+		Then MFA Configured toggle state label should be Yes
 
   @TC565
   Scenario: Check if the MFA configuration is removed When Reset the Mfa in users Page
@@ -5749,19 +5925,19 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "SuperAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User open repository
     And  User click on burger menu
@@ -5777,14 +5953,14 @@ Feature: Multi-Factor Authentication Scenarios
 
     When User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    And  User click Edit on action column of "Super Admin" User
+		And  User click Edit on action column of "Super Admin" User
     And  User enable the "MFA Enforced" toggle
     And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     Then OTP Authenticator set up now window should be shown
 
@@ -5793,27 +5969,27 @@ Feature: Multi-Factor Authentication Scenarios
 
     When User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    And  User click Edit on action column of "Super Admin" User
+		And  User click Edit on action column of "Super Admin" User
     And  User enable the "MFA Enforced" toggle
     And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "SuperAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Tooltip message should be shown when mouseover the remove MFA configuration button
 
   @TC572
@@ -5822,35 +5998,35 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "SuperAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Tooltip message should be shown when mouseover the remove MFA configuration button
 
   @TC573 @TC574
   Scenario: Check if the "Go Back To My profile" option available in security page
 
     When User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Change password security page must be contains button for back to my profile
     And  User click "Go Back to My Profile" link
     Then User should be navigate to the "My Profile | Prolaborate" page
@@ -5861,7 +6037,7 @@ Feature: Multi-Factor Authentication Scenarios
     When Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     Then Security option must be available in My profile page
     And  User click "Security" link
     Then User should be navigate to the "Security | Prolaborate" page
@@ -5874,7 +6050,7 @@ Feature: Multi-Factor Authentication Scenarios
     When Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     Then Validate password EYE Icon working properly
 
@@ -5884,11 +6060,11 @@ Feature: Multi-Factor Authentication Scenarios
     When Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     Then Verify button must be available in security page "TC581 Check if the Verify Button is available in Verify It's you window"
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then User should be navigate to the "ChangePassword | Prolaborate" page
 
   @TC583 @TC584 @TC588
@@ -5897,10 +6073,11 @@ Feature: Multi-Factor Authentication Scenarios
     When Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
+		And  User click "Continue" button
     Then Change password section must be available in change password page "TC583 Check if the Change Password field is available in security page"
     Then Change password section should contains new password and confirm new password fields "TC584 Check if the New Password and Confirm New Password Field available in Security page"
     Then Note text must be available for password change "TC588 Check if the New Password Note are available under Change password field"
@@ -5911,11 +6088,11 @@ Feature: Multi-Factor Authentication Scenarios
     When Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
-    And  User enter "Welcome@123" into "Prolaborate account password *"
+		And  User enter "Welcome@123" into "Prolaborate account password *"
     And  User click "Verify" button
-    Then Validation message should be shown for invalid password "Login failed due to invalid email or password. Your account will be blocked after 2 consecutive failed attempts."
+    Then Validation message should be shown for invalid password "Invalid Login Attempt. 2 attempts remaining."
 
   @TC589
   Scenario: Check if the Remove MFA Configuration/Configure MFA Option available In security Page for Non Admin user
@@ -5923,10 +6100,10 @@ Feature: Multi-Factor Authentication Scenarios
     When Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Remove MFA Configuration and Configure MFA Option available In security Page
 
   @TC590
@@ -5935,7 +6112,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click "Set up Now" link
@@ -5943,13 +6120,13 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "NonAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Remove MFA Configuration button should be in "Disable" state
 
   @TC618
@@ -5958,10 +6135,10 @@ Feature: Multi-Factor Authentication Scenarios
     When Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     Then OTP Authenticator set up now window should be shown
 
@@ -5971,17 +6148,17 @@ Feature: Multi-Factor Authentication Scenarios
     When Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "NonAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "NonAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "registereduser@mail.com"
@@ -5993,29 +6170,29 @@ Feature: Multi-Factor Authentication Scenarios
     When Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "NonAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "NonAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "registereduser@mail.com"
     And  User enter the OTP verification code "NonAdminSecretKey"
     And  User click "Continue" button
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click RemoveMFA in Security Page
-    Then PB Alert message "MFA Configuration Removed!" should be displayed
+		Then PB Alert message "MFA Configuration Removed!" should be displayed
     And  Sign out the user
     And  Login as "registereduser@mail.com"
     Then User should be navigate to the "Dashboard - Prolaborate - Start Here | Prolaborate" page
@@ -6026,30 +6203,30 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "NonAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "NonAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    Then MFA Enforced column should be shown "No" for users
-      | Registered User |
-    And  User click Edit on action column of "Registered User" User
-    Then MFA Enforced toggle state label should be No
+		Then MFA Enforced column should be shown "No" for users
+			|Registered User|
+		And  User click Edit on action column of "Registered User" User
+		Then MFA Enforced toggle state label should be No
 
   @TC623
   Scenario: Check if the MFA Configured column & Mfa MFA Configured status is YES when the User Login with MFA configuration For himself
@@ -6057,64 +6234,64 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User disable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "NonAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "NonAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    Then MFA Enforced column should be shown "No" for users
-      | Registered User |
-    And  User click Edit on action column of "Registered User" User
-    Then MFA Enforced toggle state label should be No
+		Then MFA Enforced column should be shown "No" for users
+			|Registered User|
+		And  User click Edit on action column of "Registered User" User
+		Then MFA Enforced toggle state label should be No
 
   @TC624 @TC625
   Scenario: Check if the MFA Enforced column & Mfa Enforced toggle status is NO when the User Login with MFA configuration For himself
 
     When User click on burger menu
-    And  User click on the "User Group Management" option under Portal Settings
-    And  User click Edit on action column of "Administrators" Group
-    And  Add user in group "Registered User"
-    And  User click "Save" button
-    And  Sign out the user
+		And  User click on the "User Group Management" option under Portal Settings
+		And  User click Edit on action column of "Administrators" Group
+		And  Add user in group "Registered User"
+		And  User click "Save" button
+		And  Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     And  User click ConfigureMFA in Security Page
     And  User click "Set up Now" link
     And  Get the manual entry key "NonAdminSecretKey"
     And  User click "Verify" link
     And  User enter the OTP verification code "NonAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
-    And  User open "Test Repository" Repository in Repositories page
+		And  User open "Test Repository" Repository in Repositories page
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
-    Then MFA Enforced column should be shown "No" for users
-      | Registered User |
-    Then MFA Configured column should be shown "Yes" for users
-      | Registered User |
-    And  User click Edit on action column of "Registered User" User
-    Then MFA Enforced toggle state label should be No
-    Then MFA Configured toggle state label should be Yes
+		Then MFA Enforced column should be shown "No" for users
+			|Registered User|
+		Then MFA Configured column should be shown "Yes" for users
+			|Registered User|
+		And  User click Edit on action column of "Registered User" User
+		Then MFA Enforced toggle state label should be No
+		Then MFA Configured toggle state label should be Yes
 
   @TC626 @TC627
   Scenario: Check if the "Go Back To My profile" option available in security page
@@ -6122,10 +6299,10 @@ Feature: Multi-Factor Authentication Scenarios
     When Sign out the user
     And  Login as "registereduser@mail.com"
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
-    And  User click "Verify" button
+		And  User click "Verify" button
     Then Change password security page must be contains button for back to my profile
     And  User click "Go Back to My Profile" link
     Then User should be navigate to the "My Profile | Prolaborate" page
@@ -6136,17 +6313,17 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
     And  User select "Enterprise Architecture Model" from repository browser
     And  Invite user via email
-    And  Sign out the user
-    And  Get the invite link from mail
+		And  Sign out the user
+		And  Get the invite link from mail
     And  Fill the porlaborate registration
-    And  User click on Header Profile icon
-    And  User click "Login as user" button
+		And  User click on Header Profile icon
+		And  User click "Login as user" button
     And  Login as "inviteUser"
     Then OTP Authenticator set up now window should be shown
 
@@ -6160,15 +6337,15 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
-    And  User select "Enterprise Architecture Model" from repository browser
-    And  Invite user via email
-    And  Sign out the user
-    And  Get the invite link from mail
-    And  Fill the porlaborate registration
-    And  User click on Header Profile icon
-    And  User click "Login as user" button
-    And  Login as "inviteUser"
-    Then OTP Authenticator set up now window should be shown with Skip option
+		And  User select "Enterprise Architecture Model" from repository browser
+		And  Invite user via email
+		And  Sign out the user
+		And  Get the invite link from mail
+		And  Fill the porlaborate registration
+		And  User click on Header Profile icon
+		And  User click "Login as user" button
+		And  Login as "inviteUser"
+		Then OTP Authenticator set up now window should be shown with Skip option
 
   @TC638
   Scenario: Check if the MFA configuration window is not shown when the SAML  user login after MFA Enabled in General settings page
@@ -6176,12 +6353,12 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
-    And  Login as "SAML User"
+		And  Login as "SAML User"
     Then User should be navigate to the "Repositories | Prolaborate" page
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     Then Security link should not be available
 
   @TC641 @TC644
@@ -6189,14 +6366,14 @@ Feature: Multi-Factor Authentication Scenarios
 
     When User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    And  User click Edit on action column of "kiran kumar" User
+		And  User click Edit on action column of "kiran kumar" User
     Then Edit page should not contains MFA Enforced toggle button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
-    And  User click Edit on action column of "kiran kumar" User
+		And  User click Edit on action column of "kiran kumar" User
     Then Edit page should not contains MFA Enforced toggle button
 
   @TC647 @TC648
@@ -6205,12 +6382,12 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "AD user"
-    Then User should be navigate to the "Dashboard - Prolaborate - Start Here | Prolaborate" page
+    Then User should be navigate to the "Repositories | Prolaborate" page
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     Then Security link should not be available
 
   @TC650 @TC653
@@ -6218,14 +6395,14 @@ Feature: Multi-Factor Authentication Scenarios
 
     When User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    And  User click Edit on action column of "Autotest user" User
+		And  User click Edit on action column of "Autotest user" User
     Then Edit page should not contains MFA Enforced toggle button
     And  User click on burger menu
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
-    And  User click Edit on action column of "Autotest user" User
+		And  User click Edit on action column of "Autotest user" User
     Then Edit page should not contains MFA Enforced toggle button
 
   @TC656 @TC657
@@ -6234,12 +6411,12 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "AD groupuser"
-    Then User should be navigate to the "Dashboard - Prolaborate - Start Here | Prolaborate" page
+    Then User should be navigate to the "Repositories | Prolaborate" page
     And  User click on Header Profile icon
-    And  User click "My Profile" button
+		And  User click "My Profile" button
     Then Security link should not be available
 
   @TC659 @TC662
@@ -6247,15 +6424,15 @@ Feature: Multi-Factor Authentication Scenarios
 
     When User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    And  User click Edit on action column of "Autotest groupuser" User
+		And  User click Edit on action column of "Autotest groupuser" User
     Then Edit page should not contains MFA Enforced toggle button
-    And  User click on burger menu
-    And  User click on the "Repositories" option under Portal Settings
-    And  User open repository
-    And  User click on burger menu
-    And  User click on the "Users" option under Repository Configuration
-    And  User click Edit on action column of "Autotest groupuser" User
-    Then Edit page should not contains MFA Enforced toggle button
+		And  User click on burger menu
+		And  User click on the "Repositories" option under Portal Settings
+		And  User open repository
+		And  User click on burger menu
+		And  User click on the "Users" option under Repository Configuration
+		And  User click Edit on action column of "Autotest groupuser" User
+		Then Edit page should not contains MFA Enforced toggle button
 
   @TC643 @TC652 @TC661
   Scenario: MFA Configured Not Applicable users
@@ -6271,14 +6448,14 @@ Feature: Multi-Factor Authentication Scenarios
     When User open repository
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
-    Then MFA Configured column should be shown Not Applicable for Active Directory and Identity Provider
+		Then MFA Configured column should be shown Not Applicable for Active Directory and Identity Provider
 
   @TC645 @TC654 @TC663
   Scenario: MFA Enforced Not Applicable users
 
     When User click on burger menu
     And  User click on the "User and License Management" option under Portal Settings
-    Then MFA Enforced column should be shown Not Applicable for Active Directory and Identity Provider
+		Then MFA Enforced column should be shown Not Applicable for Active Directory and Identity Provider
 
 #  @TC690
 #  Scenario: Check if it's not allow to access the Application when click Prolaborate NAME
@@ -6298,7 +6475,7 @@ Feature: Multi-Factor Authentication Scenarios
     When User click on burger menu
     And  User click on the "General Settings" option under Portal Settings
     And  User enable the "Mandate MFA for all users" toggle
-    And  User click "Save" button
+		And  User click "Save" button
     And  Sign out the user
     And  Login as "Admin"
     And  User click "Set up Now" link
@@ -6306,10 +6483,10 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Verify" link
     And  User enter the OTP verification code "SuperAdminSecretKey"
     And  User click "Verify" button
-    And  User click "Continue" button
+		And  User click "Continue" button
     And  User click "Click here" link
     And  Sign out the user
     And  Login as "Admin"
     And  User enter the OTP "123456"
     And  User click "Continue" button
-    Then Validation message should be shown for invalid password "Login failed due to incorrect OTP. Your account will be blocked after 2 consecutive failed attemps."
+    Then Validation message should be shown for invalid password "Invalid Login Attempt. 2 attempts remaining."

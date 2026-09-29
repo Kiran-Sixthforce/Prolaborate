@@ -31,7 +31,6 @@ Return ONLY:
 Do not list every HTML element.
 
 Ignore:
-
 - Labels
 - Static text
 - One-time validation messages

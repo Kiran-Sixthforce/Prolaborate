@@ -13,7 +13,7 @@ import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.waitForCommonLoader;
 import static prolaborate.utils.WaitUtils.waitUntilVisible;
 
-public class RepositoryPage extends BasePage {
+public class RepositoryPage extends  BasePage{
 
     private final WebDriverWait wait;
 
@@ -54,7 +54,7 @@ public class RepositoryPage extends BasePage {
         By browserSidePanel = By.xpath("//div[contains(@class,'browser-bar')]");
         WebElement panel = waitUntilVisible(browserSidePanel);
         boolean contains = Objects.requireNonNull(panel.getAttribute("class")).contains("open");
-        if (!contains) {
+        if (!contains){
             panel.findElement(By.xpath(".//button[@aria-label='Toggle Repository Browser']")).click();
         }
         wait.until(ExpectedConditions.textToBePresentInElementLocated(By.cssSelector("span.repo-browser-header-name"), repoName));

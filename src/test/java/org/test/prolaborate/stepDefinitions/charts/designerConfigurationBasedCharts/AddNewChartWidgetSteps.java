@@ -9,17 +9,17 @@ import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.sleep;
 
-public class AddNewChartWidgetSteps extends BaseSteps {
+public class AddNewChartWidgetSteps extends BaseSteps  {
 
-
+    
     @Then("Create chart widget window should be appeared {string}")
     public void createChartWidgetWindowShouldBeAppearedRow(String testCase) {
         sleep();
         System.out.println(testCase);
         boolean createChartWidget = getDriver().findElement(By.xpath("//h4[text()='Create Chart Widget']")).isDisplayed();
-        assertTrue(createChartWidget, "-->TestCase Fail<--\nChart widget window not shown");
+        assertTrue(createChartWidget,"-->TestCase Fail<--\nChart widget window not shown");
     }
-
+    
     @Then("Validate add widget button should be disable state until select the widget {string}")
     public void validateAddWidgetButtonShouldBeDisableStateUntilSelectTheWidgetRow(String testCase) {
         sleep();
@@ -29,14 +29,14 @@ public class AddNewChartWidgetSteps extends BaseSteps {
         String beforeSelectWidget = getDriver().findElement(xpath).getAttribute("class");//add widget button
         System.out.println("Before Select Widget add widget button is enabled : " + beforeSelectWidget);
         assert beforeSelectWidget != null;
-        assertTrue(beforeSelectWidget.contains("disabled"), "-->TestCase Fail<--\nAdd widget button is not disabled");
+        assertTrue(beforeSelectWidget.contains("disabled"),"-->TestCase Fail<--\nAdd widget button is not disabled");
 
         getDriver().findElement(By.xpath("//h4[text()=' Charts ']")).click();//select widget
 
         String afterSelectWidget = getDriver().findElement(xpath).getAttribute("class");//add widget button
         System.out.println("After Select Widget add widget button is enabled : " + afterSelectWidget);
         assert afterSelectWidget != null;
-        assertFalse(afterSelectWidget.contains("disabled"), "-->TestCase Fail<--\nAdd widget button is properly enabled");
+        assertFalse(afterSelectWidget.contains("disabled"),"-->TestCase Fail<--\nAdd widget button is properly enabled");
     }
 
     //tag4
@@ -55,7 +55,7 @@ public class AddNewChartWidgetSteps extends BaseSteps {
         String roadMapChart = roadMap.getAttribute("class");
 
         boolean multipleCharts = bubbleChart.contains("selected") && !roadMapChart.contains("selected");
-        assertTrue(multipleCharts, "-->TestCase Fail<--\nUser can select multiple charts");
+        assertTrue(multipleCharts,"-->TestCase Fail<--\nUser can select multiple charts");
     }
 
     //tag5
@@ -64,7 +64,7 @@ public class AddNewChartWidgetSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         boolean designerConfiguration = getDriver().findElement(By.xpath("//h3[contains(text(),'Designer Configuration')]")).isDisplayed();
-        assertTrue(designerConfiguration, "-->TestCase Fail<--\nDesigner configuration window not displayed");
+        assertTrue(designerConfiguration,"-->TestCase Fail<--\nDesigner configuration window not displayed");
     }
 
     //tag6

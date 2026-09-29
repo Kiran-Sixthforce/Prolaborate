@@ -423,4 +423,19 @@ public class ReviewsSteps extends BaseSteps {
     public void userEnterReviewDescription(String text) {
         reviewPage().enterDescription(text);
     }
+
+    @Then("^Review Defaults settings should be \"(Enable|Disable)\"$")
+    public void validateReviewDefaultsSettings(String expectedState) {
+        sleep(3000);
+        WebElement fieldset = getDriver().findElement(By.cssSelector("app-review-settings-page fieldset"));
+
+        boolean isDisabled = fieldset.getDomAttribute("disabled") != null;
+
+        boolean expectedDisabled = "Disable".equalsIgnoreCase(expectedState);
+
+        assertEquals(isDisabled, expectedDisabled,
+                "Review Defaults settings are not in expected state: " + expectedState);
+
+
+    }
 }

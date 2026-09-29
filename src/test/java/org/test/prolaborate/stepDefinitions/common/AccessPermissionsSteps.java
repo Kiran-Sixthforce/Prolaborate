@@ -4,6 +4,7 @@ import io.cucumber.java.en.And;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.locators.RelativeLocator;
 import org.test.prolaborate.base.BaseSteps;
+import prolaborate.utils.WaitUtils;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.waitForCommonLoader;

@@ -1,6 +1,6 @@
 #Author: kirankumar
 #Before Run Add all the repository browsers in sections and customize access in access permissions for super admin (Enterprise Architecture Model)
-@Charts
+  @Charts
 Feature: Select all level feature TestCases
 
   Background:
@@ -16,7 +16,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  Enter the widget title "Widget1"
+		And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type

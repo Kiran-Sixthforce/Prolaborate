@@ -11,7 +11,9 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import static org.testng.Assert.*;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertFalse;
+import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;
 
@@ -19,10 +21,10 @@ import static prolaborate.utils.WaitUtils.*;
  * Manage Surveys and My Surveys list behaviour: global search, status filtering, column sorting,
  * pagination and the My Surveys per-status action column (TC-SURV-N131, N132, N136, N147,
  * N158-N161, N163-N165, N178-N182, N184-N187, N190, N191).
- * <p>
+
  * Kept separate from {@link SurveyManagerSteps} so the shipped survey glue is left untouched;
  * Cucumber scans the whole {@code stepDefinitions} package, so no runner change is needed.
- * <p>
+
  * Reuse-first: navigation, survey creation, row actions, status assertions and the
  * "no sort or filter control" check all come from existing steps —
  * {@code User open {string} from the Survey sidebar}, {@code User click the {string} card},
@@ -33,7 +35,7 @@ import static prolaborate.utils.WaitUtils.*;
  * {@code My Surveys should list the following surveys:}. Only the reads with no reusable
  * equivalent are defined here, and each delegates to a page object rather than carrying its own
  * locator.
- * <p>
+
  * NOTE: the page methods behind these steps carry PROVISIONAL locators for the search box,
  * sortable headers and paginator — {@code .ai/dom/manage-survey.html} was captured on an empty
  * table and has no such markup. Recapture the populated Manage Surveys / My Surveys screens and
@@ -106,14 +108,14 @@ public class SurveyListSteps extends BaseSteps {
         assertTrue(manageSurveysPage().isColumnSortable(column),
                 "Manage Surveys column '" + column + "' offers no sort control");
 
-        waitUntilVisible(By.xpath("//app-survey-management-table//th[normalize-space()='" + column + "']//p-sorticon")).click();
+        waitUntilVisible(By.xpath("//app-survey-management-table//th[normalize-space()='"+column+"']//p-sorticon")).click();
         sleep();
         List<String> ascending = manageSurveysPage().getColumnValues(column);
         assertTrue(isSorted(ascending, true),
                 "Manage Surveys column '" + column + "' is not ascending after one sort click. "
                         + "Values: " + ascending);
 
-        waitUntilVisible(By.xpath("//app-survey-management-table//th[normalize-space()='" + column + "']//p-sorticon")).click();
+        waitUntilVisible(By.xpath("//app-survey-management-table//th[normalize-space()='"+column+"']//p-sorticon")).click();
         sleep();
         List<String> descending = manageSurveysPage().getColumnValues(column);
         assertTrue(isSorted(descending, false),
@@ -207,14 +209,14 @@ public class SurveyListSteps extends BaseSteps {
         assertTrue(mySurveysPage().isColumnSortable(column),
                 "My Surveys column '" + column + "' offers no sort control");
 
-        waitUntilVisible(By.xpath("//app-my-surveys-page//table//th[normalize-space()='" + column + "']//p-sorticon")).click();
+        waitUntilVisible(By.xpath("//app-my-surveys-page//table//th[normalize-space()='"+column+"']//p-sorticon")).click();
         sleep();
 
         List<String> ascending = mySurveysPage().getColumnValues(column);
         assertTrue(isSorted(ascending, true),
                 "My Surveys column '" + column + "' is not ascending. Values: " + ascending);
 
-        waitUntilVisible(By.xpath("//app-my-surveys-page//table//th[normalize-space()='" + column + "']//p-sorticon")).click();
+        waitUntilVisible(By.xpath("//app-my-surveys-page//table//th[normalize-space()='"+column+"']//p-sorticon")).click();
         sleep();
 
         List<String> descending = mySurveysPage().getColumnValues(column);

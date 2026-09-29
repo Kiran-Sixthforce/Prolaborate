@@ -24,7 +24,6 @@ public class ActionUtils {
         Actions act = new Actions(getDriver());
         act.click(element).build().perform();
     }
-
     public static void enter() {
         Actions act = new Actions(getDriver());
         act.sendKeys(Keys.ENTER).build().perform();

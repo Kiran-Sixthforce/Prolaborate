@@ -68,7 +68,7 @@ public class SingleAccessSteps extends BaseSteps {
 
     @Then("Read check box should be selected and Disable by default")
     public void readCheckBoxShouldBeSelectedAndDisableByDefault() {
-        waitForCommonLoader();
+       waitForCommonLoader();
         accessPermissionPage().openPermissionSelectorDropdown();
         WebElement read = getDriver().findElement(By.id("item-0"));
         System.out.println("Read isselected - " + read.isSelected());

@@ -40,7 +40,7 @@ public class ReviewPage extends BasePage {
             "//div[contains(@class,'contributor-strip')]//div[text()]");
 
     private final By selectedContributorNames = By.cssSelector("app-create-review-right-section " +
-            "div[class^='d-flex align-items-center'] > div:last-child");
+                    "div[class^='d-flex align-items-center'] > div:last-child");
 
     private final By reviewItemNames = By.cssSelector("div[data-test='review-item-open-link']");
 
@@ -53,20 +53,20 @@ public class ReviewPage extends BasePage {
 
     private By reviewActionDropdown(String reviewName) {
         return By.xpath("//div[@aria-label='Review Name is " + reviewName + "']" +
-                "/following-sibling::app-dropdown" +
-                "[contains(@data-test,'review-card-action-dropdown')]");
+                        "/following-sibling::app-dropdown" +
+                        "[contains(@data-test,'review-card-action-dropdown')]");
     }
 
     private By contributorRow(String contributorName) {
         return By.xpath("//div[contains(@class,'contributor-strip')]" +
-                "[.//div[normalize-space()='" + contributorName + "']]");
+                        "[.//div[normalize-space()='" + contributorName + "']]");
     }
 
     private By contributorAddButton(String contributorName) {
         return By.xpath("//div[contains(@class,'contributor-strip')]" +
-                "[.//div[normalize-space()='" + contributorName + "']]" +
-                "//button[contains(@data-test,'review-step3-user-add-button') or " +
-                "contains(@data-test,'review-step3-group-add-button')]");
+                        "[.//div[normalize-space()='" + contributorName + "']]" +
+                        "//button[contains(@data-test,'review-step3-user-add-button') or " +
+                        "contains(@data-test,'review-step3-group-add-button')]");
     }
 
     private By moderatorCheckbox(String contributorName) {
@@ -106,13 +106,13 @@ public class ReviewPage extends BasePage {
 
     private By reviewCard(String reviewName) {
         return By.cssSelector("div[data-test^='review-card']" +
-                "[aria-label='Review Name is " + reviewName + "']");
+                        "[aria-label='Review Name is " + reviewName + "']");
     }
 
     private By reviewState(String reviewName) {
         return By.xpath("//div[@role='button' and @aria-label='Review Name is " +
-                reviewName + "']/ancestor::app-review-management-single-card[1]" +
-                "//span[@role='status' and contains(@aria-label,'Review State')]");
+                        reviewName + "']/ancestor::app-review-management-single-card[1]" +
+                        "//span[@role='status' and contains(@aria-label,'Review State')]");
     }
 
     // Review Details
@@ -240,7 +240,7 @@ public class ReviewPage extends BasePage {
     /**
      * Returns names from the selected-contributor list.
      */
-    public List<String> getContributorNames() {
+    public List < String > getContributorNames() {
         return driver.findElements(selectedContributorNames)
                 .stream()
                 .map(WebElement::getText)
@@ -252,7 +252,7 @@ public class ReviewPage extends BasePage {
     /**
      * Returns names currently available in the contributor picker.
      */
-    public List<String> getPickerNames() {
+    public List < String > getPickerNames() {
         WaitUtils.waitForAppReady();
 
         return driver.findElements(pickerContributorNames)
@@ -269,7 +269,7 @@ public class ReviewPage extends BasePage {
         WaitUtils.waitForClickable(itemRemoveIcon(itemName)).click();
     }
 
-    public List<String> getReviewItemNames() {
+    public List < String > getReviewItemNames() {
         WaitUtils.waitForAppReady();
 
         return driver.findElements(reviewItemNames)
@@ -282,7 +282,7 @@ public class ReviewPage extends BasePage {
 
     // Review Contributors
 
-    public List<String> getReviewContributorNames() {
+    public List < String > getReviewContributorNames() {
         WaitUtils.waitForAppReady();
 
         return driver.findElements(reviewContributorNames)

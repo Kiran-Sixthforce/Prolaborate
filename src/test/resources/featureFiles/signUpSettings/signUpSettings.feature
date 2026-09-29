@@ -13,11 +13,11 @@ Feature: Validating SignUp Setting Scenarios
 
     When User click on burger menu
     And  User click on the "Sign Up Settings" option under Portal Settings
-    And  User Disable Sign Up Settings
-    Then Validate Sign Up Settings Button should be Disable "TC01 Check if the SignUp Setting module is Enabled Or Not"
+    And  User Disable SignUpSettings
+    Then "Sign Up Settings" Switch Button should be Disable
 		Then PB Alert message "Signup Settings disabled!" should be displayed
-    And  User Enable Sign Up Settings
-    Then Validate Sign Up Settings Button should be Enable "TC02 Check if the user set  SignUp setting  – Click on Disable option and Verify the pb alert message and color shown properly or not"
+    And  User Enable SignUpSettings
+    Then "Sign Up Settings" Switch Button should be Enable
 
   @TC03 @TC05
   Scenario: TC03 Check if the 'Sign Up Setting' header Text Font style and font size is similar to the Settings Tittle or Not
@@ -112,7 +112,10 @@ Feature: Validating SignUp Setting Scenarios
 
 		When Sign out the user
     And  User click "Sign Up" button
-		And  Create User with details and click Create Account
+		And Create User with details and click Create Account:
+			| First Name | Signup                  |
+			| Last Name  | user                    |
+			| Email      | test@prolaborate.local  |
 		And  Activate the invite user account
 		And  User click "Click here to Login" link
 		And  Login as "inviteUser"
@@ -131,7 +134,7 @@ Feature: Validating SignUp Setting Scenarios
 		And  User click on burger menu
 		And  User click on the "Sign Up Settings" option under Portal Settings
 		And  User open Select Profile dropdown
-		Then Validate if ACP name exceed maximum length it should warped "TC20 Check if the Profile name is wrapped into the List box when the name length is more than the List Box length"
+		Then Validate if ACP name exceed maximum length it should warped
 
   @TC21 @TC22
   Scenario: Validating select Profile Dropdown in Sign up Settings page

@@ -12,14 +12,14 @@ import java.util.stream.Collectors;
  * {@code User open "Templates" from the Survey sidebar} step
  * ({@code survey-sidebar-templates-link}). Shows a System Templates section listing the four
  * shipped templates and a Custom Templates section for templates saved from a survey.
- *
+
  * Reuse-first: opening the page, the breadcrumb assertion
  * ({@code Breadcrumbs should shown {string}}), the Cancel / Use This Template buttons
  * ({@code {string} button should be visible}) and the delete confirmation
  * ({@code User click "Delete Anyway" in model window}) all reuse existing steps. Saving a
  * survey as a template is composed entirely from existing generic steps in the feature file
  * (row More menu -> dropdown -> name input -> Save), so no action method is needed here.
- *
+
  * Locator provenance: {@code survey-manage-template-card} is confirmed from
  * {@code .ai/dom/manage-survey.html}; the page root, section headings and preview-modal
  * selectors are PROVISIONAL — there is no {@code .ai/dom} snapshot of the Templates page or
@@ -27,32 +27,26 @@ import java.util.stream.Collectors;
  */
 public class SurveyTemplatesPage extends BasePage {
 
-    // --- Locators (PROVISIONAL where noted) ---
-    private final By pageRoot        = By.cssSelector("app-survey-templates-page");
-    private final By pageTitle       = By.xpath("//app-title//span[@role='heading' and normalize-space()='Survey Templates']");
-    private final By systemSection   = By.xpath("//*[self::div or self::section][.//*[normalize-space()='System Templates']]");
-    private final By customSection   = By.xpath("//*[self::div or self::section][.//*[normalize-space()='Custom Templates']]");
-    private final By systemCards     = By.xpath("//*[.//*[normalize-space()='System Templates']]//div[contains(@class,'survey-card')]");
-    private final By customCards     = By.xpath("//*[.//*[normalize-space()='Custom Templates']]//div[contains(@class,'survey-card')]");
+    private final By systemSection   = By.xpath("//h4[normalize-space(text())='System Templates']");
+    private final By customSection   = By.xpath("//h4[normalize-space(text())='Custom Templates']");
+    private final By systemCards     = By.xpath("//div[@data-test='survey-templates-system-card']//h5");
+    private final By customCards     = By.xpath("//div[@data-test='survey-templates-custom-card']//h5");
 
-    // Preview modal
-    private final By previewModal    = By.cssSelector("ngb-modal-window .template-preview, ngb-modal-window app-survey-template-preview");
-    private final By previewHeader   = By.cssSelector("ngb-modal-window .modal-header");
-    private final By previewRows     = By.cssSelector("ngb-modal-window .template-preview-question, ngb-modal-window .question-item");
+    // --- Preview modal ---
+
+    private final By previewModal = By.cssSelector("ngb-modal-window .modal-content");
+
+    private final By previewHeader = By.cssSelector("ngb-modal-window .modal-header h4[role='heading']");
+
+    private final By previewMetadata = By.cssSelector("ngb-modal-window .modal-header + div[aria-label*='questions']");
+
+    private final By previewRows = By.cssSelector("ngb-modal-window div.question-preview[role='group']");
 
     public SurveyTemplatesPage(WebDriver driver) {
         super(driver);
     }
 
     // --- Page state ---
-
-    public boolean isPageDisplayed() {
-        return isElementDisplayed(pageRoot);
-    }
-
-    public boolean isTitleDisplayed() {
-        return isElementDisplayed(pageTitle);
-    }
 
     public boolean isSystemSectionDisplayed() {
         return isElementDisplayed(systemSection);
@@ -105,10 +99,7 @@ public class SurveyTemplatesPage extends BasePage {
     }
 
     private By deleteControl(String name) {
-        return By.xpath(templateCardXpath(name)
-                + "//*[self::button or self::a or self::i]"
-                + "[contains(@aria-label,'Delete') or normalize-space()='Delete'"
-                + " or contains(@class,'delete')]");
+        return By.xpath("//div[contains(@data-test,'survey-templates-') and h5[text()='"+name+"']]/span[@data-test='survey-templates-custom-delete-button']/fa-icon");
     }
 
     // --- Preview modal reads ---
@@ -117,22 +108,31 @@ public class SurveyTemplatesPage extends BasePage {
         return isElementDisplayed(previewModal);
     }
 
-    /** Header text of the preview modal — carries the template name, question count and primary type. */
     public String getPreviewHeaderText() {
-        return WaitUtils.waitUntilVisible(previewHeader).getText().trim();
+        return WaitUtils.waitUntilVisible(previewHeader)
+                .getText()
+                .trim();
+    }
+
+    public String getPreviewMetadataAriaLabel() {
+        return WaitUtils.waitUntilVisible(previewMetadata)
+                .getAttribute("aria-label");
     }
 
     public int getPreviewQuestionCount() {
         WaitUtils.waitUntilVisible(previewModal);
+
         return driver.findElements(previewRows).size();
     }
 
-    /** Full text of each previewed question row (number, text, required marker and type badge). */
     public List<String> getPreviewQuestionRows() {
         WaitUtils.waitUntilVisible(previewModal);
-        return driver.findElements(previewRows).stream()
-                .map(e -> e.getText().replaceAll("\\s+", " ").trim())
-                .filter(t -> !t.isEmpty())
+
+        return driver.findElements(previewRows)
+                .stream()
+                .map(e -> e.getAttribute("aria-label"))
+                .filter(t -> t != null && !t.trim().isEmpty())
+                .map(t -> t.replaceAll("\\s+", " ").trim())
                 .collect(Collectors.toList());
     }
 
@@ -154,9 +154,7 @@ public class SurveyTemplatesPage extends BasePage {
     }
 
     private String templateCardXpath(String name) {
-        return "//div[contains(@class,'survey-card')][@aria-label=\"" + name + "\""
-                + " or starts-with(@aria-label,\"" + name + " - \")"
-                + " or .//*[normalize-space()=\"" + name + "\"]]";
+        return "//div[contains(@data-test,'survey-templates-')]//h5[text()='"+name+"']";
     }
 
     private By templateCard(String name) {

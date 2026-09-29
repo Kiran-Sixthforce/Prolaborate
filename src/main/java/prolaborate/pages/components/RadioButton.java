@@ -4,10 +4,10 @@ import lombok.Getter;
 
 public enum RadioButton {
 
-    CUSTOMIZED_ACCESS("Customized Access", "Customized"),
-    SINGLE_ACCESS("Single Access", "Single"),
-    SUM("Sum", "sum"),
-    COUNT("Count", "count");
+    CUSTOMIZED_ACCESS("Customized Access","Customized"),
+    SINGLE_ACCESS("Single Access","Single"),
+    SUM("Sum","sum"),
+    COUNT("Count","count");
 
     private final String displayName;
     @Getter

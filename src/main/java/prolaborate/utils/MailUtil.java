@@ -101,6 +101,7 @@ public class MailUtil {
      * where the wait doubles as the settle time before declaring the inbox empty.
      */
     public static boolean waitForMailFor(String recipient, int timeoutSeconds) throws Exception {
+
         long endTime = System.currentTimeMillis() + timeoutSeconds * 1000L;
         while (System.currentTimeMillis() < endTime) {
             if (getMailCountFor(recipient) > 0) {
@@ -125,10 +126,13 @@ public class MailUtil {
      * none. Tags are stripped so callers can assert on the visible wording.
      */
     public static String getLatestMailBodyFor(String recipient) throws IOException {
+
         JSONArray messages = searchMessages(recipient);
+
         if (messages.isEmpty()) {
             return "";
         }
+
         String id = messages.getJSONObject(0).getString("ID");
 
         Request request = new Request.Builder()
@@ -137,12 +141,28 @@ public class MailUtil {
                 .build();
 
         try (Response response = client.newCall(request).execute()) {
+
             if (!response.isSuccessful()) {
                 return "";
             }
+
             JSONObject messageJson = new JSONObject(response.body().string());
-            String body = messageJson.optString("HTML", "") + " " + messageJson.optString("Text", "");
-            return body.replaceAll("<[^>]+>", " ").replaceAll("\\s+", " ").trim();
+
+            // Prefer plain-text body to avoid HTML/CSS duplication
+            String body = messageJson.optString("Text", "");
+
+            // Fallback to HTML only when Text is unavailable
+            if (body.isEmpty()) {
+                body = messageJson.optString("HTML", "");
+
+                body = body.replaceAll("<[^>]+>", " ")
+                        .replaceAll("&nbsp;", " ")
+                        .replaceAll("&mdash;", "—")
+                        .replaceAll("\\s+", " ")
+                        .trim();
+            }
+
+            return body.replaceAll("\\s+", " ").trim();
         }
     }
 
@@ -165,6 +185,25 @@ public class MailUtil {
     }
 
     public static void deleteAllMails() throws IOException {
+
+        // Refresh/read current Mailpit inbox
+        Request getRequest = new Request.Builder()
+                .url(MAILPIT_API + "/messages")
+                .get()
+                .build();
+
+        try (Response getResponse = client.newCall(getRequest).execute()) {
+            if (getResponse.isSuccessful()) {
+                System.out.println("Mailpit inbox refreshed successfully.");
+            } else {
+                System.err.println(
+                        "Failed to refresh Mailpit inbox. Status code: "
+                                + getResponse.code()
+                );
+                return;
+            }
+        }
+
         Request request = new Request.Builder()
                 .url(MAILPIT_API + "/messages")
                 .delete()

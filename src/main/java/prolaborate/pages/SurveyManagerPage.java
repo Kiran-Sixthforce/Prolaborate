@@ -8,10 +8,10 @@ import prolaborate.utils.WaitUtils;
 public class SurveyManagerPage extends BasePage {
 
     private final By manageSurveysLink = By.cssSelector("a[data-test='survey-sidebar-manage-link']");
-    private final By mySurveysLink = By.cssSelector("a[data-test='survey-sidebar-my-surveys-link']");
-    private final By templatesLink = By.cssSelector("a[data-test='survey-sidebar-templates-link']");
+    private final By mySurveysLink     = By.cssSelector("a[data-test='survey-sidebar-my-surveys-link']");
+    private final By templatesLink     = By.cssSelector("a[data-test='survey-sidebar-templates-link']");
 
-    private final By permissionDenied = By.xpath("//*[normalize-space()='Permission Denied!' or contains(@class,'permission-denied')]");
+    private final By permissionDenied    = By.xpath("//*[normalize-space()='Permission Denied!' or contains(@class,'permission-denied')]");
 
     private final WebDriverWait wait;
 

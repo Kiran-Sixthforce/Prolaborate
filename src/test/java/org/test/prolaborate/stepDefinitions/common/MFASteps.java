@@ -88,7 +88,7 @@ public class MFASteps extends BaseSteps {
     }
 
     @And("Get the backup verification code")
-    public void getTheBackupVerificationCode() {
+    public void getTheBackupVerificationCode()  {
         sleep();
         backupVarificationCode = new ArrayList<>();
         List<WebElement> verificationCodes = getDriver().findElements(By.xpath("//ul[@id='copyCode']/li"));

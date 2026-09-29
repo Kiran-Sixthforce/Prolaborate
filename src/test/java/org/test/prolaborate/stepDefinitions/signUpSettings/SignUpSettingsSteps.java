@@ -19,11 +19,11 @@ import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.mouseHover;
 import static prolaborate.utils.WaitUtils.*;
 
-public class SignUpSettingsSteps extends BaseSteps {
+public class SignUpSettingsSteps extends BaseSteps  {
 
 
     SoftAssert softAssert;
-    List<String> profiles;
+    List<String> profiles ;
 
 
     @Then("It shown header font size is similar but font style of all the settings page is different")
@@ -74,22 +74,27 @@ public class SignUpSettingsSteps extends BaseSteps {
 
     }
 
-    @Then("^Validate Sign Up Settings Button should be (Enable|Disable) \"([^\"]*)\"$")
-    public void validateSignUpSettingsButtonShouldBeEnabled(String action, String testCase) {
+    @Then("^\"([^\"]*)\" Switch Button should be (Enable|Disable)$")
+    public void switchButtonShouldBe(String page, String action) {
         sleep();
-        System.out.println(testCase);
-        String switchButtonEnable = getDriver().findElement(By.xpath("//app-switchbtn//label[normalize-space(text())='Enable']")).getAttribute("class");
-        String switchButtonDisable = getDriver().findElement(By.xpath("//app-switchbtn//label[normalize-space(text())='Disable']")).getAttribute("class");
-        assert switchButtonEnable != null;
-        assert switchButtonDisable != null;
+        System.out.println("Checking in : "+page);
+        String enableClass = getDriver().findElement(
+                By.xpath("//app-switchbtn//label[normalize-space(text())='Enable']"))
+                .getAttribute("class");
+        String disableClass = getDriver().findElement(
+                By.xpath("//app-switchbtn//label[normalize-space(text())='Disable']"))
+                .getAttribute("class");
+
+        assertNotNull(enableClass);
+        assertNotNull(disableClass);
+
         if (action.equals("Enable")) {
-            assertTrue(switchButtonEnable.endsWith("active"), "Button not Enabled\n TestCase Fail");
-            assertFalse(switchButtonDisable.contains("active"), "Button not Enabled\n TestCase Fail");
+            assertTrue(enableClass.endsWith("active"), "Enable button is not active");
+            assertFalse(disableClass.contains("active"), "Disable button is active");
         } else {
-            assertFalse(switchButtonEnable.endsWith("active"), "Button not Enabled\n TestCase Fail");
-            assertTrue(switchButtonDisable.contains("active"), "Button not Enabled\n TestCase Fail");
+            assertFalse(enableClass.endsWith("active"), "Enable button is active");
+            assertTrue(disableClass.contains("active"), "Disable button is not active");
         }
-        System.out.println("Button is Properly working\nTestCase Pass");
     }
 
     @Then("Validate proper page should be redirected when click Sign up Settings page Learn More {string}")
@@ -121,8 +126,8 @@ public class SignUpSettingsSteps extends BaseSteps {
         System.out.println("Assigned ACP is shown\n--->TestCase Pass<---");
     }
 
-    @Then("Validate if ACP name exceed maximum length it should warped {string}")
-    public void validateIfACPNameExceedMaximumLengthItShouldWarped(String arg0) {
+    @Then("Validate if ACP name exceed maximum length it should warped")
+    public void validateIfACPNameExceedMaximumLengthItShouldWarped() {
         waitForAppReady();
         waitForCommonLoader();
 

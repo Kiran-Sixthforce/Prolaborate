@@ -5,10 +5,9 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import prolaborate.utils.WaitUtils;
 
-import static prolaborate.utils.WaitUtils.waitForAppReady;
-import static prolaborate.utils.WaitUtils.waitForCommonLoader;
+import static prolaborate.utils.WaitUtils.*;
 
-public class CreateDashboardPage extends BasePage {
+public class CreateDashboardPage extends BasePage{
     private final WebDriverWait wait;
 
     public CreateDashboardPage(WebDriver driver) {

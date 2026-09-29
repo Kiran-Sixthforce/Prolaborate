@@ -84,9 +84,13 @@ public class Hooks extends BaseSteps {
     public void eaDataBaseUpdate() throws Exception {
         // Get the Database Service from the Factory
         DatabaseService dbService = DatabaseFactory.getDatabaseService();
-        dbService.updateDemoValueFor14036();
-        dbService.updateDemoValueFor13775();
-        dbService.updateDemoValueFor12159();
+        dbService.updateObjectProperty("14036", "demo", "2");
+        dbService.updateObjectProperty("13775", "demo", "4");
+        dbService.updateObjectProperty("12159", "demo", "2");
+        dbService.updateObjectProperty("12159", "adHoc", "false");
+        dbService.updateObjectProperty("12159", "script", "Ready");
+        dbService.updateObjectProperty("12159", "integer", "5");
+        dbService.updateObjectProperty("12159", "Date", "25-06-2026");
     }
 
     @After(order = 0)

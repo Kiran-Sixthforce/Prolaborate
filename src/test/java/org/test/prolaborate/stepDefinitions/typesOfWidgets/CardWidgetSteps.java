@@ -31,7 +31,7 @@ import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.mouseHover;
 import static prolaborate.utils.WaitUtils.*;
 
-public class CardWidgetSteps extends BaseSteps {
+public class CardWidgetSteps extends BaseSteps  {
 
     public static String query = "";
     public static String placeholder = "";
@@ -43,7 +43,7 @@ public class CardWidgetSteps extends BaseSteps {
 
     @And("^User expand the (Query|Identified Placeholders) in Execute Query model window$")
     public void userExpandTheQueryInExecuteQueryModelWindow(String action) {
-        getDriver().findElement(By.xpath("//div[normalize-space(text())='" + action + "']")).click();
+        getDriver().findElement(By.xpath("//div[normalize-space(text())='"+action+"']")).click();
     }
 
     @And("User drag and drop the {string}")
@@ -70,7 +70,7 @@ public class CardWidgetSteps extends BaseSteps {
     public void userSelectAColorFor(String action, String color) {
         sleep();
         WebElement cardSettings = waitUntilVisible(cardSettingsLocator);
-        WebElement sectionHeader = cardSettings.findElement(By.xpath(".//h4[normalize-space(text())='" + action + "']"));
+        WebElement sectionHeader = cardSettings.findElement(By.xpath(".//h4[normalize-space(text())='"+action+"']"));
         sectionHeader.findElement(By.xpath("./following-sibling::div[1]//button[@class='color-pick-btn']")).click();//color picker button
         List<WebElement> presetColors = getDriver().findElements(By.xpath("//div[contains(@class,'preset-colors')]/div"));
         for (WebElement presetColor : presetColors) {
@@ -87,7 +87,7 @@ public class CardWidgetSteps extends BaseSteps {
     public void userOpenFontFamilyDropdownInCardSettings(String action) {
         waitForAppReady();
         WebElement cardSettings = waitUntilVisible(cardSettingsLocator);
-        WebElement sectionHeader = cardSettings.findElement(By.xpath(".//h4[normalize-space(text())='" + action + "']"));
+        WebElement sectionHeader = cardSettings.findElement(By.xpath(".//h4[normalize-space(text())='"+action+"']"));
         WebElement fontFamilyDropdown = sectionHeader.findElement(By.xpath(".//following-sibling::div[1]//span[@class='ng-arrow-wrapper']"));
         fontFamilyDropdown.click();
 
@@ -101,10 +101,10 @@ public class CardWidgetSteps extends BaseSteps {
     }
 
     @And("^Enter card setting (Title Format|Data Format|Definition Format) Size \"([^\"]*)\"$")
-    public void enterCardSettingTitleFormatSize(String action, String inputValue) {
+    public void enterCardSettingTitleFormatSize(String action,String inputValue) {
         sleep();
         WebElement cardSettings = waitUntilVisible(cardSettingsLocator);
-        WebElement sectionHeader = cardSettings.findElement(By.xpath(".//h4[normalize-space(text())='" + action + "']"));
+        WebElement sectionHeader = cardSettings.findElement(By.xpath(".//h4[normalize-space(text())='"+action+"']"));
         WebElement sizeField = sectionHeader.findElement(By.xpath(".//following-sibling::div[1]//label[text()='Size']/following-sibling::app-inputtwowaybind//input"));
         sizeField.clear();
         sizeField.sendKeys(inputValue);
@@ -198,7 +198,7 @@ public class CardWidgetSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
 
-        String step = waitUntilVisible(By.xpath("//app-card-widget-add-edit-form//div[contains(@class,'stage') and normalize-space(text())='" + action + "']")).getAttribute("class");
+        String step = waitUntilVisible(By.xpath("//app-card-widget-add-edit-form//div[contains(@class,'stage') and normalize-space(text())='"+action+"']")).getAttribute("class");
         WebElement titleInputField = getDriver().findElement(By.xpath("//app-card-widget-add-edit-form//label[normalize-space(text())='Card Title']/..//input"));
         assertTrue(titleInputField.isDisplayed(), "Card Title input Field not displayed\nTestcase Fail");
         assert step != null;
@@ -223,7 +223,7 @@ public class CardWidgetSteps extends BaseSteps {
             assertEquals(actual, value, "Field rejected input: " + value);
             System.out.println("Accepted input: " + value);
         }
-
+        
 
     }
 
@@ -303,7 +303,7 @@ public class CardWidgetSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         boolean filterByProperty = getDriver().findElement(By.xpath("//label/span[text()='Display Result Based On']//following::span[@class='ng-arrow-wrapper'][1]")).isDisplayed();
-        assertTrue(filterByProperty, "Display Result Based On is not displayed\nTestCase Fail");
+        assertTrue(filterByProperty,"Display Result Based On is not displayed\nTestCase Fail");
         System.out.println("Display Result Based On is displayed\nTestCase Pass");
     }
 
@@ -311,11 +311,11 @@ public class CardWidgetSteps extends BaseSteps {
     public void validateOptionShouldBeDisplayedUnderDisplayedResultBasedOn(String action, String testCase) {
         sleep();
         System.out.println(testCase);
-        WebElement radioButtonOfOption = getDriver().findElement(By.xpath("//label/span[text()='Display Result Based On']/../../following-sibling::div//input[@id='" + action + "']"));
-        assertTrue(radioButtonOfOption.isDisplayed(), "option radio button not displayed\nTestCase Fail");
+        WebElement radioButtonOfOption = getDriver().findElement(By.xpath("//label/span[text()='Display Result Based On']/../../following-sibling::div//input[@id='"+action+"']"));
+        assertTrue(radioButtonOfOption.isDisplayed(),"option radio button not displayed\nTestCase Fail");
         WebElement OptionLabel = radioButtonOfOption.findElement(By.xpath("./following-sibling::label"));
-        assertTrue(OptionLabel.isDisplayed(), "option Label name not displayed\nTestCase Fail");
-        assertTrue(OptionLabel.getText().trim().equalsIgnoreCase(action), "Proper label name not displayed\nTestCase Fail");
+        assertTrue(OptionLabel.isDisplayed(),"option Label name not displayed\nTestCase Fail");
+        assertTrue(OptionLabel.getText().trim().equalsIgnoreCase(action),"Proper label name not displayed\nTestCase Fail");
         System.out.println("option Properly Displayed\nTestCase Pass");
     }
 
@@ -323,7 +323,7 @@ public class CardWidgetSteps extends BaseSteps {
     public void validateTooltipShouldBeDisplayedOnInfoIcon(String action, String TestCase) {
         sleep();
         System.out.println(TestCase);
-        if (action.equals("Count")) {
+        if (action.equals("Count")){
             WebElement helpIcon = getDriver().findElement(By.xpath("//label[normalize-space(text())='Count']/../../following-sibling::app-helpicon//button"));
             mouseHover(helpIcon);
             WebElement InfoIconTooltipText = getDriver().findElement(By.xpath("//ngb-tooltip-window"));
@@ -336,7 +336,7 @@ public class CardWidgetSteps extends BaseSteps {
             System.out.println("Tooltip Text : " + InfoIconTooltipText.getText());
             assertEquals(InfoIconTooltipText.getText(), "Display output based on the sum of values specified in the following section", "ToolTip Text not shown properly\n--->TextCase Fail");
         } else {
-            assertEquals("Test", "Automation", "Undefined Filed \n Testcase Fail");
+            assertEquals("Test","Automation","Undefined Filed \n Testcase Fail");
         }
 
         System.out.println("ToolTip Text shown properly\n---> TestCase Pass");
@@ -346,8 +346,8 @@ public class CardWidgetSteps extends BaseSteps {
     public void validateOptionShouldBeSelectedUnderDisplayedResultBasedOn(String action, String testCase) {
         sleep();
         System.out.println(testCase);
-        WebElement radioButtonOfOption = getDriver().findElement(By.xpath("//label/span[text()='Display Result Based On']/../../following-sibling::div//input[@id='" + action + "']"));
-        assertTrue(radioButtonOfOption.isSelected(), "option radio button not selected\nTestCase Fail");
+        WebElement radioButtonOfOption = getDriver().findElement(By.xpath("//label/span[text()='Display Result Based On']/../../following-sibling::div//input[@id='"+action+"']"));
+        assertTrue(radioButtonOfOption.isSelected(),"option radio button not selected\nTestCase Fail");
         System.out.println("option radio button selected\n---> TestCase Pass");
     }
 
@@ -371,10 +371,10 @@ public class CardWidgetSteps extends BaseSteps {
         String searchField = displayResultBasedField.findElement(By.xpath("./child::div[2]/div[2]/div")).getAttribute("class");
         assert typeField != null;
         assert searchField != null;
-        if (action.equals("enabled")) {
-            assertFalse(typeField.contains("disable") && searchField.contains("disable"), "Fields are Disabled \n Testcase Fail");
+        if(action.equals("enabled")){
+            assertFalse(typeField.contains("disable") && searchField.contains("disable"),"Fields are Disabled \n Testcase Fail");
         } else {
-            assertTrue(typeField.contains("disable") && searchField.contains("disable"), "Fields are Enabled \n Testcase Fail");
+            assertTrue(typeField.contains("disable") && searchField.contains("disable"),"Fields are Enabled \n Testcase Fail");
         }
         System.out.println("Fields are Properly \n Testcase Pass");
     }
@@ -386,10 +386,10 @@ public class CardWidgetSteps extends BaseSteps {
         WebElement displayResultBasedField = getDriver().findElement(By.xpath("//label/span[text()='Display Result Based On']/../../following-sibling::div"));
         String typeField = displayResultBasedField.findElement(By.xpath("./child::div[2]")).getAttribute("class");
         assert typeField != null;
-        if (action.equals("enable")) {
-            assertFalse(typeField.contains("disable"), "Fields are Disabled \n Testcase Fail");
+        if(action.equals("enable")){
+            assertFalse(typeField.contains("disable"),"Fields are Disabled \n Testcase Fail");
         } else {
-            assertTrue(typeField.contains("disable"), "Fields are Enabled \n Testcase Fail");
+            assertTrue(typeField.contains("disable"),"Fields are Enabled \n Testcase Fail");
         }
         System.out.println("Fields are Properly \n Testcase Pass");
     }
@@ -401,10 +401,10 @@ public class CardWidgetSteps extends BaseSteps {
         WebElement displayResultBasedField = getDriver().findElement(By.xpath("//label/span[text()='Display Result Based On']/../../following-sibling::div"));
         String searchField = displayResultBasedField.findElement(By.xpath("./child::div[2]/div[2]/div")).getAttribute("class");
         assert searchField != null;
-        if (action.equals("enable")) {
-            assertFalse(searchField.contains("disable"), "Fields are Disabled \n Testcase Fail");
+        if(action.equals("enable")){
+            assertFalse(searchField.contains("disable"),"Fields are Disabled \n Testcase Fail");
         } else {
-            assertTrue(searchField.contains("disable"), "Fields are Enabled \n Testcase Fail");
+            assertTrue(searchField.contains("disable"),"Fields are Enabled \n Testcase Fail");
         }
         System.out.println("Fields are Properly \n Testcase Pass");
     }
@@ -426,12 +426,12 @@ public class CardWidgetSteps extends BaseSteps {
         WaitUtils.waitForCommonLoader();
         System.out.println(testCase);
         WebElement header = getDriver().findElement(By.xpath("//div[contains(@class,'query-configuration')]//h3[normalize-space(text())='Query Configuration']"));
-        assertTrue(header.isDisplayed(), "Header not displayed");
+        assertTrue(header.isDisplayed(),"Header not displayed");
         WebElement queryFieldHeader = header.findElement(By.xpath("./../following-sibling::div//div[contains(@class,'query-configuration-level form-title')]"));
-        assertTrue(queryFieldHeader.isDisplayed(), "Query field header not Displayed");
-        assertEquals(queryFieldHeader.getText(), "Query | Level 1", "Header Test Mismatched");
+        assertTrue(queryFieldHeader.isDisplayed(),"Query field header not Displayed");
+        assertEquals(queryFieldHeader.getText(),"Query | Level 1","Header Test Mismatched");
         WebElement queryTextArea = queryFieldHeader.findElement(By.xpath("./../following-sibling::div[contains(@class,'form-body')]"));
-        assertTrue(queryTextArea.isDisplayed(), "Query Text area not Displayed");
+        assertTrue(queryTextArea.isDisplayed(),"Query Text area not Displayed");
         System.out.println("Query Field Properly shown\nTestcase Pass");
     }
 
@@ -451,7 +451,7 @@ public class CardWidgetSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         WebElement element = getDriver().findElement(By.xpath("//label[text()='Query']//following::textarea[1]"));
-        assertTrue(element.isEnabled(), "Query text Area Uneditable\nTestcase Fail");
+        assertTrue(element.isEnabled(),"Query text Area Uneditable\nTestcase Fail");
     }
 
     @Then("validate prev button in Query Configuration page should hidden {string}")
@@ -459,7 +459,7 @@ public class CardWidgetSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         List<WebElement> buttons = getDriver().findElements(By.xpath("//div[contains(@class,'modal-footer')]//button"));
-        for (WebElement button : buttons) {
+        for (WebElement button : buttons){
             assertNotEquals(button.getText().trim(), "Prev", "Prev button is displayed\nTestcase fail");
         }
         System.out.println("Prev button is hided\nTestcase Pass");
@@ -486,7 +486,7 @@ public class CardWidgetSteps extends BaseSteps {
         WebElement element = getDriver().findElement(By.xpath("//label[text()='Query']//following::textarea[1]")); //input value
         String query = element.getAttribute("value");
         String copied = (String) Toolkit.getDefaultToolkit().getSystemClipboard().getData(DataFlavor.stringFlavor);
-        assertEquals(query, copied, "Query Not Copied Properly\nTestcase Fail");
+        assertEquals(query,copied,"Query Not Copied Properly\nTestcase Fail");
         System.out.println("Query Not Copied Properly\nTestcase Pass");
     }
 
@@ -497,8 +497,8 @@ public class CardWidgetSteps extends BaseSteps {
         WebElement modelWindow = getDriver().findElement(By.tagName("app-query-execute-modal"));
         String header1 = modelWindow.findElement(By.xpath("//div[@id='static-1-header']//div[contains(@class,'title text-dark') and text()]")).getText();
         String header2 = modelWindow.findElement(By.xpath("//div[@id='static-2-header']//div[contains(@class,'title text-dark') and text()]")).getText();
-        assertEquals(header1, "Query", "Query section not Displayed\nTestcase Fail");
-        assertEquals(header2, "Identified Placeholders", "Identified Placeholders section not Displayed\nTestcase Fail");
+        assertEquals(header1,"Query","Query section not Displayed\nTestcase Fail");
+        assertEquals(header2,"Identified Placeholders","Identified Placeholders section not Displayed\nTestcase Fail");
         System.out.println("Query and Identified Placeholders sections Displayed\nTestcase Pass");
 
     }
@@ -551,7 +551,7 @@ public class CardWidgetSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         WebElement header = getDriver().findElement(By.xpath("//div[contains(@class,'chart-settings-configuration')]//h3[normalize-space(text())='Card Settings']"));
-        assertTrue(header.isDisplayed(), "Header not displayed");
+        assertTrue(header.isDisplayed(),"Header not displayed");
         System.out.println("Query Field Properly shown\nTestcase Pass");
     }
 
@@ -561,7 +561,7 @@ public class CardWidgetSteps extends BaseSteps {
         System.out.println(testCase);
         WebElement header = getDriver().findElement(By.xpath("//div[contains(@class,'chart-settings-configuration')]//h3[normalize-space(text())='Card Settings']"));
         WebElement cardDefinitionInputField = header.findElement(By.xpath("./following-sibling::div//div[contains(@class,'chart-setting-content-section')]//label[normalize-space(text())='Card Definition']/following-sibling::app-inputtwowaybind//input"));
-        assertTrue(cardDefinitionInputField.isDisplayed(), "Card Definition input field\nTestCase Faill");
+        assertTrue(cardDefinitionInputField.isDisplayed(),"Card Definition input field\nTestCase Faill");
         System.out.println("Card Definition input field\nTestcase Pass");
     }
 
@@ -582,7 +582,7 @@ public class CardWidgetSteps extends BaseSteps {
             assertEquals(actual, value, "Field rejected input: " + value);
             System.out.println("Accepted input: " + value);
         }
-
+        
     }
 
     @Then("Validate Character Counter should displayed under Card Definition input filed {string} {string}")
@@ -590,7 +590,7 @@ public class CardWidgetSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         WebElement characterCounter = getDriver().findElement(By.xpath("//label[normalize-space(text())='Card Definition']/following-sibling::app-inputtwowaybind/following-sibling::span"));
-        assertEquals(characterCounter.getText().trim(), expected, "Character Counter is not shown\nTestcase Fail");
+        assertEquals(characterCounter.getText().trim(),expected,"Character Counter is not shown\nTestcase Fail");
         System.out.println("Character Counter is shown\nTestcase Pass");
     }
 
@@ -618,7 +618,7 @@ public class CardWidgetSteps extends BaseSteps {
     public void validateSymbolDropdownValueShouldBe(String action, String expected, String testCase) {
         sleep();
         System.out.println(testCase);
-        String symbolDropdown = getDriver().findElement(By.xpath("//div[contains(@class,'chart-setting-content-section')]//label/span[text()='" + action + "']//following::div[@class='ng-value-container'][1]")).getText();
+        String symbolDropdown = getDriver().findElement(By.xpath("//div[contains(@class,'chart-setting-content-section')]//label/span[text()='"+action+"']//following::div[@class='ng-value-container'][1]")).getText();
         assertEquals(symbolDropdown, expected, "Default value is not displayed\nTestCase Fail");
         System.out.println("Default value is displayed\nTestCase Pass");
     }
@@ -646,7 +646,6 @@ public class CardWidgetSteps extends BaseSteps {
         assertEquals(actual, expected, "appropriate values not listed\nTestCase fail");
         System.out.println("appropriate values listed\nTestCase Pass");
     }
-
     @Then("PrefixSuffix dropdown filed should be shown {string}")
     public void prefixSuffixDropdownFiledShouldBeShown(String testCase) {
         sleep();
@@ -689,7 +688,7 @@ public class CardWidgetSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         WebElement cardSettings = waitUntilVisible(cardSettingsLocator);
-        WebElement sectionHeader = cardSettings.findElement(By.xpath(".//h4[normalize-space(text())='" + action + "']"));
+        WebElement sectionHeader = cardSettings.findElement(By.xpath(".//h4[normalize-space(text())='"+action+"']"));
         WebElement fontFamilyField = sectionHeader.findElement(By.xpath(".//following-sibling::div[1]//label[text()='Font Family']/following-sibling::app-select/ng-select"));
         WebElement sizeField = sectionHeader.findElement(By.xpath(".//following-sibling::div[1]//label[text()='Size']/following-sibling::app-inputtwowaybind//input"));
         WebElement colorPickerField = sectionHeader.findElement(By.xpath(".//following-sibling::div[1]//label[text()='Color']/following-sibling::div/app-colorpicker"));
@@ -705,7 +704,7 @@ public class CardWidgetSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         WebElement cardSettings = waitUntilVisible(cardSettingsLocator);
-        WebElement sectionHeader = cardSettings.findElement(By.xpath(".//h4[normalize-space(text())='" + action + "']"));
+        WebElement sectionHeader = cardSettings.findElement(By.xpath(".//h4[normalize-space(text())='"+action+"']"));
         WebElement fontFamilyField = sectionHeader.findElement(By.xpath(".//following-sibling::div[1]//label[text()='Font Family']/following-sibling::app-select/ng-select"));
         fontFamilyField.click();
         sleep();
@@ -747,7 +746,7 @@ public class CardWidgetSteps extends BaseSteps {
         System.out.println(testCase);
         WebElement cardWidgetResult = getDriver().findElement(By.xpath("//app-card-widget//div[contains(@class,'preview-title')]/div"));
         String actual = cardWidgetResult.getCssValue("font-size");
-        assertEquals(actual, fontSize + "px", "Card widget not properly render with font size\nTestCase Fail");
+        assertEquals(actual, fontSize+"px", "Card widget not properly render with font size\nTestCase Fail");
         System.out.println("Card widget properly render font size\n---> TestCase Pass");
     }
 
@@ -756,7 +755,7 @@ public class CardWidgetSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         WebElement cardSettings = waitUntilVisible(cardSettingsLocator);
-        WebElement sectionHeader = cardSettings.findElement(By.xpath(".//h4[normalize-space(text())='" + action + "']"));
+        WebElement sectionHeader = cardSettings.findElement(By.xpath(".//h4[normalize-space(text())='"+action+"']"));
         WebElement sizeField = sectionHeader.findElement(By.xpath(".//following-sibling::div[1]//label[text()='Size']/following-sibling::app-inputtwowaybind//input"));
         assertEquals(sizeField.getAttribute("value"), expected, "Size Field accept Char also\nTestCase Fail");
         System.out.println("Size Field accept number Only\n---> TestCase Pass");
@@ -792,7 +791,7 @@ public class CardWidgetSteps extends BaseSteps {
         System.out.println(testCase);
         WebElement cardWidgetResult = getDriver().findElement(By.xpath("//app-card-widget//div[contains(@class,'preview-content')]/div"));
         String actual = cardWidgetResult.getCssValue("font-size");
-        assertEquals(actual, fontSize + "px", "Card widget not properly render with font size\nTestCase Fail");
+        assertEquals(actual, fontSize+"px", "Card widget not properly render with font size\nTestCase Fail");
         System.out.println("Card widget properly render font size\n---> TestCase Pass");
     }
 
@@ -826,7 +825,7 @@ public class CardWidgetSteps extends BaseSteps {
         System.out.println(testCase);
         WebElement cardWidgetResult = getDriver().findElement(By.xpath("//app-card-widget//div[contains(@class,'card-short-desc')]/div"));
         String actual = cardWidgetResult.getCssValue("font-size");
-        assertEquals(actual, fontSize + "px", "Card widget not properly render with font size\nTestCase Fail");
+        assertEquals(actual, fontSize+"px", "Card widget not properly render with font size\nTestCase Fail");
         System.out.println("Card widget properly render font size\n---> TestCase Pass");
     }
 
@@ -930,7 +929,7 @@ public class CardWidgetSteps extends BaseSteps {
     public void validateWidgetShouldBeInFullView(int widgetNumber, String testCase) {
         sleep();
         System.out.println(testCase);
-        String widgetContent = getDriver().findElement(By.xpath("(//gridster-item)[" + widgetNumber + "]")).getAttribute("class");
+        String widgetContent = getDriver().findElement(By.xpath("(//gridster-item)["+widgetNumber+"]")).getAttribute("class");
         assert widgetContent != null;
         assertTrue(widgetContent.endsWith("fullview"), "Widget not Maximized\nTestCase Fail");
         System.out.println("Widget is Maximized\n---> TestCase Pass");
@@ -940,7 +939,7 @@ public class CardWidgetSteps extends BaseSteps {
     public void validateWidgetShouldBeMinimized(int widgetNumber, String testCase) {
         sleep();
         System.out.println(testCase);
-        String widgetContent = getDriver().findElement(By.xpath("(//gridster-item)[" + widgetNumber + "]")).getAttribute("class");
+        String widgetContent = getDriver().findElement(By.xpath("(//gridster-item)["+widgetNumber+"]")).getAttribute("class");
         assert widgetContent != null;
         assertFalse(widgetContent.endsWith("fullview"), "Widget not Minimized\nTestCase Fail");
         System.out.println("Widget is Minimized\n---> TestCase Pass");
@@ -1006,7 +1005,7 @@ public class CardWidgetSteps extends BaseSteps {
         System.out.println(testCase);
         WebElement deleteBtn = getDriver().findElement(By.xpath("//app-dashboard-widget//div[contains(@class,'dashboard-widget')]/div[1]//button[@aria-label='Delete']"));
         WebElement moveBtn = getDriver().findElement(By.xpath("//div[contains(@class,'cursor-move')]"));
-        assertTrue(deleteBtn.isDisplayed() && moveBtn.isDisplayed(), "Widget Delete icon && Move icon not shown\n--->TestCase Fail<---");
+        assertTrue(deleteBtn.isDisplayed()&&moveBtn.isDisplayed(), "Widget Delete icon && Move icon not shown\n--->TestCase Fail<---");
         System.out.println("Widget Delete && Move icon is available \n--->TestCase Pass<---");
     }
 

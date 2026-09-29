@@ -9,8 +9,7 @@ public final class DriverManager {
 
     private static final ThreadLocal<DriverSession> SESSION = ThreadLocal.withInitial(DriverSession::new);
 
-    private DriverManager() {
-    }
+    private DriverManager() {}
 
     public static void setPrimaryDriver(WebDriver driver) {
         if (driver == null) {

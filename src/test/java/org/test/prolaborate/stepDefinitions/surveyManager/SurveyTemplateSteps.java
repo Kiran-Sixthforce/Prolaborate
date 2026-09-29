@@ -6,7 +6,6 @@ import io.cucumber.java.en.When;
 import org.test.prolaborate.base.BaseSteps;
 
 import java.util.List;
-import java.util.Map;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
@@ -61,41 +60,34 @@ public class SurveyTemplateSteps extends BaseSteps {
 
     @Then("Template preview should be displayed for {string}")
     public void templatePreviewShouldBeDisplayedFor(String name) {
+
         assertTrue(surveyTemplatesPage().isPreviewDisplayed(),
                 "Template preview modal is not displayed");
-        assertTrue(surveyTemplatesPage().getPreviewHeaderText().contains(name),
-                "Template preview header does not name '" + name + "'. Actual: "
-                        + surveyTemplatesPage().getPreviewHeaderText());
+
+        String actualName = surveyTemplatesPage().getPreviewHeaderText();
+
+        assertTrue(actualName.contains(name),
+                "Template preview does not show template name '"+ name +"'. Actual: " + actualName);
+    }
+
+    @Then("Template preview should show {int} questions and primary type {string}")
+    public void templatePreviewShouldShowQuestionsAndPrimaryType(int expectedCount, String expectedPrimaryType) {
+
+        String metadata = surveyTemplatesPage().getPreviewMetadataAriaLabel();
+
+        assertTrue(metadata.contains(expectedCount + " questions"),
+                "Expected question count '" + expectedCount +
+                        "' not found in preview metadata. Actual: " + metadata);
+
+        assertTrue(metadata.contains(expectedPrimaryType),
+                "Expected primary type '" + expectedPrimaryType +
+                        "' not found in preview metadata. Actual: " + metadata);
     }
 
     @Then("Template preview should contain {int} questions")
     public void templatePreviewShouldContainQuestions(int expected) {
         assertEquals(surveyTemplatesPage().getPreviewQuestionCount(), expected,
                 "Template preview question count mismatch");
-    }
-
-    @Then("Template preview should list questions:")
-    public void templatePreviewShouldListQuestions(DataTable table) {
-        List<String> rows = surveyTemplatesPage().getPreviewQuestionRows();
-        List<Map<String, String>> expectedRows = table.asMaps(String.class, String.class);
-
-        assertEquals(rows.size(), expectedRows.size(),
-                "Template preview question count mismatch. Rendered: " + rows);
-
-        for (int i = 0; i < expectedRows.size(); i++) {
-            Map<String, String> expected = expectedRows.get(i);
-            String actual = rows.get(i);
-
-            assertTrue(actual.contains(expected.get("Question")),
-                    "Question text missing in preview row " + (i + 1) + ". Actual: " + actual);
-            assertTrue(actual.contains(expected.get("Type")),
-                    "Type badge missing in preview row " + (i + 1) + ". Actual: " + actual);
-
-            if (Boolean.parseBoolean(expected.get("Required"))) {
-                assertTrue(actual.contains("*") || actual.toLowerCase().contains("required"),
-                        "Required indicator missing in preview row " + (i + 1) + ". Actual: " + actual);
-            }
-        }
     }
 
     // --- Custom vs system template deletion (N057, N058) ---

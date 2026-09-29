@@ -1,9 +1,7 @@
 package prolaborate.utils;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.ElementClickInterceptedException;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
+import prolaborate.core.driver.DriverFactory;
 
 import java.util.List;
 

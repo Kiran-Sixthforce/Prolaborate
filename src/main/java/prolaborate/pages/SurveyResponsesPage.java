@@ -16,18 +16,18 @@ import static prolaborate.core.driver.DriverManager.getDriver;
 /**
  * Survey Detail → Responses tab: aggregated responses, the EA "Current Value" column and the
  * Apply to Model control, plus per-participant response viewing and the Export tooltip.
- * <p>
+
  * Split from {@link SurveyDetailPage} deliberately: Overview and Responses are two distinct
  * screens behind one route, and keeping both on one class would push it past the page-object
  * size guideline while mixing two unrelated locator sets. Overview reads stay on
  * {@code SurveyDetailPage}; everything scoped to the Responses tab lives here.
- * <p>
+
  * Reuse-first: switching to the tab uses the existing {@code User select {string} tab} step, the
  * Export button uses {@code User click "{button}" (button|icon)}, and applying a recommended
  * value stays on the shipped {@code User applies recommended value to model for source {string}
  * attribute {string}} step in {@code SurveyManagerSteps}. Only the reads with no reusable
  * equivalent live here.
- * <p>
+
  * Locator provenance: {@code app-survey-detail-responses} and the source/attribute block
  * addressing follow the shipped {@code SurveyManagerSteps} Apply-to-Model implementation. The
  * Current Value, Apply-button and participant-response selectors are PROVISIONAL — there is no
@@ -35,17 +35,13 @@ import static prolaborate.core.driver.DriverManager.getDriver;
  */
 public class SurveyResponsesPage extends BasePage {
 
-    /**
-     * Confirmed against the shipped SurveyWizardSteps Apply-to-Model implementation.
-     */
+    /** Confirmed against the shipped SurveyWizardSteps Apply-to-Model implementation. */
     private final By responseCards = By.cssSelector(".response-card");
 
-    /**
-     * PROVISIONAL — no DOM snapshot of the Responses tab exists yet.
-     */
-    private final By currentValue = By.cssSelector(".resp-col--ea .resp-col-value");
-    private final By applyButton = By.xpath(".//button[normalize-space()='Apply to Model']");
-    private final By exportButton = By.xpath(
+    /** PROVISIONAL — no DOM snapshot of the Responses tab exists yet. */
+    private final By currentValue  = By.cssSelector(".resp-col--ea .resp-col-value");
+    private final By applyButton   = By.xpath(".//button[normalize-space()='Apply to Model']");
+    private final By exportButton  = By.xpath(
             "//button[normalize-space()='Export' or @aria-label='Export']");
 
     public SurveyResponsesPage(WebDriver driver) {
@@ -135,9 +131,7 @@ public class SurveyResponsesPage extends BasePage {
         }
     }
 
-    /**
-     * Message rendered in place of Apply to Model when the question's element is unavailable.
-     */
+    /** Message rendered in place of Apply to Model when the question's element is unavailable. */
     public String getApplyUnavailableMessage(String sourceElement, String attribute) {
         return questionBlock(sourceElement, attribute).findElement(By.cssSelector(
                 "[data-test='survey-response-apply-message'], .apply-unavailable")).getText().trim();
@@ -145,9 +139,7 @@ public class SurveyResponsesPage extends BasePage {
 
     // --- Participant response viewing (N123, N171, N172) ---
 
-    /**
-     * Opens one participant's individual answers from the aggregated Responses view.
-     */
+    /** Opens one participant's individual answers from the aggregated Responses view. */
     public void openParticipantResponses(String participant) {
         WaitUtils.waitForClickable(By.xpath(
                 "//app-survey-detail-responses//*[normalize-space()='" + participant + "']"
@@ -157,9 +149,7 @@ public class SurveyResponsesPage extends BasePage {
         WaitUtils.waitForCommonLoader();
     }
 
-    /**
-     * True when the opened participant answers render read-only (no editable control).
-     */
+    /** True when the opened participant answers render read-only (no editable control). */
     public boolean isParticipantResponseReadOnly() {
         WaitUtils.waitForAppReady();
         List<WebElement> editable = driver.findElements(By.cssSelector(
@@ -180,9 +170,7 @@ public class SurveyResponsesPage extends BasePage {
 
     // --- Export (N342) ---
 
-    /**
-     * Tooltip text describing the Export action, revealed on hover.
-     */
+    /** Tooltip text describing the Export action, revealed on hover. */
     public String getExportTooltip() {
         WebElement button = WaitUtils.waitUntilVisible(exportButton);
         ActionUtils.mouseHover(button);
@@ -198,9 +186,7 @@ public class SurveyResponsesPage extends BasePage {
                 By.cssSelector("ngb-tooltip-window, .tooltip-inner, [role='tooltip']")).getText().trim();
     }
 
-    /**
-     * True when the Export button can take keyboard focus.
-     */
+    /** True when the Export button can take keyboard focus. */
     public boolean isExportKeyboardFocusable() {
         WebElement button = WaitUtils.waitUntilVisible(exportButton);
         String tabIndex = button.getAttribute("tabindex");
