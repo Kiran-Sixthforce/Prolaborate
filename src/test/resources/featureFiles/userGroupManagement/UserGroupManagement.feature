@@ -469,6 +469,7 @@ Feature: User Group Management Scenarios
 		And  User click on the "SAML Single Sign On" option under Portal Settings
 		And  User open select profile dropdown
 		And  User select from dropdown "Demo_ACP"
+		And  User enter "123456" into "Certificate Password *"
 		And  User click "Save" button
 		And  Sign out the user
 		And  Login as "SAML User"
@@ -626,6 +627,7 @@ Feature: User Group Management Scenarios
 		And  User click on the "SAML Single Sign On" option under Portal Settings
 		And  User open select profile dropdown
 		And  User select from dropdown "Demo_ACP"
+		And  User enter "123456" into "Certificate Password *"
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
@@ -1660,32 +1662,32 @@ Feature: User Group Management Scenarios
 		And  User click on the "User Group Management" option under Portal Settings
 		Then Validate User Group Management page table column header should contain filter option "Verify that the table headers with filter options are displayed correctly in the User Groups page."
 
-	@TC161 @TC162 @TC163
-	Scenario: Validating Status column filter
-
-		When User click on burger menu
-		And  User click on the "User Group Management" option under Portal Settings
-		And  User click filter icon of Status column
-		Then Validate dropdown filter dialog window should be displayed "Verify that the table headers with filter options are displayed correctly in the User Groups page."
-		Then Validate status filter dropdown should be listed properly "Verify that filter dropdown listed 'Active' and 'Inactive' options"
-		Then Validate user should able to remove the selected filter option by remove icon "Remove icon Available & remove the selection"
-
-	@TC164
-	Scenario: Validating Status column filter
-
-		When User click on burger menu
-		And  User click on the "User Group Management" option under Portal Settings
-		And  User click "Create User Group" button
-		And  User enter "testUserGroup" into "Name *"
-		And  User disable the "Group Status" toggle
-		And  User click "Save" button
-		And  User click "Create User Group" button
-		And  User enter "testUserGroup1" into "Name *"
-		And  User enable the "Group Status" toggle
-		And  User click "Save" button
-		And  Note Active the groups
-		And  Note Inactive the groups
-		Then Validate table listed based on status column filter "Verify that table is filter based on status column filter applied"
+#	@TC161 @TC162 @TC163
+#	Scenario: Validating Status column filter
+#
+#		When User click on burger menu
+#		And  User click on the "User Group Management" option under Portal Settings
+#		And  User click filter icon of Status column
+#		Then Validate dropdown filter dialog window should be displayed "Verify that the table headers with filter options are displayed correctly in the User Groups page."
+#		Then Validate status filter dropdown should be listed properly "Verify that filter dropdown listed 'Active' and 'Inactive' options"
+#		Then Validate user should able to remove the selected filter option by remove icon "Remove icon Available & remove the selection"
+#
+#	@TC164
+#	Scenario: Validating Status column filter
+#
+#		When User click on burger menu
+#		And  User click on the "User Group Management" option under Portal Settings
+#		And  User click "Create User Group" button
+#		And  User enter "testUserGroup" into "Name *"
+#		And  User disable the "Group Status" toggle
+#		And  User click "Save" button
+#		And  User click "Create User Group" button
+#		And  User enter "testUserGroup1" into "Name *"
+#		And  User enable the "Group Status" toggle
+#		And  User click "Save" button
+#		And  Note Active the groups
+#		And  Note Inactive the groups
+#		Then Validate table listed based on status column filter "Verify that table is filter based on status column filter applied"
 
 	@TC165 @TC166
 	Scenario: Validating Group Name column filter

@@ -36,7 +36,8 @@ public class RepositorySteps extends BaseSteps {
         WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//table//tbody//tr[1]")));
         wait.until(driver -> !element.getAttribute("class").contains("disable"));
         getDriver().findElement(By.xpath("//td[1]//a//span[text()='" + repositoryName + "']")).click();
-        System.out.println("Repository opened");
+        waitForAppReady();
+        waitForCommonLoader();
     }
 
     @And("^Note (all|active) the repositories names$")

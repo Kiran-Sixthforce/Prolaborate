@@ -1597,13 +1597,12 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("Validate portal create user group url should not opened in registered user page {string}")
     public void validatePortalCreateUserGroupUrlShouldNotOpenedInRegisteredUserPage(String testCase) {
-        waitForCommonLoader();
         System.out.println(testCase);
         getDriver().get(CommonUiSteps.copiedURl);
-        sleep();
-        boolean errorMSG1 = getDriver().getPageSource().contains("Permission Denied!");
+        waitForCommonLoader();
+        waitUntilVisible(By.xpath("//h3[contains(text(),'Permission Denied!')]"));
         boolean errorMSG2 = getDriver().getPageSource().contains("You don't have permission to view the information. Please contact your administrator for assistance.");
-        assertTrue(errorMSG1 && errorMSG2, "Error Message is not shown\n--->TestCase Fail<---");
+        assertTrue( errorMSG2, "Error Message is not shown\n--->TestCase Fail<---");
         System.out.println("Error Message is shown\n--->TestCase Pass<---");
     }
 
@@ -1611,7 +1610,7 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void validateCreatedDateAndTimeShouldDisplayedProperlyInRespectiveColumnOfTheGroup(String groupName, String testCase) {
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm a");
-        groupCreatedDateTime = now.format(formatter);
+        groupCreatedDateTime = now.format(formatter).toLowerCase();
         System.out.println(testCase);
         waitForCommonLoader();
         List<String> headers = new ArrayList<>();
@@ -1621,7 +1620,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         }
         System.out.println(headers);
         int createdDateIndex = headers.indexOf("Created Date") - 1;
-        String dateTime = getDriver().findElement(By.xpath("//tbody//a[.='" + groupName + "']//following::td[" + createdDateIndex + "]")).getText();
+        String dateTime = getDriver().findElement(By.xpath("//tbody//a[.='" + groupName + "']//following::td[" + createdDateIndex + "]")).getText().toLowerCase();
         System.out.println("Created Date and Time - " + dateTime);
         assertEquals(dateTime, groupCreatedDateTime, "Created Date and Time not shown Properly\n--->TestCase Fail<---");
         System.out.println("Created Date and Time shown Properly\n--->TestCase Pass<---");
@@ -1665,8 +1664,8 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Created Date and Time of old group Expected - " + groupCreatedDateTime);
         String dateTime2 = getDriver().findElement(By.xpath("//tbody//a[.='" + group2 + "']//following::td[" + createdDateIndex + "]")).getText();
         System.out.println("Created Date and Time of new group Expected - " + obj1.groupCreatedDateTime);
-        assertEquals(dateTime1, groupCreatedDateTime, "Created Date and Time not shown Properly\n--->TestCase Fail<---");
-        assertEquals(dateTime2, obj1.groupCreatedDateTime, "Created Date and Time not shown Properly\n--->TestCase Fail<---");
+        assertEquals(dateTime1.toLowerCase(), groupCreatedDateTime.toLowerCase(), "Created Date and Time not shown Properly\n--->TestCase Fail<---");
+        assertEquals(dateTime2.toLowerCase(), obj1.groupCreatedDateTime.toLowerCase(), "Created Date and Time not shown Properly\n--->TestCase Fail<---");
         System.out.println("Created Date and Time shown Properly\n--->TestCase Pass<---");
     }
 

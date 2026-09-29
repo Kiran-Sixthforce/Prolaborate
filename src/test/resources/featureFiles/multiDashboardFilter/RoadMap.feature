@@ -1711,3 +1711,9 @@ Feature: Multi Dashboard Filters
 		And  User click "testDashboard" in breadcrumbs
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
+
+
+
+
+
+#The Features added by saravanan as follows

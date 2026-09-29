@@ -1167,3 +1167,5 @@ Feature: Multi Dashboard Filters
 		Then Applied filter chip 1 should display "Name Equals testing1"
 		Then Chart should render based on following "testing1"
 
+
+#The Features added by saravanan as follows

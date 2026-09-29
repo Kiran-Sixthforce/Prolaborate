@@ -94,6 +94,18 @@ public class ColumnChartSteps extends BaseSteps  {
     public void detailedReportShouldDisplayDataFor(String expectedElementName) {
         waitForAppReady();
         waitForCommonLoader();
+        //For check
+
+        System.out.println("Current URL: " + getDriver().getCurrentUrl());
+        System.out.println("Page Title: " + getDriver().getTitle());
+
+        System.out.println("app-mdg-table count: " +
+                getDriver().findElements(
+                        By.xpath("//app-mdg-table-view")).size());
+
+        System.out.println("table count: " +
+                getDriver().findElements(
+                        By.xpath("//app-mdg-table-view//table")).size());
 
         WebElement table = waitUntilVisible(
                 By.xpath("//app-mdg-table-view//table"));

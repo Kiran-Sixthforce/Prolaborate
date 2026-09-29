@@ -1,29 +1,16 @@
 # Validation Report — `.ai/skills/automation-script.md` vs Current Source
 
-**Date:** 2026-09-01
-**Scope:** Full revalidation of the automation-script skill against live project code (`src/main`, `src/test`, `src/test/resources`, `.ai/`).
-**Previous report:** 2026-08-17 (its recommendations were applied to the skill; the framework has since moved again).
-**Skill file:** unchanged by this report — validation only.
-
-**Verdict:** Skill is **~70% accurate**, down from ~85% at the last review. The rule layer (reuse-first policy, decomposition, banned phrasing, navigation, DB hooks, workflow) is still sound. The **inventory layer is materially stale**: the Survey Manager module tripled in size since the last commit and the skill still describes the pre-expansion shape. Three claims are now **factually wrong in a way that will produce broken code** (§4).
-
-### What changed in the framework since the last report
-Everything below is uncommitted work on top of `fc82b59` (verified via `git status`):
-
-| Kind | New artifacts |
-|---|---|
-| Page objects | `SurveyRespondPage`, `SurveyTemplatesPage` |
-| Step classes | `surveyManager/SurveyWizardSteps`, `SurveyRespondSteps`, `SurveyTemplateSteps`, `SurveyNotificationSteps` |
-| Feature files | `surveyManager/SurveyNotifications.feature`, `SurveyRespond.feature`, `SurveyTemplates.feature` |
-| Modified | `CreateSurveyPage`, `ManageSurveysPage`, `MySurveysPage`, `SurveyDetailPage`, `SurveyManagerPage`, `TopNavigationBar`, `Toggle`, `Dropdown`, `RadioButton`, `SurveyManagerSteps`, 8 survey feature files |
+**Date:** 2026-08-17
+**Scope:** Full revalidation of the automation-script skill against live project code (`src/main`, `src/test`, `.ai/`).
+**Previous report:** 2026-07-14 (all 5 of its recommendations were applied to the skill; one was applied **incorrectly** — see §7 / Wrong Instructions).
+**Verdict:** Skill is **~85% accurate**. Rules, policies and navigation guidance remain correct. Drift is concentrated in three places: the **Survey Manager inventory** (5th page object + 28 new survey steps undocumented), the **Page Object Design Rules** (now contradicted by shipped code), and **stale factual claims** (survey `Background`, sidebar option count, table-action alternation).
 
 ---
 
 ## Analysis by dimension
 
 ### 1. Folder / package structure — ✅ NO CHANGE
-
-All 13 step packages named in the skill exist, unchanged. All documented feature↔package divergences still hold:
+All 13 step packages named in the skill exist. All documented feature↔package divergences still hold:
 
 | Feature folder | Step package | Status |
 |---|---|---|
@@ -34,330 +21,179 @@ All 13 step packages named in the skill exist, unchanged. All documented feature
 | `surveyManager/` | `surveyManager/` | ✓ |
 
 `src/test/resources/templates/FilterTemplates.feature` still exists ✓
-`helpers/` still holds exactly `charts/ChartConfigurationHelper` + `reports/ReportConfigurationHelper` ✓
 
-### 2. New / deleted step-definition classes — ❌ MAJOR GAP
+### 2. New / deleted step-definition classes — ✅ NO CHANGE (one undocumented class)
+`common/` holds exactly **20** classes (matches "~20"). `accessPermission/` still holds `SingleAccessSteps` + `CustomizedAccessSteps` ✓. `surveyManager/` still holds a single class, `SurveyManagerSteps` (now **524 lines**) ✓.
+Minor: `dashboardFilters/` holds **two** classes — `DashboardFilterSteps` **and `MultiDashboardFilter`**; the skill never enumerates this package, so a reuse search that only checks `DashboardFilterSteps` would miss half of it.
 
-`common/` holds exactly **20** classes (matches "~20") ✓. `accessPermission/` and `dashboardFilters/` unchanged ✓.
+### 3. New reusable Cucumber steps — ❌ MAJOR GAP
+`SurveyManagerSteps` grew from **2 steps → 31 steps**. The skill's Survey section lists only 3 reusable entries. The 28 undocumented survey steps (all verified present in glue):
 
-**`surveyManager/` grew from 1 class to 5.** The skill states, twice, that survey steps live in a single class:
-
-> `surveyManager/SurveyManagerSteps` is the Survey Manager module
-> *"All of the following are defined in `surveyManager/SurveyManagerSteps`."*
-
-Actual layout:
-
-| Class | Lines | Steps | Concern |
-|---|---|---|---|
-| `SurveyManagerSteps` | 524+ | 33 | sidebar, Manage Surveys table, questions, participants, detail, export |
-| `SurveyWizardSteps` | 529 | 22 | wizard validation, question-type selector, element/attribute modal, table column controls, download timing |
-| `SurveyTemplateSteps` | 180 | 14 | Templates page: System/Custom sections, preview modal, delete |
-| `SurveyRespondSteps` | 234 | 9 | participant Respond screen, My Surveys listing, answer retention |
-| `SurveyNotificationSteps` | 154 | 6 | invite message, in-app bell notifications, Mailpit email assertions |
-
-**Consequence:** a reuse search that follows the skill and looks only in `SurveyManagerSteps` misses **51 of 84** survey steps and will re-create them as duplicates — an ambiguous-glue failure, not just noise.
-
-### 3. New reusable Cucumber steps — ❌ MAJOR GAP (53 undocumented)
-
-**3a. Two new steps in `SurveyManagerSteps` (skill documents 31 of 33):**
 ```
-User update a Q{int} question {string}
-Recommendation percentage should be calculated correctly for source {string} attribute {string}
-```
-
-**3b. `SurveyWizardSteps` — 22 steps, none documented:**
-```
-User enter survey description {string}
-User enter a survey name of {int} characters
-Survey {string} date error should be {string}
-Create Survey wizard should still be displayed
-Survey wizard control {string} should be disabled
-Survey wizard control {string} tooltip should be {string}
-Question type selector should offer only:            (DataTable)
-Question type selector should not offer:             (DataTable)
-User open the element attribute modal
-Attribute modal should offer the following tagged value types:   (DataTable)
-Generated questions should be:                       (DataTable)
-Survey {string} should not be listed in the Manage Surveys table
-survey {string} status badge should use style {string}
-Manage Surveys column {string} should not offer sort or filter control
-Responses tab should not be available
-User clears the downloaded file {string}
-Downloaded survey file {string} should be available within {int} seconds
-PB Alert message {string} should not be displayed
-User select element {string}
-User select element {string} with type {string} and stereotype {string}
-User select attributes for element {string}:         (DataTable)
-User applies recommended value to model for source {string} attribute {string}
+User open {string} from the Survey sidebar
+Permission Denied page should be displayed
+Manage Surveys table should contain columns:
+Survey template cards should be displayed
+User filter surveys by status {string}
+Survey list should show only {string} surveys
+Survey name error should be {string}
+User add a Q{int} {string} question {string}
+User add a Q{int} {string} question {string} with options:
+Survey should contain {int} questions
+User drag survey question {string} above {string}
+survey questions should be displayed in the following order
+Add question control should be disabled
+Survey questions should be editable
+User add participant {string}
+User add participant group {string}
+Participant list should contain {string}
+Survey Detail should show {string} and {string} tabs
+Overview should show info cards:
+Due Date card should show a days-left sub-label
+Downloaded survey file {string} should have sheet {string} with columns:
+Header panel Surveys dropdown should show actions {string}
+In Name field should have copied survey name along with Copy in suffix {string}
+User answers the survey:
+Recommendation percentage should be calculated correctly for {string}
+Manager Survey page should display message {string}
+survey {string} should have the following values
+User group {string} should not be listed in the User Groups panel
+User {string} should not be listed in the Individual Users panel
 ```
 
-**3c. `SurveyTemplateSteps` — 14 steps, none documented:**
-```
-Templates page should list system templates:         (DataTable)
-System Templates section should be displayed
-Custom Templates section should be displayed
-User open template {string} preview
-Template preview should be displayed for {string}
-Template preview should show {int} questions and primary type {string}
-Template preview should contain {int} questions
-Template preview should list questions:              (DataTable)
-Template {string} should be listed
-Template {string} should not be listed
-User delete template {string}
-Custom Templates section should list {string} exactly {int} time
-Delete option should be available for template {string}
-Delete option should not be available for template {string}
+Also **undocumented common steps** that a generator would otherwise re-invent:
+- Assertions in `CommonUiSteps` (skill's Assertions section lists only `PB Alert message`): `{string} button should be visible`, `{string} button should not be visible`, `{string} button should be disable`, `More option should not be visible`, `{string} should not exist in table {string} column {int}`
+- `UserGroupManagementSteps`: `Breadcrumbs should shown {string}` — used by survey features, lives outside `common/`
+- `DownloadReportsSteps`: `User initiates report download with file name {string}`, `User downloads the completed report {string}`
+- `AccessPermissionsSteps` (3 steps), `ResourcesManagerSteps` (1), `ChartSteps`: `Click level {string} element {string}`, `User click inner Dashboard of dashboard`
+- `UsersInRepositorySteps`: `^Select AD (user|group)$` — reused verbatim by `SurveyParticipants.feature`, proof that cross-module reuse is the live norm
+
+### 4. Changed common step annotations — ⚠️ ONE DRIFT
+The table-action step gained a `Survey` entity:
+
+```java
+// live code
+@And("^User click (Edit|Delete|Copy|More|Remove) on action column of \"([^\"]*)\" (User|Group|ACP|Repository|MDG|Profile|ReportConfiguration|Dashboards|Survey)$")
+// skill (line ~200) — missing |Survey
 ```
 
-**3d. `SurveyRespondSteps` — 9 steps, none documented:**
-```
-My Surveys should list the following surveys:        (DataTable)
-Survey {string} should not be listed in My Surveys
-completed survey should be in read-only mode
-My Survey page should display message {string} when hover in survey name {string}
-Respond header badge should be {string}
-Respond progress should be {string}
-User enters only spaces in question {string}
-Survey answers should be retained:                   (DataTable)
-Completed survey answers should be:                  (DataTable)
-```
-
-**3e. `SurveyNotificationSteps` — 6 steps, none documented:**
-```
-User enter invite message {string}
-In-app notification {string} should be received
-In-app notification {string} should not be received
-survey invitation email should be received for {string}
-survey invitation email should be received for {string} with the following details:   (DataTable)
-survey invitation email should not be received for {string}
-```
-
-**3f. New in `common/CommonUiSteps` — undocumented:**
-```
-Mailpit inbox is cleared
-```
-
-### 4. Changed common step annotations — ⚠️ THREE WRONG, rest valid
-
-Every canonical step listed in the skill's "Canonical Common Step Library" was verified present in glue. Three entries are quoted with wrong text:
-
-| Skill says | Actual annotation | Impact |
-|---|---|---|
-| `User config single level "{string}" chart` | `User config single level {string} chart` | Feature line copied verbatim from the skill gets **no glue match** — the skill wraps `{string}` in literal quotes. |
-| `User choose "{string}" chart type` | `User choose {string} chart type` | Same failure mode. Appears in the "Choose chart" setup template, which the skill tells you to copy exactly. |
-| `User click on Header Profile icon` | `^User click on Header (Profile\|Notification) icon$` | Still matches, but the skill hides the `Notification` variant that `SurveyNotificationSteps` scenarios depend on. |
-
-Also under-documented in `common/` (present in glue, absent from the skill's library):
-`User expand filter row {int}`, `User click the applied filter chip edit icon`, `Remove filter value {string} in Filter by Conditions window`, `User initiates report download with file name {string}`, `User downloads the completed report {string}`, `^Select AD (user|group) with (AccessProfile|UserGroupMembership) "…"$` (in `common/UserSteps`, distinct from the `usersInRepository` variants the skill names).
-
-Cross-package reuse claims re-verified — **all still correct** ✓
-- `Breadcrumbs should shown {string}` → `userGroupManagement/UserGroupManagementSteps` ✓
-- `^Select AD (user|group)$` / `^Select AD (user|group) "…"$` / `Select the active directory domain` → `usersInRepository/UsersInRepositorySteps` ✓
+All other canonical annotations match verbatim, including `User (select|unselect) from dropdown "{value}"`, `^User click "([^"]*)" (button|icon)$`, `User performs browser action (Refresh|Back|Forward)`, and the "no bare `User click on {string}`" rule ✓
 
 ### 5. New helper classes — ✅ NO CHANGE
+`helpers/` holds exactly the two documented helpers (`charts/ChartConfigurationHelper` → `configureSingleLevelChart` / `configureLevel1` / `configureLevel2`; `reports/ReportConfigurationHelper` → `configure`). None added, none removed ✓
 
-`helpers/` unchanged (2 classes). The skill's Helper Layer Usage section is fully valid.
+### 6. New utility methods — ⚠️ INCOMPLETE
+- **`WaitUtils`** — skill's list is correct but missing two public members: `isDisplayed(By)` and the `waitForClickable(WebElement)` overload.
+- **`TableUtil`** — skill documents only `getColumnIndex(String)`; live code also has **`getColumnValues(String tableName, int columnNo)`** and **`getTableColumnValue(String rowIdentifier, String columnName)`**.
+- **`FileUtil`** — named in the layout list but **no method is documented anywhere**. It now carries the survey-export API: `isFileDownloaded(String,int)`, `validatePdf(String)`, **`readXlsxStrings(String)`**, **`xlsxContainsColumns(String,List)`**, **`xlsxHasSheet(String,String)`** — these back the `Downloaded survey file ... should have sheet ... with columns:` step.
+- `ClickUtils` / `ActionUtils` / `ConfigReader` / `QueryReader` / `MailUtil` / `MFAUtil` / `MFAQRUtil` — match ✓
 
-Worth noting: the four new survey step classes did **not** become helpers — they are peer step classes. The skill's helper guidance ("reusable multi-step flow orchestration") correctly did not apply here.
+### 7. New Page Object rules — ❌ INVENTORY STALE + RULES CONTRADICTED BY CODE
+The two-registration rule (PageObjectManager field/getter + BaseSteps accessor) is still correct ✓
 
-### 6. New utility methods — ⚠️ PARTIALLY OUTDATED
+**Stale inventory:** a 5th survey page object, **`SurveyDetailPage`**, exists and is fully registered (`PageObjectManager.surveyDetailPage()` + `BaseSteps.surveyDetailPage()`), but is absent from the pages list (skill ~line 41), the BaseSteps accessor list (~line 65), and the Survey Manager section (~line 272, which still says "four page objects").
 
-**`MailUtil` — 5 new methods, and the util is not mentioned anywhere in the skill's util rules:**
-```
-static int     getMailCountFor(String recipient)
-static boolean waitForMailFor(String recipient, int timeoutSeconds)
-static String  getLatestMailSubjectFor(String recipient)
-static String  getLatestMailBodyFor(String recipient)
-static void    deleteAllMails()
-```
-Backed by the Mailpit REST API, hardcoded to `http://localhost:8025/api/v1` (not driven by `config.properties`). `SurveyNotificationSteps` routes **all** email assertions through these — the same "no inline parsing" rule the skill states for `FileUtil` now applies to mail, but is unwritten.
+**Rules contradicted by shipped code** — the skill's *"Do NOT create Page Object methods for … Avoid methods such as"* list names five methods; **four of them now exist in `CreateSurveyPage`**:
 
-**`FileUtil` — 2 new methods:**
-```
-static boolean deleteDownloadedFile(String fileName)
-static long    millisUntilDownloaded(String fileName, int timeoutSeconds)
-```
-These back `User clears the downloaded file {string}` and `Downloaded survey file {string} should be available within {int} seconds`.
-
-**`WaitUtils` — one wrong claim.** The skill says:
-> `sleep(int ms)` (and a no-arg `sleep()` overload)
-
-There is **no no-arg `sleep()`**. `WaitUtils` exposes `sleep(int ms)` only. Generated code calling `sleep()` will not compile.
-
-`ActionUtils`, `ClickUtils`, `TableUtil`, `ConfigReader`, `QueryReader`, `FeatureUtil`, `MFAUtil`, `MFAQRUtil` — all documented signatures verified correct ✓
-
-### 7. New Page Object rules — ❌ THE EXAMPLES ARE DEAD CODE
-
-The design *rules* (create only for reusable business actions; locator-resolvability test; locator preference order) are all still correct and still match how the new pages were written ✓.
-
-The **worked examples are stale**. The skill's "Exception: wizard / multi-stage pages" paragraph reads:
-
-> `isPreviewReadOnly()`, `getPreviewBadgeText()`, `getPreviewQuestionCount()`, `getNoParticipantsMessage()` **all ship today and are correct**.
-
-Verified across the entire repo: `isPreviewReadOnly`, `getPreviewBadgeText`, `getNoParticipantsMessage` — **zero occurrences**. `getPreviewQuestionCount()` exists but has **moved to `SurveyTemplatesPage`**, where it reads the template preview modal, not a wizard stage. The skill's central justification for the wizard exemption points at methods that no longer exist.
-
-**Every size figure in "Page Object Size Limit" is wrong** (counts exclude constructors):
-
-| Page | Skill claims | Actual |
-|---|---|---|
-| `CreateSurveyPage` | ~52 | **23** |
-| `ManageSurveysPage` | ~16 | **6** |
-| `SurveyDetailPage` | ~10 | **3** |
-| `SurveyManagerPage` | ~9 | **5** |
-| `MySurveysPage` | ~4 | **1** |
-| `SurveyRespondPage` | — | **5** (new) |
-| `SurveyTemplatesPage` | — | **15** (new) |
-
-The pages were **refactored down**, not up. `CreateSurveyPage` at 23 methods no longer needs a special "don't split it" exemption argued from a 52-method count; and `SurveyTemplatesPage` at 15 sits exactly at the stated 10–15 ceiling for a single-screen page — the guideline now describes reality and the alarmist framing around it is obsolete.
-
-`getSurveyNameError()` is still correctly named as a method that must NOT exist — confirmed absent ✓
-
-### 8. New components / enums — ⚠️ TOGGLE OUTDATED
-
-`Dropdown` (26 constants), `RadioButton` (4), `Card` (5) — every constant the skill names verified present, none added, none removed ✓
-
-**`Toggle` gained 5 constants the skill does not list** — the Notification Settings → Surveys event toggles:
-```
-SURVEY_NOTIFY_INVITED           "Invited"          / id SurveyInvited
-SURVEY_NOTIFY_SCOPE_MODIFIED    "Scope Modified"   / id SurveyScopeModified
-SURVEY_NOTIFY_COMPLETED         "Completed"        / id SurveyCompleted
-SURVEY_NOTIFY_EXPIRY_REMINDER   "Expiry Reminder"  / id SurveyExpiry
-SURVEY_NOTIFY_CO_AUTHOR_ADDED   "Co-Author Added"  / id SurveyCoAuthor
-```
-These are the **best available worked example of the skill's own enum rule** — the class comment in `Toggle.java` says so explicitly ("Added as enum constants so the existing generic toggle step drives them — no new step"). The skill still cites only the `Card` example.
-
-**`TopNavigationBar` gained 4 methods** (skill lists 6 of 10):
-```
-openNotificationPanel()
-getNotificationTexts()
-hasNotificationContaining(String)
-isNotificationPanelDisplayed()
-```
-`SurveyNotificationSteps` reads in-app notifications through these rather than owning bell locators.
-
-### 9. New framework patterns — ❌ NOT CAPTURED
-
-**9a. One module package, many step classes — split by concern.** The skill says *"Keep step definitions in a separate class for the feature/module"* and *"Place new step in module-specific class"*, implying one class per module. The shipped pattern is now: keep the existing module class untouched and add a **new peer class in the same package** scoped to a concern (wizard / respond / templates / notifications). `SurveyWizardSteps` documents the rationale in its javadoc:
-
-> *Kept separate from `SurveyManagerSteps` so the shipped survey glue is left untouched; Cucumber scans the whole `stepDefinitions` package, so no runner change is needed.*
-
-**9b. Javadoc-recorded reuse ledger.** All four new classes open with a "Reuse-first:" javadoc block enumerating which existing steps were reused and naming each deliberate non-reuse with a reason (e.g. *"Description is a `<textarea>`, so the generic input step's `following::input[1]` cannot reach it"*). This is now the house convention for justifying a new step and is not in the skill.
-
-**9c. Email + in-app notification assertion layer.** New vertical: `MailUtil` (Mailpit) for email, `TopNavigationBar` for the in-app bell, `Toggle.SURVEY_NOTIFY_*` for the settings. No skill guidance exists.
-
-**9d. DataTable-first is now dominant, not exemplary.** 11 of the 51 new steps take a `DataTable`. The skill already calls the survey suite "the house exemplar for DataTable-driven steps" ✓ — that guidance held up and should be strengthened, not changed.
-
-**9e. New DB restore asset.** `src/test/resources/ms_prolaborateSurvey.sql` (and `my_prolaborate_with serverAD.sql`) exist; the skill names only `ms_ea_db.sql` and `ms_prolaborate.sql`.
-
-### 10. Removed / deprecated patterns — ⚠️ ONE DEAD API STILL RECOMMENDED
-
-**`ScenarioContext` is dead code.** The skill says:
-
-> `ScenarioContext` (via `context()` where wired) is available to pass state between steps within a scenario.
-
-Repo-wide search: `ScenarioContext` appears in **exactly one file — its own definition**. There is **no `context()` accessor** in `BaseSteps` and no `ScenarioContext` field in `PageObjectManager`. Any generated step calling `context()` will not compile. State is currently passed via `ThreadLocal` in `Hooks`/`BaseSteps` or via instance fields on step classes.
-
-Nothing else was removed. No step, page accessor, enum constant, or util method named by the skill has been deleted (apart from the three `CreateSurveyPage` preview getters in §7).
-
----
-
-## 1. Still valid sections ✅
-
-These need no edit:
-
-- **Use This Skill When / Inputs Expected**
-- **Project Conventions** — feature and step paths correct
-- **Actual Framework Layout** — the `FRAMEWORK_REDESIGN.md` warning, `base/`, `core/`, `utils/` inventories, the 13 step packages, and the `accessPermission/` + `dashboardFilters/` two-class warnings
-- **Reusable steps live outside their "obvious" package** — all 3 cross-package claims re-verified
-- **Feature folder name != step-definition package name** — all divergences hold
-- **BaseSteps / PageObjectManager Rules** — the two-registration rule was followed exactly for `SurveyRespondPage` / `SurveyTemplatesPage`; this section proved its worth
-- **Page Object Design Rules** — the create/don't-create lists, the locator-resolvability test, locator preference order
-- **Locator Rules**
-- **Mandatory Reuse Sources (Search Order)**
-- **Navigation Understanding Rules (Hamburger Menu)** — burger-menu steps unchanged
-- **Concrete Flow Reuse Rules** (except the two quoting bugs in §4)
-- **Banned Generic Phrasing / Forbidden Wrapper Steps / STRICT VALIDATION RULES**
-- **Feature Line Generation Pattern / Feature Template**
-- **New Step Creation Policy / Step Discovery Procedure / STEP DECOMPOSITION RULES / Reuse-First Rules**
-- **User Creation and Login Mapping Rules** — `User enter the user credentials` and `… userNo {int}` both verified present
-- **Dashboard And Chart Setup Templates** — apart from the two quoting bugs
-- **Scenario Composition Rules / Feature File Rules / Output Checklist / Guardrails**
-- **Database Hook Rules** — `Hooks.java` structure, `db.restore.enabled` gate, `@EA_DB_Update` tag, `DatabaseFactory` selection all verified unchanged
-- **Workflow** — including "do not run Maven automatically"
-- **Project Index Rules** — `.ai/project-index.md` is **current** (it already documents both new page objects, all four new step classes, and the new `MailUtil` API). It is a more reliable reuse source than the skill right now.
-- **Component Enum Standards** — the rule itself; only the `Toggle` constant list is stale
-- **Existing Feature File Reuse Rules**
-
-## 2. Outdated sections ⚠️
-
-| Section | Problem |
+| Skill says "avoid" | Live code |
 |---|---|
-| **Actual Framework Layout → `pages/`** | Missing `SurveyRespondPage`, `SurveyTemplatesPage` (12 pages listed, 14 exist) |
-| **Actual Framework Layout → `stepDefinitions/`** | `surveyManager/` described as one class; it is five |
-| **Actual Framework Layout → `TopNavigationBar`** | 6 of 10 methods listed; the 4 notification methods missing |
-| **Survey Manager Module Standards (intro)** | "backed by **five** page objects" → seven. Per-page responsibility descriptions are wrong: `ManageSurveysPage` no longer owns *"No surveys found"*, `MySurveysPage` no longer owns *"No surveys assigned to you"* (it has one method, `isSurveyListed`), `SurveyDetailPage` never had *"export/close/revert availability, participant statuses"* — it has 3 methods. |
-| **Survey steps that already exist** | 31 of 84 steps listed; the "All … are defined in `SurveyManagerSteps`" framing is wrong |
-| **Pattern notes → Background** | "6 of 8" → **9 of 11**. `SurveyAccess` + `SurveyMenuVisibility` are still the only exceptions ✓ |
-| **Exception: wizard / multi-stage pages** | 3 of 4 cited methods deleted; the 4th moved to another page |
-| **Page Object Size Limit** | All 5 reference counts overstated 2–3× |
-| **Component Enum Standards → `Toggle`** | 5 constants missing |
-| **Canonical Common Step Library** | `Mailpit inbox is cleared`, the `Notification` header-icon variant, and ~6 other `common/` steps missing |
-| **Step Definition Rules → `FileUtil`** | 2 new methods missing; `MailUtil` not covered at all |
-| **Database Hook Rules** | `ms_prolaborateSurvey.sql` not listed among restore assets |
-| **DOM & Planning Inputs** | No snapshot exists for the Respond page, Templates page, or Notification Settings — three screens that now have shipped page objects. The skill mandates reading a snapshot before designing locators; for these screens that is impossible. |
+| `getPreviewBadgeText()` | **exists** — `CreateSurveyPage` |
+| `isPreviewReadOnly()` | **exists** — `CreateSurveyPage` |
+| `getNoParticipantsMessage()` | **exists** — `CreateSurveyPage` |
+| `getPreviewQuestionCount()` | **exists** — `CreateSurveyPage` |
+| `getSurveyNameError()` | not present (step `Survey name error should be {string}` reads it inline) ✓ |
 
-## 3. Missing new standards 🆕
+**Size limit contradicted too** — skill says "10–15 reusable business methods, split if exceeded":
 
-1. **Multi-class module packages** — how to decide between extending `SurveyManagerSteps` and adding a peer class; the "don't touch shipped glue, Cucumber scans the package, no runner change needed" rationale.
-2. **Reuse-ledger javadoc convention** — every new step class opens with a "Reuse-first:" block listing reused steps and justifying each non-reuse.
-3. **Notification / email assertion layer** — `MailUtil` (Mailpit, `localhost:8025`) for email, `TopNavigationBar` for in-app, `Toggle.SURVEY_NOTIFY_*` for settings; never parse mail inline.
-4. **`Toggle` as the canonical enum-extension example** — better than the `Card` example currently used, because `Toggle.java` documents the reasoning in-source.
-5. **Download-lifecycle steps** — `User clears the downloaded file {string}` before an export scenario, `Downloaded survey file {string} should be available within {int} seconds` for timing assertions.
-6. **Negative-alert assertion** — `PB Alert message {string} should not be displayed` (`SurveyWizardSteps`) is the counterpart to the documented positive form.
-7. **Element/attribute-driven survey generation** — `User select element {string} with type {string} and stereotype {string}`, `User select attributes for element {string}:`, `Generated questions should be:`, `User applies recommended value to model for source {string} attribute {string}`. A whole EA-model-backed survey flow with no skill coverage.
+| Page object | Public methods | LOC | vs limit |
+|---|---|---|---|
+| `CreateSurveyPage` | **52** | 500 | **3.5× over** |
+| `ManageSurveysPage` | 16 | 165 | marginal |
+| `SurveyDetailPage` | 10 | 100 | ✓ |
+| `SurveyManagerPage` | 9 | 94 | ✓ |
+| `MySurveysPage` | 4 | 49 | ✓ |
 
-## 4. Wrong instructions ❌
+This is the single most damaging inconsistency: a generator following the skill literally would refuse to write methods the framework already ships, or would split a page the team deliberately kept whole.
 
-Ranked by blast radius. The first three produce code that fails at compile or glue time.
+### 8. New components / enums — ⚠️ MINOR GAPS
+- **`Dropdown`** — survey constants `TEMPLATE` / `CO_AUTHORS` documented ✓. Four newer constants undocumented: `EA_DATE_FORMAT`, `SELECT_USER_GROUPS`, `USER_GROUP_MEMBERSHIP`, `NUMBER_OF_ROWS_TO_SHOW_BY_DEFAULT`.
+- **`Toggle`** — `SURVEY_EMAIL_NOTIFICATIONS("Email Notifications","surveyEmailNotif")` documented ✓
+- **`Card`** — 5 survey constants + `dataTest` values all match the skill verbatim ✓
+- **`RadioButton`** — gained `SUM("Sum","sum")` and `COUNT("Count","count")`; skill implies only the two access constants.
+- **`TopNavigationBar`** — all 6 documented methods match ✓ (still correctly flagged as a page object, not an enum)
 
-1. **`ScenarioContext` / `context()`** — recommends a non-existent accessor for a class that is dead code. *Won't compile.*
-2. **`WaitUtils.sleep()` no-arg overload** — does not exist. *Won't compile.*
-3. **`User config single level "{string}" chart` and `User choose "{string}" chart type`** — literal quotes around the placeholder; real annotations have none. Both sit inside setup templates the skill instructs you to copy verbatim. *Undefined step.*
-4. **"All of the following are defined in `surveyManager/SurveyManagerSteps`"** — 51 of 84 survey steps are not. Steers the reuse search into the wrong file and causes duplicate-step creation.
-5. **"`CreateSurveyPage` carries ~52 methods … do not split it"** — it carries 23. The exemption may still be worth keeping on wizard-cohesion grounds, but not on this evidence.
-6. **"`isPreviewReadOnly()`, `getPreviewBadgeText()`, `getPreviewQuestionCount()`, `getNoParticipantsMessage()` all ship today and are correct"** — three do not exist; one moved.
-7. **"backed by five page objects"** (Survey Manager) — seven, and three of the five per-page descriptions no longer match the code.
-8. **"6 of 8 survey features use `Background`"** — 9 of 11.
+The *rule* ("add an enum constant, don't add a step") is correct and is the live practice ✓
 
-## 5. Recommended updates
+### 9. New framework patterns — ⚠️ PARTIALLY CAPTURED
+- The wizard page-object pattern for `CreateSurveyPage` is documented ✓ — but its stated size/validation discipline no longer matches the file (§7).
+- **Undocumented:** `.ai/dom/*.html` DOM snapshots (7 files, incl. `survey-manager.html`, `create-survey step 2/3/4.html`) are the live input for locator design.
+- **Undocumented:** the companion skill `.ai/skills/page-object-planning.md`, which reads `automation-script.md` and produces plan-only Page Object designs from those DOM snapshots. The two skills are coupled but neither references the other.
+- **Undocumented:** the survey suite is now the framework's exemplar of **spreadsheet-driven assertion steps** (`FileUtil` xlsx helpers + `Downloaded survey file …` step) and **DataTable-driven steps** (`User answers the survey:`, `Overview should show info cards:`).
 
-Ordered by risk reduction. **No edits applied — awaiting approval.**
-
-1. **Fix the three compile/glue breakers** (§4.1–4.3): delete the `ScenarioContext`/`context()` sentence (or add it back to `BaseSteps` if state-passing is wanted — a code decision, not a doc one); drop the no-arg `sleep()` claim; strip the literal quotes from the two chart step phrasings.
-2. **Rewrite § Survey Manager Module Standards** as a five-class / seven-page inventory. Replace the flat 31-step list with a per-class table (class → concern → steps) so the reuse search lands in the right file. Correct the per-page responsibility descriptions against actual method lists. Update Background to 9 of 11.
-3. **Add the 53 undocumented survey steps** (§3a–3e) to the reusable inventory, grouped by owning class, marking DataTable steps.
-4. **Refresh § Page Object Size Limit** with measured counts (23 / 6 / 3 / 5 / 1 / 5 / 15) and rewrite the wizard-exemption justification without the deleted preview getters — argue it from stage-scoped locators, which is the surviving rationale.
-5. **Add the 5 `Toggle.SURVEY_NOTIFY_*` constants** and promote `Toggle` to the primary worked example of the enum-extension rule.
-6. **Add the notification/email standard** (§3 new-standards item 3) to § Step Definition Rules, alongside the existing `FileUtil` rule; add `MailUtil`'s 6 methods and `FileUtil`'s 2 new ones.
-7. **Add the multi-class module-package pattern** to § New Step Creation Policy, replacing the implicit one-class-per-module assumption.
-8. **Add the reuse-ledger javadoc convention** to § Step Definition Rules — it is already followed by 100% of new classes.
-9. **Add the 4 `TopNavigationBar` notification methods**, the `Notification` header-icon step variant, `Mailpit inbox is cleared`, and the ~6 other missing `common/` steps to the canonical library.
-10. **Add `ms_prolaborateSurvey.sql`** to § Database Hook Rules.
-11. **Capture DOM snapshots** for the Respond page, Templates page, and Notification Settings into `.ai/dom/`, then reference them in § DOM & Planning Inputs — otherwise the "read the snapshot before designing locators" rule is unfollowable for three shipped screens.
-12. **Consider a staleness guard:** the numeric claims (method counts, step counts, "N of M features") have now been wrong at two consecutive reviews. Either drop the exact figures in favour of "see `.ai/project-index.md`" — which *is* current — or accept that they need refreshing every cycle.
+### 10. Removed / deprecated patterns — ⚠️ ONE FALSE CLAIM
+- `FRAMEWORK_REDESIGN.md` "aspirational only" caveat still correct ✓ (`config/`, `actions/`, `api/`, `exceptions/`, `core/wait/` still do not exist). Two further root docs exist and are unmentioned: `FRAMEWORK_ANALYSIS_REPORT.md`, `Locator-Maintenance-AI-Plan.md`.
+- MSSQL restore assets + `db.restore.enabled` + `@EA_DB_Update` hook — all verified in `Hooks.java` ✓
+- **False claim:** *"Survey feature files currently use **no `Background`**"*. **6 of 8** survey features now use `Background` (`CreateSurvey`, `ManageSurveys`, `SurveyDetail`, `SurveyLifecycle`, `SurveyParticipants`, `SurveyQuestions`); only `SurveyAccess` and `SurveyMenuVisibility` don't. The instruction "do not force a `Background` in" now steers generation away from the established shape.
 
 ---
 
-## Cross-check: `.ai/project-index.md`
+## Requested Output
 
-**Current and accurate.** It already documents `SurveyRespondPage`, `SurveyTemplatesPage`, all four new step classes with their TC-ID ranges, and the full new `MailUtil` API including the Mailpit endpoint. Where the skill and the index disagree, **the index is right**. This strengthens the case for recommendation #12: let the index carry the inventory and let the skill carry the rules.
+### 1. Still-valid sections
+- Folder layout & feature-folder ≠ package-name divergences (§ Actual Framework Layout, minus the pages line)
+- BaseSteps / PageObjectManager **rules** (two-registration rule, lazy per-thread caching, no `new` in steps)
+- Mandatory Reuse Sources + search order; Step Discovery Procedure
+- Navigation Understanding Rules (Hamburger Menu) — every listed step verified verbatim
+- Canonical Common Step Library — all listed phrasings verified present (one alternation drift, §4)
+- WaitUtils Usage conventions; Helper Layer Usage; Step Definition Rules
+- Component Enum Standards **rule** ("add a constant, not a step")
+- Database Hook Rules
+- Concrete Flow Reuse Rules, Banned Generic Phrasing, Forbidden Wrapper Steps, Step Decomposition Rules, Reuse-First Rules, User Creation & Login Mapping, Dashboard/Chart Setup Templates, Scenario Composition, Guardrails, Strict Validation Rules, Project Index Rules, Existing Feature File Reuse Rules
 
-## Verification method
+### 2. Outdated sections
+| Skill location | Problem |
+|---|---|
+| § Actual Framework Layout — pages line (~41) | missing `SurveyDetailPage` |
+| § BaseSteps rules — accessor list (~65) | missing `surveyDetailPage()` |
+| § Canonical Common Step Library — Tables (~200) | action-column alternation missing `Survey` |
+| § Canonical Common Step Library — Assertions (~216) | 5 `CommonUiSteps` assertion steps missing |
+| § Survey Manager Module Standards (~272–283) | "four page objects" (now 5); reusable-step list has 3 of 31 entries; `Background` claim inverted; sidebar option count wrong |
+| § Component Enum Standards (~576–583) | missing 4 `Dropdown` + 2 `RadioButton` constants |
+| § Step Definition Rules (~554) | `TableUtil` shown as `getColumnIndex` only |
+| § WaitUtils Usage (~560) | missing `isDisplayed(By)`, `waitForClickable(WebElement)` |
 
-- Full file enumeration of `src/main/java` (39 files) and `src/test/java` (57 files).
-- Regex extraction of every `@Given/@When/@Then/@And/@But/@ParameterType` annotation across all step packages; each skill-quoted phrase matched against actual annotation text.
-- Direct read of `BaseSteps`, `PageObjectManager`, `Hooks`, `TestRunner`, all four component enums, `MySurveysPage`, and the javadoc headers of the four new step classes.
-- Public-method inventory per page object.
-- Repo-wide searches for each method and class the skill names, to catch deletions (`ScenarioContext`, `isPreviewReadOnly`, `getPreviewBadgeText`, `getNoParticipantsMessage`, `getSurveyNameError`, `sleep()`).
-- `git status` to separate committed baseline from new work.
-- No Maven build was run.
+### 3. Missing new standards
+1. `SurveyDetailPage` + `surveyDetailPage()` accessor (5th survey page object).
+2. The 28 new `SurveyManagerSteps` reusable steps — without these, a generator will duplicate question-authoring, participant, filter and export steps.
+3. `FileUtil` xlsx/pdf API as the standard for download-and-verify assertions.
+4. `TableUtil.getColumnValues` / `getTableColumnValue`.
+5. Cross-package reuse note: `dashboardFilters/` has 2 classes; `Breadcrumbs should shown {string}` lives in `userGroupManagement/`; `Select AD (user|group)` lives in `usersInRepository/`.
+6. `.ai/dom/*.html` snapshots + the `page-object-planning` companion skill as the locator-design workflow.
+7. DataTable-driven step pattern (`User answers the survey:`, `Overview should show info cards:`, `Manage Surveys table should contain columns:`).
+
+### 4. Wrong instructions
+1. **"Survey feature files currently use no `Background` … do not force a `Background` in"** — inverted; 6/8 survey features use `Background`.
+2. **"The Survey sidebar lists four options: Manage Surveys, Create Survey, My Surveys, Templates"** — the sidebar has **three** links (`survey-sidebar-manage-link`, `survey-sidebar-my-surveys-link`, `survey-sidebar-templates-link`), confirmed in `SurveyManagerPage`, in `.ai/dom/survey-manager.html`, and by `SurveyMenuVisibility.feature` TC-SURV-N002. "Create Survey" is a **card** on Manage Surveys (`Card.Create_Survey`), not a sidebar option. *(This was introduced by recommendation #2 of the 2026-07-14 report — it should be reverted.)*
+3. **"backed by four page objects"** — it is five.
+4. **Page Object "avoid these methods" list** — 4 of the 5 named methods ship in `CreateSurveyPage`.
+5. **Page Object size limit "10–15 methods, else split"** — `CreateSurveyPage` has 52 and was deliberately kept whole.
+6. **Workflow step 7 / Output Checklist: "Run `mvn -q -DskipTests test-compile`"** — conflicts with the standing instruction that the agent must not run Maven builds unprompted.
+7. Table-action alternation omits `Survey`, so a generated `User click More on action column of "X" Survey` would look invalid against the skill while being valid against the code.
+
+### 5. Recommended updates (when the skill is edited)
+1. Add `SurveyDetailPage` to the pages line and `surveyDetailPage()` to the BaseSteps accessor list.
+2. Rewrite § Survey Manager Module Standards: five page objects; **three** sidebar options (drop "Create Survey", note it is a card); replace the "no `Background`" rule with "follow the existing file — most survey features use `Background: Given Login as "admin@prolaborate.com"` + repository/burger/Surveys/Manage Surveys navigation"; embed the full 31-step reusable list.
+3. Reconcile the Page Object Design Rules with reality — either (a) relax them to "prefer step-level validation; page-object getters are acceptable for wizard/preview state, as in `CreateSurveyPage`", and raise/qualify the size limit for wizard pages, or (b) if the 10–15 rule is the intended forward standard, say so explicitly and mark `CreateSurveyPage` as grandfathered. Remove the four method names that now exist from the "avoid" list either way.
+4. Append `|Survey` to the documented action-column alternation; add the 5 missing `CommonUiSteps` assertion steps to the Assertions list.
+5. Expand § Step Definition Rules / WaitUtils with `TableUtil.getColumnValues` / `getTableColumnValue`, `WaitUtils.isDisplayed(By)` / `waitForClickable(WebElement)`, and a new `FileUtil` bullet for download verification.
+6. Add the missing enum constants (`Dropdown`: `EA_DATE_FORMAT`, `SELECT_USER_GROUPS`, `USER_GROUP_MEMBERSHIP`, `NUMBER_OF_ROWS_TO_SHOW_BY_DEFAULT`; `RadioButton`: `SUM`, `COUNT`).
+7. Add a "Search beyond the obvious package" note listing the three confirmed cross-package reuse cases.
+8. Add a § DOM & Planning Inputs section covering `.ai/dom/*.html` and the `page-object-planning` skill.
+9. Change Workflow step 7 and the Output Checklist from "run `mvn test-compile`" to "report the compile command for the user to run; do not run Maven unprompted".
+
+---
+
+## Notes on `.ai/project-index.md`
+The index is **current** — it already documents `SurveyDetailPage`, all 8 survey feature files with their TC IDs, and the 5 `Card` constants. It is a more reliable reuse source than the skill right now. Two small gaps: it does not list the 31 `SurveyManagerSteps` phrasings individually, and it omits the `Card` `dataTest` values.
+
+*No skill file was modified — report only, per request.*

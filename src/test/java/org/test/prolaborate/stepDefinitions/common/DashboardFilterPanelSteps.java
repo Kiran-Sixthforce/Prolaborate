@@ -4,15 +4,23 @@ import io.cucumber.java.en.And;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
 import org.test.prolaborate.base.BaseSteps;
 import prolaborate.utils.WaitUtils;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.TextStyle;
+import java.util.Locale;
 import java.util.Objects;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;
 
 public class DashboardFilterPanelSteps extends BaseSteps {
+
+    public static LocalDate selectedFromDate;
+    public static LocalDate selectedToDate;
 
     @And("Select a Property Name in add filter model window {string}")
     public void selectAPropertyNameInAddFilterModelWindow(String propertyName) {
@@ -81,6 +89,68 @@ public class DashboardFilterPanelSteps extends BaseSteps {
     public void selectAMatchType(String condition) {
         getDriver().findElement(By.xpath("//label[normalize-space()='CONDITION']/following-sibling::ng-select//span[@class='ng-arrow-wrapper']")).click();//Match Type Dropdown
         getDriver().findElement(By.xpath("//ng-dropdown-panel//span[text()='" + condition + "']")).click();
+    }
+
+    @And("^Select a (From|To) Date \"([^\"]*)\"$")
+    public void selectDate(String action, String date) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        LocalDate selectedDate;
+
+        if ("Today".equalsIgnoreCase(date)) {
+            selectedDate = LocalDate.now();
+        } else if ("Tomorrow".equalsIgnoreCase(date)) {
+            selectedDate = LocalDate.now().plusDays(1);
+        } else if ("Yesterday".equalsIgnoreCase(date)) {
+            selectedDate = LocalDate.now().minusDays(1);
+        } else {
+            selectedDate = LocalDate.parse(date,
+                    DateTimeFormatter.ofPattern("dd/MMM/yyyy"));
+        }
+
+        // Store the selected date
+        if ("From".equalsIgnoreCase(action)) {
+            selectedFromDate = selectedDate;
+        } else {
+            selectedToDate = selectedDate;
+        }
+
+        String placeholder = action.equalsIgnoreCase("From") ? "1" : "2";
+
+        waitForClickable(By.xpath("(//app-date-picker | //app-reactive-date-picker)[" + placeholder + "]"))
+                .click();
+
+        if ("Today".equalsIgnoreCase(date)) {
+            waitForClickable(By.xpath("//div[contains(@class,'today')]//following::div[2]"))
+                    .click();
+            return;
+        }
+
+        if ("Tomorrow".equalsIgnoreCase(date)) {
+
+            String ariaLabel = selectedDate.format(
+                    DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy", Locale.ENGLISH));
+
+            By tomorrowDate = By.xpath("//div[@aria-label='" + ariaLabel + "']");
+            waitForClickable(tomorrowDate).click();
+            return;
+        }
+
+        String day = String.valueOf(selectedDate.getDayOfMonth());
+        String month = selectedDate.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
+        String year = String.valueOf(selectedDate.getYear());
+
+        new Select(getDriver().findElement(By.xpath("//select[@title='Select year']")))
+                .selectByVisibleText(year);
+
+        new Select(getDriver().findElement(By.xpath("//select[@title='Select month']")))
+                .selectByVisibleText(month);
+
+        By dateSelect = By.xpath("//div[contains(@aria-label,'" + month + "')]/div[text()='" + day + "']");
+        waitUntilVisible(dateSelect);
+        waitForClickable(dateSelect).click();
     }
 
     @And("User expand filter row {int}")

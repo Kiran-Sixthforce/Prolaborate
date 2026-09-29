@@ -1954,3 +1954,4 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		Then Applied filter chip 1 should display "demo Includes 1"
 
 
+#The Features added by saravanan as follows

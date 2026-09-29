@@ -288,7 +288,7 @@ Feature: UserGroup - Repository level TestCase
 		And  Add user in group "test user17"
 		And  User click "Save" button
 		And  User click Edit on action column of "testUserGroupTC17" Group
-		Then Validate added users should be selected "test user17"
+		Then Validate added users should be selected "test user17" "TC17 Verify New Users Can Be Added to a User Group"
 
 	@TC19 @TC23
 	Scenario: Verify 'Save' and 'Cancel' Options Are Available on User Group create & edit Page
@@ -752,7 +752,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click Remove on action column of "testUserGroup" Group
 		Then Remove Confirmation window should be shown for User Group
 		And  User click "Remove" in model window
-		Then User Group should not be listed in User Group table "testUserGroup"
+		Then "testUserGroup" should not exist in table "Groups" column 2
 
 	@TC73
 	Scenario: if user group removed ,users from the group are also removed if they not in a different group within the repository
@@ -851,7 +851,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add User Group" button
 		And  User click "Add Existing User Group" button
 		Then User should navigate to Add Existing User Group Page
-		Then Pagination option should be shown
+		Then Pagination option should be shown "Verify Pagination is Displayed on the Existing User Group Page"
 		Then Add button should be disabled in Add Existing User Group Page
 		And  User selects checkbox for "testUserGroup" in the table
 		Then Add button should be in enabled in Add Existing User Group Page
@@ -1121,7 +1121,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Save" button
 		And  User performs browser action Refresh
 		And  Sign out the user
-		And  Login as "testuser2@mail.com"
+		And  Login as "testuser@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
 		Then User should redirected to default dashboard page "testDashboard1"
