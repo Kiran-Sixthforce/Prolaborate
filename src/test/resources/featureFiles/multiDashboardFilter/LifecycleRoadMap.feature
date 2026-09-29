@@ -31,9 +31,9 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 		Then Filter button tooltip should be "Filters"
 		Then Filter panel should be Closed
 		And  User click "Filters" button
@@ -60,7 +60,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -89,7 +89,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Edit" button
 		And  User click "Add Widget" icon
@@ -97,14 +97,14 @@ Feature: Multi Dashboard Filters
 		And  Enter the widget title "Widget2"
 		And  User click on "Text" widget plus icon
 		And  User enter "Testing" in Text widget
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 		And  User click "Filters" button
 		Then Filter panel should be visible
 		And  User click "Edit" button
 		And  Delete widget "Widget1"
-		And  User click on "Delete" in model window
+		And  User click "Delete" in model window
 		And  User click "Save" button
 		Then Filter button should be Disable
 		Then Filter button tooltip should be "No filterable widgets on this dashboard"
@@ -127,7 +127,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		Then Stereotype "ApplicationCollaboration" should be selected by default in the Filter Panel
@@ -153,7 +153,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
@@ -172,7 +172,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -187,7 +187,7 @@ Feature: Multi Dashboard Filters
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ApplicationCollaboration"
 		Then Confirmation modal should be displayed for changing stereotype
-		And  User click on "Continue" in model window
+		And  User click "Continue" in model window
 		And  User click "Apply" button
 		Then Chart should render based on following "testing1,testing2,testing3"
 
@@ -209,7 +209,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
@@ -228,7 +228,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -236,7 +236,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Apply" button
 		And  User click "Edit" button
 		And  Delete widget "Widget2"
-		And  User click on "Delete" in model window
+		And  User click "Delete" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -260,7 +260,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -289,7 +289,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -328,7 +328,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         | 4                             |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -358,7 +358,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -373,7 +373,7 @@ Feature: Multi Dashboard Filters
 		Then Applied filter chip 1 should display "demo Includes 2"
 		And  User click the applied filter chip edit icon
 		And  User click "Clear All" button
-		And  User click on "Confirm" in model window
+		And  User click "Confirm" in model window
 		Then Chart should render based on following "testing1,testing2,testing3"
 		And  User click "Filters" button
 		Then Applied filter chips should be empty
@@ -396,7 +396,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -411,7 +411,7 @@ Feature: Multi Dashboard Filters
 		Then Applied filter chip 1 should display "demo Includes 2"
 		And  User click the applied filter chip edit icon
 		And  User click "Clear All" button
-		And  User click on "Cancel" in model window
+		And  User click "Cancel" in model window
 		Then Chart should render based on following "testing1"
 		Then Selected property should be displayed in dropdown field "demo"
 		Then Selected condition should be displayed in dropdown field "Includes"
@@ -435,7 +435,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -448,7 +448,7 @@ Feature: Multi Dashboard Filters
 		And  User click "View" on the "Widget1" widget toolbar
 		And  User click the applied filter chip edit icon
 		And  User click "Clear All" button
-		And  User click on "Confirm" in model window
+		And  User click "Confirm" in model window
 		Then Chart should render based on following "testing1,testing2,testing3"
 		And  User click "Filters" button
 		Then Applied filter chips should be empty
@@ -471,7 +471,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -507,7 +507,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -547,7 +547,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -559,11 +559,11 @@ Feature: Multi Dashboard Filters
 		And  User click "Apply" button
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click Edit on action column of "ktest user" User
+		And  User click Edit on action column of "Registered User" User
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  Sign out the user
-		And  Login as "ktestuser@mail.com"
+		And  Login as "registereduser@mail.com"
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "demo"
@@ -582,7 +582,7 @@ Feature: Multi Dashboard Filters
 		Then Applied filter chip 1 should display "demo Includes 2"
 		Then Chart should render based on following "testing1"
 		And  Sign out the user
-		And  Login as "ktestuser@mail.com"
+		And  Login as "registereduser@mail.com"
 		Then Applied filter chips should show stereotype "Stereotype: ApplicationCollaboration"
 		Then Applied filter chip 1 should display "demo Includes 3"
 		Then Chart should render based on following "testing2"
@@ -605,15 +605,15 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click Edit on action column of "ktest user" User
+		And  User click Edit on action column of "Registered User" User
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  Sign out the user
-		And  Login as "ktestuser@mail.com"
+		And  Login as "registereduser@mail.com"
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "demo"
@@ -645,7 +645,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -660,7 +660,7 @@ Feature: Multi Dashboard Filters
 		Then Applied filter chip 1 should display "demo Includes 2"
 		And  User click the applied filter chip edit icon
 		And  User click "Clear All" button
-		And  User click on "Confirm" in model window
+		And  User click "Confirm" in model window
 		Then Filter panel should be visible
 
 	@TC077 @TC-MPDF-DV022
@@ -681,7 +681,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -723,7 +723,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -760,7 +760,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -796,7 +796,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
@@ -815,7 +815,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -825,7 +825,7 @@ Feature: Multi Dashboard Filters
 		Then Chart "Widget2" should display no data message "No matching records. Try adjusting your filters."
 		And  User click the applied filter chip edit icon
 		And  User click "Clear All" button
-		And  User click on "Confirm" in model window
+		And  User click "Confirm" in model window
 		Then "Lifecycle Road Map" Chart in "Widget1" widget should render based on following "testing1,testing2,testing3"
 		Then "Lifecycle Road Map" Chart in "Widget2" widget should render based on following "BusinessActor1"
 		And  User open Stereotype* dropdown
@@ -852,7 +852,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -886,7 +886,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -898,7 +898,7 @@ Feature: Multi Dashboard Filters
 		And  User click on configure of Widget "Widget1"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		Then Applied filter chips should be empty
 
@@ -920,7 +920,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 
 		And  User click "Filters" button
@@ -1003,7 +1003,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -1012,6 +1012,7 @@ Feature: Multi Dashboard Filters
 		And  Select a Property Name in add filter model window "Name"
 		And  Select a Condition "Contains"
 		And  Enter the Filter Value in add filter model window "testingElement"
+		And  User click "Apply" button
 		Then Chart should render based on following "testingElement1"
 
 	@TC-MPDF-N054
@@ -1032,7 +1033,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -1066,7 +1067,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -1078,7 +1079,7 @@ Feature: Multi Dashboard Filters
 		And  User open "Stereotype" dropdown 1 in designer configuration level 0
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -1102,7 +1103,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -1142,7 +1143,7 @@ Feature: Multi Dashboard Filters
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
@@ -1166,3 +1167,5 @@ Feature: Multi Dashboard Filters
 		Then Applied filter chip 1 should display "Name Equals testing1"
 		Then Chart should render based on following "testing1"
 
+
+#The Features added by saravanan as follows

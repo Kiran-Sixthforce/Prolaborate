@@ -40,7 +40,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "Module1"
@@ -68,7 +68,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "Module1,ProlTask1,ProlTask2"
@@ -96,7 +96,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "Module1"
@@ -124,7 +124,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "Module1,ProlTask1,ProlTask2"
@@ -152,7 +152,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "Module1"
@@ -180,7 +180,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "ProlTask2"
@@ -208,7 +208,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "ProlTask1"
@@ -236,7 +236,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then column chart should display following values:
@@ -267,7 +267,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then column chart should display following values:
@@ -298,7 +298,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 | demo                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then column chart should display following values:
@@ -329,7 +329,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 | demo                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then column chart should display following values:
@@ -360,7 +360,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then column chart should display following X axis values:
@@ -391,7 +391,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then column chart should display following X axis values:
@@ -422,7 +422,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then column chart should display following X axis values:
@@ -463,7 +463,7 @@ Feature: Column chart widget TestCases
 			| Y-Axis Property Name                 |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User redirects to detailed reports page by click element "Module1" in "Column" chart

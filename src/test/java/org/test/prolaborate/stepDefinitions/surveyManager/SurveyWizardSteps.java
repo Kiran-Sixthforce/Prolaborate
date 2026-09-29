@@ -1,0 +1,513 @@
+package org.test.prolaborate.stepDefinitions.surveyManager;
+
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.test.prolaborate.base.BaseSteps;
+import prolaborate.utils.ActionUtils;
+import prolaborate.utils.FileUtil;
+import prolaborate.utils.TableUtil;
+import prolaborate.utils.WaitUtils;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertFalse;
+import static org.testng.Assert.assertTrue;
+import static prolaborate.core.driver.DriverManager.getDriver;
+import static prolaborate.utils.WaitUtils.isDisplayed;
+import static prolaborate.utils.WaitUtils.waitForAppReady;
+import static prolaborate.utils.WaitUtils.waitForCommonLoader;
+
+/**
+ * Create Survey wizard, Manage Surveys table and Survey Detail steps for TC-SURV-N044,
+ * N069, N071, N077, N078, N079, N082, N083, N084, N085, N088, N090, N096, N100.
+
+ * Kept separate from {@link SurveyManagerSteps} so the shipped survey glue is left untouched;
+ * Cucumber scans the whole {@code stepDefinitions} package, so no runner change is needed.
+
+ * Reuse-first: every click, input, dropdown, toggle, tab, table row action, breadcrumb and
+ * alert assertion in the matching scenarios comes from the existing common steps. Only the
+ * assertions with no reusable equivalent are defined here, and each one delegates to a page
+ * object rather than carrying its own locator, except where noted.
+ */
+public class SurveyWizardSteps extends BaseSteps {
+
+    // --- Create wizard: description, date validation, cancel prompt (N096, N077, N082) ---
+
+    /**
+     * The generic {@code User enter {string} into {string}} step resolves
+     * {@code following::input[1]}; Description is a {@code <textarea>}, so it cannot reach it.
+     * Delegates to the page method that already shipped for this reason.
+     */
+    @When("User enter survey description {string}")
+    public void userEnterSurveyDescription(String description) {
+        createSurveyPage().enterDescription(description);
+    }
+
+    /**
+     * Enters a Survey Name of the given length for the max-length boundary checks. Kept as a
+     * parameterized step so the feature does not have to carry five 250-to-501 character
+     * literals; the field itself is the same one the generic
+     * {@code User enter {string} into {string}} step drives.
+     */
+    @When("User enter a survey name of {int} characters")
+    public void userEnterASurveyNameOfCharacters(int length) {
+        String name = "A".repeat(Math.max(0, length));
+        By nameInput = By.cssSelector("[data-test='survey-step1-name-input']");
+        prolaborate.utils.WaitUtils.waitUntilVisible(nameInput).clear();
+        getDriver().findElement(nameInput).sendKeys(name);
+    }
+
+    @Then("Survey {string} date error should be {string}")
+    public void surveyFieldDateErrorShouldBe(String field, String expected) {
+        assertEquals(createSurveyPage().getDateValidationError(field), expected,
+                "Validation message mismatch for the '" + field + "' field");
+    }
+
+    @Then("Create Survey wizard should still be displayed")
+    public void createSurveyWizardShouldStillBeDisplayed() {
+        assertTrue(createSurveyPage().isPageDisplayed(),
+                "User was navigated away from the Create Survey wizard");
+    }
+
+    // --- Non-draft edit locks (N078) ---
+
+    @Then("Survey wizard control {string} should be disabled")
+    public void surveyWizardControlShouldBeDisabled(String control) {
+        assertTrue(createSurveyPage().isWizardControlDisabled(control),
+                "Wizard control '" + control + "' is not disabled");
+    }
+
+    @Then("Survey wizard control {string} tooltip should be {string}")
+    public void surveyWizardControlTooltipShouldBe(String control, String expected) {
+        assertEquals(createSurveyPage().getWizardControlTooltip(control), expected,
+                "Tooltip mismatch for the locked '" + control + "' control");
+    }
+
+    // --- Question type catalogue (N088) ---
+
+    @Then("Question type selector should offer only:")
+    public void questionTypeSelectorShouldOfferOnly(DataTable table) {
+        List<String> offered = createSurveyPage().getQuestionTypeOptions();
+        List<String> expected = table.asList();
+
+        assertEquals(offered.size(), expected.size(),
+                "Question type count mismatch. Offered: " + offered);
+        assertTrue(offered.containsAll(expected),
+                "Question type selector is missing " + expected + ". Offered: " + offered);
+    }
+
+    @Then("Question type selector should not offer:")
+    public void questionTypeSelectorShouldNotOffer(DataTable table) {
+        List<String> offered = createSurveyPage().getQuestionTypeOptions();
+        for (String type : table.asList()) {
+            assertFalse(offered.contains(type),
+                    "Out-of-scope question type '" + type + "' is offered. Offered: " + offered);
+        }
+    }
+
+    // --- Element attribute modal & smart generation (N083, N084) ---
+
+    @When("User open the element attribute modal")
+    public void userOpenTheElementAttributeModal() {
+        createSurveyPage().openAttributeModal();
+    }
+
+    @Then("Attribute modal should offer the following tagged value types:")
+    public void attributeModalShouldOfferTheFollowingTaggedValueTypes(DataTable table) {
+        for (Map<String, String> row : table.asMaps(String.class, String.class)) {
+            String type = row.get("Type");
+            boolean shouldBeSelectable = Boolean.parseBoolean(row.get("Selectable"));
+
+            if (shouldBeSelectable) {
+                assertTrue(createSurveyPage().isAttributeTypeSelectable(type),
+                        "Supported tagged value type '" + type + "' is not selectable");
+            } else {
+                assertFalse(createSurveyPage().isAttributeTypeListed(type),
+                        "Unsupported tagged value type '" + type + "' should not be listed");
+            }
+        }
+    }
+
+    @Then("Generated questions should be:")
+    public void generatedQuestionsShouldBe(DataTable table) {
+        List<Map<String, String>> rows = table.asMaps(String.class, String.class);
+
+        for (int i = 0; i < rows.size(); i++) {
+            Map<String, String> row = rows.get(i);
+            int index = i + 1;
+
+            assertEquals(createSurveyPage().getGeneratedQuestionType(index),
+                    row.get("Question Type"),
+                    "Generated question type mismatch for attribute '" + row.get("Attribute") + "'");
+
+            assertTrue(createSurveyPage().getQuestionSourceBadge(index).contains(row.get("Source Badge")),
+                    "Source badge mismatch for attribute '" + row.get("Attribute") + "'");
+        }
+    }
+
+    // --- Manage Surveys table (N079, N085, N100) ---
+
+    @Then("Survey {string} should not be listed in the Manage Surveys table")
+    public void surveyShouldNotBeListedInTheManageSurveysTable(String name) {
+        waitForAppReady();
+        waitForCommonLoader();
+        assertFalse(manageSurveysPage().isSurveyListed(name),
+                "Survey '" + name + "' should not be listed in this repository");
+    }
+
+    @Then("survey {string} status badge should use style {string}")
+    public void surveyStatusBadgeShouldUseStyle(String surveyName, String style) {
+
+        Map<String, Map<String, String>> expectedStatusDetails = new LinkedHashMap<>();
+
+        expectedStatusDetails.put("closed", Map.of(
+                "icon", "lock",
+                "color", "rgba(51, 65, 85, 1)"
+        ));
+
+        expectedStatusDetails.put("active", Map.of(
+                "icon", "circle-dot",
+                "color", "rgba(4, 120, 87, 1)"
+        ));
+
+        expectedStatusDetails.put("scheduled", Map.of(
+                "icon", "clock",
+                "color", "rgba(29, 78, 216, 1)"
+        ));
+
+        expectedStatusDetails.put("draft", Map.of(
+                "icon", "pencil",
+                "color", "rgba(71, 85, 105, 1)"
+        ));
+
+        String statusStyle = style.toLowerCase();
+
+        assertTrue(
+                expectedStatusDetails.containsKey(statusStyle),
+                "Unknown survey status style: " + style
+        );
+
+        String expectedIcon = expectedStatusDetails
+                .get(statusStyle)
+                .get("icon");
+
+        String expectedColor = expectedStatusDetails
+                .get(statusStyle)
+                .get("color");
+
+        int columnIndex = TableUtil.getColumnIndex("Status");
+
+        WebElement container = getDriver().findElement(By.xpath(
+                        "//tr[.//span[normalize-space(text())='" + surveyName + "']]" +
+                                "/td[" + columnIndex + "]"));
+
+        WebElement icon = container.findElement(By.xpath(".//*[name()='svg']"));
+
+        assertTrue(
+                icon.isDisplayed(),
+                style + " icon is not displayed for survey: "
+                        + surveyName + "\n--TestCase Fail--"
+        );
+
+        assertEquals(
+                icon.getAttribute("data-icon"),
+                expectedIcon,
+                "Incorrect icon displayed for " + style
+                        + " status\n--TestCase Fail--"
+        );
+
+        assertEquals(
+                icon.getCssValue("color"),
+                expectedColor,
+                "Incorrect color displayed for " + style
+                        + " status\n--TestCase Fail--"
+        );
+
+        System.out.println(
+                surveyName + " survey status validated successfully"
+                        + " | Style: " + style
+                        + " | Icon: " + expectedIcon
+                        + " | Color: " + expectedColor
+        );
+    }
+
+    @Then("Manage Surveys column {string} should not offer sort or filter control")
+    public void manageSurveysColumnShouldNotOfferSortOrFilterControl(String column) {
+        assertFalse(manageSurveysPage().hasSortOrFilterControl(column),
+                "Column '" + column + "' offers a sort or filter control but should not");
+    }
+
+    // --- Survey Detail: responses & Apply to Model (N071, N090) ---
+
+    @Then("Responses tab should not be available")
+    public void responsesTabShouldNotBeAvailable() {
+        waitForAppReady();
+        assertFalse(surveyDetailPage().isResponsesTabAvailable(),
+                "Responses tab is available but should not be for this user");
+    }
+
+    @Then("Current EA Value for {string} should be {string}")
+    public void currentEaValueForShouldBe(String question, String expected) {
+        assertEquals(surveyDetailPage().getCurrentEaValue(question), expected,
+                "Current EA Value mismatch for question '" + question + "'");
+    }
+
+    // --- Export timing (N044) ---
+
+    /**
+     * Clears any earlier copy so the export timing below measures a fresh download.
+     * {@code FileUtil} owns the download folder, so no locator is involved.
+     */
+    @When("User clears the downloaded file {string}")
+    public void userClearsTheDownloadedFile(String fileName) {
+        assertTrue(FileUtil.deleteDownloadedFile(fileName),
+                "Could not remove the previously downloaded '" + fileName + "'");
+    }
+
+    @Then("Downloaded survey file {string} should be available within {int} seconds")
+    public void downloadedSurveyFileShouldBeAvailableWithinSeconds(String fileName, int seconds) {
+        long elapsed = FileUtil.millisUntilDownloaded(fileName, seconds);
+        assertTrue(elapsed >= 0,
+                "'" + fileName + "' was not downloaded within " + seconds + " seconds");
+        assertTrue(elapsed <= seconds * 1000L,
+                "Export took " + elapsed + "ms, expected within " + (seconds * 1000L) + "ms");
+    }
+
+    // --- Negative alert assertion (N069, N070) ---
+
+    /**
+     * Negative counterpart of the common {@code PB Alert message {string} should be displayed}.
+     * Kept in the survey module per the skill's new-step placement rule; promote it to
+     * {@code CommonUiSteps} only on request. The toast locator mirrors the one that common step
+     * already uses, which is why the {@code By} lives here rather than on a page object.
+     */
+    @Then("PB Alert message {string} should not be displayed")
+    public void pbAlertMessageShouldNotBeDisplayed(String message) {
+        waitForAppReady();
+        By toast = By.xpath("//app-toast//*[contains(normalize-space(),\"" + message + "\")]");
+        assertFalse(isDisplayed(toast),
+                "Alert message '" + message + "' was displayed but should not be");
+    }
+
+    @Then("No validation error should be displayed on the survey wizard")
+    public void noValidationErrorShouldBeDisplayedOnTheSurveyWizard() {
+        waitForAppReady();
+        By error = By.cssSelector("app-create-survey-page .invalid-feedback, app-create-survey-page .error-message");
+        assertTrue(getDriver().findElements(error).stream().noneMatch(WebElement::isDisplayed),
+                "A validation error is displayed on the Create Survey wizard");
+    }
+
+    @When("User select element {string}")
+    public void userSelectElement(String elementName) {
+        waitForAppReady();
+        waitForCommonLoader();
+        selectElement(elementName, null, null);
+    }
+
+    @When("User select element {string} with type {string}")
+    public void userSelectElementWithType(String elementName, String type) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        selectElement(elementName, type, null);
+    }
+
+    @When("User select element {string} with stereotype {string}")
+    public void userSelectElementWithStereotype(String elementName, String stereotype) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        selectElement(elementName, null, stereotype);
+    }
+
+    @When("User select element {string} with type {string} and stereotype {string}")
+    public void userSelectElementWithTypeAndStereotype(String elementName, String type, String stereotype) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        selectElement(elementName, type, stereotype);
+    }
+
+    public void selectElement(String elementName, String type, String stereotype) {
+
+        if (type != null && !type.isBlank()) {
+            selectType(type);
+        }
+
+        if (stereotype != null && !stereotype.isBlank()) {
+            selectStereotype(stereotype);
+        }
+
+        searchElement(elementName);
+
+        selectElementFromResults(elementName);
+        getDriver().findElement(By.xpath("//span[normalize-space(text())='Clear filters']")).click();
+    }
+
+    private void searchElement(String elementName) {
+
+        By searchInput = By.cssSelector("[data-test='survey-attr-search-input']");
+
+        WebElement input = WaitUtils.waitUntilVisible(searchInput);
+
+        input.clear();
+        input.sendKeys(elementName);
+
+        By searchButton = By.cssSelector("[data-test='survey-attr-search-button']");
+
+        WaitUtils.waitForClickable(searchButton).click();
+    }
+
+    private void selectType(String type) {
+
+        By typeDropdown = By.cssSelector("ng-select[data-test='survey-attr-type-multiselect']");
+
+        WaitUtils.waitForClickable(typeDropdown).click();
+
+        By typeOption = By.xpath("//ng-dropdown-panel//span[normalize-space()='" + type + "']");
+
+        WaitUtils.waitForClickable(typeOption).click();
+    }
+
+    private void selectStereotype(String stereotype) {
+
+        By stereotypeDropdown = By.xpath(
+                "//ng-select[@data-test='survey-attr-stereotype-multiselect']//span[@class='ng-arrow-wrapper']");
+
+        WaitUtils.waitForClickable(stereotypeDropdown).click();
+
+        By stereotypeOption = By.xpath("//ng-dropdown-panel//span[normalize-space()='" + stereotype + "']");
+
+        WaitUtils.waitForClickable(stereotypeOption).click();
+        WaitUtils.waitForClickable(stereotypeDropdown).click();
+
+    }
+
+    private void selectElementFromResults(String elementName) {
+
+        By elementRow = By.xpath(
+                "//tr[@data-test='survey-attr-element-row'][.//span[normalize-space()='"+elementName+"']]");
+
+        WebElement row = WaitUtils.waitUntilVisible(elementRow);
+
+        WebElement checkboxInput = row.findElement(By.cssSelector("input.p-checkbox-input"));
+
+        ActionUtils.scroll(checkboxInput);
+
+        if (!checkboxInput.isSelected()) {
+
+            WebElement checkbox = row.findElement(
+                    By.cssSelector("p-checkbox")
+            );
+
+            checkbox.click();
+        }
+    }
+
+    @When("User select attributes for element {string}:")
+    public void userSelectAttributesForElement(String elementName, List<String> attributes) {
+
+        createSurveyPage().selectAttributesForElement(elementName,
+                attributes);
+    }
+
+    @And("User applies recommended value to model for source {string} attribute {string}")
+    public void userAppliesRecommendedValueToModel(String source, String attribute) {
+
+        applyRecommendedValueToModel(source, attribute, null);
+    }
+
+    @And("User applies recommended value {string} to model for source {string} attribute {string}")
+    public void userAppliesRecommendedValueToModel(String recommendedValue, String source, String attribute) {
+
+        applyRecommendedValueToModel(source, attribute, recommendedValue);
+    }
+
+    public void applyRecommendedValueToModel(String source, String attribute, String recommendedValue) {
+
+        waitForCommonLoader();
+
+        WebElement card = findGeneratedResponseCard(source, attribute);
+
+        List<WebElement> recommendations = card.findElements(By.cssSelector(".resp-rec-value"));
+
+        if (recommendations.isEmpty()) {
+            throw new RuntimeException("No recommended value found for source: "
+                            + source
+                            + ", attribute: "
+                            + attribute
+            );
+        }
+
+        // Only one recommendation → directly Apply to Model
+        if (recommendations.size() == 1) {
+
+            System.out.println("Single recommendation found. " + "Applying directly.");
+
+        } else {
+
+            // Multiple recommendations → value must be provided
+            if (recommendedValue == null || recommendedValue.isBlank()) {
+
+                throw new RuntimeException(
+                        "Multiple recommended values found for source: "
+                                + source
+                                + ", attribute: " + attribute
+                                + ". Expected value must be provided."
+                );
+            }
+
+            WebElement recommendation = recommendations.stream().filter(element ->
+                                    element.getText()
+                                            .trim()
+                                            .equals(recommendedValue))
+                            .findFirst()
+                            .orElseThrow(() ->
+                                    new RuntimeException(
+                                            "Recommended value '"
+                                                    + recommendedValue
+                                                    + "' not found for source: "
+                                                    + source
+                                                    + ", attribute: "
+                                                    + attribute
+                                    ));
+
+            ActionUtils.scroll(recommendation);
+            WaitUtils.waitForClickable(recommendation).click();
+        }
+
+        WebElement applyButton = card.findElement(By.xpath(".//button[normalize-space()='Apply to Model']"));
+
+        WaitUtils.waitForClickable(applyButton).click();
+    }
+
+    private WebElement findGeneratedResponseCard(String source, String attribute) {
+
+        List<WebElement> cards = getDriver().findElements(By.cssSelector(".response-card"));
+
+        return cards.stream()
+                .filter(card -> {
+                    String header = card.findElement(
+                            By.cssSelector(".response-card-header")).getText().trim();
+
+                    return header.contains("Source: " + source)
+                            && header.toLowerCase()
+                            .contains(attribute.toLowerCase());
+                })
+                .findFirst()
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "Recommendation card not found. "
+                                        + "Source: " + source
+                                        + ", Attribute: " + attribute
+                        )
+                );
+    }
+}

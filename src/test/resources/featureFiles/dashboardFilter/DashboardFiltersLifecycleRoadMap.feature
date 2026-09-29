@@ -30,10 +30,10 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 		And  User click "Filters" button
 		Then Filter panel should be visible
 		Then Filter panel should have all the appropriate fields
@@ -64,7 +64,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -90,7 +90,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -120,7 +120,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -150,7 +150,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -185,7 +185,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -215,7 +215,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -239,7 +239,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -269,7 +269,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Applied filter chips should be empty
@@ -292,10 +292,10 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"
@@ -327,7 +327,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -361,7 +361,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -396,7 +396,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -430,7 +430,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -459,7 +459,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -488,7 +488,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -519,7 +519,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -553,12 +553,12 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click Edit on action column of "ktest user" User
+		And  User click Edit on action column of "Registered User" User
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -573,7 +573,7 @@ Feature: Dashboard Filter Scenarios
 		Then Chart should render based on following "testing1"
 		And  User navigate to incognito browser and get "https://localhost/Account/Login?"
 		And  Switch to incognito window
-		And  Login as "ktestuser@mail.com"
+		And  Login as "registereduser@mail.com"
 		Then Chart should render based on following "testing1,testing2,testing3"
 
 	@TC203 @TC204
@@ -592,7 +592,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -624,7 +624,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -665,7 +665,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -710,7 +710,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -740,12 +740,12 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click Edit on action column of "ktest user" User
+		And  User click Edit on action column of "Registered User" User
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
@@ -762,7 +762,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Copy" icon
 		And  User navigate to incognito browser and get "CopiedURL"
 		And  Switch to incognito window
-		And  Login as "ktestuser@mail.com"
+		And  Login as "registereduser@mail.com"
 		Then Chart should render based on following "testing1"
 
 	@TC220
@@ -780,7 +780,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -813,7 +813,7 @@ Feature: Dashboard Filter Scenarios
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button

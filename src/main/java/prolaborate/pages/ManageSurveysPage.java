@@ -7,6 +7,9 @@ import prolaborate.utils.WaitUtils;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static prolaborate.utils.WaitUtils.sleep;
+import static prolaborate.utils.WaitUtils.waitForClickable;
+
 public class ManageSurveysPage extends BasePage {
 
     // --- Locators ---
@@ -87,11 +90,11 @@ public class ManageSurveysPage extends BasePage {
 
     /** Applies the Status column filter for the given status value. */
     public void filterByStatus(String status) {
-        WaitUtils.waitForClickable(statusFilter).click();
-        By option = By.xpath("//div[contains(@class,'dropdown') or contains(@class,'filter-panel')]"
-                + "//*[normalize-space()='" + status + "']");
+        waitForClickable(By.xpath("//th//span[text()='Status']/following-sibling::div")).click();
+        waitForClickable(By.xpath("//p-columnfilterformelement//p-multiselect")).click();
+        By option = By.xpath("//p-multiselect-item[.='"+status+"']");
         WaitUtils.waitForClickable(option).click();
-        WaitUtils.waitForAppReady();
+        sleep();
     }
 
     /** Status text of every survey row currently listed. */
@@ -136,6 +139,22 @@ public class ManageSurveysPage extends BasePage {
         By copy = By.xpath("//*[self::button or self::a or self::span][normalize-space()='Copy']");
         WaitUtils.waitForClickable(copy).click();
         WaitUtils.waitForAppReady();
+    }
+
+    // --- Additions for testcase automation (N079, N100) ---
+
+    /**
+     * True when the given column header offers a PrimeNG sort or filter control. Used to assert
+     * that Participant Count and Response are neither sortable nor filterable.
+     */
+    public boolean hasSortOrFilterControl(String columnName) {
+        By control = By.xpath("//app-survey-management-table//th[.//*[normalize-space()='"
+                + columnName + "'] or normalize-space()='" + columnName + "']"
+                + "//*[self::p-sorticon or self::p-columnfilter"
+                + " or contains(@class,'p-sortable-column-icon')"
+                + " or contains(@class,'p-column-filter')]");
+        WaitUtils.waitUntilVisible(mgmtTable);
+        return !driver.findElements(control).isEmpty();
     }
 
     private String surveyRowXpath(String name) {

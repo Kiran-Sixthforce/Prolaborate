@@ -37,9 +37,9 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 		Then Filter button tooltip should be "Filters"
 		And  User click "Filters" button
 		Then Filter panel should be visible
@@ -72,7 +72,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -109,7 +109,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Edit" button
 		And  User click "Add Widget" icon
@@ -117,14 +117,14 @@ Feature: Multi Dashboard Filters
 		And  Enter the widget title "Widget2"
 		And  User click on "Text" widget plus icon
 		And  User enter "Testing" in Text widget
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 		And  User click "Filters" button
 		Then Filter panel should be visible
 		And  User click "Edit" button
 		And  Delete widget "Widget1"
-		And  User click on "Delete" in model window
+		And  User click "Delete" in model window
 		And  User click "Save" button
 		Then Filter button should be Disable
 		Then Filter button tooltip should be "No filterable widgets on this dashboard"
@@ -168,7 +168,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                           |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		Then Stereotype "ArchiMate_ApplicationComponent" should be selected by default in the Filter Panel
@@ -215,7 +215,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -260,7 +260,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -275,7 +275,7 @@ Feature: Multi Dashboard Filters
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ArchiMate_ApplicationCollaboration"
 		Then Confirmation modal should be displayed for changing stereotype
-		And  User click on "Continue" in model window
+		And  User click "Continue" in model window
 		And  User click "Apply" button
 		Then Nested chart render based on following
 			| parentPath             | level | children                                              |
@@ -318,7 +318,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
@@ -343,7 +343,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -351,7 +351,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Apply" button
 		And  User click "Edit" button
 		And  Delete widget "Widget2"
-		And  User click on "Delete" in model window
+		And  User click "Delete" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -396,7 +396,7 @@ Feature: Multi Dashboard Filters
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -477,7 +477,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		Then Dashboard should not contain common dropdown
 
@@ -520,7 +520,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -573,7 +573,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -654,7 +654,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                             |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -716,7 +716,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -729,7 +729,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 		And  User open "Filter bySStereotype" dropdown 1 in designer configuration level 2
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -774,7 +774,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -839,7 +839,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -921,7 +921,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Display Label Field               | Name                             |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
@@ -941,3 +941,335 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
 			| Component4>Collaboration1 | 3     | ApplicationInteraction1,ApplicationInteraction2 |
 
 
+#The Features added by saravanan as follows
+
+	@TC363 @TC364
+	Scenario: After applying the 'Author' property in Filter 1  blocks, verify that the chart is rendered using the 'Author' property
+	After Edit the Filters , check if the Charts  is Render with Edited Datas
+
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Nested Pie" chart type
+		And  User configures Level 1 filter with:
+			| RootPackage                       | Enterprise Architecture Model              |
+			| Source Name                       | 7 Levels                                   |
+			| Filter by Type                    |                                            |
+			| Filter by Stereotype              | ArchiMate3::ArchiMate_ApplicationComponent |
+			| Fully Qualified Name              | true                                       |
+			| Filter by Property Type           |                                            |
+			| Property Search                   |                                            |
+			| Condition                         |                                            |
+			| Filter Value(s)                   |                                            |
+			| Group Level by                    |                                            |
+			| Group Level Search                |                                            |
+			| Color-code pie based on           |                                            |
+			| Color-code pie based on Type Name |                                            |
+			| Display Label Section             | Basic Properties                           |
+			| Display Label Field               | Name                                       |
+		And  User configures Level 2 filter with:
+			| Choose connector direction        | Source To Target                   |
+			| Choose connector Type             | ControlFlow                        |
+			| Choose connector Stereotype       |                                    |
+			| Fully Qualified Name              |                                    |
+			| Filter by Type                    |                                    |
+			| Filter by Stereotype              | ArchiMate_ApplicationCollaboration |
+			| Filter by Property Type           |                                    |
+			| Property Search                   |                                    |
+			| Condition                         |                                    |
+			| Filter Value(s)                   |                                    |
+			| Color-code pie based on           |                                    |
+			| Color-code pie based on Type Name |                                    |
+			| Display Label Section             | Basic Properties                   |
+			| Display Label Field               | Name                               |
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User click "Save" button
+		And  User click "Filters" button
+		And  User open Stereotype* dropdown
+		And  User select from dropdown "ArchiMate_ApplicationCollaboration"
+		And  User click "Add Filter (1/15)" button
+		And  Select a Property Name in add filter model window "Author"
+		And  Select a Condition "Equals"
+		And  Enter the Filter Value in add filter model window "Kesavan"
+		And  User click "Apply" button
+		Then Nested chart render based on following
+			| parentPath            | level | children                                            |
+			| ApplicationComponent1 | 2     | ApplicationCollaboration2,ApplicationCollaboration3 |
+		And  User click the applied filter chip edit icon
+		And  Select a Property Name in add filter model window "Name"
+		And  Select a Condition "Equals"
+		And  Enter the Filter Value in add filter model window "ApplicationCollaboration4"
+		And  User click "Apply" button
+		Then Nested chart render based on following
+			| parentPath             | level | children                  |
+			| ApplicationComponent1  | 2     |                           |
+			| ApplicationComponent10 | 2     |                           |
+			| ApplicationComponent11 | 2     |                           |
+			| ApplicationComponent12 | 2     |                           |
+			| ApplicationComponent13 | 2     |                           |
+			| ApplicationComponent14 | 2     |                           |
+			| ApplicationComponent2  | 2     | ApplicationCollaboration4 |
+			| ApplicationComponent3  | 2     |                           |
+			| ApplicationComponent4  | 2     |                           |
+			| ApplicationComponent5  | 2     |                           |
+			| ApplicationComponent6  | 2     |                           |
+			| ApplicationComponent7  | 2     |                           |
+			| ApplicationComponent8  | 2     |                           |
+			| ApplicationComponent9  | 2     |                           |
+
+
+	@TC366 @TC367
+	Scenario: After applying the 'Enum' property in Filter 1  blocks, verify that the chart is rendered using the 'Enum' property
+	          After Edit the Filters , check if the Charts  is Render with Edited Datas
+
+			And  User click on "Charts" widget plus icon
+			And  User close the choose report window
+			And  User choose "Nested Pie" chart type
+			And  User configures Level 1 filter with:
+				| RootPackage                       | Enterprise Architecture Model              |
+				| Source Name                       | 7 Levels                                   |
+				| Filter by Type                    |                                            |
+				| Filter by Stereotype              | ArchiMate3::ArchiMate_ApplicationComponent |
+				| Fully Qualified Name              | true                                       |
+				| Filter by Property Type           |                                            |
+				| Property Search                   |                                            |
+				| Condition                         |                                            |
+				| Filter Value(s)                   |                                            |
+				| Group Level by                    |                                            |
+				| Group Level Search                |                                            |
+				| Color-code pie based on           |                                            |
+				| Color-code pie based on Type Name |                                            |
+				| Display Label Section             | Basic Properties                           |
+				| Display Label Field               | Name                                       |
+			And  User configures Level 2 filter with:
+				| Choose connector direction        | Source To Target                   |
+				| Choose connector Type             | ControlFlow                        |
+				| Choose connector Stereotype       |                                    |
+				| Fully Qualified Name              |                                    |
+				| Filter by Type                    |                                    |
+				| Filter by Stereotype              | ArchiMate_ApplicationCollaboration |
+				| Filter by Property Type           |                                    |
+				| Property Search                   |                                    |
+				| Condition                         |                                    |
+				| Filter Value(s)                   |                                    |
+				| Color-code pie based on           |                                    |
+				| Color-code pie based on Type Name |                                    |
+				| Display Label Section             | Basic Properties                   |
+				| Display Label Field               | Name                               |
+			And  User click "Next" button
+			And  User click "Next" button
+			And  User click "Save" in model window
+			And  User click "Save" button
+			And  User click "Filters" button
+			And  User open Stereotype* dropdown
+			And  User select from dropdown "ArchiMate_ApplicationCollaboration"
+			And  User click "Add Filter (1/15)" button
+			And  Select a Property Name in add filter model window "demo"
+			And  Select a Condition "Includes"
+			And  Enter the Filter Value in add filter model window "5"
+			And  User click "Apply" button
+			Then Nested chart render based on following
+				| parentPath            | level | children                  |
+				| ApplicationComponent4 | 2     | ApplicationCollaboration5 |
+			And  User click the applied filter chip edit icon
+			And  Select a Property Name in add filter model window "boolean"
+			And  Select a Condition "Includes"
+			And  Enter the Filter Value in add filter model window "True"
+			And  User click "Apply" button
+			Then Nested chart render based on following
+				| parentPath             | level | children                  |
+				| ApplicationComponent1  | 2     | ApplicationCollaboration3 |
+				| ApplicationComponent10 | 2     |                           |
+				| ApplicationComponent11 | 2     |                           |
+				| ApplicationComponent12 | 2     |                           |
+				| ApplicationComponent13 | 2     |                           |
+				| ApplicationComponent14 | 2     |                           |
+				| ApplicationComponent2  | 2     |                           |
+				| ApplicationComponent3  | 2     |                           |
+				| ApplicationComponent4  | 2     | ApplicationCollaboration5 |
+				| ApplicationComponent5  | 2     |                           |
+				| ApplicationComponent6  | 2     |                           |
+				| ApplicationComponent7  | 2     |                           |
+				| ApplicationComponent8  | 2     | ApplicationCollaboration10|
+				| ApplicationComponent9  | 2     |                           |
+
+
+
+			@TC369 @TC370
+			Scenario: After applying the 'Boolean' property in Filter 1  blocks, verify that the chart is rendered using the 'Boolean' property
+			          After Edit the Filters , check if the Charts  is Render with Edited Datas
+
+				And  User click on "Charts" widget plus icon
+				And  User close the choose report window
+				And  User choose "Nested Pie" chart type
+				And  User configures Level 1 filter with:
+					| RootPackage                       | Enterprise Architecture Model              |
+					| Source Name                       | 7 Levels                                   |
+					| Filter by Type                    |                                            |
+					| Filter by Stereotype              | ArchiMate3::ArchiMate_ApplicationComponent |
+					| Fully Qualified Name              | true                                       |
+					| Filter by Property Type           |                                            |
+					| Property Search                   |                                            |
+					| Condition                         |                                            |
+					| Filter Value(s)                   |                                            |
+					| Group Level by                    |                                            |
+					| Group Level Search                |                                            |
+					| Color-code pie based on           |                                            |
+					| Color-code pie based on Type Name |                                            |
+					| Display Label Section             | Basic Properties                           |
+					| Display Label Field               | Name                                       |
+				And  User configures Level 2 filter with:
+					| Choose connector direction        | Source To Target                   |
+					| Choose connector Type             | ControlFlow                        |
+					| Choose connector Stereotype       |                                    |
+					| Fully Qualified Name              |                                    |
+					| Filter by Type                    |                                    |
+					| Filter by Stereotype              | ArchiMate_ApplicationCollaboration |
+					| Filter by Property Type           |                                    |
+					| Property Search                   |                                    |
+					| Condition                         |                                    |
+					| Filter Value(s)                   |                                    |
+					| Color-code pie based on           |                                    |
+					| Color-code pie based on Type Name |                                    |
+					| Display Label Section             | Basic Properties                   |
+					| Display Label Field               | Name                               |
+				And  User click "Next" button
+				And  User click "Next" button
+				And  User click "Save" in model window
+				And  User click "Save" button
+				And  User click "Filters" button
+				And  User open Stereotype* dropdown
+				And  User select from dropdown "ArchiMate_ApplicationCollaboration"
+				And  User click "Add Filter (1/15)" button
+				And  Select a Property Name in add filter model window "boolean"
+				And  Select a Condition "Includes"
+				And  Enter the Filter Value in add filter model window "True"
+				And  User click "Apply" button
+				Then Nested chart render based on following
+					| parentPath             | level | children                  |
+					| ApplicationComponent1  | 2     | ApplicationCollaboration3 |
+					| ApplicationComponent10 | 2     |                           |
+					| ApplicationComponent11 | 2     |                           |
+					| ApplicationComponent12 | 2     |                           |
+					| ApplicationComponent13 | 2     |                           |
+					| ApplicationComponent14 | 2     |                           |
+					| ApplicationComponent2  | 2     |                           |
+					| ApplicationComponent3  | 2     |                           |
+					| ApplicationComponent4  | 2     | ApplicationCollaboration5 |
+					| ApplicationComponent5  | 2     |                           |
+					| ApplicationComponent6  | 2     |                           |
+					| ApplicationComponent7  | 2     |                           |
+					| ApplicationComponent8  | 2     | ApplicationCollaboration10|
+					| ApplicationComponent9  | 2     |                           |
+				And  User click the applied filter chip edit icon
+				And  Select a Property Name in add filter model window "Date"
+				And  Select a Condition "Before"
+				And  Select a From Date "17/Jun/2026"
+				And  User click "Apply" button
+				Then Nested chart render based on following
+					| parentPath             | level | children                  |
+					| ApplicationComponent1  | 2     |                           |
+					| ApplicationComponent10 | 2     |                           |
+					| ApplicationComponent11 | 2     |                           |
+					| ApplicationComponent12 | 2     |                           |
+					| ApplicationComponent13 | 2     |                           |
+					| ApplicationComponent14 | 2     |                           |
+					| ApplicationComponent2  | 2     | 							 |
+					| ApplicationComponent3  | 2     |                           |
+					| ApplicationComponent4  | 2     |                  		 |
+					| ApplicationComponent5  | 2     |                           |
+					| ApplicationComponent6  | 2     |                           |
+					| ApplicationComponent7  | 2     |                           |
+					| ApplicationComponent8  | 2     | 							 |
+					| ApplicationComponent9  | 2     |                           |
+
+
+
+
+				@TC372 @TC373
+				Scenario: After applying the 'Date' property in Filter 1  blocks, verify that the chart is rendered using the 'Date' property
+				After Edit the Filters , check if the Charts  is Render with Edited Datas
+					And  User click on "Charts" widget plus icon
+					And  User close the choose report window
+					And  User choose "Nested Pie" chart type
+					And  User configures Level 1 filter with:
+						| RootPackage                       | Enterprise Architecture Model              |
+						| Source Name                       | 7 Levels                                   |
+						| Filter by Type                    |                                            |
+						| Filter by Stereotype              | ArchiMate3::ArchiMate_ApplicationComponent |
+						| Fully Qualified Name              | true                                       |
+						| Filter by Property Type           |                                            |
+						| Property Search                   |                                            |
+						| Condition                         |                                            |
+						| Filter Value(s)                   |                                            |
+						| Group Level by                    |                                            |
+						| Group Level Search                |                                            |
+						| Color-code pie based on           |                                            |
+						| Color-code pie based on Type Name |                                            |
+						| Display Label Section             | Basic Properties                           |
+						| Display Label Field               | Name                                       |
+					And  User configures Level 2 filter with:
+						| Choose connector direction        | Source To Target                   |
+						| Choose connector Type             | ControlFlow                        |
+						| Choose connector Stereotype       |                                    |
+						| Fully Qualified Name              |                                    |
+						| Filter by Type                    |                                    |
+						| Filter by Stereotype              | ArchiMate_ApplicationCollaboration |
+						| Filter by Property Type           |                                    |
+						| Property Search                   |                                    |
+						| Condition                         |                                    |
+						| Filter Value(s)                   |                                    |
+						| Color-code pie based on           |                                    |
+						| Color-code pie based on Type Name |                                    |
+						| Display Label Section             | Basic Properties                   |
+						| Display Label Field               | Name                               |
+					And  User click "Next" button
+					And  User click "Next" button
+					And  User click "Save" in model window
+					And  User click "Save" button
+					And  User click "Filters" button
+					And  User open Stereotype* dropdown
+					And  User select from dropdown "ArchiMate_ApplicationCollaboration"
+					And  User click "Add Filter (1/15)" button
+					And  Select a Property Name in add filter model window "boolean"
+					And  Select a Condition "Includes"
+					And  Enter the Filter Value in add filter model window "True"
+					And  User click "Apply" button
+					Then Nested chart render based on following
+						| parentPath             | level | children                  |
+						| ApplicationComponent1  | 2     | ApplicationCollaboration3 |
+						| ApplicationComponent10 | 2     |                           |
+						| ApplicationComponent11 | 2     |                           |
+						| ApplicationComponent12 | 2     |                           |
+						| ApplicationComponent13 | 2     |                           |
+						| ApplicationComponent14 | 2     |                           |
+						| ApplicationComponent2  | 2     |                           |
+						| ApplicationComponent3  | 2     |                           |
+						| ApplicationComponent4  | 2     | ApplicationCollaboration5 |
+						| ApplicationComponent5  | 2     |                           |
+						| ApplicationComponent6  | 2     |                           |
+						| ApplicationComponent7  | 2     |                           |
+						| ApplicationComponent8  | 2     | ApplicationCollaboration10|
+						| ApplicationComponent9  | 2     |                           |
+					And  User click the applied filter chip edit icon
+					And  Select a Property Name in add filter model window "Date"
+					And  Select a Condition "Before"
+					And  Select a From Date "22/Jun/2026"
+					And  User click "Apply" button
+					Then Nested chart render based on following
+						| parentPath             | level | children                  |
+						| ApplicationComponent1  | 2     |                           |
+						| ApplicationComponent10 | 2     |                           |
+						| ApplicationComponent11 | 2     |                           |
+						| ApplicationComponent12 | 2     |                           |
+						| ApplicationComponent13 | 2     |                           |
+						| ApplicationComponent14 | 2     |                           |
+						| ApplicationComponent2  | 2     | 							 |
+						| ApplicationComponent3  | 2     |                           |
+						| ApplicationComponent4  | 2     |                  		 |
+						| ApplicationComponent5  | 2     |                           |
+						| ApplicationComponent6  | 2     |                           |
+						| ApplicationComponent7  | 2     |                           |
+						| ApplicationComponent8  | 2     | 							 |
+						| ApplicationComponent9  | 2     |                           |

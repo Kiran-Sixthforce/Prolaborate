@@ -33,7 +33,7 @@ Feature: Dynamic charts - Pie
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -56,7 +56,7 @@ Feature: Dynamic charts - Pie
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -79,7 +79,7 @@ Feature: Dynamic charts - Pie
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -102,7 +102,7 @@ Feature: Dynamic charts - Pie
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Dashboard should not contain common dropdown
@@ -124,7 +124,7 @@ Feature: Dynamic charts - Pie
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
@@ -146,7 +146,7 @@ Feature: Dynamic charts - Pie
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Dashboard should not contain common dropdown
@@ -168,7 +168,7 @@ Feature: Dynamic charts - Pie
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
@@ -190,7 +190,7 @@ Feature: Dynamic charts - Pie
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Dashboard should not contain common dropdown
@@ -212,7 +212,7 @@ Feature: Dynamic charts - Pie
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
@@ -226,7 +226,7 @@ Feature: Dynamic charts - Pie
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
 		And  User click "Next" button
-		And User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Dashboard should not contain common dropdown
@@ -248,7 +248,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -278,7 +278,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Dashboard should contain common dropdown
@@ -313,7 +313,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
@@ -336,7 +336,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
@@ -358,7 +358,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Dashboard should contain common dropdown
@@ -380,7 +380,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Dashboard common dropdown search should properly working for multi language
@@ -412,7 +412,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
@@ -434,7 +434,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Version                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
@@ -465,7 +465,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
@@ -487,7 +487,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Version                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
@@ -511,7 +511,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                                        |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
@@ -538,7 +538,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
@@ -585,7 +585,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -615,7 +615,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | adHoc                                              |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -646,7 +646,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -669,7 +669,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -705,7 +705,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
@@ -727,7 +727,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Version                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Widget 1 filter dropdown should contain created basic properties only "Name"
@@ -750,7 +750,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -777,7 +777,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -800,7 +800,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -831,7 +831,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -862,7 +862,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -893,7 +893,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -918,7 +918,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -946,7 +946,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -961,7 +961,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -984,7 +984,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1015,14 +1015,14 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Modeling Languages" option under Repository Configuration
 		And  User click More on action column of "BPMN 2.0" MDG
 		And  User click "Delete" button
-		And  User click on "Delete" in model window
+		And  User click "Delete" in model window
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
 		And  User open "testDashboard" from the "Dashboards" table
@@ -1046,7 +1046,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1082,7 +1082,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1115,7 +1115,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1141,7 +1141,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                    |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1167,7 +1167,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1193,7 +1193,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                             |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1219,7 +1219,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                             |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1248,12 +1248,12 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                             |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click Edit on action column of "ktest user" User
+		And  User click Edit on action column of "Registered User" User
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1266,7 +1266,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Copy" icon
 		And  Sign out the user
 		And  Get copy url link
-		And  Login as "ktestuser@mail.com"
+		And  Login as "registereduser@mail.com"
 		Then Widget should contain filter dropdown
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "demo"
@@ -1289,7 +1289,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                             |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Share" button
@@ -1318,12 +1318,12 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                             |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click Edit on action column of "ktest user" User
+		And  User click Edit on action column of "Registered User" User
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1335,7 +1335,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Copy" icon
 		And  Sign out the user
 		And  Get copy url link
-		And  Login as "ktestuser@mail.com"
+		And  Login as "registereduser@mail.com"
 		Then Widget should contain filter dropdown
 		And  User open Widget Filter dropdown
 		And  User select from dropdown "demo"
@@ -1358,7 +1358,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1391,7 +1391,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1423,7 +1423,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -1456,7 +1456,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1482,7 +1482,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown
@@ -1508,7 +1508,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1535,7 +1535,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                                               |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1566,7 +1566,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | integer                                            |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
@@ -1589,7 +1589,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
@@ -1611,7 +1611,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 			| Build Chart based on Search | Version                       |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User open Dashboard Filter dropdown

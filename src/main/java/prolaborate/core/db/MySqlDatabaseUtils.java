@@ -217,6 +217,11 @@ public class MySqlDatabaseUtils implements DatabaseService {
         updateDemoValue("13775", "4");
     }
 
+    @Override
+    public void updateDemoValueFor12159() throws Exception {
+        updateDemoValue("12159", "2");
+    }
+
     private static void updateDemoValue(String objectId, String value) throws Exception {
         String query =
                 "UPDATE ea_db.t_objectproperties " +

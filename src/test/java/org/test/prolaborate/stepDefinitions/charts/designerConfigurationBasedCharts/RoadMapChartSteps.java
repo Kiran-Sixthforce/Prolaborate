@@ -122,8 +122,9 @@ public class RoadMapChartSteps extends BaseSteps  {
         List<String> expectedRoadName = new ArrayList<>(Arrays.asList("Activation System_1","Alert DB_1","Billing System_1","Cognos_1","CRM_1","Customer Management System_1","Data Relationship Management_1","Decision Log System_1","Genesys_1","Hyperion_1","Identity Management_1","Invoicing System_1","MIDAS - App_1","PPM_1","Product Catalog_1","Remedy_1","SAM","Self Service Portal_1","TMS"));
         List<String> actualRoadName = new ArrayList<>();
         List<WebElement> roads = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-data-labels')]/*"));
-        for (WebElement road : roads) {
-            scroll(road);
+        for (int i = 0; i < roads.size(); i++) {
+            WebElement road = roads.get(i);
+            scroll(By.xpath("(//*[starts-with(@class,'highcharts-data-labels')]/*)[" + (i + 1) + "]"));
             mouseHover(road);
             WebElement roadName = getDriver().findElement(By.xpath("//*[contains(@class,'highcharts-tooltip')]/*/*[1]"));//road name shown in tooltip when hover in road
             actualRoadName.add(roadName.getText());

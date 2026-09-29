@@ -93,4 +93,47 @@ public class TopNavigationBar extends BasePage {
         }
     }
 
+    // --- In-app notifications (header bell) ---
+    // Added for the Survey notification testcases (N047, N059-N062, N066). The bell locator
+    // above already shipped here, so these extend the existing component rather than adding a
+    // new page object. The panel-item selectors are PROVISIONAL - there is no .ai/dom snapshot
+    // of the opened notification panel; recapture and correct them if they miss.
+
+    private final By notificationPanel = By.xpath(
+            "//div[contains(@class,'dropdown-menu') and contains(@class,'show')]"
+                    + "[.//*[contains(@class,'notification')]]");
+
+    private final By notificationItems = By.xpath(
+            "//div[contains(@class,'dropdown-menu') and contains(@class,'show')]"
+                    + "//*[contains(@class,'notification-item') or contains(@class,'notification-msg')]");
+
+    /** Opens the header notification dropdown. */
+    public void openNotificationPanel() {
+        WaitUtils.waitForClickable(notificationBellIcon).click();
+        WaitUtils.waitForAppReady();
+    }
+
+    /** Text of every notification currently listed in the panel. */
+    public List<String> getNotificationTexts() {
+        WaitUtils.waitForCommonLoader();
+        return driver.findElements(notificationItems).stream()
+                .map(e -> e.getText().replaceAll("\\s+", " ").trim())
+                .filter(t -> !t.isEmpty())
+                .toList();
+    }
+
+    /** True when any listed notification contains the given text fragment. */
+    public boolean hasNotificationContaining(String text) {
+        return getNotificationTexts().stream()
+                .anyMatch(n -> n.toLowerCase().contains(text.toLowerCase()));
+    }
+
+    public boolean isNotificationPanelDisplayed() {
+        try {
+            return WaitUtils.waitUntilVisible(notificationPanel).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
 }

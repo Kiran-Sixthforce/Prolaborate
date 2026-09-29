@@ -661,6 +661,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("User should be navigate to the {string} page")
     public void userShouldBeNavigateToThePage(String expectedPage) {
+        sleep();
         waitForAppReady();
         waitForCommonLoader();
 

@@ -600,7 +600,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User open "Type" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "Component"
 		And  User select "Charts2" from source selection
-		And  User click on "Retain" in model window
+		And  User click "Retain" in model window
 		Then Designer configuration selected data should be retain "TC27 Check if we can retain the selected data in designer configuration when click on Retain in warning message"
 
 	@TC28
@@ -622,7 +622,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User open "Type" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "Component"
 		And  User select "Charts2" from source selection
-		And  User click on "Reset" in model window
+		And  User click "Reset" in model window
 		Then Designer configuration selected data should be rested "TC28 Check if the selected data in the designer get reset when we click on Reset in waring message"
 
 	@TC29
@@ -644,7 +644,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User open "Type" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "Component"
 		And  User select "Charts1" from source selection
-		And  User click on "Retain" in model window
+		And  User click "Retain" in model window
 		Then Source selection selected data should be unchecked "TC29 Check if the selected data get cleared when we uncheck selected package and click on Retain"
 
 	@TC30
@@ -785,9 +785,9 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User select from dropdown "Name"
 		And  User click "Next" button
 		And  User ON edit auto-generated query
-		And  User click on "Ok" in model window
+		And  User click "Ok" in model window
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -842,7 +842,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User select from dropdown "Name"
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu

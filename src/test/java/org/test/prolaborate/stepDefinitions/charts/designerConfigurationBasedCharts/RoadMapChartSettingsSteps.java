@@ -194,8 +194,9 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         System.out.println("Legends Names : " + legendNames);
         System.out.println("colors Shown : " + colors);
         List<WebElement> roads = getDriver().findElements(By.xpath("//*[@class='highcharts-series-group']//*[contains(@class, 'highcharts-tracker')]/*/*"));
-        for (WebElement road : roads) {
-            scroll(road);
+        for (int i = 0; i < roads.size(); i++) {
+            WebElement road = roads.get(i);
+            scroll(By.xpath("(//*[@class='highcharts-series-group']//*[contains(@class, 'highcharts-tracker')]/*/*)[" + (i + 1) + "]"));
             sleep();
             mouseHover(getDriver().findElement(By.xpath("//span[text()='Chart Settings']")));
             sleep();
@@ -421,7 +422,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
     public void specifyStartDateOfChartShouldBeShownInRoadMapChartRow(String date, String testCase) {
         sleep();
         System.out.println(testCase);
-        String chartTimelineStartDate = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-axis-labels')])[1]//*[2]")).getAttribute("textContent");
+        String chartTimelineStartDate = getDriver().findElement(By.xpath("//*[@data-test='road-map-xaxis-labels-0']/*[1]")).getAttribute("textContent");
         System.out.println("chartTimeline start date  : " + chartTimelineStartDate);
         assertEquals(chartTimelineStartDate, date, "Testcase Fail");
         
@@ -493,7 +494,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         sleep();
         System.out.println(testCase);
         List<String> actualTimeline = new ArrayList<>();
-        List<WebElement> timelineDates = getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-axis-labels')])[1]//*"));
+        List<WebElement> timelineDates = getDriver().findElements(By.xpath("//*[@data-test='road-map-xaxis-labels-0']/*"));
         for (WebElement timelineDate : timelineDates) {
             if (timelineDate.isDisplayed() && !timelineDate.getText().trim().isEmpty()) {
                 String chartTimelineStartDate = timelineDate.getText().trim();

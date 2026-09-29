@@ -37,27 +37,10 @@ public class UserGroupInRepositorySteps extends BaseSteps {
         assertTrue(denied, "Unauthorized access was not blocked. URL: " + getDriver().getCurrentUrl());
     }
 
-
-    @Then("Feature set is disabled in the {string} group")
-    public void feature_set_is_disabled_in_the_group_row(String groupName) {
-        sleep();
-        List<WebElement> AllCheckboxes = getDriver().findElements(By.xpath("//fieldset//div[@class='row']//input[@type='checkbox']"));
-
-        for (WebElement checkBox : AllCheckboxes) {
-            String aClass = checkBox.findElement(By.xpath("./preceding::app-checkbox")).getAttribute("class");
-            assert aClass != null;
-            if (aClass.equals("d-none")) {
-                System.out.println("Checkbox is hidden, skipped");
-                continue;
-            }
-            assertFalse(checkBox.isEnabled(),"Check Box of feature set is Enabled : "+checkBox.getAttribute("aria-label"));
-        }
-    }
-
     @And("User assigned all features to the user group")
     public void userAssignedAllFeaturesToTheUserGroup() {
         sleep();
-        scroll(getDriver().findElement(By.xpath("//fieldset/div[2]")));
+        scroll(By.xpath("//fieldset/div[2]"));
         sleep();
         List<WebElement> AllCheckboxes = getDriver().findElements(By.xpath("//fieldset/div[2]//label"));
         int size = AllCheckboxes.size();
@@ -72,21 +55,6 @@ public class UserGroupInRepositorySteps extends BaseSteps {
                 continue;
             }
             checkbox.click();
-        }
-    }
-
-    @And("Remove all features from the group")
-    public void removeAllFeaturesFromTheGroup() {
-        sleep();
-        List<WebElement> AllCheckboxes = getDriver().findElements(By.xpath("//div//app-checkbox//input"));
-        int size = AllCheckboxes.size();
-        System.out.println(size);
-        for (int i = 0; i < size - 1; i++) {
-            if (i == 6) {
-                i++;
-            }
-            AllCheckboxes.get(i).click();
-
         }
     }
 
@@ -138,225 +106,11 @@ public class UserGroupInRepositorySteps extends BaseSteps {
 
     }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    @Then("Features set should be enabled \\(row {int}) {string}")
-    public void featuresSetShouldBeEnabledRow(int row, String testCase) {
-        sleep();
-        System.out.println(testCase);
-        List<WebElement> AllCheckboxes = getDriver().findElements(By.xpath("//input[contains(@class,'input ng-untouched ng-pristine')]"));
-        int size = AllCheckboxes.size();
-
-        for (int i = 0; i < size - 1; i++) {
-            boolean display = AllCheckboxes.get(i).isEnabled();
-            if (display) {
-                System.out.println("checkbox is enabled");
-            } else {
-                System.out.println("checkbox is disabled");
-                break;
-            }
-        }
-
-    }
-
-    @Then("Validate the confirmation popup message \\(row {int}) {string}")
-    public void validateTheConfirmationPopupMessageRow(int row, String testCase) {
-        sleep();
-        System.out.println(testCase);
-        String text = getDriver().findElement(By.xpath("(//ngb-modal-window//div//p)[1]")).getText();
-        System.out.println(text);
-        sleep();
-        if (text.contains("Are you sure you want to delete this User group?")) {
-            System.out.println("confirmation popup message is appear");
-            
-            
-        } else {
-            System.out.println("confirmation popup message is not appear");
-            
-            System.out.println("Testcase fail");
-        }
-    }
-
-    @Then("Validate sort option should be shown in status header \\(row {int}) {string}")
-    public void validateSortOptionShouldBeShownInStatusHeaderRow(int row, String testCase) {
-        sleep();
-        System.out.println(testCase);
-        try {
-            getDriver().findElement(By.xpath("//th[2]//p-sorticon")).isDisplayed();
-            System.out.println("Sort option is shown ");
-            
-            
-        } catch (Exception e) {
-            System.out.println("Sort option is not shown ");
-            
-            System.out.println("Testcase fail");
-        }
-    }
-
-    @Then("Validate list should be in ascending order \\(row {int}) \\(elementIndex {int}) {string}")
-    public void validateListShouldBeInAscendingOrderRowElementIndex(int row, int index, String testCase) {
-        sleep();
-        try {
-            System.out.println(testCase);
-            String[] expectname = {"Administrators", "Default", "ZTest"};
-            String[] expectStatus = {"Active", "Active", "Inactive"};
-            List<Boolean> list = new ArrayList<>();
-            List<WebElement> nameList = getDriver().findElements(By.xpath("//tr//td[" + index + "]"));
-            if (index == 1) {
-                for (int i = 0; i < nameList.size(); i++) {
-                    System.out.println(nameList.get(i).getText());
-                    boolean b = nameList.get(i).getText().equalsIgnoreCase(expectname[i]);
-                    list.add(b);
-                }
-            } else if (index == 2) {
-                for (int i = 0; i < nameList.size(); i++) {
-                    System.out.println(nameList.get(i).getText());
-                    boolean b = nameList.get(i).getText().equalsIgnoreCase(expectStatus[i]);
-                    list.add(b);
-                }
-            }
-            if (!list.contains(false)) {
-                System.out.println("List shows ASCENDING order");
-                
-                System.out.println("--TestCase pass--");
-            } else {
-                System.out.println("List not shows ASCENDING order");
-                
-                System.out.println("--TestCase fail--");
-            }
-        } catch (Exception e) {
-            System.out.println("Error Occurred");
-            
-            System.out.println("--TestCase fail--");
-        }
-    }
-
-    @Then("Validate list should be in descending order \\(row {int}) \\(elementIndex {int}) {string}")
-    public void validateListShouldBeInDescendingOrderRowElementIndex(int row, int index, String testCase) {
-        sleep();
-        try {
-            System.out.println(testCase);
-            String[] expectname = {"ZTest", "Default", "Administrators"};
-            String[] expectStatus = {"Inactive", "Active", "Active"};
-            List<Boolean> list = new ArrayList<>();
-            List<WebElement> nameList = getDriver().findElements(By.xpath("//tr//td[" + index + "]"));
-            if (index == 1) {
-                for (int i = 0; i < nameList.size(); i++) {
-                    System.out.println(nameList.get(i).getText());
-                    boolean b = nameList.get(i).getText().equalsIgnoreCase(expectname[i]);
-                    list.add(b);
-                }
-            } else if (index == 2) {
-                for (int i = 0; i < nameList.size(); i++) {
-                    System.out.println(nameList.get(i).getText());
-                    boolean b = nameList.get(i).getText().equalsIgnoreCase(expectStatus[i]);
-                    list.add(b);
-                }
-
-            }
-            if (!list.contains(false)) {
-                System.out.println("List shows DESCENDING order");
-                
-                System.out.println("--TestCase pass--");
-            } else {
-                System.out.println("List not shows DESCENDING order");
-                
-                System.out.println("--TestCase fail--");
-            }
-        } catch (Exception e) {
-            System.out.println("Error Occurred");
-            
-            System.out.println("--TestCase fail--");
-        }
-    }
-
-    @Then("Validate maximize icon is displayed \\(row {int}) {string}")
-    public void validateMaximizeIconIsDisplayedRow(int row, String testCase) {
-        System.out.println(testCase);
-        try {
-            boolean displayed = getDriver().findElement(By.xpath("//fa-icon[contains(@class,'maxmin-view')]")).isDisplayed();
-            if (displayed) {
-                System.out.println("option is shown");
-                
-                
-            } else {
-                System.out.println("option is not shown");
-                
-                System.out.println("Testcase fail");
-            }
-        } catch (Exception e) {
-            System.out.println("Error Occurred");
-            
-            System.out.println("Testcase fail");
-
-        }
-
-    }
-
-    @Then("Validate maximize option working properly \\(row {int}) {string}")
-    public void validateMaximizeOptionWorkingProperlyRow(int row, String testCase) {
-        System.out.println(testCase);
-        getDriver().findElement(By.xpath("//fa-icon[contains(@class,'maxmin-view')]")).click();
-        String aClass = getDriver().findElement(By.xpath("//div[contains(@class,'ActiveFullView')]")).getAttribute("class");
-        assert aClass != null;
-        if (aClass.contains("fullview")) {
-            System.out.println("Maximize window shown");
-
-            
-        } else {
-            System.out.println("Maximize window not shown");
-
-            System.out.println("Testcase fail");
-        }
-    }
-
-    @Then("Validate updated dashboard is shown in default dashboard field \\(dashboard {string}) \\(row {int}) {string}")
-    public void validateUpdatedDashboardIsShownInDefaultDashboardFieldDashboardRow(String dashboard, int row, String testCase) {
-        sleep();
-        System.out.println(testCase);
-        try {
-            String text = getDriver().findElement(By.xpath("(//ng-select//span)[1]")).getText();
-            if (text.equals(dashboard)) {
-                
-                
-            } else {
-                
-                System.out.println("Testcase fail");
-            }
-        } catch (Exception e) {
-            System.out.println("Dashboard is not updated");
-            
-            System.out.println("Testcase fail");
-        }
-
-    }
-
     @Then("In Administrative Access Featured should be selected {string}")
     public void inAdministrativeAccessFeaturedShouldBeSelected(String selected) {
         waitForAppReady();
         waitForCommonLoader();
-        scroll(getDriver().findElement(By.xpath("//fieldset/div[2]")));
+        scroll(By.xpath("//fieldset/div[2]"));
         sleep();
         List<WebElement> AllCheckboxes = getDriver().findElements(By.xpath("//fieldset/div[2]//input[@type='checkbox']"));
         for (WebElement allCheckbox : AllCheckboxes) {
@@ -410,24 +164,6 @@ public class UserGroupInRepositorySteps extends BaseSteps {
         WebElement body = getDriver().findElement(By.xpath("//app-confirmdialog/div/p"));
         assertEquals(body.getText(), "Are you sure want to remove this user group?");
         System.out.println("Confirmation PopUp window Body content shown Properly");
-    }
-
-    @Then("^User Group should be not listed in (User Group|User Group Management|Add Existing User Group) table \"([^\"]*)\"$")
-    public void userGroupShouldBeNotListedInTable(String action, String expectUserGroupName) {
-        waitForAppReady();
-        waitForCommonLoader();
-        System.out.println("Checking in "+action+" table");
-
-        List<WebElement> userGroupNameList = getDriver().findElements(By.xpath("//td[2]//a//span[text()]"));
-
-        List<String> foundUserGroups = new ArrayList<>();
-        for (WebElement userGroupName : userGroupNameList) {
-            foundUserGroups.add(userGroupName.getText().trim());
-        }
-        System.out.println(foundUserGroups);
-
-        assertFalse(foundUserGroups.contains(expectUserGroupName), "User group is Unavailable\n--->TestCase Fail<---");
-        System.out.println("User Group is Available in Table\n--->TestCase Pass<---");
     }
 
     @Then("Remove option should be disabled")
@@ -531,7 +267,7 @@ public class UserGroupInRepositorySteps extends BaseSteps {
     public void allCheckBoxInAdministrativeAccessShouldBeChecked() {
         waitForAppReady();
         waitForCommonLoader();
-        scroll(getDriver().findElement(By.xpath("//fieldset/div[@class='row']")));
+        scroll(By.xpath("//fieldset/div[@class='row']"));
         sleep();
         List<WebElement> AllCheckboxes = getDriver().findElements(By.xpath("//fieldset//div[@class='row']//app-checkbox"));
         for (WebElement checkbox : AllCheckboxes) {

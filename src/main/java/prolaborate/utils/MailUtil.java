@@ -85,6 +85,85 @@ public class MailUtil {
         return null;
     }
 
+    // --- Recipient-scoped reads (added for the Survey notification testcases N059-N062, N065) ---
+    // The link helpers above only ever look at the newest message. Asserting "participant X was
+    // (not) mailed" and "the mail carried the custom invite message" needs per-recipient access,
+    // so these use Mailpit's search endpoint instead.
+
+    /** Number of messages currently addressed to the given recipient. */
+    public static int getMailCountFor(String recipient) throws IOException {
+        return searchMessages(recipient).length();
+    }
+
+    /**
+     * Waits up to {@code timeoutSeconds} for at least one message addressed to the recipient.
+     * Returns false when none arrives — used for the "no invitation email is sent" assertions,
+     * where the wait doubles as the settle time before declaring the inbox empty.
+     */
+    public static boolean waitForMailFor(String recipient, int timeoutSeconds) throws Exception {
+        long endTime = System.currentTimeMillis() + timeoutSeconds * 1000L;
+        while (System.currentTimeMillis() < endTime) {
+            if (getMailCountFor(recipient) > 0) {
+                return true;
+            }
+            Thread.sleep(2000);
+        }
+        return false;
+    }
+
+    /** Subject of the newest message addressed to the recipient, or an empty string if none. */
+    public static String getLatestMailSubjectFor(String recipient) throws IOException {
+        JSONArray messages = searchMessages(recipient);
+        if (messages.isEmpty()) {
+            return "";
+        }
+        return messages.getJSONObject(0).optString("Subject", "");
+    }
+
+    /**
+     * HTML + text body of the newest message addressed to the recipient, or an empty string if
+     * none. Tags are stripped so callers can assert on the visible wording.
+     */
+    public static String getLatestMailBodyFor(String recipient) throws IOException {
+        JSONArray messages = searchMessages(recipient);
+        if (messages.isEmpty()) {
+            return "";
+        }
+        String id = messages.getJSONObject(0).getString("ID");
+
+        Request request = new Request.Builder()
+                .url(MAILPIT_API + "/message/" + id)
+                .get()
+                .build();
+
+        try (Response response = client.newCall(request).execute()) {
+            if (!response.isSuccessful()) {
+                return "";
+            }
+            JSONObject messageJson = new JSONObject(response.body().string());
+            String body = messageJson.optString("HTML", "") + " " + messageJson.optString("Text", "");
+            return body.replaceAll("<[^>]+>", " ").replaceAll("\\s+", " ").trim();
+        }
+    }
+
+    private static JSONArray searchMessages(String recipient) throws IOException {
+        String query = java.net.URLEncoder.encode("to:" + recipient,
+                java.nio.charset.StandardCharsets.UTF_8);
+
+        Request request = new Request.Builder()
+                .url(MAILPIT_API + "/search?query=" + query)
+                .get()
+                .build();
+
+        try (Response response = client.newCall(request).execute()) {
+            if (!response.isSuccessful()) {
+                return new JSONArray();
+            }
+            JSONObject json = new JSONObject(response.body().string());
+            return json.optJSONArray("messages") == null ? new JSONArray() : json.getJSONArray("messages");
+        }
+    }
+
     public static void deleteAllMails() throws IOException {
         Request request = new Request.Builder()
                 .url(MAILPIT_API + "/messages")

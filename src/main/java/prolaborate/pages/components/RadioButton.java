@@ -1,5 +1,7 @@
 package prolaborate.pages.components;
 
+import lombok.Getter;
+
 public enum RadioButton {
 
     CUSTOMIZED_ACCESS("Customized Access","Customized"),
@@ -8,15 +10,12 @@ public enum RadioButton {
     COUNT("Count","count");
 
     private final String displayName;
+    @Getter
     private final String id;
 
     RadioButton(String displayName, String id) {
         this.displayName = displayName;
         this.id = id;
-    }
-
-    public String getId() {
-        return id;
     }
 
     public static RadioButton fromDisplayName(String name) {

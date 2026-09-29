@@ -212,6 +212,12 @@ public final class WaitUtils {
         return wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
 
+    public static WebElement waitForClickable(WebElement element) {
+        WebDriver driver = getDriver();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+        return wait.until(ExpectedConditions.elementToBeClickable(element));
+    }
+
     public static WebElement waitUntilVisible(By locator) {
         WebDriver driver = getDriver();
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));

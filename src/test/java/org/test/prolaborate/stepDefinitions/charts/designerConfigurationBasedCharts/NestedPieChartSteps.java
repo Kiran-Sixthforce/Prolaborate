@@ -577,7 +577,7 @@ public class NestedPieChartSteps extends BaseSteps  {
         boolean propertyNameField = displayLabelPropertyNameField.equals("Search");
         boolean displayLabelField = propertyTypeField && propertyNameField;
         System.out.println("Display label fields is empty : " + displayLabelField);
-        scroll(getDriver().findElement(By.xpath("//span[text()='Add Level 2']")));
+        scroll(By.xpath("//span[text()='Add Level 2']"));
         getDriver().findElement(By.xpath("//span[text()='Add Level 2']")).click();//add level 2 button
         sleep();
         boolean level2_1 = getDriver().findElements(By.xpath("//div[contains(@class,'level2')]")).isEmpty();

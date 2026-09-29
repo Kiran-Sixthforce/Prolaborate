@@ -43,7 +43,7 @@ Feature: This is for Access Permission
 		Then Repository browser section should shown "Enterprise Architecture Model"
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click on "Discard" in model window
+		And  User click "Discard" in model window
 		And  User click "Create Dashboard" button
 		And  User click "Create New" button
 		And  User click "Add Widget" icon

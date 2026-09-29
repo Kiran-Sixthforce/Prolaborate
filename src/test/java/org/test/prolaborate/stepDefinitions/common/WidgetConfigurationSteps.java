@@ -81,7 +81,7 @@ public class WidgetConfigurationSteps extends BaseSteps {
                 getDriver().findElement(By.xpath("//button[@aria-label='Toggle Repository Browser']")).click();
             }
         }
-        scroll(getDriver().findElement(By.xpath("//*[@aria-label='" + packageName + "']//button[1]")));
+        scroll(By.xpath("//*[@aria-label='" + packageName + "']//button[1]"));
         getDriver().findElement(By.xpath("//*[@aria-label='" + packageName + "']//button[1]")).click();//extend the package
     }
 
@@ -96,7 +96,7 @@ public class WidgetConfigurationSteps extends BaseSteps {
             String artifactName = s.trim();
             By checkbox = By.xpath(
                     "//li[@aria-label='" + artifactName + "']//p-checkbox");
-            scroll(getDriver().findElement(checkbox));
+            scroll(checkbox);
 
             waitUntilVisible(checkbox);
 

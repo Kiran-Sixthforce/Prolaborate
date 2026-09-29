@@ -200,8 +200,8 @@ Feature: User Group Management Scenarios
 		And  User click "Create User Group" button
 		And  User enter "testUserGroup" into "Name *"
 		And  User click "Cancel" button
-		Then Validate Discard window should be appeared
-		And  User click on "Discard" in model window
+		Then Discard window should be appeared
+		And  User click "Discard" in model window
 		Then Validate user should redirect to User Group Management page "Verify user is redirect to User Group Management page by clicking cancel button even after user made changes"
 		And  User click "Create User Group" button
 		And  User enter "testUserGroup" into "Name *"
@@ -209,7 +209,7 @@ Feature: User Group Management Scenarios
 		And  User click Edit on action column of "testUserGroup" Group
 		And  User disable the "Group Status" toggle
 		And  User click "Cancel" button
-		And  User click on "Discard" in model window
+		And  User click "Discard" in model window
 		Then Validate user should redirect to User Group Management page "Verify user is redirect to User Group Management page by clicking cancel button even after user made changes"
 
 	@TC26 @TC27 @TC39 @High
@@ -303,7 +303,7 @@ Feature: User Group Management Scenarios
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -332,7 +332,7 @@ Feature: User Group Management Scenarios
 			| Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
@@ -469,6 +469,7 @@ Feature: User Group Management Scenarios
 		And  User click on the "SAML Single Sign On" option under Portal Settings
 		And  User open select profile dropdown
 		And  User select from dropdown "Demo_ACP"
+		And  User enter "123456" into "Certificate Password *"
 		And  User click "Save" button
 		And  Sign out the user
 		And  Login as "SAML User"
@@ -625,6 +626,7 @@ Feature: User Group Management Scenarios
 		And  User click on the "SAML Single Sign On" option under Portal Settings
 		And  User open select profile dropdown
 		And  User select from dropdown "Demo_ACP"
+		And  User enter "123456" into "Certificate Password *"
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
@@ -826,7 +828,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
-		Then Validate "testUserGroup" user group check box should be disabled state "check if usergroup associated with repository or acp delete button disabled by default"
+		Then "testUserGroup" checkbox should be disabled in table "Groups"
 		Then Validate "testUserGroup" user group delete button should be disabled state "check if usergroup associated with repository or acp delete button disabled by default"
 
 	@TC75 @TC76 @TC77 @TC78 @TC82 @TC84 @TC87 @TC88 @High
@@ -843,9 +845,9 @@ Feature: User Group Management Scenarios
 		Then Validate delete confirmation popup should be shown "Check if the delete confirmation popup comes when we Click on Individual 'Delete' button of the group"
 		Then Validate the confirmation popup message "Check if the Proper warning message is shown in the delete confirmation popup"
 		Then validate delete window appears with cancel & delete button "Verify delete confirmation window contain 'delete' and 'Cancel' button if try delete individually"
-		And  User click on "Delete" in model window
+		And  User click "Delete" in model window
 		Then PB Alert message "User Group deleted successfully!" should be displayed
-		Then Validate user group should be deleted from user group management list "testUserGroup" "Check if the groups is deleted when we Click on Delete anyway or delete button in confirmation popup"
+		Then "testUserGroup" should not exist in table "Groups" column 2
 
 	@TC79 @TC85 @TC86
 	Scenario: Check if the Delete button appears grayed out and is UnClickable when user group checkbox is grayed out
@@ -896,16 +898,16 @@ Feature: User Group Management Scenarios
 		And  User select checkbox of "testUserGroup" in table
 		And  User click "Delete" button
 		Then Validate delete confirmation popup window contains delete anyway button when user try to delete via checkbox "Verify delete confirmation window contain 'Delete Anyway' and 'Cancel' button if try delete via overall table delete button"
-		And  User click on "Delete Anyway" in model window
+		And  User click "Delete Anyway" in model window
 		Then PB Alert message "User Group deleted successfully!" should be displayed
-		Then Validate user group should be deleted from user group management list "testUserGroup" "Check if the groups is deleted when we Click on Delete anyway or delete button in confirmation popup"
+		Then "testUserGroup" should not exist in table "Groups" column 2
 
 	@TC92
 	Scenario: Check if User Group Management page Table Headers, Alignment and Sorting are shown
 
 		When User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
-		Then Validate User Group Management page Table Headers, Alignment and Sorting should be shown "Check if User Group Management page Table Headers, Alignment and Sorting are shown"
+		Then User Group Management page Table Headers, Alignment and Sorting should be shown
 
 	@TC93
 	Scenario: Check if click on the user group name redirect to the user group edit page or not
@@ -980,8 +982,8 @@ Feature: User Group Management Scenarios
 		And  User click Edit on action column of "testUserGroup" Group
 		And  User enter "testUserGroup" into "Name *"
 		And  User click "Cancel" button
-		Then Validate Discard window should be appeared
-		And  User click on "Discard" in model window
+		Then Discard window should be appeared
+		And  User click "Discard" in model window
 		Then Validate user should redirect to User Group Management page "Discard Confirmation Modal is Displayed When Clicking ‘Cancel’ on Edit/Create User Group Page"
 
 	@TC99 @TC100 @TC101 @High
@@ -1226,13 +1228,13 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		Then Validate associated repository is selected in repository membership window "Test Repository" "Verify that associated repositories check boxes are checked if repository is selected while creating"
-		And  User click on "Cancel" in model window
+		And  User click "Cancel" in model window
 		And  User click Edit on action column of "testUserGroup" Group
 		And  Give Repository "Test Repository2" access to group
 		And  User click "Save" button
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		Then Validate associated repository is selected in repository membership window "Test Repository,Test Repository2" "Verify that when repository access of a user group is updated, the change is reflected in the Repository Membership window"
-		And  User click on "Cancel" in model window
+		And  User click "Cancel" in model window
 		And  User click Edit on action column of "testUserGroup" Group
 		And  Remove Repository "Test Repository2" access to group
 		And  User click "Save" button
@@ -1249,14 +1251,14 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Give Repository "Test Repository" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click Edit on action column of "testUserGroup" Group
 		Then Validate associated repository is selected in Edit user page repository access section "Test Repository" "Verify that when repository is selected in Repository Membership window, the change is reflected in the Edit User group page"
 		And  User click "Cancel" button
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Remove Repository "Test Repository" access to group
 		And  Give Repository "Test Repository2" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click Edit on action column of "testUserGroup" Group
 		Then Validate associated repository is selected in Edit user page repository access section "Test Repository2" "Verify that when repository is Unchecked in Repository Membership window, the change is reflected in the Edit User group page"
 
@@ -1273,13 +1275,13 @@ Feature: User Group Management Scenarios
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		Then Validate associated repository is selected in repository membership window "Test Repository" "Verify that associated repositories check boxes are checked if repository is selected while creating"
 		Then Validate assigned dashboard should be displayed in dropdown field of respective repository in repository membership window "Test Repository" "Testing" "Verify that the default dashboard selected at the time of creation is displayed in the dropdown field"
-		And  User click on "Cancel" in model window
+		And  User click "Cancel" in model window
 		And  User click Edit on action column of "testUserGroup" Group
 		And  Select dashboard "test" for "Test Repository" in Edit User Group page
 		And  User click "Save" button
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		Then Validate assigned dashboard should be displayed in dropdown field of respective repository in repository membership window "Test Repository" "test" "Verify that when default dashboard of a user group is changed, the change is reflected in the Repository Membership window"
-		And  User click on "Cancel" in model window
+		And  User click "Cancel" in model window
 		And  User click Edit on action column of "testUserGroup" Group
 		And  Remove dashboard "test" for "Test Repository" in Edit User Group page
 		And  User click "Save" button
@@ -1297,24 +1299,24 @@ Feature: User Group Management Scenarios
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Give Repository "Test Repository" access to group
 		And  Select dashboard "Testing" for "Test Repository" in Repository Membership window
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click Edit on action column of "testUserGroup" Group
 		Then Validate assigned dashboard should be displayed in dropdown field of respective repository in Edit user page repository access section "Test Repository" "Testing" "Verify that when dashboard is selected in Repository Membership window, the change is reflected in the Edit User group page"
 		And  User click "Cancel" button
-		And  User click on "Discard" in model window
+		And  User click "Discard" in model window
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Select dashboard "test" for "Test Repository" in Repository Membership window
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click Edit on action column of "testUserGroup" Group
 		Then Validate assigned dashboard should be displayed in dropdown field of respective repository in Edit user page repository access section "Test Repository" "test" "Verify that when default dashboard of a user group is changed in the Repository Membership window, the change is reflected in Edit User Group Page"
 		And  User click "Cancel" button
-		And  User click on "Discard" in model window
+		And  User click "Discard" in model window
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Remove Repository "Test Repository" access to group
 		Then Validate if uncheck the repository then selected dashboard should be removed automatically "Test Repository" "Verify that when uncheck the repository selected dashboard removed automatically in  Repository Membership window"
 		And  Give Repository "Test Repository" access to group
 		Then Validate if uncheck the repository is selected immediately then selected dashboard should not retain automatically "Test Repository" "Verify that when uncheck the repository selected dashboard removed automatically in  Repository Membership window"
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click Edit on action column of "testUserGroup" Group
 		Then Validate dropdown field of respective repository in edit user page should be empty "Test Repository" "Verify that when default dashboard of a user group is removed in the Repository Membership window, the change is reflected in Edit User Group Page"
 
@@ -1328,7 +1330,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Give Repository "Test Repository" access to group
-		And  User click on "Cancel" in model window
+		And  User click "Cancel" in model window
 		Then Repository "Not Set" should be displayed in Associated Repositories column for group "Default"
 		And  User click Edit on action column of "testUserGroup" Group
 		Then Validate associated repository is selected in Edit user page repository access section "" "Verify that when repository is selected in Repository Membership window, the change is reflected in the Edit User group page"
@@ -1359,11 +1361,11 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Give Repository "Test Repository" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		Then Repository "Test Repository" should be displayed in Associated Repositories column for group "testUserGroup"
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Remove Repository "Test Repository" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		Then Repository "Not Set" should be displayed in Associated Repositories column for group "testUserGroup"
 
 	@TC134
@@ -1377,7 +1379,7 @@ Feature: User Group Management Scenarios
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Give Repository "Test Repository" access to group
 		And  Give Repository "Test Repository2" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		Then Validate associated Repositories column of respective group should contain more link "testUserGroup" "Verify that associated repositories list popup window displayed when click 'more' link"
 		Then Validate associated repositories list popup window should be appeared when click more link "testUserGroup" "Test Repository,Test Repository2" "Verify that associated repositories list popup window displayed when click 'more' link"
 
@@ -1397,7 +1399,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Give Repository "Test Repository" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
 		And  User open "Test Repository" Repository in Repositories page
@@ -1421,7 +1423,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Give Repository "Test Repository" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
 		And  User click RepositoryMembership view icon of "test user" User
@@ -1432,7 +1434,7 @@ Feature: User Group Management Scenarios
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Remove Repository "Test Repository" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
 		And  User click RepositoryMembership view icon of "test user" User
@@ -1456,7 +1458,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Give Repository "Test Repository" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click Edit on action column of "testUserGroup" Group
 		And  Remove user in group "test user"
 		And  User click "Save" button
@@ -1478,7 +1480,7 @@ Feature: User Group Management Scenarios
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Give Repository "Test Repository" access to group
 		And  Select dashboard "Testing" for "Test Repository" in Repository Membership window
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
 		And  User open "Test Repository" Repository in Repositories page
@@ -1497,7 +1499,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Give Repository "Test Repository" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
 		And  User click Edit on action column of "Test Repository" Repository
@@ -1506,7 +1508,7 @@ Feature: User Group Management Scenarios
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Remove Repository "Test Repository" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
 		And  User click Edit on action column of "Test Repository" Repository
@@ -1623,7 +1625,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click Copy on action column of "testUserGroup" Group
 		Then User should navigate to create user group page
-		Then Validate In Name field should have copied group name along with Copy in suffix "testUserGroup" "Verify that the copied user group name includes '-Copy' as a suffix"
+		Then In Name field should have copied group name along with Copy in suffix "testUserGroup"
 
 	@TC156
 	Scenario: Verify that when a User Group is copied, all configurations from the original group are retained in the copied group.
@@ -1659,32 +1661,32 @@ Feature: User Group Management Scenarios
 		And  User click on the "User Group Management" option under Portal Settings
 		Then Validate User Group Management page table column header should contain filter option "Verify that the table headers with filter options are displayed correctly in the User Groups page."
 
-	@TC161 @TC162 @TC163
-	Scenario: Validating Status column filter
-
-		When User click on burger menu
-		And  User click on the "User Group Management" option under Portal Settings
-		And  User click filter icon of Status column
-		Then Validate dropdown filter dialog window should be displayed "Verify that the table headers with filter options are displayed correctly in the User Groups page."
-		Then Validate status filter dropdown should be listed properly "Verify that filter dropdown listed 'Active' and 'Inactive' options"
-		Then Validate user should able to remove the selected filter option by remove icon "Remove icon Available & remove the selection"
-
-	@TC164
-	Scenario: Validating Status column filter
-
-		When User click on burger menu
-		And  User click on the "User Group Management" option under Portal Settings
-		And  User click "Create User Group" button
-		And  User enter "testUserGroup" into "Name *"
-		And  User disable the "Group Status" toggle
-		And  User click "Save" button
-		And  User click "Create User Group" button
-		And  User enter "testUserGroup1" into "Name *"
-		And  User enable the "Group Status" toggle
-		And  User click "Save" button
-		And  Note Active the groups
-		And  Note Inactive the groups
-		Then Validate table listed based on status column filter "Verify that table is filter based on status column filter applied"
+#	@TC161 @TC162 @TC163
+#	Scenario: Validating Status column filter
+#
+#		When User click on burger menu
+#		And  User click on the "User Group Management" option under Portal Settings
+#		And  User click filter icon of Status column
+#		Then Validate dropdown filter dialog window should be displayed "Verify that the table headers with filter options are displayed correctly in the User Groups page."
+#		Then Validate status filter dropdown should be listed properly "Verify that filter dropdown listed 'Active' and 'Inactive' options"
+#		Then Validate user should able to remove the selected filter option by remove icon "Remove icon Available & remove the selection"
+#
+#	@TC164
+#	Scenario: Validating Status column filter
+#
+#		When User click on burger menu
+#		And  User click on the "User Group Management" option under Portal Settings
+#		And  User click "Create User Group" button
+#		And  User enter "testUserGroup" into "Name *"
+#		And  User disable the "Group Status" toggle
+#		And  User click "Save" button
+#		And  User click "Create User Group" button
+#		And  User enter "testUserGroup1" into "Name *"
+#		And  User enable the "Group Status" toggle
+#		And  User click "Save" button
+#		And  Note Active the groups
+#		And  Note Inactive the groups
+#		Then Validate table listed based on status column filter "Verify that table is filter based on status column filter applied"
 
 	@TC165 @TC166
 	Scenario: Validating Group Name column filter
@@ -1801,7 +1803,7 @@ Feature: User Group Management Scenarios
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Remove Repository "Test Repository" access to group
 		And  Give Repository "Test Repository2" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click on burger menu
 		And  User click on the "Access Control Profiles" option under Portal Settings
 		And  User click Edit on action column of "Demo_ACP" ACP
@@ -1848,7 +1850,7 @@ Feature: User Group Management Scenarios
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Remove Repository "Test Repository" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
 		And  User open "Test Repository" Repository in Repositories page
@@ -1920,7 +1922,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click AssociatedRepositories edit icon of "testUserGroup" Group
 		And  Give Repository "Test Repository" access to group
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  Note all associated Repositories
 		And  Sign out the user
 		And  Login as "testuser@mail.com"

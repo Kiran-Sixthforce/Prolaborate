@@ -30,7 +30,7 @@ Feature: Dashboard Filter Scenarios
 			| Condition               |                                            |
 			| Filter Value(s)         |                                            |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -58,7 +58,7 @@ Feature: Dashboard Filter Scenarios
 			| Condition               |                                            |
 			| Filter Value(s)         |                                            |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -96,7 +96,7 @@ Feature: Dashboard Filter Scenarios
 			| Condition               |                                            |
 			| Filter Value(s)         |                                            |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -128,7 +128,7 @@ Feature: Dashboard Filter Scenarios
 			| Condition               |                                            |
 			| Filter Value(s)         |                                            |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -160,12 +160,12 @@ Feature: Dashboard Filter Scenarios
 			| Condition               |                                            |
 			| Filter Value(s)         |                                            |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click Edit on action column of "ktest user" User
+		And  User click Edit on action column of "Registered User" User
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
@@ -184,7 +184,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Copy" icon
 		And  Sign out the user
 		And  Get copy url link
-		And  Login as "ktestuser@mail.com"
+		And  Login as "registereduser@mail.com"
 		Then Report table should contain following artifacts "PPM,TMS"
 
 	@TC123
@@ -202,15 +202,15 @@ Feature: Dashboard Filter Scenarios
 			| Condition               |                                            |
 			| Filter Value(s)         |                                            |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click Edit on action column of "ktest user" User
+		And  User click Edit on action column of "Registered User" User
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
-		And  User click Edit on action column of "ktest user" User
+		And  User click Edit on action column of "Registered User" User
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
 		And  User open "testDashboard" from the "Dashboards" table
@@ -224,7 +224,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Apply" button
 		And  User navigate to incognito browser and get "https://localhost/Account/Login?"
 		And  Switch to incognito window
-		And  Login as "ktestuser@mail.com"
+		And  Login as "registereduser@mail.com"
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ArchiMate_ApplicationComponent"
@@ -251,7 +251,7 @@ Feature: Dashboard Filter Scenarios
 			| Condition               |                                            |
 			| Filter Value(s)         |                                            |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -280,7 +280,7 @@ Feature: Dashboard Filter Scenarios
 			| Condition               |                               |
 			| Filter Value(s)         |                               |
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And User click "View all" button
@@ -300,20 +300,20 @@ Feature: Dashboard Filter Scenarios
 		And  User selects "Multiple_Stereotype" from the Report selection popup
 		And  User click "Use Report" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Edit" button
 		And  User click on configure of Widget "Widget1"
 		And  User enable the "Edit Designer From Reference" toggle
-		And  User click on "Ok" in model window
+		And  User click "Ok" in model window
 		And  User open "Stereotype" dropdown 1 in designer configuration level 0
 		And  User unselect from dropdown "Prolaborate::ProlTask"
 		And  User open "Stereotype" dropdown 1 in designer configuration level 0
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 
 	@TC145 @TC147 @TC148 @TC149 @TC150
 	Scenario: Validating by use report from report configuration
@@ -321,10 +321,10 @@ Feature: Dashboard Filter Scenarios
 		And  User selects "Single_Stereotype" from the Report selection popup
 		And  User click "Use Report" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-		Then Filter button should be visible
+		Then "Filters" button should be visible
 		And  User click "Filters" button
 		Then Filter panel should be visible
 		And  User click "Add Filter (1/15)" button
@@ -355,7 +355,7 @@ Feature: Dashboard Filter Scenarios
 		And  User selects "Single_Stereotype" from the Report selection popup
 		And  User click "Use Report" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -376,7 +376,7 @@ Feature: Dashboard Filter Scenarios
 		And  User selects "Single_Stereotype" from the Report selection popup
 		And  User click "Use Report" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button
@@ -400,12 +400,12 @@ Feature: Dashboard Filter Scenarios
 		And  User selects "Single_Stereotype" from the Report selection popup
 		And  User click "Use Report" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click Edit on action column of "ktest user" User
+		And  User click Edit on action column of "Registered User" User
 		And  Select Default Dashboard "testDashboard"
 		And  User click "Save" button
 		And  User open top menu "Dashboards"
@@ -422,7 +422,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Copy" icon
 		And  Sign out the user
 		And  Get copy url link
-		And  Login as "ktestuser@mail.com"
+		And  Login as "registereduser@mail.com"
 		Then Report table should contain following artifacts "ProlTask1"
 
 	@TC156 @TC157
@@ -431,7 +431,7 @@ Feature: Dashboard Filter Scenarios
 		And  User selects "Single_Stereotype" from the Report selection popup
 		And  User click "Use Report" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Filters" button

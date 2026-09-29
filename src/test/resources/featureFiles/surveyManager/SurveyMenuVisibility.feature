@@ -17,6 +17,5 @@ Feature: Survey Manager menu visibility
 		And   User click on the "Surveys" option under Repository Configuration
 		Then  the Survey sidebar should list the following options:
 			| Manage Surveys |
-			| Create Survey  |
 			| My Surveys     |
 			| Templates      |

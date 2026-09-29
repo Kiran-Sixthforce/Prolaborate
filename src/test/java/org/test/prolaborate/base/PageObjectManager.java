@@ -20,6 +20,8 @@ public final class PageObjectManager {
     private ManageSurveysPage manageSurveysPageInstance;
     private CreateSurveyPage createSurveyPageInstance;
     private SurveyDetailPage surveyDetailPageInstance;
+    private SurveyRespondPage surveyRespondPageInstance;
+    private SurveyTemplatesPage surveyTemplatesPageInstance;
 
     public PageObjectManager(WebDriver driver) {
         this.driver = driver;
@@ -107,6 +109,20 @@ public final class PageObjectManager {
             surveyDetailPageInstance = new SurveyDetailPage(driver);
         }
         return surveyDetailPageInstance;
+    }
+
+    public SurveyRespondPage surveyRespondPage() {
+        if (surveyRespondPageInstance == null) {
+            surveyRespondPageInstance = new SurveyRespondPage(driver);
+        }
+        return surveyRespondPageInstance;
+    }
+
+    public SurveyTemplatesPage surveyTemplatesPage() {
+        if (surveyTemplatesPageInstance == null) {
+            surveyTemplatesPageInstance = new SurveyTemplatesPage(driver);
+        }
+        return surveyTemplatesPageInstance;
     }
 
 }

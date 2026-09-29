@@ -310,6 +310,31 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         );
     }
 
+    @Then("Dropdown should not contain {string}")
+    public void dropdownShouldNotContain(String unexpectedValues) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<String> unexpected = Arrays.stream(unexpectedValues.split(","))
+                .map(String::trim)
+                .toList();
+
+        By dropdownList = By.xpath("//ng-dropdown-panel//*[@role='option'] | //a[contains(@data-test,'-action-')]");
+
+        List<String> actual = getDriver().findElements(dropdownList)
+                .stream()
+                .map(e -> e.getText().trim())
+                .toList();
+
+        for (String value : unexpected) {
+            assertFalse(
+                    actual.contains(value),
+                    "Dropdown should not contain '" + value + "'. Actual values: " + actual
+            );
+        }
+    }
+
     @Then("^The Condition field and values field should be (enabled|disable) state \"([^\"]*)\"$")
     public void theConditionFieldAndValuesFieldShouldBeEnabledState(String action, String testCase) {
         sleep();
@@ -372,9 +397,9 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         List<String> actualElementName = new ArrayList<>();
-        List<WebElement> elementsName = getDriver().findElements(By.xpath("//*[contains(@class,'highcharts-label highcharts')]"));
+        List<WebElement> elementsName = getDriver().findElements(By.xpath("//*[@data-test='chart-label']"));
         for (WebElement elementName : elementsName) {
-            actualElementName.add(elementName.getText());
+            actualElementName.add(elementName.getAttribute("data-test-name"));
         }
         System.out.println(actualElementName);
         String lastBar = actualElementName.get(4);
@@ -441,14 +466,17 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         assertEquals(toolTip.getText(),"Plan");
     }
 
-    @Then("Information should not shown in rendering chart when hover the road bar {string}")
-    public void informationShouldNotShownInRenderingChartWhenHoverTheRoadBar(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        WebElement elementsName = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-label highcharts')]/*[text()])[1]"));//road bar
-        mouseHover(elementsName);
-        WebElement toolTip = getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-label highcharts-tooltip')]/*/*[1]"));
-        assertTrue(toolTip.isDisplayed());
+    @Then("Information should not shown in rendering chart when hover the road bar")
+    public void informationShouldNotShownInRenderingChartWhenHoverTheRoadBar() {
+        waitForAppReady();
+        waitForCommonLoader();
+        WebElement roadBar = getDriver().findElement(By.xpath("(//*[@data-test='chart-label'])[1]"));//road bar
+        mouseHover(roadBar);
+        List<WebElement> toolTips = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-label highcharts-tooltip')]"));
+
+        assertTrue(
+                toolTips.isEmpty() ,
+                "Tooltip information should not be displayed when hovering over the road bar");
     }
 
     @Then("Legend ellipsis toggle option should be shown in chart settings page {string}")
@@ -679,11 +707,11 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     }
 
-    @Then("Lifecycle road map bar should not be clickable and not shown property window after click {string}")
-    public void lifecycleRoadMapBarShouldNotBeClickableAndNotShownPropertyWindowAfterClick(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        WebElement elementBar = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-data-labels')]//*[text()])[1]"));
+    @Then("Lifecycle road map bar should not be clickable and not shown property window after click")
+    public void lifecycleRoadMapBarShouldNotBeClickableAndNotShownPropertyWindowAfterClick() {
+        waitForAppReady();
+        waitForCommonLoader();
+        WebElement elementBar = getDriver().findElement(By.xpath("(//*[@data-test='chart-label'])[1]"));
         elementBar.click();
         boolean isOpen = !getDriver().findElements(By.cssSelector("app-property-window")).isEmpty();
         assertFalse(isOpen);
@@ -766,9 +794,27 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Lifecycle road map should be shown based on start date and end date range {string}")
     public void lifecycleRoadMapShouldBeShownBasedOnStartDateAndEndDateRange(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        assertTrue(getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-axis-labels highcharts-xaxis')][1]/*[text()='05-Jul-23']")).isDisplayed(), "TestCase Fail"); //validate for chose start date shown
+        waitForAppReady();
+        waitForCommonLoader();
+        List<WebElement> dateLabels = getDriver().findElements(By.xpath("//*[@data-test='advanced-road-map-xaxis-label-1']"));
+
+        List<String> visibleDates = dateLabels.stream()
+                .filter(WebElement::isDisplayed)
+                .map(e -> e.getAttribute("data-test-label"))
+                .filter(Objects::nonNull)
+                .filter(date -> !date.isBlank())
+                .toList();
+
+        assertFalse(visibleDates.isEmpty(), "No visible date labels found");
+
+        String actualStartDate = visibleDates.get(0);
+        String actualEndDate = visibleDates.get(visibleDates.size() - 1);
+
+        assertEquals(actualStartDate, "Sunday, July 2",
+                "Start date is incorrect");
+
+        assertEquals(actualEndDate, "Thursday, July 6",
+                "End date is incorrect");
    }
 
     @Then("Date format option should be shown in lifecycle road map time line chart settings {string}")
@@ -1012,11 +1058,11 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         assertTrue(getDriver().findElement(By.xpath("//div[text()='Not configured yet!']")).isDisplayed(), "TestCase Fail");//validate milestone details fields
    }
 
-    @Then("Milestone should be removed from the chart {string}")
-    public void milestoneShouldBeRemovedFromTheChart(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        assertFalse(getDriver().findElement(By.xpath("//span[text()='test']")).isDisplayed(), "TestCase Fail");//validate milestone
+    @Then("Milestone should be removed from the chart")
+    public void milestoneShouldBeRemovedFromTheChart() {
+        waitForAppReady();
+        waitForCommonLoader();
+        assertTrue(getDriver().findElements(By.xpath("//span[text()='test']")).isEmpty(), "TestCase Fail");//validate milestone
    }
 
     @Then("Milestones color option should be shown in milestone settings {string}")
@@ -1037,10 +1083,9 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         assertTrue(getDriver().findElement(By.xpath("//span[text()='Refresh Chart Preview']")).isDisplayed(), "TestCase Fail");//Refresh Chart Preview button
    }
 
-    @Then("Previous button should be appeared {string}")
-    public void previousButtonShouldBeAppeared(String testCase) {
+    @Then("Previous button should be appeared")
+    public void previousButtonShouldBeAppeared() {
         sleep();
-        System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//span[text()='Prev']/parent::button")).isDisplayed(), "TestCase Fail");//previous button
    }
 

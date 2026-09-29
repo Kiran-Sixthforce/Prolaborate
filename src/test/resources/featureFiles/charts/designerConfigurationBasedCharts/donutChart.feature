@@ -35,7 +35,7 @@ Feature: Donut chart widget TestCases
       | Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "Module1"
@@ -69,7 +69,7 @@ Feature: Donut chart widget TestCases
       | Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "Module1"
@@ -103,7 +103,7 @@ Feature: Donut chart widget TestCases
       | Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "Module1"
@@ -137,7 +137,7 @@ Feature: Donut chart widget TestCases
       | Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart should render based on following "ProlTask2"
@@ -171,7 +171,7 @@ Feature: Donut chart widget TestCases
       | Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "ProlTask1"
@@ -205,7 +205,7 @@ Feature: Donut chart widget TestCases
       | Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		Then Chart "Widget1" should display no data message "No matching records. Try adjusting your filters."
@@ -239,7 +239,7 @@ Feature: Donut chart widget TestCases
       | Build Chart based on Search | Author                        |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "HP"
@@ -273,7 +273,7 @@ Feature: Donut chart widget TestCases
       | Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "ProlTask1,ProlTask2"
@@ -308,12 +308,12 @@ Feature: Donut chart widget TestCases
     And  User select from dropdown "Name"
     And  User click "Next" button
     And  User ON edit auto-generated query
-    And  User click on "Ok" in model window
+    And  User click "Ok" in model window
     And  User click "Set Placeholder Values" button
     And  User enter placeholder value of "FilterValues" is "1"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User click "Next" button
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -348,7 +348,7 @@ Feature: Donut chart widget TestCases
       | Build Chart based on Search | demo                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart legends should be displayed based on chosen in Build Chart based on "1,2" "TC10 Check if the legends are render based on the tagged value we chose in Build Chart Based On"
@@ -382,7 +382,7 @@ Feature: Donut chart widget TestCases
       | Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart legends should be displayed based on chosen in Build Chart based on "Module1,ProlTask1,ProlTask2" "TC11 Check if the legends are rendering based on the basic property we choose in Build Chart Based ON"
@@ -416,7 +416,7 @@ Feature: Donut chart widget TestCases
       | Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "Module1,ProlTask1,ProlTask2"
@@ -450,7 +450,7 @@ Feature: Donut chart widget TestCases
       | Build Chart based on Search | Name                          |
 		And  User click "Next" button
 		And  User click "Next" button
-		And  User click on "Save" in model window
+		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
     Then Chart should render based on following "Module1,ProlTask1,ProlTask2"

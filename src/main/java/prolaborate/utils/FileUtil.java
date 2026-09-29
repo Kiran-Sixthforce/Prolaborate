@@ -2,13 +2,13 @@ package prolaborate.utils;
 
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
+import org.apache.poi.ss.usermodel.*;
 import prolaborate.utils.ConfigReader;
 
-import java.io.BufferedInputStream;
-import java.io.File;
-import java.io.IOException;
-import java.io.InputStream;
+import java.io.*;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 
 import static prolaborate.utils.WaitUtils.sleep;
 
@@ -39,6 +39,28 @@ public class FileUtil {
         return false;
     }
 
+    /**
+     * Removes a previously downloaded file so a re-export starts from a known state.
+     * Required before timing a download (see {@link #millisUntilDownloaded(String, int)}) —
+     * otherwise a stale file makes the measurement meaningless.
+     */
+    public static boolean deleteDownloadedFile(String fileName) {
+        File file = new File(ConfigReader.get("downloadPath"), fileName);
+        return !file.exists() || file.delete();
+    }
+
+    /**
+     * Milliseconds elapsed until the named file appears in the download folder, or -1 if it did
+     * not arrive within the timeout. Callers must delete any prior copy first.
+     */
+    public static long millisUntilDownloaded(String fileName, int timeoutSeconds) {
+        long start = System.currentTimeMillis();
+        if (isFileDownloaded(fileName, timeoutSeconds)) {
+            return System.currentTimeMillis() - start;
+        }
+        return -1;
+    }
+
     public static void validatePdf(String fileName) throws IOException {
 
         URL url = new URL("file:///D:/eclipse/Prolaborate_Git/Prolaborate31-08-2023/Prolaborate31-08-2023/TestData/" + fileName + ".pdf");
@@ -60,21 +82,29 @@ public class FileUtil {
     // sheet names. This validates content presence without adding an Excel library.
 
     /** All string values stored in the workbook's shared string table. */
-    public static java.util.List<String> readXlsxStrings(String fileName) throws IOException {
+    public static List<String> readXlsxStrings(String fileName) throws IOException {
+
         File file = new File(ConfigReader.get("downloadPath"), fileName);
-        java.util.List<String> values = new java.util.ArrayList<>();
-        try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(file)) {
-            java.util.zip.ZipEntry entry = zip.getEntry("xl/sharedStrings.xml");
-            if (entry != null) {
-                String xml = readEntry(zip, entry);
-                java.util.regex.Matcher m = java.util.regex.Pattern
-                        .compile("<t[^>]*>(.*?)</t>", java.util.regex.Pattern.DOTALL)
-                        .matcher(xml);
-                while (m.find()) {
-                    values.add(m.group(1).trim());
+
+        List<String> values = new ArrayList<>();
+
+        try (FileInputStream fis = new FileInputStream(file);
+             Workbook workbook = WorkbookFactory.create(fis)) {
+
+            Sheet sheet = workbook.getSheetAt(0);
+
+            for (Row row : sheet) {
+                for (Cell cell : row) {
+
+                    String value = new DataFormatter().formatCellValue(cell).trim();
+
+                    if (!value.isEmpty()) {
+                        values.add(value);
+                    }
                 }
             }
         }
+
         return values;
     }
 

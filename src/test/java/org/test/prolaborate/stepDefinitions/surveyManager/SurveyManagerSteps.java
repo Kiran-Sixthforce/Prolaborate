@@ -1,19 +1,31 @@
 package org.test.prolaborate.stepDefinitions.surveyManager;
 
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.Select;
 import org.test.prolaborate.base.BaseSteps;
+import prolaborate.utils.ActionUtils;
 import prolaborate.utils.FileUtil;
 import prolaborate.utils.WaitUtils;
 
 import java.io.IOException;
-import java.util.List;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.TextStyle;
+import java.time.temporal.ChronoUnit;
+import java.util.*;
 
+import static org.test.prolaborate.stepDefinitions.common.DashboardFilterPanelSteps.selectedToDate;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
+import static prolaborate.core.driver.DriverManager.getDriver;
+import static prolaborate.utils.TableUtil.getTableColumnValue;
+import static prolaborate.utils.WaitUtils.*;
 
 public class SurveyManagerSteps extends BaseSteps {
 
@@ -54,22 +66,10 @@ public class SurveyManagerSteps extends BaseSteps {
         }
     }
 
-    @Then("the Survey sidebar should list only {string}")
-    public void theSurveySidebarShouldListOnly(String option) {
-        List<String> items = surveyManagerPage().getSidebarItemNames();
-        assertTrue(items.contains(option), "'" + option + "' not shown in sidebar; found: " + items);
-        assertEquals(items.size(), 1, "Sidebar should list only '" + option + "' but found: " + items);
-    }
-
     @Then("Permission Denied page should be displayed")
     public void permissionDeniedPageShouldBeDisplayed() {
         assertTrue(surveyManagerPage().isPermissionDeniedDisplayed(),
                 "Permission Denied page is not displayed");
-    }
-
-    @When("User open survey {string}")
-    public void userOpenSurvey(String name) {
-        manageSurveysPage().openSurvey(name);
     }
 
     // --- Manage Surveys table (N007, N008, N009, N010, N011) ---
@@ -101,45 +101,23 @@ public class SurveyManagerSteps extends BaseSteps {
         }
     }
 
-    @Then("Survey {string} should not be listed in the Manage Surveys table")
-    public void surveyShouldNotBeListed(String name) {
-        assertFalse(manageSurveysPage().isSurveyListed(name),
-                "Survey '" + name + "' is still listed");
-    }
-
-    @Then("Delete option should not be shown for survey {string}")
-    public void deleteOptionShouldNotBeShownForSurvey(String name) {
-        assertFalse(manageSurveysPage().isDeleteOptionVisibleForSurvey(name),
-                "Delete option is shown for survey '" + name + "'");
-    }
-
-    @When("User copy survey {string}")
-    public void userCopySurvey(String name) {
-        manageSurveysPage().copySurvey(name);
-    }
-
-    @Then("Survey {string} status should be {string}")
-    public void surveyStatusShouldBe(String name, String status) {
-        assertEquals(manageSurveysPage().getSurveyStatus(name), status,
-                "Survey '" + name + "' status mismatch");
-    }
-
     // --- Create Survey validation & question authoring (N013, N016, N018-N022) ---
 
     @Then("Survey name error should be {string}")
     public void surveyNameErrorShouldBe(String expected) {
-        String actual = WaitUtils.waitUntilVisible(By.xpath("//app-validation")).getText();
+        sleep();
+        String actual = WaitUtils.waitUntilVisible(By.xpath("//*[@controlname='surveyName']//following-sibling::div[contains(@class,'form-error-msg')]")).getText();
         assertEquals(actual, expected, "Survey name error mismatch");
     }
 
-    @When("User add a {string} question {string}")
-    public void userAddAQuestion(String type, String text) {
-        createSurveyPage().addQuestion(type, text);
+    @When("User add a Q{int} {string} question {string}")
+    public void userAddAQuestion(int questionNum, String type, String text) {
+        createSurveyPage().addQuestion(questionNum, type, text);
     }
 
-    @When("User add a {string} question {string} with options:")
-    public void userAddAQuestionWithOptions(String type, String text, DataTable options) {
-        createSurveyPage().addChoiceQuestion(type, text, options.asList());
+    @When("User add a Q{int} {string} question {string} with options:")
+    public void userAddAQuestionWithOptions(int questionNum, String type, String text, DataTable options) {
+        createSurveyPage().addChoiceQuestion(questionNum, type, text, options.asList());
     }
 
     @Then("Survey should contain {int} questions")
@@ -147,35 +125,21 @@ public class SurveyManagerSteps extends BaseSteps {
         assertEquals(createSurveyPage().getQuestionCount(), count, "Survey question count mismatch");
     }
 
-    @Then("No-questions message should be displayed {string}")
-    public void noQuestionsMessageShouldBeDisplayed(String expected) {
-        assertTrue(createSurveyPage().isNoQuestionsMessageDisplayed(),
-                "No-questions message is not displayed");
-        assertEquals(createSurveyPage().getNoQuestionsMessage(), expected,
-                "No-questions message mismatch");
-    }
-
-    @Then("Survey should be published successfully")
-    public void surveyShouldBePublishedSuccessfully() {
-        assertTrue(createSurveyPage().isPublishSuccessful(),
-                "Survey was not published successfully");
-    }
-
-    @Then("Choice question validation message should be {string}")
-    public void choiceQuestionValidationMessageShouldBe(String expected) {
-        assertEquals(createSurveyPage().getChoiceValidationMessage(), expected,
-                "Choice validation message mismatch");
-    }
-
     @When("User drag survey question {string} above {string}")
     public void userDragSurveyQuestionAbove(String source, String target) {
         createSurveyPage().dragQuestionAbove(source, target);
     }
 
-    @Then("Survey question order should be {string}")
-    public void surveyQuestionOrderShouldBe(String expectedOrder) {
-        String actual = String.join(", ", createSurveyPage().getQuestionOrder());
-        assertEquals(actual, expectedOrder, "Survey question order mismatch");
+    @Then("survey questions should be displayed in the following order")
+    public void surveyQuestionsShouldBeDisplayedInTheFollowingOrder(DataTable dataTable) {
+
+        List<String> expectedOrder = dataTable.asList();
+        List<String> actualOrder = createSurveyPage().getQuestionOrder();
+        System.out.println(actualOrder);
+        System.out.println(expectedOrder);
+
+        assertEquals(actualOrder, expectedOrder,
+                "Survey question order mismatch");
     }
 
     @Then("Add question control should be disabled")
@@ -208,55 +172,6 @@ public class SurveyManagerSteps extends BaseSteps {
                 "Participant list does not contain '" + name + "'");
     }
 
-    @Then("AD group {string} should not be directly selectable as participant")
-    public void adGroupShouldNotBeDirectlySelectable(String group) {
-        assertFalse(createSurveyPage().isAdGroupDirectlySelectable(group),
-                "AD group '" + group + "' is directly selectable as participant");
-    }
-
-    @When("User search invite user {string}")
-    public void userSearchInviteUser(String name) {
-        createSurveyPage().searchInviteUser(name);
-    }
-
-    @Then("User {string} should not be available as a participant")
-    public void userShouldNotBeAvailableAsParticipant(String name) {
-        assertFalse(createSurveyPage().isUserAvailableToInvite(name),
-                "User '" + name + "' is available as a participant");
-    }
-
-    @Then("Co-author and participant conflict error should be displayed {string}")
-    public void coAuthorAndParticipantConflictError(String expected) {
-        assertEquals(createSurveyPage().getCoAuthorParticipantConflictError(), expected,
-                "Co-author/participant conflict error mismatch");
-    }
-
-    // --- Publish / status / close / revert lifecycle (N029, N030, N034, N035) ---
-
-    @When("User set survey start date {string}")
-    public void userSetSurveyStartDate(String date) {
-        createSurveyPage().selectStartDate(date);
-    }
-
-    @Then("Revert to Draft option should not be available")
-    public void revertToDraftOptionShouldNotBeAvailable() {
-        assertFalse(surveyDetailPage().isRevertToDraftAvailable(),
-                "Revert to Draft option is available");
-    }
-
-    @Then("Non-completed participants should be set to Closed")
-    public void nonCompletedParticipantsShouldBeSetToClosed() {
-        for (String status : surveyDetailPage().getParticipantStatuses()) {
-            assertTrue(status.equals("Closed") || status.equals("Completed"),
-                    "Participant status '" + status + "' is neither Closed nor Completed");
-        }
-    }
-
-    @Then("Close option should not be available")
-    public void closeOptionShouldNotBeAvailable() {
-        assertFalse(surveyDetailPage().isCloseOptionAvailable(), "Close option is available");
-    }
-
     // --- Survey Detail page: tabs, overview, responses, export (N038-N043) ---
 
     @Then("Survey Detail should show {string} and {string} tabs")
@@ -275,33 +190,502 @@ public class SurveyManagerSteps extends BaseSteps {
 
     @Then("Due Date card should show a days-left sub-label")
     public void dueDateCardShouldShowDaysLeftSubLabel() {
-        assertTrue(surveyDetailPage().hasDueDateDaysLeftSubLabel(),
-                "Due Date card has no days-left sub-label");
-    }
+        waitForAppReady();
+        waitForCommonLoader();
 
-    @Then("Response recommendation for {string} should be {string}")
-    public void responseRecommendationForShouldBe(String question, String expected) {
-        assertEquals(surveyDetailPage().getRecommendation(question), expected,
-                "Recommendation mismatch for '" + question + "'");
-    }
+        String text = getDriver().findElement(By.cssSelector("app-survey-detail-overview .stat-card .stat-value > span")).getText(); // e.g. "(5 Days left)"
 
-    @Then("Responses tab should not be available")
-    public void responsesTabShouldNotBeAvailable() {
-        assertFalse(surveyDetailPage().isResponsesTabAvailable(), "Responses tab is available");
-    }
+        int actualDays = Integer.parseInt(text.replaceAll("\\D+", ""));
 
-    @Then("Export option should not be available")
-    public void exportOptionShouldNotBeAvailable() {
-        assertFalse(surveyDetailPage().isExportAvailable(), "Export option is available");
+        long expectedDays = ChronoUnit.DAYS.between(LocalDate.now(), selectedToDate);
+
+        assertEquals(actualDays, expectedDays,
+                "Incorrect days left displayed.");
     }
 
     @Then("Downloaded survey file {string} should have sheet {string} with columns:")
-    public void downloadedSurveyFileShouldHaveSheetWithColumns(String fileName, String sheet, DataTable columns)
-            throws IOException {
+    public void downloadedSurveyFileShouldHaveSheetWithColumns(String fileName, String sheet, DataTable columns) throws IOException {
         assertTrue(FileUtil.isFileDownloaded(fileName, 30), "File '" + fileName + "' was not downloaded");
         assertTrue(FileUtil.xlsxHasSheet(fileName, sheet),
                 "Sheet '" + sheet + "' not found in " + fileName);
         assertTrue(FileUtil.xlsxContainsColumns(fileName, columns.asList()),
                 "Not all expected columns are present in " + fileName);
+    }
+
+    @Then("Header panel Surveys dropdown should show actions {string}")
+    public void headerPanelSurveysDropdownShouldShowActions(String expectedValues) {
+        waitForAppReady();
+
+        List<String> expected = Arrays.stream(expectedValues.split(","))
+                .map(String::trim)
+                .sorted()
+                .toList();
+
+        By locator = By.xpath("//a[@data-module='surveyMenuAction']");
+
+        List<String> actual = getDriver().findElements(locator)
+                .stream()
+                .map(e -> e.getText().trim())
+                .filter(s -> !s.isEmpty())
+                .distinct()
+                .toList();
+        assertEquals(actual, expected, "Dropdown actions mismatch");
+
+    }
+
+    @Then("In Name field should have copied survey name along with Copy in suffix {string}")
+    public void inNameFieldShouldHaveCopiedSurveyNameAlongWithCopyInSuffix(String userGroupName) {
+        waitForCommonLoader();
+
+        WebElement name = getDriver().findElement(By.xpath("//label[normalize-space(text())='Survey Name *']/following::input[1]"));
+        String groupName = name.getAttribute("value");
+        System.out.println("Survey Name in input Field - " + groupName);
+        assertEquals(groupName, userGroupName + "-Copy", "Survey Name not properly as Expected\n--->TestCase Fail<---");
+    }
+
+    public void answerSurvey(List<Map<String, String>> surveyData) {
+
+        List<WebElement> questionCards = getDriver().findElements(By.cssSelector(".respond-questions .question-card"));
+
+        for (Map<String, String> row : surveyData) {
+
+            String answer = row.get("Answer");
+
+            WebElement card;
+
+            if (row.containsKey("Question")) {
+
+                String question = row.get("Question");
+
+                card = questionCards.stream()
+                        .filter(c -> c.findElement(By.cssSelector(".q-body"))
+                                .getText()
+                                .trim()
+                                .equals(question))
+                        .findFirst()
+                        .orElseThrow(() -> new RuntimeException("Question not found : " + question));
+
+            } else {
+
+                String source = row.get("Source");
+                String attribute = row.get("Attribute");
+
+                card = findGeneratedQuestion(questionCards, source, attribute);
+            }
+
+            answerQuestion(card, answer);
+        }
+    }
+
+    private WebElement findGeneratedQuestion(List<WebElement> questionCards, String source, String attribute) {
+
+        return questionCards.stream()
+                .filter(card -> {
+                    String sourceText = card.findElement(
+                            By.cssSelector(".badge-source-element")
+                    ).getText().trim();
+
+                    String questionText = card.findElement(By.cssSelector(".q-body")).getText().trim();
+
+                    return sourceText.equals("Source: " + source)
+                            && questionText.toLowerCase()
+                            .contains(attribute.toLowerCase());
+                })
+                .findFirst()
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "Generated question not found. "
+                                        + "Source: " + source
+                                        + ", Attribute: " + attribute
+                        )
+                );
+    }
+
+    private WebElement findGeneratedResponseCard(String source, String attribute) {
+
+        List<WebElement> cards =
+                getDriver().findElements(
+                        By.cssSelector(".response-card")
+                );
+
+        return cards.stream()
+                .filter(card -> {
+
+                    String header = card.findElement(
+                            By.cssSelector(".response-card-header")
+                    ).getText().trim();
+
+                    return header.contains("Source: " + source)
+                            && header.toLowerCase()
+                            .contains(attribute.toLowerCase());
+                })
+                .findFirst()
+                .orElseThrow(() ->
+                        new RuntimeException(
+                                "Recommendation card not found. "
+                                        + "Source: " + source
+                                        + ", Attribute: " + attribute
+                        )
+                );
+    }
+
+    private void answerQuestion(WebElement card, String answer) {
+
+        // Short Answer
+        if (!card.findElements(By.cssSelector("[data-test^='survey-respond-answer-input']")).isEmpty()) {
+
+            WebElement input = card.findElement(By.tagName("input"));
+            input.clear();
+            input.sendKeys(answer);
+        }
+
+        // Paragraph
+        else if (!card.findElements(By.cssSelector("[data-test^='survey-respond-answer-textarea']")).isEmpty()) {
+
+            WebElement textarea = card.findElement(By.tagName("textarea"));
+            textarea.clear();
+            textarea.sendKeys(answer);
+        }
+
+        // Multiple Choice
+        else if (!card.findElements(By.cssSelector("[data-test^='survey-respond-answer-checkbox']")).isEmpty()) {
+
+            String[] options = answer.split(",");
+
+            for (String option : options) {
+
+                card.findElement(By.xpath(".//label[normalize-space()='"
+                        + option.trim() + "']")).click();
+            }
+        }
+
+        // Single Choice
+        else if (!card.findElements(By.cssSelector("[data-test^='survey-respond-answer-radio']")).isEmpty()) {
+
+            ActionUtils.scroll(card.findElement(By.xpath(".//label[normalize-space()='" + answer + "']")));
+            card.findElement(By.xpath(".//label[normalize-space()='" + answer + "']")).click();
+        }
+
+        // Dropdown
+        else if (!card.findElements(By.cssSelector("[data-test^='survey-respond-answer-dropdown']")).isEmpty()) {
+
+            card.findElement(By.cssSelector(".ng-select")).click();
+
+            getDriver().findElement(By.xpath("//ng-dropdown-panel//span[normalize-space()='"
+                    + answer + "']")).click();
+        }
+
+        // Rating
+        else if (!card.findElements(By.cssSelector("[data-test^='survey-respond-star']")).isEmpty()) {
+
+            int rating = Integer.parseInt(answer);
+
+            card.findElements(By.cssSelector("[data-test^='survey-respond-star']"))
+                    .get(rating - 1)
+                    .click();
+        }
+
+        // Date
+        else if (!card.findElements(By.cssSelector("[data-test^='survey-respond-answer-datepicker']")).isEmpty()) {
+
+            WebElement dateInput =
+                    card.findElement(By.cssSelector("[data-test^='survey-respond-answer-datepicker']"));
+
+            dateInput.click();
+
+            LocalDate selectedDate = LocalDate.parse(answer,
+                    DateTimeFormatter.ofPattern("dd/MMM/yyyy"));
+
+            String day = String.valueOf(selectedDate.getDayOfMonth());
+            String month = selectedDate.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
+            String year = String.valueOf(selectedDate.getYear());
+
+            new Select(getDriver().findElement(By.xpath("//select[@title='Select year']")))
+                    .selectByVisibleText(year);
+
+            new Select(getDriver().findElement(By.xpath("//select[@title='Select month']")))
+                    .selectByVisibleText(month);
+
+            By dateSelect = By.xpath("//div[contains(@aria-label,'" + month + "')]/div[text()='" + day + "']");
+            waitUntilVisible(dateSelect);
+            waitForClickable(dateSelect).click();
+
+        }
+    }
+
+    @And("User answers the survey:")
+    public void userAnswersSurvey(DataTable table) {
+        waitForAppReady();
+        waitForCommonLoader();
+        answerSurvey(table.asMaps(String.class, String.class));
+    }
+
+    @Then("Recommendation percentage should be calculated correctly for {string}")
+    public void recommendationPercentageShouldBeCalculatedCorrectlyFor(String question) {
+        waitForCommonLoader();
+
+        WebElement card = getDriver().findElements(By.cssSelector(".response-card"))
+                .stream()
+                .filter(c -> c.findElement(By.cssSelector(" .response-card-header"))
+                        .getText().trim().contains(question))
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException("Question not found : " + question));
+
+        // Get all responses
+        List<WebElement> responses = card.findElements(By.cssSelector(" .resp-answer-val"));
+
+        Map<String, Integer> answerCount = new HashMap<>();
+
+        for (WebElement response : responses) {
+            String answer = response.getText().trim();
+            answerCount.merge(answer, 1, Integer::sum);
+        }
+
+        int totalResponses = responses.size();
+
+        // Tied recommendations (50%, 33%, etc.)
+        List<WebElement> tiedRecommendations =
+                card.findElements(By.cssSelector("[data-test='survey-responses-tied-value']"));
+
+        if (!tiedRecommendations.isEmpty()) {
+
+            for (WebElement recommendation : tiedRecommendations) {
+
+                String answer = recommendation.findElement(By.cssSelector(" .tied-value-name"))
+                        .getText()
+                        .trim();
+
+                int actualPercentage = Integer.parseInt(recommendation.findElement(By.cssSelector(" .tied-value-pct"))
+                                .getText()
+                                .replace("%", ""));
+
+                int expectedPercentage = (int) Math.round(answerCount.get(answer) * 100.0 / totalResponses);
+
+                System.out.println("\n---------------------------------------");
+                System.out.println("Question            : " + question);
+                System.out.println("Answer              : " + answer);
+                System.out.println("Total Responses     : " + totalResponses);
+                System.out.println("Answer Count        : " + answerCount.get(answer));
+                System.out.println("Expected Percentage : " + expectedPercentage + "%");
+                System.out.println("Actual Percentage   : " + actualPercentage + "%");
+                System.out.println("---------------------------------------");
+
+                assertEquals(actualPercentage, expectedPercentage,
+                        "Incorrect recommendation percentage for answer : " + answer);
+            }
+        }
+        // Single recommendation (100%)
+        else {
+
+            String recommendedAnswer = card.findElement(
+                            By.cssSelector(" .resp-rec-value"))
+                    .getText()
+                    .trim();
+
+            // Skip rating questions (e.g. 4.0 / 5 avg)
+            if (recommendedAnswer.contains("/")) {
+                return;
+            }
+
+            int actualPercentage = Integer.parseInt(
+                    card.findElement(By.cssSelector(" .resp-rec-pct"))
+                            .getText()
+                            .replace("%", ""));
+
+            int expectedPercentage =
+                    (int) Math.round(answerCount.get(recommendedAnswer) * 100.0 / totalResponses);
+
+            System.out.println("\n---------------------------------------");
+            System.out.println("Question            : " + question);
+            System.out.println("Answer              : " + recommendedAnswer);
+            System.out.println("Total Responses     : " + totalResponses);
+            System.out.println("Answer Count        : " + answerCount.get(recommendedAnswer));
+            System.out.println("Expected Percentage : " + expectedPercentage + "%");
+            System.out.println("Actual Percentage   : " + actualPercentage + "%");
+            System.out.println("---------------------------------------");
+
+            assertEquals(
+                    actualPercentage,
+                    expectedPercentage,
+                    "Incorrect recommendation percentage for answer : " + recommendedAnswer);
+        }
+    }
+
+    @Then("Manager Survey page should display message {string}")
+    public void managerSurveyPageShouldDisplayMessage(String expectedMessage) {
+        waitForAppReady();
+        String msg = waitUntilVisible(By.xpath("//table//h3")).getText().trim();
+
+        assertEquals(msg, expectedMessage, "Unexpected message");
+    }
+
+    @Then("survey {string} should have the following values")
+    public void surveyShouldHaveTheFollowingValues(String surveyName, DataTable dataTable) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        Map<String, String> expectedValues = dataTable.asMap(String.class, String.class);
+
+        for (Map.Entry<String, String> entry : expectedValues.entrySet()) {
+
+            String columnName = entry.getKey();
+            String expectedValue = entry.getValue();
+
+            String actualValue = getTableColumnValue(surveyName, columnName);
+
+            System.out.println(
+                    "Survey: " + surveyName +
+                            " | Column: " + columnName +
+                            " | Expected: " + expectedValue +
+                            " | Actual: " + actualValue
+            );
+
+            assertEquals(
+                    actualValue,
+                    expectedValue,
+                    "Incorrect value for Survey: " + surveyName +
+                            " in column: " + columnName
+            );
+        }
+    }
+
+    @Then("User group {string} should not be listed in the User Groups panel")
+    public void userGroupShouldNotBeListedInUserGroupsPanel(String groupName) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+        By groupsTab = By.xpath("//app-create-survey-step-three//a[normalize-space()='User Groups']");
+        WaitUtils.waitForClickable(groupsTab).click();
+        List<WebElement> userGroups = getDriver().findElements(
+                By.xpath("//div[@role='list' and @aria-label='User Groups']" +
+                        "//div[normalize-space()='" + groupName + "']"));
+
+        assertTrue(
+                userGroups.isEmpty(),
+                "User group '" + groupName + "' is listed in the User Groups panel"
+        );
+    }
+
+    @Then("User {string} should not be listed in the Individual Users panel")
+    public void userShouldNotBeListedInIndividualUsersPanel(String userName) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<WebElement> users = getDriver().findElements(
+                By.xpath("//div[@role='list' and @aria-label='User Groups']" +
+                        "//div[normalize-space()='" + userName + "']"));
+
+        assertTrue(
+                users.isEmpty(),
+                "User '" + userName + "' is listed in the Individual Users panel"
+        );
+    }
+
+    @Then("Recommendation percentage should be calculated correctly for source {string} attribute {string}")
+    public void recommendationPercentageShouldBeCalculatedCorrectlyFor(
+            String source,
+            String attribute) {
+
+        validateRecommendationPercentage(source, attribute);
+    }
+
+    public void validateRecommendationPercentage(String source, String attribute) {
+
+        waitForCommonLoader();
+
+        WebElement card = findGeneratedResponseCard(source, attribute);
+
+        List<WebElement> responses = card.findElements(By.cssSelector(".resp-answer-val"));
+
+        Map<String, Integer> answerCount = new HashMap<>();
+
+        for (WebElement response : responses) {
+
+            String answer = response.getText().trim();
+
+            answerCount.merge(answer,
+                    1,
+                    Integer::sum
+            );
+        }
+
+        int totalResponses = responses.size();
+
+        // Tied recommendations
+        List<WebElement> tiedRecommendations = card.findElements(
+                By.cssSelector("[data-test='survey-responses-tied-value']"));
+
+        if (!tiedRecommendations.isEmpty()) {
+
+            for (WebElement recommendation : tiedRecommendations) {
+
+                String answer = recommendation.findElement(By.cssSelector(".tied-value-name"))
+                                .getText()
+                                .trim();
+
+                int actualPercentage = Integer.parseInt(recommendation.findElement(By.cssSelector(".tied-value-pct"))
+                                        .getText()
+                                        .replace("%", ""));
+
+                int expectedPercentage = (int) Math.round(answerCount.get(answer) * 100.0 / totalResponses);
+
+                System.out.println(
+                        "\n---------------------------------------"
+                );
+                System.out.println("Source              : " + source);
+                System.out.println("Attribute           : " + attribute);
+                System.out.println("Answer              : " + answer);
+                System.out.println("Total Responses     : " + totalResponses);
+                System.out.println("Answer Count        : " + answerCount.get(answer));
+                System.out.println("Expected Percentage : " + expectedPercentage + "%");
+                System.out.println("Actual Percentage   : " + actualPercentage + "%");
+                System.out.println("---------------------------------------");
+
+                assertEquals(actualPercentage, expectedPercentage,
+                        "Incorrect recommendation percentage for "
+                                + "source: " + source
+                                + ", attribute: " + attribute
+                                + ", answer: " + answer);
+            }
+
+        } else {
+
+            // Single recommendation
+
+            String recommendedAnswer = card.findElement(By.cssSelector(".resp-rec-value"))
+                            .getText()
+                            .trim();
+
+            // Rating questions
+            if (recommendedAnswer.contains("/")) {
+                return;
+            }
+
+            int actualPercentage = Integer.parseInt(card.findElement(By.cssSelector(".resp-rec-pct"))
+                                    .getText()
+                                    .replace("%", ""));
+
+            int answerCountForRecommendation = answerCount.getOrDefault(recommendedAnswer, 0);
+
+            int expectedPercentage = (int) Math.round(answerCountForRecommendation * 100.0 / totalResponses);
+
+            System.out.println(
+                    "\n---------------------------------------"
+            );
+            System.out.println("Source              : " + source);
+            System.out.println("Attribute           : " + attribute);
+            System.out.println("Answer              : " + recommendedAnswer);
+            System.out.println("Total Responses     : " + totalResponses);
+            System.out.println("Answer Count        : " + answerCountForRecommendation);
+            System.out.println("Expected Percentage : " + expectedPercentage + "%");
+            System.out.println("Actual Percentage   : " + actualPercentage + "%");
+            System.out.println("---------------------------------------");
+
+            assertEquals(actualPercentage, expectedPercentage, "Incorrect recommendation percentage for "
+                            + "source: " + source
+                            + ", attribute: " + attribute);
+        }
     }
 }

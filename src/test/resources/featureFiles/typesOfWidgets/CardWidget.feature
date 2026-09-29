@@ -89,7 +89,7 @@ Feature: Prolaborate --- Card_Widget Testing
 
     And  User click on the "Sections" option under Repository Configuration
     And  User click "Remove All" button
-    And  User click on "Remove Anyway" in model window
+    And  User click "Remove Anyway" in model window
     And  User expand the "Enterprise Architecture Model"
     And  User drag and drop the "Integration map"
     And  User click on burger menu
@@ -460,7 +460,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User select "LifeCycleRoadMap" from source selection
     And  User click "Next" button
     And  User click "Next" button
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget should render Properly "12" "TC53 TC172 Check whether Count is rendered in Card when configured using count option"
@@ -484,7 +484,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User select from dropdown "ProlTask"
     And  User click "Next" button
     And  User click "Next" button
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget should render Properly "2" "TC54 Check whether Count is rendered in Card based on no. of Elements Filtered"
@@ -564,7 +564,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User open "Display Result Based On" dropdown 2 in designer configuration level 0
     And  User click "Next" button
     And  User click "Next" button
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget should render Properly "5" "TC64 Check whether proper sum of All Tagged values is rendered in Card"
@@ -634,7 +634,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User select "Charts1" from source selection
     And  User click "Next" button
     And  User ON edit auto-generated query
-    And  User click on "Ok" in model window
+    And  User click "Ok" in model window
     Then Validate query textarea should be Editable "TC90 To check whether user is able to edit query when Edit Auto Generated Query is Toggled ON"
     Then validate prev button in Query Configuration page should hidden "TC91 check whether Designer Configuration is changed to Query Based Configuration and hided the previous button when Edit Auto Generated Query is Toggled ON"
 
@@ -734,7 +734,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User select from dropdown "Module"
     And  User click "Next" button
     And  User click "Execute" button
-    And  User click on "Execute" in model window
+    And  User click "Execute" in model window
     Then Validate Preview table should displayed in Execute Query model window "TC100 To check whether Preview Table is displayed for Identity Place Holders when Execute button is clicked"
 
   @TC101
@@ -752,10 +752,10 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User select from dropdown "Component"
     And  User click "Next" button
     And  User ON edit auto-generated query
-    And  User click on "Ok" in model window
+    And  User click "Ok" in model window
     And  User click "Execute" button
     And  User enter placeholder value of "type" is "Requirement"
-    And  User click on "Save Value" in model window
+    And  User click "Save Value" in model window
     Then Validate Placeholder updated alert message should be shown "TC101 To check whether value for Place Holder should be saved once Save Value is clicked"
 
   @TC102
@@ -791,7 +791,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Next" button
     And  User click "Execute" button
     And  User expand the Query in Execute Query model window
-		And  User click on "Execute" in model window
+		And  User click "Execute" in model window
     Then Validate Preview table should displayed in Execute Query model window "TC103 Check whether preview table is viewed using Query by clicking execute"
 
   @TC104 @TC173
@@ -809,7 +809,7 @@ Feature: Prolaborate --- Card_Widget Testing
 select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'class'
 		"""
     And  User click "Next" button
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget should render Properly "517" "TC104 Check whether custom query based on count display proper value in Card"
@@ -829,7 +829,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
 select name, author as Owner, object_type, stereotype as series , ea_guid as classguid from t_object where object_type = 'Component' and package_ID in (select Package_ID from t_package where Name = 'Charts1')
 		"""
     And  User click "Next" button
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate error message should shown for invalid query used in card widget "TC116 Check whether proper validation is shown when invalid query is given"
@@ -974,7 +974,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User open Prefix/Suffix dropdown
     Then Validate PrefixSuffix Dropdown should listed appropriate values "TC134 To Check whether dropdown displays both Prefix & Suffix when clicked"
     And  User select from dropdown "Prefix"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget should render Properly "$3" "TC130 TC137 To Check whether selected symbol should be displayed in Card Widget"
@@ -1028,7 +1028,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User select from dropdown "Dollar"
     And  User open Prefix/Suffix dropdown
     And  User select from dropdown "Suffix"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget should render Properly "3$" "TC138 Check whether selected symbol in Suffix Format should be displayed in Card Widget when Suffix is selected"
@@ -1083,7 +1083,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
 		And  User open font family dropdown in Card Settings Title Format
     And  User select from dropdown "Arial"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget preview title should render Properly with selected font family "Arial" "TC141 Check whether selected Font for Title Format is displayed in Card Widget"
@@ -1103,7 +1103,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  Enter card setting Title Format Size "20"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget preview title should render Properly with mentioned Size "20" "TC142 TC144 Check whether user can enter sizes manually"
@@ -1140,7 +1140,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User select a color for Title Format "#fff500"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget preview title should render Properly with mentioned Color "#fff500" "TC145 TC146 Check whether selected Color for Title Format is displayed in Card Widget"
@@ -1161,7 +1161,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User open font family dropdown in Card Settings Data Format
     And  User select from dropdown "Arial"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget preview content should render Properly with selected font family "Arial" "TC149 Check whether selected Font for Data Format is displayed in Card Widget"
@@ -1181,7 +1181,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  Enter card setting Data Format Size "20"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
 		Then Validate card widget preview content should render Properly with mentioned Size "20" "TC150 TC152 Check whether user can enter sizes manually"
@@ -1218,7 +1218,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User select a color for Data Format "#2889e9"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget preview content should render Properly with mentioned Color "#2889e9" "TC153 TC154 Check whether Color should display list of supported colours when clicked"
@@ -1240,7 +1240,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User enter "Automation" into "Card Definition"
     And  User open font family dropdown in Card Settings Definition Format
     And  User select from dropdown "Arial"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget preview Definition should render Properly with selected font family "Arial" "TC157 Check whether selected Font for Definition Format is displayed in Card Widget"
@@ -1261,7 +1261,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
     And  Enter card setting Definition Format Size "20"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget preview definition should render Properly with mentioned Size "20" "TC158 TC160 Check whether user can enter sizes manually"
@@ -1299,7 +1299,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
     And  User select a color for Definition Format "#2889e9"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget preview Definition should render Properly with mentioned Color "#2889e9" "TC161 TC162 Check whether Color should display list of supported colours when clicked"
@@ -1448,7 +1448,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget should render Properly with title "Test" "TC174 Check whether Card Widget is displayed based onCard Setting Configuration"
@@ -1470,7 +1470,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate background of widget should be white "TC175 Check whether Card Widget background is White by Default"
@@ -1490,7 +1490,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then It shown proper tooltip names are mention in below while mouse hover on "Test" 1
@@ -1516,7 +1516,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
 		And  User click "Discussions" on the "Widget1" widget
@@ -1538,7 +1538,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "Maximize" on the "Widget1" widget toolbar
@@ -1568,7 +1568,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
 		And  User click "Share" on the "Widget1" widget
@@ -1593,12 +1593,12 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
-    And  User click Edit on action column of "ktest user" User
+    And  User click Edit on action column of "Registered User" User
     And  Select Default Dashboard "testDashboard"
     And  User click "Save" button
     And  User click on burger menu
@@ -1610,7 +1610,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Copy" icon
     And  Sign out the user
     And  Get copy url link
-    And  Login as "ktestuser@mail.com"
+    And  Login as "registereduser@mail.com"
     Then Validate card widget should render Properly "3" "TC180 Check whether Card Widget can be shared through Public Link using Share icon"
 
   @TC197
@@ -1629,7 +1629,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1651,7 +1651,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
@@ -1678,7 +1678,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "Edit" button
@@ -1701,7 +1701,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "Edit" button
@@ -1724,7 +1724,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "Edit" button
@@ -1748,7 +1748,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'class'
 		"""
     And  User click "Next" button
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "Edit" button
@@ -1771,7 +1771,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "Edit" button
@@ -1804,7 +1804,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
     And  User click "Next" button
     And  User click "Next" button
     And  User enter "Automation" into "Card Definition"
-    And  User click on "Save" in model window
+    And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget should render Properly "3" "TC211 Check whetherAD/AD Group user is able to create Card Widget"
@@ -1875,7 +1875,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Cards" widget plus icon
-    And  User click on "Cancel" in model window
+    And  User click "Cancel" in model window
     Then Validate proper validation message should shown in widget content when not configured "TC213 Check whether proper validation is shown in Cards when Card is Added & NOT Configured"
 
 

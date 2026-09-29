@@ -1,6 +1,7 @@
 package org.test.prolaborate.stepDefinitions.dashboardFilters;
 
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.NonNull;
@@ -20,10 +21,20 @@ import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.*;
 import static prolaborate.utils.WaitUtils.*;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Locale;
+
 
 public class DashboardFilterSteps extends BaseSteps {
 
     By panelLocator = By.xpath("//app-dashboard-filter-panel");
+
+    private record FilterData(String property, String condition, String value) {
+
+    }
+
+    private final List<FilterData> expectedFilters = new ArrayList<>();
 
     private static final Map<String, List<String>> TAGGED_VALUES = Map.of(
 
@@ -336,16 +347,6 @@ public class DashboardFilterSteps extends BaseSteps {
 
     }
 
-    @Then("Filter button should be visible")
-    public void filterButtonShouldBeVisible() {
-
-        waitForAppReady();
-        waitForCommonLoader();
-
-        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='Filters']"));
-        assertTrue(addFilterDropdown.isDisplayed(), "DropDown is Not Displayed \n ---> TestCase Fail");
-    }
-
     @Then("Filter panel should be visible")
     public void filterPanelShouldBeVisible() {
         WebElement filterPanel = getDriver().findElement(panelLocator);
@@ -630,22 +631,72 @@ public class DashboardFilterSteps extends BaseSteps {
         assertFalse(panel.isDisplayed(), "Filter Panel is still shown \n ---> TestCase Fail");
     }
 
-    @Then("Selected filter should shown in filter block property {string} and value {string}")
-    public void selectedFilterShouldShownInFilterBlockPropertyAndValue(String expectedPropertyName, String value) {
+    @Then("Selected filter should show property {string}, condition {string} and value {string}")
+    public void selectedFilterShouldShowPropertyConditionAndValue(String expectedPropertyName, String expectedCondition, String expectedValue) {
 
-        waitForAppReady();
         waitForCommonLoader();
-
         WebElement panel = waitUntilVisible(panelLocator);
 
-        String propertyName = panel.findElement(By.xpath(".//label[normalize-space()='PROPERTY']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]")).getText();
-        assertEquals(propertyName, expectedPropertyName, "selected property not shown\n--->TestCase Fail<---");
+        // Validate Property
+        String actualPropertyName = panel.findElement(By.xpath(".//label[normalize-space()='PROPERTY']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]")).getText();
+        assertEquals(actualPropertyName, expectedPropertyName, "Selected property not shown\n--->TestCase Fail<---");
 
-        List<WebElement> taggedItems = getDriver().findElements(By.xpath("//label[normalize-space()='VALUE']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]"));
-        assertEquals(taggedItems.size(), 1, "Item not Tag \n--->TestCase Fail<---");
+        // Validate Condition
+        String actualCondition = panel.findElement(By.xpath(".//label[normalize-space()='CONDITION']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]")).getText();
+        assertEquals(actualCondition, expectedCondition, "Selected condition not shown\n--->TestCase Fail<---");
 
-        assertEquals(taggedItems.get(0).getText(), value, "Proper Item not Tag \n--->TestCase Fail<---");
+        // Is Empty does not have a VALUE field
+        if ("Is Empty".equals(expectedCondition)) return;
+
+        // Find VALUE field only once
+        WebElement valueField = panel.findElement(By.xpath(".//div[contains(@class,'filter-row-field')][.//label[normalize-space()='VALUE']]"));
+
+
+         // Identify VALUE type from the VALUE field DOM
+        String valueType;
+        String valueFieldHtml = valueField.getAttribute("innerHTML");
+        if (valueFieldHtml.contains("type=\"number\"")) {
+            valueType = "NUMBER";
+        } else if (valueFieldHtml.contains("ngbdatepicker")) {
+            valueType = "DATE";
+        } else {
+            valueType = "TEXT";
+        }
+
+         // Validate VALUE
+
+        switch (valueType) {
+
+            case "NUMBER":
+
+                String actualNumber = valueField.findElement(By.xpath(".//input[@type='number']")).getAttribute("value");
+                assertEquals(actualNumber, expectedValue, "Proper number value not shown\n--->TestCase Fail<---");
+                break;
+
+            case "DATE":
+
+                String actualDate = valueField.findElement(By.xpath(".//input[@ngbdatepicker]")).getAttribute("value");
+                assertEquals(actualDate, expectedValue, "Proper date value not shown\n--->TestCase Fail<---");
+                break;
+
+            case "TEXT":
+
+                List<WebElement> valueItems = valueField.findElements(By.xpath(".//ng-select//span[contains(@class,'ng-value-label')]"));
+                List<String> expectedValues = Arrays.stream(expectedValue.split(",")).map(String::trim).toList();
+                List<String> actualValues = valueItems.stream()
+                        .map(WebElement::getText)
+                        .map(String::trim)
+                        .toList();
+                assertEquals(actualValues, expectedValues, "Selected values are not matching\n--->TestCase Fail<---");
+                break;
+
+            default:
+                throw new IllegalStateException(
+                        "Unknown filter value type: " + valueType
+                );
+        }
     }
+
 
     @Then("Multiple Date picker field should be shown")
     public void multipleDatePickerFieldShouldBeShown() {
@@ -797,10 +848,20 @@ public class DashboardFilterSteps extends BaseSteps {
         assertTrue(expected, "Information message is not shown");
     }
 
-    private Map<Integer, Map<String, List<String>>> buildHierarchy() {
+    /*Following methods are updated by saravanan*/
+    private static class HierarchyData {
 
-        Map<Integer, Map<String, List<String>>> hierarchy =
+        Map<Integer, Map<String, List<String>>> childrenHierarchy =
                 new HashMap<>();
+
+        Map<Integer, Set<String>> nodePathsByLevel =
+                new HashMap<>();
+
+        Set<String> expectedPaths =
+                new HashSet<>();
+    }
+    private HierarchyData buildHierarchy()  {
+        HierarchyData data = new HierarchyData();
 
         List<WebElement> nodes =
                 getDriver().findElements(
@@ -844,7 +905,7 @@ public class DashboardFilterSteps extends BaseSteps {
                                 + ">"
                                 + name;
 
-                hierarchy
+                data.childrenHierarchy
                         .computeIfAbsent(
                                 level,
                                 k -> new HashMap<>())
@@ -853,21 +914,41 @@ public class DashboardFilterSteps extends BaseSteps {
                                 k -> new ArrayList<>())
                         .add(name);
             }
+            data.nodePathsByLevel
+                    .computeIfAbsent(
+                            level,
+                            k -> new HashSet<>())
+                    .add(path);
 
             nodePaths.put(path, path);
             nodePaths.put(name, path);
         }
 
-        return hierarchy;
+        return data;
     }
+    private void verifyHierarchy(String parentPath, int level, String children, HierarchyData data) {
+        String[] pathParts = parentPath.split(">");
 
-    private void verifyHierarchy(String parentPath, int level, String children,
-                                 Map<Integer,
-                                         Map<String,
-                                                 List<String>>> hierarchy) {
+        int parentLevel = pathParts.length;
+
+        String expectedParentPath = parentPath.trim();
+
+        boolean parentExists =
+                data.nodePathsByLevel
+                        .getOrDefault(
+                                parentLevel,
+                                Collections.emptySet())
+                        .contains(expectedParentPath);
+
+        assertTrue(
+                parentExists,
+                "Parent '" + parentPath
+                        + "' should exist at level "
+                        + parentLevel);
+
 
         List<String> actualChildren =
-                hierarchy
+                data.childrenHierarchy
                         .getOrDefault(
                                 level,
                                 Collections.emptyMap())
@@ -926,19 +1007,16 @@ public class DashboardFilterSteps extends BaseSteps {
                         + actualChildren);
     }
 
+
     @Then("Nested chart render based on following")
-    public void nestedChartRenderBasedOnFollowing(
-            DataTable table) {
+    public void nestedChartRenderBasedOnFollowing(DataTable table) {
 
         waitForAppReady();
         waitForCommonLoader();
-        waitUntilVisible(
-                By.xpath("//*[@data-test='chart-label']"));
 
-        Map<Integer,
-                Map<String,
-                        List<String>>> hierarchy =
-                buildHierarchy();
+        waitUntilVisible(By.xpath("//*[@data-test='chart-label']"));
+
+        HierarchyData hierarchy = buildHierarchy();
 
         table.asMaps().forEach(row ->
 

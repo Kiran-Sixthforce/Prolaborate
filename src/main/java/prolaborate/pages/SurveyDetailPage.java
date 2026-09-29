@@ -21,7 +21,7 @@ public class SurveyDetailPage extends BasePage {
 
     // --- Locators ---
     private final By pageRoot               = By.cssSelector("app-survey-detail-page");
-    private final By overviewCards          = By.cssSelector("app-survey-overview .info-card .info-card-title");
+    private final By overviewCards          = By.cssSelector("app-survey-detail-overview .stat-card .text-uppercase");
     private final By dueDateSubLabel        = By.cssSelector("app-survey-overview .info-card.due-date .days-left");
     private final By responsesTab           = By.xpath("//app-survey-detail-page//a[normalize-space()='Responses']");
     private final By exportButton           = By.xpath("//app-survey-detail-page//button[normalize-space()='Export' or contains(@aria-label,'Export')]");
@@ -79,6 +79,20 @@ public class SurveyDetailPage extends BasePage {
 
     public boolean isRevertToDraftAvailable() {
         return isElementDisplayed(revertButton);
+    }
+
+    // --- Additions for testcase automation (N090, N091) ---
+
+    /**
+     * The "Current EA Value" shown on the Responses tab for an element-sourced question. The
+     * value sits in a column of the response block, so it needs the block's internal structure.
+     */
+    public String getCurrentEaValue(String questionTitle) {
+        By value = By.xpath("//app-survey-detail-page//div[contains(@class,'response-card')"
+                + " or contains(@class,'response-block')]"
+                + "[.//*[contains(normalize-space(),\"" + questionTitle + "\")]]"
+                + "//*[contains(@class,'current-ea-value') or contains(@class,'ea-value')]");
+        return WaitUtils.waitUntilVisible(value).getText().trim();
     }
 
     /** Status text of every participant row on the detail page. */
