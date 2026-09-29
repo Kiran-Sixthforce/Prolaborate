@@ -8,13 +8,15 @@ import org.test.prolaborate.base.BaseSteps;
 import java.util.List;
 import java.util.Map;
 
-import static org.testng.Assert.*;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertFalse;
+import static org.testng.Assert.assertTrue;
 import static prolaborate.utils.WaitUtils.waitForAppReady;
 import static prolaborate.utils.WaitUtils.waitForCommonLoader;
 
 /**
  * Survey Templates page steps for TC-SURV-N055, N056, N057, N058.
- * <p>
+ *
  * Reuse-first: the page is opened with the existing
  * {@code User open "Templates" from the Survey sidebar} step, the breadcrumb uses
  * {@code Breadcrumbs should shown {string}}, the Cancel / Use This Template buttons use

@@ -66,11 +66,11 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Add New" button
     And  User click on "Cards" widget plus icon
     Then Validate Card Title field should accept the following values "TC08 Check whether Card Title Input Field accepts Text, Numbers & Special Characters in Input Field"
-      | Input Type         | Value             |
-      | Text               | CardTitleTest     |
-      | Numbers            | 1234567890        |
-      | Special Characters | !@#$$%^&*()_+=-   |
-      | Mixed              | Text---2222---!@# |
+      | Input Type         | Value                  |
+      | Text               | CardTitleTest          |
+      | Numbers            | 1234567890             |
+      | Special Characters | !@#$$%^&*()_+=-        |
+      | Mixed              | Text---2222---!@#      |
 
   @TC16
   Scenario: TC16 Check whether Designer Configuration text is displayed under Card Title
@@ -152,7 +152,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     And  User select "Charts1" from source selection
-    And  User Unchecked select all levels
+		And  User Unchecked select all levels
     And  User select "Charts2" from source selection
     And  User select "Charts3" from source selection
     Then Validate recursive icon should be shown for following artifacts "LifeCycleRoadMap,Charts1" "TC23 Check whether Selected Packages are displayed with recursive on Selected Source when Packages are selected using Select All Levels"
@@ -181,7 +181,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Cards" widget plus icon
-    And  User Unchecked select all levels
+		And  User Unchecked select all levels
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User find artifact from selected source "Module1"
@@ -201,11 +201,11 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User expand the "Application Domain"
     And  User select "Projects" from source selection
     And  User open "Type" dropdown 1 in designer configuration level 0
-    Then dropdown should display following values:
-      | Activity  |
-      | Class     |
-      | Component |
-      | Package   |
+		Then dropdown should display following values:
+			| Activity  |
+			| Class     |
+			| Component |
+			| Package   |
 
   @TC32
   Scenario: TC32 Check whether artifact type can be selected
@@ -222,9 +222,9 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User open "Type" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Component"
     And  User select from dropdown "Requirement"
-    Then "Type" field should display following values:
-      | Component   |
-      | Requirement |
+		Then "Type" field should display following values:
+			| Component   |
+			| Requirement |
 
   @TC33 @TC34
   Scenario: TC33 Check whether Specify Stereotype dropdown is displayed under Designer Configuration
@@ -241,13 +241,13 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User select "Projects" from source selection
     #Designer Configuration
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
-    Then dropdown should display following values:
-      | Activity              |
-      | Class                 |
-      | ArchiMate_WorkPackage |
-      | ArchiMate_WorkPackage |
-      | component             |
-      | Package               |
+		Then dropdown should display following values:
+			| Activity              |
+			| Class                 |
+			| ArchiMate_WorkPackage |
+			| ArchiMate_WorkPackage |
+			| component             |
+			| Package               |
 
   @TC35
   Scenario: TC35 Check whether stereotypes should be displayed based on filtered Type
@@ -266,8 +266,8 @@ Feature: Prolaborate --- Card_Widget Testing
     #closing purpose
     And  User open "Type" dropdown 1 in designer configuration level 0
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
-    Then dropdown should display following values:
-      | Module |
+		Then dropdown should display following values:
+			| Module                  |
 
   @TC36
   Scenario: TC36 Check whether stereotypes are listed with Fully Qualified name when toggled ON (Fully Qualified Name option)
@@ -283,10 +283,10 @@ Feature: Prolaborate --- Card_Widget Testing
     #Designer Configuration
     And  User "ON" fully qualified name
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
-    Then dropdown should display following values:
-      | Prolaborate::Module   |
-      | UML::Package          |
-      | Prolaborate::ProlTask |
+		Then dropdown should display following values:
+			| Prolaborate::Module   |
+			| UML::Package          |
+			| Prolaborate::ProlTask |
 
   @TC37
   Scenario: TC37 Check whether selected stereotype should be listed on bar
@@ -302,8 +302,8 @@ Feature: Prolaborate --- Card_Widget Testing
     #Designer Configuration
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Module"
-    Then "Stereotype" field should display following values:
-      | Module |
+		Then "Stereotype" field should display following values:
+			| Module |
 
   @TC38 @TC40 @TC41 @TC42 @TC46
   Scenario: Validating Filter By Property Field
@@ -326,18 +326,18 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User open "Filter by Property" dropdown 1 in designer configuration level 0
     Then The Condition field and values field should be disable state "TC46 Check whether Search dropdown, Condition & Filter values gets grey out when Filter type is not selected"
     And  User open "Filter by Property" dropdown 2 in designer configuration level 0
-    Then "Filter by Property" dropdown should list
-      | Alias        |
-      | Author       |
-      | Complexity   |
-      | CreatedDate  |
-      | Keywords     |
-      | ModifiedDate |
-      | Name         |
-      | Phase        |
-      | Status       |
-      | Stereotype   |
-      | Version      |
+		Then "Filter by Property" dropdown should list
+			| Alias        |
+			| Author       |
+			| Complexity   |
+			| CreatedDate  |
+			| Keywords     |
+			| ModifiedDate |
+			| Name         |
+			| Phase        |
+			| Status       |
+			| Stereotype   |
+			| Version      |
     And  User select from dropdown "Author"
     Then The Condition field and values field should be enabled state "TC46 Check whether Search dropdown, Condition & Filter values gets grey out when Filter type is not selected"
 
@@ -382,7 +382,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Add New" button
     And  User click on "Cards" widget plus icon
     And  User expand the "Enterprise Architecture Model"
-    And  User select "LifeCycleRoadMap" from source selection
+		And  User select "LifeCycleRoadMap" from source selection
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
     And  User select from dropdown "BusinessActor"
     And  User open "Filter by Property" dropdown 1 in designer configuration level 0
@@ -526,23 +526,23 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Feature"
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
-    And  User select Sum radio button
+		And  User select Sum radio button
     And  User open "Display Result Based On" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Basic Properties"
     And  User open "Display Result Based On" dropdown 1 in designer configuration level 0
     And  User open "Display Result Based On" dropdown 2 in designer configuration level 0
-    Then "Filter by Property" dropdown should list
-      | Alias        |
-      | Author       |
-      | Complexity   |
-      | CreatedDate  |
-      | Keywords     |
-      | ModifiedDate |
-      | Name         |
-      | Phase        |
-      | Status       |
-      | Stereotype   |
-      | Version      |
+		Then "Filter by Property" dropdown should list
+			| Alias        |
+			| Author       |
+			| Complexity   |
+			| CreatedDate  |
+			| Keywords     |
+			| ModifiedDate |
+			| Name         |
+			| Phase        |
+			| Status       |
+			| Stereotype   |
+			| Version      |
 
   @TC64
   Scenario: TC64 Check whether proper sum of All Tagged values is rendered in Card
@@ -555,7 +555,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click on "Cards" widget plus icon
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
-    And  User select Sum radio button
+		And  User select Sum radio button
     And  User open "Display Result Based On" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Tagged Values"
     And  User open "Display Result Based On" dropdown 1 in designer configuration level 0
@@ -709,7 +709,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Add New" button
     And  User click on "Cards" widget plus icon
     And  User expand the "Enterprise Architecture Model"
-    And  User select "Charts1" from source selection
+		And  User select "Charts1" from source selection
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Module"
     And  User click "Next" button
@@ -791,7 +791,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Next" button
     And  User click "Execute" button
     And  User expand the Query in Execute Query model window
-    And  User click "Execute" in model window
+		And  User click "Execute" in model window
     Then Validate Preview table should displayed in Execute Query model window "TC103 Check whether preview table is viewed using Query by clicking execute"
 
   @TC104 @TC173
@@ -804,7 +804,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Add New" button
     And  User click on "Cards" widget plus icon
     And  User click "Skip to Query" button
-    And  Enter the query level "1"
+		And  Enter the query level "1"
 		"""
 select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'class'
 		"""
@@ -879,11 +879,11 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     Then Validate Card Definition field should accept the following values "TC120 To Check whether Card Description Input Field accepts Text, Numbers & Special Characters in Input Field"
-      | Input Type         | Value             |
-      | Text               | CardTitleTest     |
-      | Numbers            | 1234567890        |
-      | Special Characters | !@#$$%^&*()_+=-   |
-      | Mixed              | Text---2222---!@# |
+      | Input Type         | Value                  |
+      | Text               | CardTitleTest          |
+      | Numbers            | 1234567890             |
+      | Special Characters | !@#$$%^&*()_+=-        |
+      | Mixed              | Text---2222---!@#      |
 
   @TC121 @TC122 @TC123
   Scenario: TC121 To Check whether Total Remaining Character should be displayed below Card Definition bar
@@ -1081,7 +1081,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User select "Charts1" from source selection
     And  User click "Next" button
     And  User click "Next" button
-    And  User open font family dropdown in Card Settings Title Format
+		And  User open font family dropdown in Card Settings Title Format
     And  User select from dropdown "Arial"
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
@@ -1184,7 +1184,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-    Then Validate card widget preview content should render Properly with mentioned Size "20" "TC150 TC152 Check whether user can enter sizes manually"
+		Then Validate card widget preview content should render Properly with mentioned Size "20" "TC150 TC152 Check whether user can enter sizes manually"
 
   @TC151
   Scenario: TC151 Check whether Size should accept only number & throws validation if any other
@@ -1430,7 +1430,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User select a color for Definition Format "#fff500"
     And  User click "Refresh Card Preview" button
     Then Validate card widget preview Definition should render Properly with selected font family "Arial" "TC171 Check whether configured Definition Format with Font, Size & Colour is displayed in Card Preview Display"
-    Then Validate card widget preview definition should render Properly with mentioned Size "20" "TC171 Check whether configured Definition Format with Font, Size & Colour is displayed in Card Preview Display"
+		Then Validate card widget preview definition should render Properly with mentioned Size "20" "TC171 Check whether configured Definition Format with Font, Size & Colour is displayed in Card Preview Display"
     Then Validate card widget preview Definition should render Properly with mentioned Color "#fff500" "TC171 Check whether configured Definition Format with Font, Size & Colour is displayed in Card Preview Display"
 
   @TC174
@@ -1519,7 +1519,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-    And  User click "Discussions" on the "Widget1" widget
+		And  User click "Discussions" on the "Widget1" widget
     Then Validate Discussions create page should be displayed "TC177 Check whether Discussion Tab is opened when discussion icon is clicked"
 
   @TC178 @TC179
@@ -1571,7 +1571,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-    And  User click "Share" on the "Widget1" widget
+		And  User click "Share" on the "Widget1" widget
     And  User click "Copy" icon
     And  Sign out the user
     And  Get copy url link
@@ -1604,8 +1604,8 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User open "testDashboard" from the "Dashboards" table
-    And  User click "Share" on the "Widget1" widget
-    And  User open share link type dropdown
+		And  User click "Share" on the "Widget1" widget
+		And  User open share link type dropdown
     And  User select from dropdown "Private"
     And  User click "Copy" icon
     And  Sign out the user
@@ -1705,7 +1705,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "Edit" button
-    And  User click on configure of Widget "Widget1"
+		And  User click on configure of Widget "Widget1"
     Then Validate setup pages of Create Card Widget should displayed in appropriate sequence "TC201 Check whether configure option redirects to Designer Page when Card is created based on Designer"
 
   @TC202
@@ -1728,7 +1728,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "Edit" button
-    And  User click on configure of Widget "Widget1"
+		And  User click on configure of Widget "Widget1"
     And  User click "Next" button
     Then Validate query textarea should be contain auto generated query based on designer configuration "TC202 Check whether user can move to next page(query) from Designer through Configure Option"
 
@@ -1743,7 +1743,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  Enter the widget title "Widget1"
     And  User click on "Cards" widget plus icon
     And  User click "Skip to Query" button
-    And  Enter the query level "1"
+		And  Enter the query level "1"
 		"""
 select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'class'
 		"""
@@ -1752,7 +1752,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "Edit" button
-    And  User click on configure of Widget "Widget1"
+		And  User click on configure of Widget "Widget1"
     Then Validate Query input field should displayed under Query Configuration "TC203 Check whether configure option redirects to Query Page when Card is created based on Query"
 
   @TC205 @TC206
@@ -1783,7 +1783,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
 
     When User click on the "User and License Management" option under Portal Settings
     And  User click "Add User" button
-    And  User select "Add Active Directory User" tab
+		And  User select "Add Active Directory User" tab
     And  Select the active directory domain
     And  Select AD user with AccessProfile "TestACP"
     And  User click "Add Users" button
@@ -1852,7 +1852,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
     And  User click "Save" button
     And  User click on Menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click Edit on action column of "dashboard11" Dashboards
+		And  User click Edit on action column of "dashboard11" Dashboards
     Then It shows " Card " 1 text "widget configured in card widget" __ row no 213
     Then It shows " Text " 1 text "widget configured in card widget" __ row no 213
     Then It shows " Image Content " 1 text "widget configured in card widget" __ row no 213

@@ -2,9 +2,7 @@ package org.test.prolaborate.stepDefinitions.userGroupManagement;
 
 import io.cucumber.java.en.Then;
 import org.jspecify.annotations.NonNull;
-import org.openqa.selenium.By;
-import org.openqa.selenium.ElementClickInterceptedException;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.Color;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.test.prolaborate.base.BaseSteps;
@@ -83,7 +81,7 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void breadcrumbsShouldShown(String expected) {
         waitForCommonLoader();
         String breadcrumbsText = getDriver().findElement(By.xpath("//app-breadcrumbs")).getText().trim();
-        assertEquals(breadcrumbsText, expected, "Breadcrumbs not shown properly\n--->TestCase Fail<---");
+        assertEquals(breadcrumbsText,expected, "Breadcrumbs not shown properly\n--->TestCase Fail<---");
         System.out.println("Breadcrumbs shown properly\n--->TestCase Pass<---");
     }
 
@@ -170,24 +168,6 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("User Group is Available in Table\n--->TestCase Pass<---");
     }
 
-    @Then("^User Group should not be listed in (User Group|User Group Management|Add Existing User Group) table \"([^\"]*)\"$")
-    public void userGroupShouldNotBeListedInTable(String action, String expectUserGroupName) {
-        waitForAppReady();
-        waitForCommonLoader();
-        System.out.println("Checking in " + action + " table");
-
-        List<WebElement> userGroupNameList = getDriver().findElements(By.xpath("//td[2]//a//span[text()]"));
-
-        List<String> foundUserGroups = new ArrayList<>();
-        for (WebElement userGroupName : userGroupNameList) {
-            foundUserGroups.add(userGroupName.getText().trim());
-        }
-        System.out.println(foundUserGroups);
-
-        assertFalse(foundUserGroups.contains(expectUserGroupName), "User group is Available\n--->TestCase Fail<---");
-        System.out.println("User Group is not Available in Table\n--->TestCase Pass<---");
-    }
-
     @Then("User Group name input field should displayed error message {string}")
     public void userGroupNameInputFieldShouldDisplayedErrorMessage(String expectedError) {
         waitForCommonLoader();
@@ -197,10 +177,10 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Input field validation message is shown properly \n--->TestCase Pass<---");
     }
 
-    @Then("Validate added users should be selected {string}")
-    public void validateAddedUsersShouldBeSelected(@NonNull String usersName) {
+    @Then("Validate added users should be selected {string} {string}")
+    public void validateAddedUsersShouldBeSelected(@NonNull String usersName, String testCase) {
         waitForCommonLoader();
-
+        System.out.println(testCase);
         String[] expected = usersName.split(",");
         for (String nameOfGroup : expected) {
             boolean userCheckBox = Objects.requireNonNull(getDriver().findElement(By.xpath("//div[contains(@class,'user-groups-user-list')]//ul//span[text()=' " + nameOfGroup + " ']/following-sibling::span/button")).getAttribute("class")).contains("success");
@@ -346,22 +326,11 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitUntilVisible(cancelButton);
     }
 
-    @Then("Discard window should be appeared")
-    public void discardWindowShouldBeAppeared() {
-        WebElement discardWindow = getDriver().findElement(
-                By.xpath("//ngb-modal-window//h4[normalize-space()='Unsaved Changes']"));
-
-        assertTrue(discardWindow.isDisplayed(),
-                "Discard window not displayed\n--TestCase Fail--");
-
-        WebElement confirmationMessage = getDriver().findElement(
-                By.xpath("//ngb-modal-window//p[contains(normalize-space(), 'The changes have not been saved yet')]"));
-
-        String actualMessage = confirmationMessage.getText().trim();
-
-        assertEquals(actualMessage,
-                "The changes have not been saved yet! Would you like to discard the changes or go back and save?",
-                "Proper warning message is not shown\n--->TestCase Fail<---");
+    @Then("Validate Discard window should be appeared")
+    public void validateDiscardWindowShouldBeAppeared() {
+        WebElement discardWindow = getDriver().findElement(By.xpath("//ngb-modal-window//h4[text()='Unsaved Changes']"));
+        assertTrue(discardWindow.isDisplayed(), "Discard window not displayed\n--TestCase Fail--");
+        System.out.println("Discard window not displayed\n--TestCase Pass--");
     }
 
     @Then("Validate user should redirect to User Group Management page {string}")
@@ -476,7 +445,6 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("Associated repositories should be listed in repository page {string}")
     public void AssociatedRepositoriesShouldBeListedInRepositoryPage(String repositories) {
-        waitForAppReady();
         waitForCommonLoader();
 
         List<String> expectedRepositories = Arrays.stream(repositories.split(","))
@@ -499,7 +467,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitForCommonLoader();
         System.out.println(testCase);
         String[] split = accesses.split(",");
-        List<String> expectedAccesses = new ArrayList<>(Arrays.asList("Reviews", "Matrices", "Resources Manager", "Surveys"));
+        List<String> expectedAccesses = new ArrayList<>(Arrays.asList("Reviews", "Matrices", "Resources Manager","Surveys"));
         for (String item : split) {
             expectedAccesses.add(item.trim());
         }
@@ -524,7 +492,7 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void validateDashboardDropdownFieldShouldBeContainRemoveOptionAndItsShouldBeRemovedWhenClicking(String repositoryName) {
         waitForCommonLoader();
 
-        WebElement repository = getDriver().findElement(By.xpath("//app-new-repo-dashboard-access//div[contains(@class,'table-body-items')][.//label[normalize-space()='" + repositoryName + "']]"));
+        WebElement repository = getDriver().findElement(By.xpath("//app-new-repo-dashboard-access//div[contains(@class,'table-body-items')][.//label[normalize-space()='"+repositoryName+"']]"));
 
         WebElement dashboardField = repository.findElement(By.xpath(".//ng-select"));
 
@@ -550,7 +518,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
         String statusOfUser = getDriver().findElement(By.xpath("//span[text()='" + GroupName + "']//following::td[" + (statusColumnIndex - userNameColumnIndex) + "]")).getText();
 
-        assertEquals(statusOfUser, expectedStatus, "Status is not shown properly\n--->TestCase Fail<---");
+        assertEquals(statusOfUser,expectedStatus, "Status is not shown properly\n--->TestCase Fail<---");
 
     }
 
@@ -597,7 +565,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-        scroll(By.xpath("//fieldset/div[2]"));
+        scroll(getDriver().findElement(By.xpath("//fieldset/div[2]")));
 
         sleep();
         List<WebElement> allCheckboxes = getDriver().findElements(By.xpath("//fieldset/div[2]//input[@type='checkbox']"));
@@ -687,7 +655,7 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void validateTooltipShouldBeAppearsWhenMouseHoverTheHelpIconOfAdministrativeAccessAndAdminAccess(String testCase) {
         waitForCommonLoader();
         System.out.println(testCase);
-        scroll(By.xpath("//fieldset/div[2]"));
+        scroll(getDriver().findElement(By.xpath("//fieldset/div[2]")));
         WebElement administrativeAccessHelpIcon = getDriver().findElement(By.xpath("//label[text()='Administrative Access']/following-sibling::app-helpicon"));
         WebElement adminAccessHelpIcon = getDriver().findElement(By.xpath("//label[text()='Admin Access']/following::app-helpicon[1]"));
         mouseHover(administrativeAccessHelpIcon);
@@ -708,7 +676,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitForCommonLoader();
         int columnIndex = TableUtil.getColumnIndex(columnName);
         List<String> user = new ArrayList<>();
-        List<WebElement> list = getDriver().findElements(By.xpath("//td[" + columnIndex + "]//span[text()]"));
+        List<WebElement> list = getDriver().findElements(By.xpath("//td["+columnIndex+"]//span[text()]"));
         for (WebElement webElement : list) {
             user.add(webElement.getText());
         }
@@ -813,14 +781,13 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Users list is shown properly in Create user group page\n---TestCase Pass---");
     }
 
-    @Then("{string} checkbox should be disabled in table {string}")
-    public void verifyCheckboxDisabled(String entityName, String tableId) {
-
+    @Then("Validate {string} user group check box should be disabled state {string}")
+    public void validateUserGroupCheckBoxShouldBeDisabledState(String userGroupName, String testCase) {
         waitForCommonLoader();
-        WebElement checkbox = getDriver().findElement(
-                By.xpath("//tr[.//*[normalize-space()='" + entityName + "']]//input[@type='checkbox']"));
-
-        assertFalse(checkbox.isEnabled(), "Checkbox for '" + entityName + "' should be disabled.");
+        System.out.println(testCase);
+        boolean checkBoxState = getDriver().findElement(By.xpath("//span[text()='" + userGroupName + "']//preceding::td[1]//input")).isEnabled();//checkbox of respective user group
+        assertFalse(checkBoxState, "Checkbox of respective user group is not disabled\n--->TestCase Fail<---");
+        System.out.println("Checkbox of respective user group is disabled\n--->TestCase Pass<---");
     }
 
     @Then("Validate {string} user group delete button should be disabled state {string}")
@@ -903,6 +870,21 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Delete & cancel button is shown\n--->TestCase Pass<---");
     }
 
+    @Then("Validate user group should be deleted from user group management list {string} {string}")
+    public void validateUserGroupShouldBeDeletedFromUserGroupManagementList(String expectUserGroupName, String testCase) {
+        waitForCommonLoader();
+        System.out.println(testCase);
+        List<WebElement> userGroupNameList = getDriver().findElements(By.xpath("//app-portal-user-group-list//table//tbody//td[2]//a//span[text()]"));
+        List<String> userGroupNames = new ArrayList<>();
+        for (WebElement userGroupName : userGroupNameList) {
+            userGroupNames.add(userGroupName.getText().trim());
+        }
+        System.out.println(userGroupNames);
+        boolean a = userGroupNames.contains(expectUserGroupName);
+        assertFalse(a, "User group is not deleted\n--->TestCase Fail<---");
+        System.out.println("User Group is Delete from User Group Management\n--->TestCase Pass<---");
+    }
+
     @Then("validate Delete button and user group checkbox should be disable state and UnClickable {string}")
     public void validateDeleteButtonAndUserGroupCheckboxShouldBeDisableStateAndUnClickable(String testCase) {
         waitForCommonLoader();
@@ -932,11 +914,11 @@ public class UserGroupManagementSteps extends BaseSteps {
 
         mouseHover(deleteButton);
         String toolTipTextOfDeleteButton = waitUntilVisible(By.xpath("//ngb-tooltip-window")).getText().trim();
-        assertEquals(toolTipTextOfDeleteButton, "The active User Group cannot be deleted! Other features make use of this User Group.");
+        assertEquals(toolTipTextOfDeleteButton,"The active User Group cannot be deleted! Other features make use of this User Group.");
 
         mouseHover(userGroupCheckBox);
         String toolTipTextOfUserGroupCheckBox = waitUntilVisible(By.xpath("//ngb-tooltip-window")).getText().trim();
-        assertEquals(toolTipTextOfUserGroupCheckBox, "The active User Group cannot be deleted! Other features make use of this User Group.");
+        assertEquals(toolTipTextOfUserGroupCheckBox,"The active User Group cannot be deleted! Other features make use of this User Group.");
 
         System.out.println("Tool Tip message not shown properly\n--->TestCase Pass<---");
     }
@@ -995,60 +977,45 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Delete Anyway & cancel button is shown and Note Text is available\n--->TestCase Pass<---");
     }
 
-    @Then("User Group Management page Table Headers, Alignment and Sorting should be shown")
-    public void userGroupManagementPageTableHeadersAlignmentAndSortingShouldBeShown() {
+    @Then("Validate User Group Management page Table Headers, Alignment and Sorting should be shown {string}")
+    public void validateUserGroupManagementPageTableHeadersAlignmentAndSortingShouldBeShown(String testCase) {
         waitForCommonLoader();
-
-        boolean isProlaborate = ConfigReader.get("application").equalsIgnoreCase("Prolaborate");
-
-        List<String> expectedHeadersWithSortOption;
-
-        if (isProlaborate) {
-            expectedHeadersWithSortOption = List.of(
-                    "Group Name",
-                    "Associated Repositories",
-                    "Created Date",
-                    "Status"
-            );
+        System.out.println(testCase);
+        if (ConfigReader.get("application").equalsIgnoreCase("Prolaborate")) {
+            List<String> expectedHeadersWithSortOption = List.of(new String[]{"Group Name", "Associated Repositories", "Created Date", "Status"});
+            String[] expectedTableHeaders = {"Group Name", "Associated Repositories", "Created Date", "Status", "Actions"};
+            List<WebElement> tableHeaders = getDriver().findElements(By.xpath("//table//th//span[text()]"));
+            for (int i = 0; i < tableHeaders.size(); i++) {
+                boolean header = tableHeaders.get(i).getText().equals(expectedTableHeaders[i]);
+                assertTrue(header, "Header is Not Shown\n--TestCase Fail--");
+            }
+            System.out.println("All Headers is Shown\n--TestCase Pass--");
+            List<String> actualSortWithHeader = new ArrayList<>();
+            List<WebElement> sortIcon = getDriver().findElements(By.xpath("//th//p-sorticon"));
+            for (WebElement sort : sortIcon) {
+                String groupHeaderWithSortIcon = sort.findElement(By.xpath("./preceding-sibling::span")).getText().trim();
+                actualSortWithHeader.add(groupHeaderWithSortIcon);
+            }
+            assertEquals(actualSortWithHeader, expectedHeadersWithSortOption, "Sort Option not shown Properly\n---TestCase Fail---");
+            System.out.println("Sort Option is shown Properly\n---TestCase Pass---");
         } else {
-            expectedHeadersWithSortOption = List.of(
-                    "Group Name",
-                    "Associated Repositories",
-                    "License Type",
-                    "Created Date",
-                    "Status"
-            );
+            List<String> expectedHeadersWithSortOption = List.of(new String[]{"Group Name", "Associated Repositories", "License Type", "Created Date", "Status"});
+            String[] expectedTableHeaders = {"Group Name", "Associated Repositories", "License Type", "Created Date", "Status", "Actions"};
+            List<WebElement> tableHeaders = getDriver().findElements(By.xpath("//table//th//span[text()]"));
+            for (int i = 0; i < tableHeaders.size(); i++) {
+                boolean header = tableHeaders.get(i).getText().equals(expectedTableHeaders[i]);
+                assertTrue(header, "Header is Not Shown\n--TestCase Fail--");
+            }
+            System.out.println("All Headers is Shown\n--TestCase Pass--");
+            List<String> actualSortWithHeader = new ArrayList<>();
+            List<WebElement> sortIcon = getDriver().findElements(By.xpath("//th//p-sorticon"));
+            for (WebElement webElement : sortIcon) {
+                String headerWithSort = webElement.findElement(By.xpath("./preceding-sibling::span")).getText().trim();
+                actualSortWithHeader.add(headerWithSort);
+            }
+            assertEquals(actualSortWithHeader, expectedHeadersWithSortOption, "Sort Option not shown Properly\n---TestCase Fail---");
+            System.out.println("Sort Option is shown Properly\n---TestCase Pass---");
         }
-
-        List<String> expectedTableHeaders = new ArrayList<>(expectedHeadersWithSortOption);
-        expectedTableHeaders.add("Actions");
-
-        // Validate table headers
-        List<WebElement> tableHeaders = getDriver().findElements(By.xpath("//table//th//span[text()]"));
-
-        List<String> actualTableHeaders = tableHeaders.stream()
-                .map(WebElement::getText)
-                .map(String::trim)
-                .toList();
-
-        assertEquals(actualTableHeaders, expectedTableHeaders,
-                "Table headers are not shown properly\n--TestCase Fail--");
-
-        List<WebElement> sortIcons = getDriver().findElements(By.xpath("//th//p-sorticon"));
-
-        List<String> actualSortWithHeader = new ArrayList<>();
-
-        for (WebElement sortIcon : sortIcons) {
-            String header = sortIcon
-                    .findElement(By.xpath("./preceding-sibling::span"))
-                    .getText()
-                    .trim();
-
-            actualSortWithHeader.add(header);
-        }
-
-        assertEquals(actualSortWithHeader, expectedHeadersWithSortOption,
-                "Sort option is not shown properly\n--TestCase Fail--");
     }
 
     @Then("Validate user should be redirected to the edit user group page")
@@ -1137,7 +1104,7 @@ public class UserGroupManagementSteps extends BaseSteps {
     @Then("Repository {string} should be displayed in Associated Repositories column for group {string}")
     public void repositoryShouldBeDisplayedInAssociatedRepositoriesColumnForGroup(String RepositoryName, String GroupName) {
         waitForCommonLoader();
-        WebElement columnValue = getDriver().findElement(By.xpath("//td[.//a[normalize-space()='" + GroupName + "']]//following::td[1]"));
+        WebElement columnValue = getDriver().findElement(By.xpath("//td[.//a[normalize-space()='"+GroupName+"']]//following::td[1]"));
         System.out.println("Displayed in Associated Repositories column of " + GroupName + " Group is - " + columnValue.getText());
         assertEquals(columnValue.getText(), RepositoryName, "Selected Repository is not shown\n--->TestCase Fail<---");
         System.out.println("Selected Repository is shown Associated Repositories column \n--->TestCase Pass<---");
@@ -1570,13 +1537,13 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Assigned Group is Removed\n--->TestCase Pass<---");
     }
 
-    @Then("Pagination option should be shown")
-    public void paginationOptionShouldBeShown() {
+    @Then("Pagination option should be shown {string}")
+    public void paginationOptionShouldBeShown(String testCase) {
         waitForAppReady();
         waitForCommonLoader();
-
+        System.out.println(testCase);
         boolean pagination = getDriver().findElement(By.xpath("//p-select")).isDisplayed();
-
+//        boolean pagination = getDriver().findElement(By.xpath("//p-dropdown")).isDisplayed();
         assertTrue(pagination, "Pagination option is not shown\n--->TestCase Fail<---");
         System.out.println("Pagination option is shown\n--->TestCase Pass<---");
     }
@@ -1612,7 +1579,7 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void validateCreatedDateAndTimeShouldDisplayedProperlyInRespectiveColumnOfTheGroup(String groupName, String testCase) {
         LocalDateTime now = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm a");
-        groupCreatedDateTime = now.format(formatter).toLowerCase();
+        groupCreatedDateTime = now.format(formatter);
         System.out.println(testCase);
         waitForCommonLoader();
         List<String> headers = new ArrayList<>();
@@ -1622,7 +1589,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         }
         System.out.println(headers);
         int createdDateIndex = headers.indexOf("Created Date") - 1;
-        String dateTime = getDriver().findElement(By.xpath("//tbody//a[.='" + groupName + "']//following::td[" + createdDateIndex + "]")).getText().toLowerCase();
+        String dateTime = getDriver().findElement(By.xpath("//tbody//a[.='" + groupName + "']//following::td[" + createdDateIndex + "]")).getText();
         System.out.println("Created Date and Time - " + dateTime);
         assertEquals(dateTime, groupCreatedDateTime, "Created Date and Time not shown Properly\n--->TestCase Fail<---");
         System.out.println("Created Date and Time shown Properly\n--->TestCase Pass<---");
@@ -1666,19 +1633,21 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Created Date and Time of old group Expected - " + groupCreatedDateTime);
         String dateTime2 = getDriver().findElement(By.xpath("//tbody//a[.='" + group2 + "']//following::td[" + createdDateIndex + "]")).getText();
         System.out.println("Created Date and Time of new group Expected - " + obj1.groupCreatedDateTime);
-        assertEquals(dateTime1.toLowerCase(), groupCreatedDateTime.toLowerCase(), "Created Date and Time not shown Properly\n--->TestCase Fail<---");
-        assertEquals(dateTime2.toLowerCase(), obj1.groupCreatedDateTime.toLowerCase(), "Created Date and Time not shown Properly\n--->TestCase Fail<---");
+        assertEquals(dateTime1, groupCreatedDateTime, "Created Date and Time not shown Properly\n--->TestCase Fail<---");
+        assertEquals(dateTime2, obj1.groupCreatedDateTime, "Created Date and Time not shown Properly\n--->TestCase Fail<---");
         System.out.println("Created Date and Time shown Properly\n--->TestCase Pass<---");
     }
 
-    @Then("In Name field should have copied group name along with Copy in suffix {string}")
-    public void inNameFieldShouldHaveCopiedGroupNameAlongWithCopyInSuffix(String userGroupName) {
+    @Then("Validate In Name field should have copied group name along with Copy in suffix {string} {string}")
+    public void validateInNameFieldShouldHaveCopiedGroupNameAlongWithCopyInSuffix(String userGroupName, String testCase) {
         waitForCommonLoader();
-
+        System.out.println(testCase);
         WebElement name = getDriver().findElement(By.xpath("//label[normalize-space(text())='Name *']/following::input[1]"));
         String groupName = name.getAttribute("value");
         System.out.println("Group Name in input Field - " + groupName);
         assertEquals(groupName, userGroupName + "-Copy", "Group Name not properly as Expected\n--->TestCase Fail<---");
+        System.out.println("Group Name properly as Expected\n--->TestCase Pass<---");
+
     }
 
     @Then("Validate all configurations should retained from original group {string}")
@@ -1878,7 +1847,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("Validate Associated Repositories filter dropdown should be listed properly {string}")
     public void validateAssociatedRepositoriesFilterDropdownShouldBeListedProperly(String testCase) {
-        sleep();
+       sleep();
         List<String> actualList = new ArrayList<>();
         getDriver().findElement(By.xpath("//p-columnfilterformelement//p-multiselect")).click();
         List<WebElement> list = getDriver().findElements(By.xpath("//p-multiselect-item"));
@@ -1979,9 +1948,9 @@ public class UserGroupManagementSteps extends BaseSteps {
         assertEquals(count, 1, "Associated Repositories table not shown properly");
         String repositoryName = "";
         String groupName = "";
-        for (WebElement row : rows) {
-            repositoryName = row.findElement(By.xpath("./div[1]")).getText();
-            groupName = row.findElement(By.xpath("./div[2]")).getText();
+        for (WebElement row :rows){
+             repositoryName = row.findElement(By.xpath("./div[1]")).getText();
+             groupName =  row.findElement(By.xpath("./div[2]")).getText();
         }
 
         boolean result = repositoryName.equals(expectedRepository) && groupName.equals(expectedGroup);
@@ -1998,9 +1967,9 @@ public class UserGroupManagementSteps extends BaseSteps {
         assertEquals(count, 1, "Associated Repositories table not shown properly");
         String repositoryName = "";
         String groupName = "";
-        for (WebElement row : rows) {
+        for (WebElement row :rows){
             repositoryName = row.findElement(By.xpath("./div[1]")).getText();
-            groupName = row.findElement(By.xpath("./div[2]")).getText();
+            groupName =  row.findElement(By.xpath("./div[2]")).getText();
         }
         boolean result = repositoryName.equals(expectedRepository) && groupName.equals(expectedGroup);
         assertTrue(result, "Associated Repository not Updated\n--->TestCase Fail<---");

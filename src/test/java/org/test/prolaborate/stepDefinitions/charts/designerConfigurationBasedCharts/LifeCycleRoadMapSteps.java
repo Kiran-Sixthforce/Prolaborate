@@ -5,6 +5,7 @@ import io.cucumber.java.en.Then;
 import org.apache.commons.validator.GenericValidator;
 import org.jspecify.annotations.NonNull;
 import org.openqa.selenium.*;
+import org.openqa.selenium.Point;
 import org.openqa.selenium.support.Color;
 import org.openqa.selenium.support.ui.Select;
 import org.test.prolaborate.base.BaseSteps;
@@ -15,6 +16,7 @@ import prolaborate.utils.WaitUtils;
 
 import java.text.SimpleDateFormat;
 import java.util.*;
+import java.util.List;
 
 import static java.util.Collections.sort;
 import static org.test.prolaborate.stepDefinitions.common.LifecycleConfigurationSteps.expectedLifeCycleConfigPropertiesMap;
@@ -357,7 +359,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         String ValidationMessage = getDriver().findElement(By.xpath("//div[contains(@class,'modal-footer')]")).getText();
         int queryConfiguration = getDriver().findElements(By.xpath("//h3[text()='Query Configuration']")).size();
         boolean msg = ValidationMessage.contains("Please choose the required information or fill mandatory fields highlighted in red and then click ");
-        assertTrue(msg, "Error message is not shown");
+        assertTrue(msg,"Error message is not shown");
         assertEquals(queryConfiguration, 0, "Query page redirected");
     }
 
@@ -366,7 +368,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         String ValidationMessage = getDriver().findElement(By.xpath("//div[@class='designer-type-stereotype-filters']//p[1]")).getText();
-        assertTrue(ValidationMessage.contains("Please select the Stereotype"), "Error message is not shown");
+        assertTrue(ValidationMessage.contains("Please select the Stereotype"),"Error message is not shown");
     }
 
     @Then("Selected stereotype based lifecycle road map chart should displayed {string}")
@@ -374,7 +376,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         boolean chart = getDriver().findElement(By.xpath("//*[@class='highcharts-series-group']")).isDisplayed();
-        assertTrue(chart, "Chart is not Displayed");
+        assertTrue(chart,"Chart is not Displayed");
     }
 
     @Then("Color of lifeCycle road map should shown based on lifeCycle configuration {string}")
@@ -401,7 +403,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         }
         System.out.println(actualElementName);
         String lastBar = actualElementName.get(4);
-        assertEquals(lastBar, "End of Life");
+        assertEquals(lastBar,"End of Life");
     }
 
     @Then("Query field should be disable state {string}")
@@ -435,7 +437,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         for (WebElement elementName : elementsName) {
             actualLegendNames.add(elementName.getText());
         }
-        assertEquals(actualLegendNames, expectedLegendNames);
+        assertEquals(actualLegendNames,expectedLegendNames);
     }
 
     @Then("Legend should not shown in rendering chart {string}")
@@ -443,7 +445,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         int legend = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-legend-item')]/*[text()] ")).size();
-        assertEquals(legend, 0);
+        assertEquals(legend,0);
     }
 
     @Then("Information on Hover toggle option should be shown in chart settings page {string}")
@@ -461,7 +463,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         WebElement elementsName = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-label highcharts')]/*[text()])[1]"));//road bar
         mouseHover(elementsName);
         WebElement toolTip = getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-label highcharts-tooltip')]/*/*[1]"));
-        assertEquals(toolTip.getText(), "Plan");
+        assertEquals(toolTip.getText(),"Plan");
     }
 
     @Then("Information should not shown in rendering chart when hover the road bar")
@@ -473,7 +475,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         List<WebElement> toolTips = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-label highcharts-tooltip')]"));
 
         assertTrue(
-                toolTips.isEmpty(),
+                toolTips.isEmpty() ,
                 "Tooltip information should not be displayed when hovering over the road bar");
     }
 
@@ -508,7 +510,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println(testCase);
         String legendPosition = getDriver().findElement(By.xpath("//label[text()='Legend Position']/following::app-select/ng-select//span[text()][2]")).getText();
         System.out.println(legendPosition);
-        assertEquals(legendPosition, "Bottom");
+        assertEquals(legendPosition,"Bottom");
     }
 
     @Then("Legends Position option field should be shown Right in chart settings page {string}")
@@ -517,7 +519,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println(testCase);
         String legendPosition = getDriver().findElement(By.xpath("//label[text()='Legend Position']/following::app-select/ng-select//span[text()][2]")).getText();
         System.out.println(legendPosition);
-        assertEquals(legendPosition, "Right");
+        assertEquals(legendPosition,"Right");
     }
 
     @Then("Legends Position should be in bottom of the lifecycle road map chart {string}")
@@ -531,7 +533,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println("Position of the webelement from left side is " + xCord + " pixels");
         int yCord = point.getY();
         System.out.println("Position of the webelement from top side is " + yCord + " pixels");
-        assertTrue(yCord > 300);
+        assertTrue(yCord>300);
     }
 
     @Then("Legends Position should be in right of the lifecycle road map chart {string}")
@@ -585,7 +587,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         List<WebElement> roadLabelTextInChart = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-data-labels')]//*[text()]"));
         for (WebElement text : roadLabelTextInChart) {
             String actualFontSize = text.getCssValue("font-size");
-            assertEquals(actualFontSize, expectedFontSize);
+            assertEquals(actualFontSize,expectedFontSize);
         }
     }
 
@@ -624,7 +626,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         mouseHover(helpIcon);
         String tooltipText = getDriver().findElement(By.xpath("//ngb-tooltip-window//div[@class='tooltip-inner']")).getText();
         System.out.println(tooltipText);
-        assertEquals(tooltipText, "Height of Roadmap items. Range: 0-100 px");
+        assertEquals(tooltipText,"Height of Roadmap items. Range: 0-100 px");
     }
 
     @Then("Lifecycle road map bar height should {string}")
@@ -667,7 +669,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         mouseHover(helpIcon);
         String tooltipText = getDriver().findElement(By.xpath("//ngb-tooltip-window//div[@class='tooltip-inner']")).getText();
         System.out.println(tooltipText);
-        assertEquals(tooltipText, ("Space between each Roadmap item. Range: 0-100 px"));
+        assertEquals(tooltipText,("Space between each Roadmap item. Range: 0-100 px"));
     }
 
     @Then("Click through-capability toggle button should be shown in Lifecycle Rod Map Settings {string}")
@@ -720,7 +722,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//label[text()='Timeline']")).isDisplayed(), "TestCase Fail");//validating the timeline option shown
-    }
+   }
 
     @Then("TimeLine toggle button should be able to enable and disable {string}")
     public void timelineToggleButtonShouldBeAbleToEnableAndDisable(String testCase) {
@@ -739,7 +741,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//*[text()='01-Jul-23']")).isDisplayed(), "TestCase Fail");//validating the timeline  shown
-    }
+ }
 
     @Then("Timeline should not be shown in lifecycle road map chart {string}")
     public void timelineShouldNotBeShownInLifecycleRoadMapChart(String testCase) {
@@ -747,7 +749,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println(testCase);
         boolean timeline = getDriver().findElements(By.xpath("//*[text()='01-Jul-23']")).isEmpty();
         assertTrue(timeline, "TestCase Fail");//validating the timeline  shown
-    }
+ }
 
     @Then("Start date and End date option should be shown in lifecycle road map time line chart chart settings {string}")
     public void startDateAndEndDateOptionShouldBeShownInLifecycleRoadMapTimeLineChartChartSettings(String testCase) {
@@ -756,7 +758,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         softAssert.assertTrue(getDriver().findElement(By.xpath("//label[text()='Start Date']/following-sibling::app-date-picker")).isDisplayed(), "TestCase Fail");//validating the start date field
         softAssert.assertTrue(getDriver().findElement(By.xpath("//label[text()='End Date']/following-sibling::app-date-picker")).isDisplayed(), "TestCase Fail");//validating the end date field
         softAssert.assertAll();
-    }
+ }
 
     @Then("Start date field should be selectable in timeline chart settings {string}")
     public void startDateFieldShouldBeSelectableInTimelineChartSettings(String testCase) {
@@ -772,7 +774,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         String selectedDate = formatter.format(date);
         System.out.println("Start Date " + selectedDate);
         assertTrue(getDriver().findElement(By.xpath("//input[@placeholder='Start Date']")).getAttribute("value").contains(selectedDate), "TestCase Fail"); //start date field shown date
-    }
+ }
 
     @Then("End date field should be selectable in timeline chart settings {string}")
     public void endDateFieldShouldBeSelectableInTimelineChartSettings(String testCase) {
@@ -788,7 +790,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         String selectedDate = formatter.format(date);
         System.out.println("End Date " + selectedDate);
         assertTrue(getDriver().findElement(By.xpath("//input[@placeholder='End Date']")).getAttribute("value").contains(selectedDate), "TestCase Fail"); //start date field shown date
-    }
+   }
 
     @Then("Lifecycle road map should be shown based on start date and end date range {string}")
     public void lifecycleRoadMapShouldBeShownBasedOnStartDateAndEndDateRange(String testCase) {
@@ -813,14 +815,14 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
         assertEquals(actualEndDate, "Thursday, July 6",
                 "End date is incorrect");
-    }
+   }
 
     @Then("Date format option should be shown in lifecycle road map time line chart settings {string}")
     public void dateFormatOptionShouldBeShownInLifecycleRoadMapTimeLineChartSettings(String testCase) {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//label[text()='Display Date Format']/following-sibling::app-select/ng-select")).isDisplayed(), "TestCase Fail");//validating the display date format field
-    }
+   }
 
     @Then("Date format field should be selectable in timeline chart settings {string}")
     public void dateFormatFieldShouldBeSelectableInTimelineChartSettings(String testCase) {
@@ -831,7 +833,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         getDriver().findElement(By.xpath("//span[text()='dd-MM-yy']")).click();
         String displayDateFormat = getDriver().findElement(By.xpath("//label[text()='Display Date Format']/following-sibling::app-select/ng-select")).getText();
         assertTrue(displayDateFormat.contains("dd-MM-yy"), "TestCase Fail");//validating the display date format field
-    }
+   }
 
     @Then("Timeline of lifecycle road map chart should shown based on display date format {string} {string}")
     public void timelineOfLifecycleRoadMapChartShouldShownBasedOnDisplayDateFormat(String expectedDateFormat, String testCase) {
@@ -840,14 +842,14 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         String dateShown = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-axis-labels highcharts-xaxis')][1]/*[text()])[1]")).getText();
         System.out.println("dateShown: " + dateShown);
         assertTrue(GenericValidator.isDate(dateShown, expectedDateFormat, true), "TestCase Fail");//date format validate in chart timeline
-    }
+   }
 
     @Then("position option should be shown in lifecycle road map time line chart settings {string}")
     public void positionOptionShouldBeShownInLifecycleRoadMapTimeLineChartSettings(String testCase) {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//label[text()='Position']/following-sibling::app-select/ng-select")).isDisplayed(), "TestCase Fail");//validating the timeline position
-    }
+   }
 
     @Then("position dropdown should shown bottom and top in list {string}")
     public void positionDropdownShouldShownBottomAndTopInList(String testCase) {
@@ -864,7 +866,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         expectedPositions.add("Top");
         expectedPositions.add("Bottom");
         assertEquals(expectedPositions, actualPositions, "TestCase Fail");//validating the  position drop down
-    }
+   }
 
     @Then("Validate the position should be selectable from dropdown {string}")
     public void validateThePositionShouldBeSelectableFromDropdown(String testCase) {
@@ -878,14 +880,14 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         getDriver().findElement(By.xpath("//span[text()='Top']")).click();
         softAssert.assertEquals(getDriver().findElement(By.xpath("//label[text()='Position']/following-sibling::app-select/ng-select")).getText(), "Top", "TestCase Fail"); //position field validate
         softAssert.assertAll();
-    }
+   }
 
     @Then("Separators option should be shown in lifecycle road map time line chart settings {string}")
     public void separatorsOptionShouldBeShownInLifecycleRoadMapTimeLineChartSettings(String testCase) {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//label[text()='Separators']/following-sibling::div[1]/app-switch/div/input")).isDisplayed(), "TestCase Fail");//validating separators toggle button shown
-    }
+   }
 
     @Then("Separators toggle button should be able to enable and disable {string}")
     public void separatorsToggleButtonShouldBeAbleToEnableAndDisable(String testCase) {
@@ -897,28 +899,28 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         separators.click();
         softAssert.assertTrue(separators.isSelected(), "TestCase Fail"); //Separators toggle state validate
         softAssert.assertAll();
-    }
+   }
 
     @Then("Separators should be shown in lifecycle road map chart {string}")
     public void separatorsShouldBeShownInLifecycleRoadMapChart(String testCase) {
         sleep();
         System.out.println(testCase);
         assertFalse(getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-grid highcharts')])[1]/*[@stroke-width='1']")).isEmpty(), "TestCase Fail"); //chartTimeline separators shown
-    }
+ }
 
     @Then("Separators should not be shown in lifecycle road map chart {string}")
     public void separatorsShouldNotBeShownInLifecycleRoadMapChart(String testCase) {
         sleep();
         System.out.println(testCase);
         assertEquals(getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-grid highcharts')])[1]/*[@stroke-width='1']")).size(), 0, "TestCase Fail"); //chartTimeline separators not shown
-    }
+   }
 
     @Then("Width field should be shown in Lifecycle Rod Map timeline Settings {string}")
     public void widthFieldShouldBeShownInLifecycleRodMapTimelineSettings(String testCase) {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//span[text()='Width']/parent::label//following-sibling::app-inputtwowaybind//input")).isDisplayed(), "TestCase Fail");
-    }
+   }
 
     @Then("Proper text should shown on the mouse hovering Width help icon {string}")
     public void properTextShouldShownOnTheMouseHoveringWidthHelpIcon(String testCase) {
@@ -929,7 +931,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         String tooltipText = getDriver().findElement(By.xpath("//ngb-tooltip-window//div[@class='tooltip-inner']")).getText();
         System.out.println(tooltipText);
         assertEquals(tooltipText, "Range: 0-1 px", "TestCase Fail");
-    }
+   }
 
     @Then("Validate the value of the width editable {string}")
     public void validateTheValueOfTheWidthEditable(String testCase) {
@@ -939,7 +941,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         widthField.clear();
         widthField.sendKeys("2");
         assertEquals(widthField.getAttribute("value"), "2", "TestCase Fail");//validate width size
-    }
+   }
 
     @Then("Width of the separators size should be as per the settings {string} {string}")
     public void widthOfTheSeparatorsSizeShouldBeAsPerTheSettings(String width, String testCase) {
@@ -947,7 +949,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println(testCase);
         String widthOfSeparator = getDriver().findElement(By.xpath("//*[contains(@class,'highcharts-grid highcharts-xaxis')][1]/*[2]")).getAttribute("stroke-width");
         assertEquals(widthOfSeparator, width, "TestCase Fail");//width in chart
-    }
+   }
 
     @Then("Separators color option should be shown in timeline settings {string}")
     public void separatorsColorOptionShouldBeShownInTimelineSettings(String testCase) {
@@ -956,7 +958,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         boolean colorField = getDriver().findElement(By.xpath("//label[text()='Separators']/parent::div/following-sibling::div[2]/label[text()='Color']")).isDisplayed();
         System.out.println("Title of color field shown - " + colorField);
         assertTrue(getDriver().findElement(By.xpath("//label[text()='Color']/following-sibling::div/app-colorpicker")).isDisplayed(), "TestCase Fail");//color field
-    }
+   }
 
     @Then("Validate color field should be chosen-able color {string}")
     public void validateColorFieldShouldBeChosenAbleColor(String testCase) {
@@ -970,7 +972,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println(background);
         String colorShown = Color.fromString(background).asHex();//color shown field
         assertEquals(colorShown, choseColor, "TestCase Fail");//width in chart
-    }
+   }
 
     @Then("Separator color should be shown as per the chosen {string}")
     public void separatorColorShouldBeShownAsPerTheChosen(String testCase) {
@@ -978,14 +980,14 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println(testCase);
         String colorShownInChart = Color.fromString(getDriver().findElement(By.xpath("//*[contains(@class,'highcharts-grid highcharts-xaxis')][1]/*[2]")).getCssValue("stroke")).asHex();
         assertEquals(colorShownInChart, WidgetConfigurationSteps.separatorColor, "TestCase Fail");//width in chart
-    }
+   }
 
     @Then("Milestones option should be shown in chart settings {string}")
     public void milestonesOptionShouldBeShownInChartSettings(String testCase) {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.linkText("Milestones")).isDisplayed(), "TestCase Fail");//validate milestone option visibility
-    }
+   }
 
     @Then("Proper text should shown on the mouse hovering Milestones help icon {string}")
     public void properTextShouldShownOnTheMouseHoveringMilestonesHelpIcon(String testCase) {
@@ -996,14 +998,14 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         String tooltipText = getDriver().findElement(By.xpath("//ngb-tooltip-window//div[@class='tooltip-inner']")).getText();//tooltip message
         System.out.println("TooltipText : " + tooltipText);
         assertEquals(tooltipText, "Add important milestones to your Roadmap", "TestCase Fail");
-    }
+   }
 
     @Then("Add option should be shown in milestones  {string}")
     public void addOptionShouldBeShownInMilestones(String testCase) {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//button/span[text()='ADD']")).isDisplayed(), "TestCase Fail");//validate milestone option visibility
-    }
+   }
 
     @Then("Add button should be in enabled state {string}")
     public void addButtonShouldBeInEnabledState(String testCase) {
@@ -1011,7 +1013,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println(testCase);
         String addButton = getDriver().findElement(By.xpath("//span[text()='ADD']/parent::button")).getAttribute("class");
         assertFalse(addButton.contains("disabled"), "TestCase Fail");//validate milestone add button
-    }
+   }
 
     @Then("Enter data and date field should be displayed {string}")
     public void enterDataAndDateFieldShouldBeDisplayed(String testCase) {
@@ -1021,7 +1023,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         boolean dateField = getDriver().findElement(By.xpath("//input[@placeholder='Date']")).isDisplayed();//date field
         boolean fields = enterDataField && dateField;
         assertTrue(fields, "TestCase Fail");//validate milestone details fields
-    }
+   }
 
     @Then("Validate enter data and date field should be writeable and chosen-able {string}")
     public void validateEnterDataAndDateFieldShouldBeWriteableAndChosenAble(String testCase) {
@@ -1039,14 +1041,14 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         softAssert.assertEquals(enterDataFieldValue, "test", "Enter data field value not shown properly");
         softAssert.assertTrue(dateFieldValue.contains("06/07/2023"), "TestCase Fail");//validate milestone details fields
         softAssert.assertAll();
-    }
+   }
 
     @Then("Milestone should be shown in opened chart {string}")
     public void milestoneShouldBeShownInOpenedChart(String testCase) {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//span[text()='test']")).isDisplayed(), "TestCase Fail");//validate milestone
-    }
+   }
 
     @Then("Validate user should be able to remove milestone {string}")
     public void validateUserShouldBeAbleToRemoveMilestone(String testCase) {
@@ -1054,14 +1056,14 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//app-button-clear[@class='ms-auto']//button[1]")).click();//remove icon
         assertTrue(getDriver().findElement(By.xpath("//div[text()='Not configured yet!']")).isDisplayed(), "TestCase Fail");//validate milestone details fields
-    }
+   }
 
     @Then("Milestone should be removed from the chart")
     public void milestoneShouldBeRemovedFromTheChart() {
         waitForAppReady();
         waitForCommonLoader();
         assertTrue(getDriver().findElements(By.xpath("//span[text()='test']")).isEmpty(), "TestCase Fail");//validate milestone
-    }
+   }
 
     @Then("Milestones color option should be shown in milestone settings {string}")
     public void milestonesColorOptionShouldBeShownInMilestoneSettings(String testCase) {
@@ -1070,7 +1072,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         boolean colorField = getDriver().findElement(By.tagName("app-colorpicker")).isDisplayed();
         System.out.println("Title of color field shown - " + colorField);
         assertTrue(getDriver().findElement(By.tagName("app-colorpicker")).isDisplayed(), "TestCase Fail");//color field
-    }
+   }
 
     @Then("Refresh chart preview button should be shown in chart settings {string}")
     public void refreshChartPreviewButtonShouldBeShownInChartSettings(String testCase) {
@@ -1079,20 +1081,20 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         boolean refreshChartPreview = getDriver().findElement(By.xpath("//span[text()='Refresh Chart Preview']")).isDisplayed();
         System.out.println("Refresh Chart Preview button shown - " + refreshChartPreview);
         assertTrue(getDriver().findElement(By.xpath("//span[text()='Refresh Chart Preview']")).isDisplayed(), "TestCase Fail");//Refresh Chart Preview button
-    }
+   }
 
     @Then("Previous button should be appeared")
     public void previousButtonShouldBeAppeared() {
         sleep();
         assertTrue(getDriver().findElement(By.xpath("//span[text()='Prev']/parent::button")).isDisplayed(), "TestCase Fail");//previous button
-    }
+   }
 
     @Then("Previous page should be navigated when click previous button {string}")
     public void previousPageShouldBeNavigatedWhenClickPreviousButton(String testCase) {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//h3[text()=' Designer Configuration ']")).isDisplayed(), "TestCase Fail");//previous button
-    }
+   }
 
     @Then("Set Placeholder Values window all fields should not editable {string}")
     public void setPlaceholderValuesWindowAllFieldsShouldNotEditable(String testCase) {
@@ -1105,7 +1107,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         }
         System.out.println("placeholder Values Input Field State : " + placeholderValuesInputField);
         assertFalse(placeholderValuesInputField.contains(false), "TestCase Fail");
-    }
+   }
 
     @Then("LifeCycle road map should shown properly in maximize {string}")
     public void lifecycleRoadMapShouldShownProperlyInMaximize(String testCase) {
@@ -1124,7 +1126,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         }
         System.out.println(actualTaggedValue);
         assertEquals(actualTaggedValue, expectedTaggedValue, "TestCase Fail");//tagged values  in chart
-    }
+   }
 
     @Then("Chart settings options should shown properly in maximize view {string}")
     public void chartSettingsOptionsShouldShownProperlyInMaximizeView(String testCase) {
@@ -1141,7 +1143,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         }
         System.out.println(optionsShown);
         assertEquals(optionsShown, expectedChartSettingsOptions, "TestCase Fail");//chart settings options  in chart validate
-    }
+   }
 
     @Then("Legend should be hidden from the chart in maximize widget window {string}")
     public void legendShouldBeHiddenFromTheChartInMaximizeWidgetWindow(String testCase) {
@@ -1150,7 +1152,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         int legend = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-legend-item')]/*[text()] ")).size();
         System.out.println(legend);
         assertEquals(legend, 0, "TestCase Fail");//legend validate
-    }
+   }
 
     @Then("Legend should be shown in the chart in maximize widget window {string}")
     public void legendShouldBeShownInTheChartInMaximizeWidgetWindow(String testCase) {
@@ -1159,28 +1161,28 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         int legend = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-legend-item')]/*[text()] ")).size();
         System.out.println(legend);
         assertEquals(legend, 5, "TestCase Fail");//legend validate
-    }
+   }
 
     @Then("Chart Settings page should be shown {string}")
     public void chartSettingsPageShouldBeShown(String testCase) {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//h3[text()='Chart Settings']")).isDisplayed(), "TestCase Fail");//chart settings page shown validate
-    }
+   }
 
     @Then("Legend should not shown in chart preview {string}")
     public void legendShouldNotShownInChartPreview(String testCase) {
         sleep();
         System.out.println(testCase);
         assertEquals(getDriver().findElements(By.xpath("//ngb-modal-window//*[@class='highcharts-legend-box']")).size(), 0, "TestCase Fail");//chart preview page shown validate
-    }
+   }
 
     @Then("Changes are revoked in rendering chart {string}")
     public void changesAreRevokedInRenderingChart(String testCase) {
         sleep();
         System.out.println(testCase);
         assertEquals(getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-legend-item')]")).size(), 5, "TestCase Fail");//chart page shown validate
-    }
+   }
 
     @Then("Burger icon should be displayed in the chart window {string}")
     public void burgerIconShouldBeDisplayedInTheChartWindow(String testCase) {
@@ -1188,7 +1190,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println(testCase);
         assertEquals(getDriver().findElements(By.xpath("//*[@class='highcharts-exporting-group']")).size(), 1, "TestCase Fail");//burger icon shown validate
         assertTrue(getDriver().findElement(By.xpath("//*[@class='highcharts-exporting-group']")).isDisplayed(), "TestCase Fail");//burger icon shown validate
-    }
+   }
 
     @Then("Burger menu options should be shown in the chart window {string}")
     public void burgerMenuOptionsShouldBeShownInTheChartWindow(String testCase) {
@@ -1208,7 +1210,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         }
         System.out.println(optionsShown);
         assertEquals(optionsShown, expectedBurgerOptions, "TestCase Fail");//burger options  in chart
-    }
+   }
 
     @Then("Validate downloaded files should be shown in local {string}")
     public void validateDownloadedFilesShouldBeShownInLocal(String testCase) {
@@ -1224,14 +1226,14 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println("SVG Format: " + svgFormat);
         boolean fileDownloaded = pngFormat && jpegFormat && pdfFormat && svgFormat;
         assertTrue(fileDownloaded, "TestCase Fail");//burger icon shown validate
-    }
+ }
 
     @Then("Burger icon should not be displayed in the chart window {string}")
     public void burgerIconShouldNotBeDisplayedInTheChartWindow(String testCase) {
         sleep();
         System.out.println(testCase);
         assertEquals(getDriver().findElements(By.xpath("//*[@class='highcharts-exporting-group']")).size(), 0, "TestCase Fail");//burger icon shown validate
-    }
+   }
 
     @Then("General settings date format assigned elements only should be displayed in the chart {string}")
     public void generalSettingsDateFormatAssignedElementsOnlyShouldBeDisplayedInTheChart(String testCase) {
@@ -1246,7 +1248,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
             taggedValuesShown.add(stereoType.getText());
         }
         assertEquals(taggedValuesShown, expectedTaggedValues, "TestCase Fail");//tagged values in chart
-    }
+   }
 
     @Then("Stereotype field shown selected stereotype in Lifecycle Road Map designer configuration {string} {string}")
     public void stereotypeFieldShownSelectedStereotypeInLifecycleRoadMapDesignerConfigurationStereotype(String stereotype, String testCase) {
@@ -1255,7 +1257,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         String stereotypeValue = getDriver().findElement(By.xpath("//span[text()=' <#stereotype#> * ']/parent::div/following-sibling::div//input")).getAttribute("value");//get value from stereotype field
         assert stereotypeValue != null;
         assertTrue(stereotypeValue.equalsIgnoreCase(stereotype), "TestCase Fail");//validating text value
-    }
+   }
 
     @Then("Long tagged value should be shown properly in chart {string}")
     public void longTaggedValueShouldBeShownProperlyInChart(String testCase) {
@@ -1272,14 +1274,14 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
             taggedValuesShown.add(stereoType.getText());
         }
         assertEquals(taggedValuesShown, expectedTaggedValues, "TestCase Fail");//tagged values in chart
-    }
+   }
 
     @Then("Legend toggle button should be in off state {string}")
     public void legendToggleButtonShouldBeInOffState(String testCase) {
         sleep();
         System.out.println(testCase);
         assertFalse(getDriver().findElement(By.id("chartLegend")).isSelected(), "TestCase Fail");//validating text value
-    }
+   }
 
     @Then("Designer configuration tab should contains specify stereotype and filter by property fields only {string}")
     public void designerConfigurationTabShouldContainsSpecifyStereotypeAndFilterByPropertyFieldsOnly(String testCase) {
@@ -1299,7 +1301,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//app-confirmdialog")).isDisplayed(), "TestCase Fail");//popup window shown
-    }
+   }
 
     @Then("Description for retain and reset shown in the popup window {string}")
     public void descriptionForRetainAndResetShownInThePopupWindow(String testCase) {
@@ -1309,7 +1311,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         String retainDescription = "Use Retain if the data is the same. The configuration will stay the same but the data in dropdowns will not be refreshed.";
         assertTrue(getDriver().findElement(By.xpath("(//app-confirmdialog//p)[1]")).getText().contains(resetDescription), "TestCase Fail");//popup window reset text
         assertTrue(getDriver().findElement(By.xpath("(//app-confirmdialog//p)[1]")).getText().contains(retainDescription), "TestCase Fail");//popup window retain text
-    }
+   }
 
     @Then("Retain and reset button should be in enabled state {string}")
     public void retainAndResetButtonShouldBeInEnabledState(String testCase) {
@@ -1321,14 +1323,14 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         assertFalse(retainButton.contains("disable"), "TestCase Fail");//retain button validate for enable state
         assert resetButton != null;
         assertFalse(resetButton.contains("disable"), "TestCase Fail");//reset button validate for enable state
-    }
+   }
 
     @Then("Close button should be shown in retain and reset popup window {string}")
     public void closeButtonShouldBeShownInRetainAndResetPopupWindow(String testCase) {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//h4[text()='Designer Configuration']//following-sibling::button")).isDisplayed(), "TestCase Fail");//popup window close button
-    }
+   }
 
     @Then("Source selection should be undo the changes {string}")
     public void sourceSelectionShouldBeUndoTheChanges(String testCase) {
@@ -1349,7 +1351,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println("Selected elements: " + actualElements);
         System.out.println("Expected elements: " + expectedElements);
         assertEquals(actualElements, expectedElements, "TestCase Fail");
-    }
+   }
 
     @Then("Source selection should be add new selected item and designer configuration should be retain the first selected values {string}")
     public void sourceSelectionShouldBeAddNewSelectedItemAndDesignerConfigurationShouldBeRetainTheFirstSelectedValues(String testCase) {
@@ -1383,7 +1385,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         boolean designerConfigurationValues = stereotypeShown.equals("BusinessActor") && propertyType.equals("Basic Properties") && propertyName.equals("Name") && propertyCondition.equals("IN") && filterValueOfProperty.equals("test");
         assertEquals(actualElements, expectedElements, "TestCase Fail");
         assertTrue(designerConfigurationValues, "TestCase Fail");
-    }
+ }
 
     @Then("Source selection should be add new selected item and designer configuration should be cleared {string}")
     public void sourceSelectionShouldBeAddNewSelectedItemAndDesignerConfigurationShouldBeCleared(String testCase) {
@@ -1417,7 +1419,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         boolean designerConfigurationValues = stereotypeShown.equals("BusinessActor") && propertyType == 0 && propertyName == 0 && propertyCondition == 0 && filterValueOfProperty == 0;
         assertEquals(actualElements, expectedElements, "TestCase Fail");
         assertFalse(designerConfigurationValues, "TestCase Fail");
-    }
+ }
 
     @Then("Filter by property condition drop down should be displayed default value {string}")
     public void filterByPropertyConditionDropDownShouldBeDisplayedDefaultValue(String testCase) {
@@ -1426,14 +1428,14 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         WebElement condition = getDriver().findElement(By.xpath("//label[text()='Condition (on how this works)']/following-sibling::div/app-select/ng-select/div/div"));
         System.out.println("Default value of condition is - " + condition.getText());
         assertEquals(condition.getText(), "IN", "TestCase Fail");
-    }
+   }
 
     @Then("Filter by property condition drop down should be open {string}")
     public void filterByPropertyConditionDropDownShouldBeOpen(String testCase) {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.tagName("ng-dropdown-panel")).isDisplayed(), "TestCase Fail");
-    }
+   }
 
     @Then("Filter by property condition drop down should be shown all conditions {string}")
     public void filterByPropertyConditionDropDownShouldBeShownAllConditions(String testCase) {
@@ -1579,7 +1581,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         String fontSize = getDriver().findElement(By.xpath("//label[text()='Font Size']/following-sibling::app-inputtwowaybind//input")).getAttribute("value");
         System.out.println("Default fontSize: " + fontSize);
         assertEquals(fontSize, "12", "TestCase Fail");
-    }
+ }
 
     @Then("Height input field shown default value of height of roadmap items {string}")
     public void heightInputFieldShownDefaultValueOfHeightOfRoadmapItems(String testCase) {
@@ -1638,7 +1640,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
     @Then("Default color of {string} in color picker field")
     public void DefaultColorOfInColorPickerField(String fieldName) {
         sleep();
-        System.out.println("Default color of " + fieldName);
+        System.out.println("Default color of "+fieldName);
         String expectedColor = "";
         switch (fieldName) {
             case "Separators" -> expectedColor = "rgba(204, 214, 235, 1)";
@@ -1703,7 +1705,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println("Actual list : -> " + actualDateFormats);
         System.out.println("Expected list : -> " + expectedDateFormate);
         assertEquals(actualDateFormats, expectedDateFormate, "TestCase Fail");
-    }
+ }
 
     @Then("Display date format drop down field should shown selected \\(date format choosed {string}) {string}")
     public void displayDateFormatDropDownFieldShouldShownSelectedDateFormatChoosed(String expectedDateFormat, String testCase) {
@@ -1712,7 +1714,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         String dateFormat = getDriver().findElement(By.xpath("//label[text()='Display Date Format']/following-sibling::app-select/ng-select")).getText();
         System.out.println("dateFormat shown : " + dateFormat);
         assertEquals(dateFormat, expectedDateFormat, "TestCase Fail");
-    }
+ }
 
     @Then("Display date Position field should be shown default value {string}")
     public void displayDatePositionFieldShouldBeShownDefaultValue(String testCase) {
@@ -1721,14 +1723,14 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         String displayDatePosition = getDriver().findElement(By.xpath("//label[text()='Position']/following-sibling::app-select/ng-select")).getText();
         System.out.println("Default displayDateFormat: " + displayDatePosition);
         assertEquals(displayDatePosition, "Top", "TestCase Fail");
-    }
+ }
 
     @Then("Display date position drop down should be open {string}")
     public void displayDatePositionDropDownShouldBeOpen(String testCase) {
         sleep();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.tagName("ng-dropdown-panel")).isDisplayed(), "TestCase Fail");
-    }
+ }
 
     @Then("Display date position drop down should be shown all date positions {string}")
     public void displayDatePositionDropDownShouldBeShownAllDatePositions(String testCase) {
@@ -1745,7 +1747,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println("Actual list : -> " + actualPositions);
         System.out.println("Expected list : -> " + expectedPositions);
         assertEquals(actualPositions, expectedPositions, "TestCase Fail");
-    }
+ }
 
     @Then("Position drop down field should shown chose one \\(date position chose {string}) {string}")
     public void positionDropDownFieldShouldShownChoseOneDatePositionChose(String expectedPosition, String testCase) {
@@ -1754,5 +1756,5 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         String displayDatePosition = getDriver().findElement(By.xpath("//label[text()='Position']/following-sibling::app-select/ng-select")).getText();
         System.out.println("Default displayDateFormat: " + displayDatePosition);
         assertEquals(displayDatePosition, expectedPosition, "TestCase Fail");
-    }
+   }
 }

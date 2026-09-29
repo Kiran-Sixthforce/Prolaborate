@@ -90,9 +90,7 @@ public class MailUtil {
     // (not) mailed" and "the mail carried the custom invite message" needs per-recipient access,
     // so these use Mailpit's search endpoint instead.
 
-    /**
-     * Number of messages currently addressed to the given recipient.
-     */
+    /** Number of messages currently addressed to the given recipient. */
     public static int getMailCountFor(String recipient) throws IOException {
         return searchMessages(recipient).length();
     }
@@ -113,9 +111,7 @@ public class MailUtil {
         return false;
     }
 
-    /**
-     * Subject of the newest message addressed to the recipient, or an empty string if none.
-     */
+    /** Subject of the newest message addressed to the recipient, or an empty string if none. */
     public static String getLatestMailSubjectFor(String recipient) throws IOException {
         JSONArray messages = searchMessages(recipient);
         if (messages.isEmpty()) {

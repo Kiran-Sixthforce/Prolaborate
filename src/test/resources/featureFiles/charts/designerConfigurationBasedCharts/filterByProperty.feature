@@ -13,15 +13,15 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  Enter the widget title "Widget1"
+		And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
-    And  User Unchecked select all levels
+		And  User Unchecked select all levels
     And  User expand the "Enterprise Architecture Model"
     And  User select "Local test package" from source selection
     And  User select "Charts1" from source selection
@@ -40,12 +40,12 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And  User click "Create Dashboard" button
     And  User click "Create New" button
     And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
-    And  User Unchecked select all levels
+		And  User Unchecked select all levels
     And  User expand the "Enterprise Architecture Model"
     And  User select "Local test package" from source selection
     And  User select "Charts1" from source selection
@@ -63,7 +63,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  Enter the widget title "Widget1"
+		And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Bar" chart type
@@ -81,11 +81,11 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And User select from dropdown "Basic Properties"
     And  User open "Y-Axis *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Name"
-    And  User click "Next" button
-    And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Next" button
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     Then Bar chart should be displayed based on Filter by property multiple IN condition "TC08 Check if we can get the chart results when multiple values are added to IN condition"
 
@@ -99,7 +99,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  Enter the widget title "Widget1"
+		And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Bar" chart type
@@ -119,11 +119,11 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And User select from dropdown "Basic Properties"
     And  User open "Y-Axis *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Name"
-    And  User click "Next" button
-    And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Next" button
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     Then Bar chart should be displayed based on Filter by property multiple NOT IN condition "TC09 Check if we can get the chart results when multiple values are added to NOT IN condition"
 
@@ -136,8 +136,8 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And  User click "Create Dashboard" button
     And  User click "Create New" button
     And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
+     And  User click "Add New" button
+		And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Bar" chart type
@@ -157,12 +157,12 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And User select from dropdown "Basic Properties"
     And  User open "Y-Axis *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Name"
-    And  User click "Next" button
-    And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Next" button
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
-    And  User click "View" on the "Widget1" widget toolbar
+		And  User click "Save" button
+		And  User click "View" on the "Widget1" widget toolbar
     Then Bar chart should be displayed based on Filter by property multiple IN condition "TC10 Check if the condition allows space separated values"
 
   @tag6
@@ -171,12 +171,12 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And User click on "Charts" widget plus icon
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Bar" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -197,7 +197,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-    And  User click "View" on the "Widget1" widget toolbar
+		And  User click "View" on the "Widget1" widget toolbar
     Then Bar chart should be displayed based on Filter by property filter value with special character "TC11 Check if the condition allows special characters"
 
 

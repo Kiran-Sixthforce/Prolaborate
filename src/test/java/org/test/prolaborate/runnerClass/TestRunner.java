@@ -10,7 +10,7 @@ import io.cucumber.testng.CucumberOptions;
                 "org.test.prolaborate.hooks"},
         plugin = {"pretty",
                 "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"},
-        dryRun = false,
+        dryRun = false ,
         tags = "")
 public class TestRunner extends AbstractTestNGCucumberTests {
 

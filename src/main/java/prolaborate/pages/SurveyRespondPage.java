@@ -10,18 +10,18 @@ import java.util.List;
 /**
  * Survey Respond page — the participant-facing screen reached from My Surveys or from
  * the header Surveys dropdown, used to answer, save progress and submit a survey.
- * <p>
+ *
  * Reuse-first: the Save Progress / Submit buttons use the generic
  * {@code User click "{button}" (button|icon)} step, navigation uses
  * {@code User open top menu {string}} + {@code User (select|unselect) from dropdown {string}},
  * and answering itself stays on the existing {@code User answers the survey:} DataTable step
  * in {@code SurveyManagerSteps} (that logic predates this page object and is left in place).
- * <p>
+ *
  * Only stage-scoped reads live here: the locators below need the respond page's internal
  * structure (per-question card scoping, header badge, progress bar), so hoisting them into
  * step definitions would leak that structure — the same exception already applied to
  * {@link CreateSurveyPage}'s preview readers.
- * <p>
+ *
  * Locator provenance: the {@code .respond-questions .question-card}, {@code .q-body} and
  * {@code data-test="survey-respond-*"} selectors are confirmed against the shipped
  * {@code SurveyManagerSteps.answerQuestion(...)} implementation. The header badge, progress
@@ -31,15 +31,15 @@ import java.util.List;
 public class SurveyRespondPage extends BasePage {
 
     // --- Locators (confirmed against SurveyManagerSteps.answerQuestion) ---
-    private final By pageRoot = By.cssSelector("app-survey-respond-page, .respond-questions");
+    private final By pageRoot      = By.cssSelector("app-survey-respond-page, .respond-questions");
     private final By questionCards = By.cssSelector(".respond-questions .question-card");
 
     // --- Locators (PROVISIONAL — no DOM snapshot for this screen) ---
     private final By readOnlyFieldset = By.cssSelector(".respond-questions fieldset[disabled]");
-    private final By headerBadge = By.cssSelector(".respond-header .badge, .survey-header .badge");
-    private final By progressLabel = By.cssSelector(".respond-progress .progress-label, .respond-header .progress-text");
-    private final By bannerMessage = By.cssSelector(".respond-banner, .respond-questions .alert, app-nodata-block p");
-    private final By submitButton = By.xpath("//button[normalize-space()='Submit']");
+    private final By headerBadge      = By.cssSelector(".respond-header .badge, .survey-header .badge");
+    private final By progressLabel    = By.cssSelector(".respond-progress .progress-label, .respond-header .progress-text");
+    private final By bannerMessage    = By.cssSelector(".respond-banner, .respond-questions .alert, app-nodata-block p");
+    private final By submitButton     = By.xpath("//button[normalize-space()='Submit']");
 
     public SurveyRespondPage(WebDriver driver) {
         super(driver);
@@ -63,23 +63,17 @@ public class SurveyRespondPage extends BasePage {
         return !isElementDisplayed(submitButton);
     }
 
-    /**
-     * Text of the respond header badge (e.g. a due date, "Starts on ...", "Completed", "Closed").
-     */
+    /** Text of the respond header badge (e.g. a due date, "Starts on ...", "Completed", "Closed"). */
     public String getHeaderBadgeText() {
         return WaitUtils.waitUntilVisible(headerBadge).getText().trim();
     }
 
-    /**
-     * Progress bar label, e.g. "2 of 5 answered".
-     */
+    /** Progress bar label, e.g. "2 of 5 answered". */
     public String getProgressText() {
         return WaitUtils.waitUntilVisible(progressLabel).getText().trim();
     }
 
-    /**
-     * Banner / gate message shown instead of the answer form (e.g. survey not yet open).
-     */
+    /** Banner / gate message shown instead of the answer form (e.g. survey not yet open). */
     public String getBannerMessage() {
         return WaitUtils.waitUntilVisible(bannerMessage).getText().trim();
     }
@@ -160,9 +154,7 @@ public class SurveyRespondPage extends BasePage {
         field.sendKeys(value);
     }
 
-    /**
-     * True when the given question is rendered on the respond page at all.
-     */
+    /** True when the given question is rendered on the respond page at all. */
     public boolean isQuestionDisplayed(String questionText) {
         try {
             return getQuestionCard(questionText).isDisplayed();

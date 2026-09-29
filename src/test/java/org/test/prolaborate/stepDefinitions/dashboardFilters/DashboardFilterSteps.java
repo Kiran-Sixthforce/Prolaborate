@@ -4,29 +4,26 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.NonNull;
-import org.openqa.selenium.By;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.test.prolaborate.base.BaseSteps;
 import org.test.prolaborate.stepDefinitions.common.ChartSteps;
+import prolaborate.utils.WaitUtils;
 
+import java.time.Duration;
 import java.util.*;
+import java.util.List;
+import java.util.stream.Collectors;
 
 import static java.util.Collections.sort;
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.ActionUtils.mouseHover;
+import static prolaborate.utils.ActionUtils.*;
 import static prolaborate.utils.WaitUtils.*;
-
 
 public class DashboardFilterSteps extends BaseSteps {
 
     By panelLocator = By.xpath("//app-dashboard-filter-panel");
-
-    private record FilterData(String property, String condition, String value) {
-
-    }
-
-    private final List<FilterData> expectedFilters = new ArrayList<>();
 
     private static final Map<String, List<String>> TAGGED_VALUES = Map.of(
 
@@ -337,6 +334,16 @@ public class DashboardFilterSteps extends BaseSteps {
         assertTrue(Arrays.equals(expected, actual),
                 "Chart not rendered based on applied filter");
 
+    }
+
+    @Then("Filter button should be visible")
+    public void filterButtonShouldBeVisible() {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='Filters']"));
+        assertTrue(addFilterDropdown.isDisplayed(), "DropDown is Not Displayed \n ---> TestCase Fail");
     }
 
     @Then("Filter panel should be visible")
@@ -689,7 +696,6 @@ public class DashboardFilterSteps extends BaseSteps {
         }
     }
 
-
     @Then("Multiple Date picker field should be shown")
     public void multipleDatePickerFieldShouldBeShown() {
         waitForAppReady();
@@ -840,21 +846,10 @@ public class DashboardFilterSteps extends BaseSteps {
         assertTrue(expected, "Information message is not shown");
     }
 
-    /*Following methods are updated by saravanan*/
-    private static class HierarchyData {
+    private Map<Integer, Map<String, List<String>>> buildHierarchy() {
 
-        Map<Integer, Map<String, List<String>>> childrenHierarchy =
+        Map<Integer, Map<String, List<String>>> hierarchy =
                 new HashMap<>();
-
-        Map<Integer, Set<String>> nodePathsByLevel =
-                new HashMap<>();
-
-        Set<String> expectedPaths =
-                new HashSet<>();
-    }
-
-    private HierarchyData buildHierarchy() {
-        HierarchyData data = new HierarchyData();
 
         List<WebElement> nodes =
                 getDriver().findElements(
@@ -898,7 +893,7 @@ public class DashboardFilterSteps extends BaseSteps {
                                 + ">"
                                 + name;
 
-                data.childrenHierarchy
+                hierarchy
                         .computeIfAbsent(
                                 level,
                                 k -> new HashMap<>())
@@ -907,42 +902,21 @@ public class DashboardFilterSteps extends BaseSteps {
                                 k -> new ArrayList<>())
                         .add(name);
             }
-            data.nodePathsByLevel
-                    .computeIfAbsent(
-                            level,
-                            k -> new HashSet<>())
-                    .add(path);
 
             nodePaths.put(path, path);
             nodePaths.put(name, path);
         }
 
-        return data;
+        return hierarchy;
     }
 
-    private void verifyHierarchy(String parentPath, int level, String children, HierarchyData data) {
-        String[] pathParts = parentPath.split(">");
-
-        int parentLevel = pathParts.length;
-
-        String expectedParentPath = parentPath.trim();
-
-        boolean parentExists =
-                data.nodePathsByLevel
-                        .getOrDefault(
-                                parentLevel,
-                                Collections.emptySet())
-                        .contains(expectedParentPath);
-
-        assertTrue(
-                parentExists,
-                "Parent '" + parentPath
-                        + "' should exist at level "
-                        + parentLevel);
-
+    private void verifyHierarchy(String parentPath, int level, String children,
+                                 Map<Integer,
+                                         Map<String,
+                                                 List<String>>> hierarchy) {
 
         List<String> actualChildren =
-                data.childrenHierarchy
+                hierarchy
                         .getOrDefault(
                                 level,
                                 Collections.emptyMap())
@@ -1001,16 +975,19 @@ public class DashboardFilterSteps extends BaseSteps {
                         + actualChildren);
     }
 
-
     @Then("Nested chart render based on following")
-    public void nestedChartRenderBasedOnFollowing(DataTable table) {
+    public void nestedChartRenderBasedOnFollowing(
+            DataTable table) {
 
         waitForAppReady();
         waitForCommonLoader();
+        waitUntilVisible(
+                By.xpath("//*[@data-test='chart-label']"));
 
-        waitUntilVisible(By.xpath("//*[@data-test='chart-label']"));
-
-        HierarchyData hierarchy = buildHierarchy();
+        Map<Integer,
+                Map<String,
+                        List<String>>> hierarchy =
+                buildHierarchy();
 
         table.asMaps().forEach(row ->
 

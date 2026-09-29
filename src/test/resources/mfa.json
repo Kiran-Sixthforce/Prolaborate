@@ -1,8 +1,8 @@
 {
-  "SuperAdminSecretKey": "s777 k73g m4x5 ofvx cmel lyzr ohqd xhua",
-  "testUserSecretKey1": "5TGNNYLQKHIOPBCQEYNJ4B3JCKTWCGOU",
-  "testUserSecretKey2": "MUQSQ34VX2WSKS5NPY6TJIAXOCA7VE5A",
-  "testUserSecretKey": "IKIWSLC34NJIDHVGY7LY576BOE4VGV7T",
-  "signUpUserSecretKey": "BPX2TSCQJFMJF7QOJSDI5KWPQOPFWWLV",
-  "NonAdminSecretKey": "ghe7 eplx imiz layr unrk 7osl sfxm uddc"
+    "SuperAdminSecretKey": "s777 k73g m4x5 ofvx cmel lyzr ohqd xhua",
+    "testUserSecretKey1": "5TGNNYLQKHIOPBCQEYNJ4B3JCKTWCGOU",
+    "testUserSecretKey2": "MUQSQ34VX2WSKS5NPY6TJIAXOCA7VE5A",
+    "testUserSecretKey": "IKIWSLC34NJIDHVGY7LY576BOE4VGV7T",
+    "signUpUserSecretKey": "BPX2TSCQJFMJF7QOJSDI5KWPQOPFWWLV",
+    "NonAdminSecretKey": "ghe7 eplx imiz layr unrk 7osl sfxm uddc"
 }

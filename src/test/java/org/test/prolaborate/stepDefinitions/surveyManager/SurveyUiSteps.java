@@ -9,14 +9,19 @@ import org.test.prolaborate.base.BaseSteps;
 
 import java.util.List;
 
-import static org.testng.Assert.*;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertFalse;
+import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.WaitUtils.*;
+import static prolaborate.utils.WaitUtils.isDisplayed;
+import static prolaborate.utils.WaitUtils.waitForAppReady;
+import static prolaborate.utils.WaitUtils.waitForClickable;
+import static prolaborate.utils.WaitUtils.waitForCommonLoader;
 
 /**
  * Cross-cutting Survey UI steps — loaders, toast severity and localisation
  * (TC-SURV-N075, N076, N087).
- * <p>
+ *
  * These are one-off validations used by a single scenario each, so per the skill's Page Object
  * Design Rules the locators stay inline here rather than being promoted onto a page object.
  * The toast message itself is still asserted with the existing common step

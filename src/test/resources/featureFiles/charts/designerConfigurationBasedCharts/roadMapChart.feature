@@ -12,16 +12,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts1                       |
       | Specify Type                                    | Component                     |
@@ -40,11 +40,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            |                               |
       | Group Roadmap Items By Property Name            |                               |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then Chart should render based on following "Module1"
 
   @tag2
@@ -53,16 +53,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts1                       |
       | Specify Type                                    | Component,Requirement         |
@@ -81,11 +81,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            |                               |
       | Group Roadmap Items By Property Name            |                               |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then Chart should render based on following "Module1,ProlTask1,ProlTask2"
 
   @tag3
@@ -94,16 +94,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts1                       |
       | Specify Type                                    |                               |
@@ -122,11 +122,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            |                               |
       | Group Roadmap Items By Property Name            |                               |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then Chart should render based on following "Module1"
 
   @tag4
@@ -135,16 +135,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts1                       |
       | Specify Type                                    |                               |
@@ -163,11 +163,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            |                               |
       | Group Roadmap Items By Property Name            |                               |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then Chart should render based on following "Module1,ProlTask1,ProlTask2"
 
   @tag5
@@ -176,16 +176,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts1                       |
       | Specify Type                                    | Component,Requirement         |
@@ -204,11 +204,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            |                               |
       | Group Roadmap Items By Property Name            |                               |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then Chart should render based on following "Module1"
 
   @tag6
@@ -217,16 +217,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts1                       |
       | Specify Type                                    | Requirement                   |
@@ -245,11 +245,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            |                               |
       | Group Roadmap Items By Property Name            |                               |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then Chart should render based on following "ProlTask2"
 
   @tag7
@@ -258,16 +258,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts1                       |
       | Specify Type                                    | Requirement                   |
@@ -286,11 +286,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            |                               |
       | Group Roadmap Items By Property Name            |                               |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then Chart should render based on following "ProlTask1"
 
   @tag8
@@ -299,16 +299,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts1                       |
       | Specify Type                                    | Component                     |
@@ -327,11 +327,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            |                               |
       | Group Roadmap Items By Property Name            |                               |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then Chart should render based on following "Module1"
 
   @tag9
@@ -355,16 +355,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts1                       |
       | Specify Type                                    | Component                     |
@@ -383,11 +383,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            |                               |
       | Group Roadmap Items By Property Name            |                               |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then RoadMap chart should be displayed error message for invalid date format "TC11 Check if the user is shown proper error message on executing invalid date format which do not have results to show"
 
   @tag11
@@ -396,16 +396,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts1                       |
       | Specify Type                                    |                               |
@@ -424,11 +424,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            | Basic Properties              |
       | Group Roadmap Items By Property Name            | Stereotype                    |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then RoadMap chart should be displayed based on Basic Properties chosen "TC13 Check if the chart items are Group Roadmap Items By using basic property"
 
   @tag12
@@ -437,16 +437,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts1                       |
       | Specify Type                                    |                               |
@@ -465,11 +465,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            | Tagged Values                 |
       | Group Roadmap Items By Property Name            | demo                          |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then RoadMap chart should be displayed based on Tagged value chosen "TC14 Check if the chart items are Group Roadmap Items By using Tagged value"
 
   @tag13
@@ -499,16 +499,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts1                       |
       | Specify Type                                    | Component                     |
@@ -527,11 +527,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            |                               |
       | Group Roadmap Items By Property Name            |                               |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then RoadMap chart should be displayed error message for invalid date format "TC17 Check if the items Invalid start date value is not shown in chart"
 
   @tag15
@@ -540,16 +540,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts1                       |
       | Specify Type                                    | Component                     |
@@ -568,11 +568,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            |                               |
       | Group Roadmap Items By Property Name            |                               |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then RoadMap chart should be displayed error message for invalid date format "TC17 Check if the items Invalid start date value is not shown in chart"
 
   @tag16
@@ -580,16 +580,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts2                       |
       | Specify Type                                    |                               |
@@ -608,11 +608,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            |                               |
       | Group Roadmap Items By Property Name            |                               |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then Chart should render based on following "FMS"
 
   @tag17
@@ -620,16 +620,16 @@ Feature: RoadMap chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Road Map" chart type
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Road Map" chart type
     And  User config single level "Road Map" chart
-
+      
       | RootPackage                                     | Enterprise Architecture Model |
       | Source Name                                     | Charts2                       |
       | Specify Type                                    |                               |
@@ -648,11 +648,11 @@ Feature: RoadMap chart widget TestCases
       | Color-code Roadmap items based on Property Name |                               |
       | Group Roadmap Items By Property Type            |                               |
       | Group Roadmap Items By Property Name            |                               |
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
     Then RoadMap chart should be displayed error message for end date is prior to start date "TC20 Check if the item with end date prior to the start date is shown in the chart"
 
   @tag18
@@ -665,7 +665,7 @@ Feature: RoadMap chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  Enter the widget title "Widget1"
+		And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -685,7 +685,7 @@ Feature: RoadMap chart widget TestCases
     And  User click "Next" button
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
+		And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     Then RoadMap chart should be displayed based on with dependency query "TC08 Check if the chart renders properly with the selected Date format"
 

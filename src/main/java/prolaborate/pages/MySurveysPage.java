@@ -233,6 +233,37 @@ public class MySurveysPage extends BasePage {
         return By.xpath(surveyRowXpath(name));
     }
 
+    // --- Additions for testcase automation (N046, N047, N050, N070) ---
+    // Row-scoped reads of the assigned-survey list. The locators need the table's internal
+    // row structure, so they stay on the page object rather than in a step definition.
+
+    /** True when the given survey is listed in My Surveys. */
+    public boolean isSurveyListed(String name) {
+        return isElementDisplayed(surveyRow(name));
+    }
+
+    /** The participation status shown for the given assigned survey. */
+    public String getMyStatus(String name) {
+        By statusCell = By.xpath(surveyRowXpath(name)
+                + "//td[contains(@class,'survey-status') or contains(@class,'my-status')]");
+        return WaitUtils.waitUntilVisible(statusCell).getText().trim();
+    }
+
+    /** Opens an assigned survey by clicking its name link. */
+    public void openSurvey(String name) {
+        By link = By.xpath(surveyRowXpath(name) + "//a[normalize-space()='" + name + "']");
+        WaitUtils.waitForClickable(link).click();
+        WaitUtils.waitForAppReady();
+    }
+
+    private String surveyRowXpath(String name) {
+        return "//app-my-surveys-page//tr[.//*[normalize-space()='" + name + "']]";
+    }
+
+    private By surveyRow(String name) {
+        return By.xpath(surveyRowXpath(name));
+    }
+
     // --- Private Helper ---
     private boolean isElementDisplayed(By locator) {
         try {

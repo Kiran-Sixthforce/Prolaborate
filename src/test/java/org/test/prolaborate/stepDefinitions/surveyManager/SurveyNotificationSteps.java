@@ -6,29 +6,29 @@ import io.cucumber.java.en.When;
 import org.test.prolaborate.base.BaseSteps;
 import prolaborate.utils.MailUtil;
 
-import static org.testng.Assert.*;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertFalse;
+import static org.testng.Assert.assertTrue;
 import static prolaborate.utils.WaitUtils.waitForAppReady;
 import static prolaborate.utils.WaitUtils.waitForClickable;
 
 /**
  * Survey invitation / completion notification steps for TC-SURV-N047, N059, N060, N061,
  * N062, N065, N066.
- * <p>
+ *
  * Reuse-first: the survey email toggle uses the existing generic step
  * {@code User (enable|disable) the "{toggle}" toggle} via {@code Toggle.SURVEY_EMAIL_NOTIFICATIONS},
  * and the five per-event notification toggles were added as {@code Toggle} constants so they
  * reuse that same step rather than getting steps of their own. The invite message delegates to
  * the {@code CreateSurveyPage.enterInviteMessage} method that already shipped.
- * <p>
+ *
  * In-app notifications read through the {@code TopNavigationBar} component, which already owned
  * the header bell locator. Email assertions go through {@code MailUtil} (Mailpit) — no
  * workbook/mail parsing is done inline, per the skill's util rules.
  */
 public class SurveyNotificationSteps extends BaseSteps {
 
-    /**
-     * Seconds to allow for an expected mail to arrive, and to settle before declaring none.
-     */
+    /** Seconds to allow for an expected mail to arrive, and to settle before declaring none. */
     private static final int MAIL_TIMEOUT_SECONDS = 20;
 
     // --- Invite message (N061) ---
@@ -105,9 +105,7 @@ public class SurveyNotificationSteps extends BaseSteps {
                 "Invitation email subject mismatch for '" + recipient + "'");
     }
 
-    /**
-     * Clears the Mailpit inbox so a per-recipient assertion starts from a known state.
-     */
+    /** Clears the Mailpit inbox so a per-recipient assertion starts from a known state. */
     @When("User clears the mail inbox")
     public void userClearsTheMailInbox() throws Exception {
         MailUtil.deleteAllMails();
