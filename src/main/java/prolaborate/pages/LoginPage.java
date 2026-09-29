@@ -7,7 +7,7 @@ import org.openqa.selenium.support.FindBy;
 
 import static prolaborate.utils.WaitUtils.waitUntilVisible;
 
-public class LoginPage extends BasePage{
+public class LoginPage extends BasePage {
 
     public LoginPage(WebDriver driver) {
         super(driver);

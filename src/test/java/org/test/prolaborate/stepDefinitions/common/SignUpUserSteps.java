@@ -1,12 +1,10 @@
 package org.test.prolaborate.stepDefinitions.common;
 
 import io.cucumber.datatable.DataTable;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
-import prolaborate.core.driver.DriverFactory;
 import prolaborate.utils.MailUtil;
 
 import java.util.Map;

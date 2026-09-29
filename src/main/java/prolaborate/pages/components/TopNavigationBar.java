@@ -23,7 +23,7 @@ public class TopNavigationBar extends BasePage {
     @FindBy(xpath = "//a[@aria-label='Home Button']")
     private WebElement homeButton;
 
-    @FindBy(xpath = "//img[contains(@class,'user-icon')]")
+    @FindBy(xpath = "//img[@class='d-inline-block rounded-circle user-icon']")
     private WebElement profileIcon;
 
     @FindBy(xpath = "//div[contains(@class,'dropdown-menu') and contains(@class,'show')]")
@@ -80,16 +80,8 @@ public class TopNavigationBar extends BasePage {
         return By.xpath("//a[@aria-label='" + ariaLabel + "']/following::a[1]");
     }
 
-    private By topMenuItemByAriaLabel(String ariaLabel) {
-        return By.cssSelector("header a[aria-label='"+ariaLabel+"']");
-    }
-
     public void openTopMenu(String ariaLabel) {
         wait.until(ExpectedConditions.elementToBeClickable(topMenuByAriaLabel(ariaLabel))).click();
-    }
-
-    public void clickTopMenuItem(String ariaLabel) {
-        wait.until(ExpectedConditions.elementToBeClickable(topMenuItemByAriaLabel(ariaLabel))).click();
     }
 
     public boolean isTopMenuVisible(String menuName) {

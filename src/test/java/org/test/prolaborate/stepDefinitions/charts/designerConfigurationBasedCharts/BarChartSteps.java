@@ -6,13 +6,15 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 import static org.testng.Assert.assertEquals;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;
 
-public class BarChartSteps extends BaseSteps  {
+public class BarChartSteps extends BaseSteps {
 
 
     private List<String> getBarChartXAxis() {
@@ -105,7 +107,7 @@ public class BarChartSteps extends BaseSteps  {
         }
         System.out.println("actualMessage: " + actualMessage);
         System.out.println("expectedMessage: " + expectedMessage);
-      assertEquals(actualMessage, expectedMessage, "validation message not shown properly\nTestcase Fail");
+        assertEquals(actualMessage, expectedMessage, "validation message not shown properly\nTestcase Fail");
     }
 
 }

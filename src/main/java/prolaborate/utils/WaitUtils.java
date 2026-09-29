@@ -7,7 +7,6 @@ import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
-import java.util.Collection;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 
@@ -64,7 +63,10 @@ public final class WaitUtils {
 
                         // 4. DOM stability check (IMPORTANT 🔥)
                         Long domCount1 = (Long) js.executeScript("return document.getElementsByTagName('*').length");
-                        try { Thread.sleep(100); } catch (InterruptedException ignored) {}
+                        try {
+                            Thread.sleep(100);
+                        } catch (InterruptedException ignored) {
+                        }
                         Long domCount2 = (Long) js.executeScript("return document.getElementsByTagName('*').length");
 
                         assert domCount1 != null;
@@ -80,7 +82,7 @@ public final class WaitUtils {
 
     public static void waitForCommonLoader() {
 
-        WebDriver driver =getDriver();
+        WebDriver driver = getDriver();
         String loaderXPath =
                 "//*[contains(@class,'block-ui-wrapper') and contains(@style,'display: block')]" +
                         " | //*[contains(text(),'Loading Data')]" +  // Added your custom text
@@ -147,7 +149,10 @@ public final class WaitUtils {
         new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(d -> {
                     int size1 = d.findElements(chartSeries).size();
-                    try { Thread.sleep(200); } catch (InterruptedException ignored) {}
+                    try {
+                        Thread.sleep(200);
+                    } catch (InterruptedException ignored) {
+                    }
                     int size2 = d.findElements(chartSeries).size();
                     return size1 == size2;
                 });

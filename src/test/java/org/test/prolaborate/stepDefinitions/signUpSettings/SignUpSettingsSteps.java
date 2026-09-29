@@ -19,11 +19,11 @@ import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.mouseHover;
 import static prolaborate.utils.WaitUtils.*;
 
-public class SignUpSettingsSteps extends BaseSteps  {
+public class SignUpSettingsSteps extends BaseSteps {
 
 
     SoftAssert softAssert;
-    List<String> profiles ;
+    List<String> profiles;
 
 
     @Then("It shown header font size is similar but font style of all the settings page is different")

@@ -46,7 +46,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
@@ -62,7 +62,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
@@ -76,11 +76,11 @@ Feature: Nested Pie chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
@@ -105,12 +105,12 @@ Feature: Nested Pie chart widget TestCases
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
-		And  User Unchecked select all levels
+    And  User Unchecked select all levels
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     Then Validate the child elements should be selected "LifeCycleRoadMap" "TC07 Check if the Children packages are not selected when a package is chose under Select All Levels Off mode"
 
-   @tag7
+  @tag7
   Scenario: TC08 Check if the Selected Packages are added to the selected source section below the Choose Package section
 
     When User open repository
@@ -224,10 +224,10 @@ Feature: Nested Pie chart widget TestCases
     And  User select "Charts1" from source selection
     And  User "ON" fully qualified name level 1
     And  User open "Stereotype" dropdown 1 in designer configuration level 1
-		Then dropdown should display following values:
-			| Prolaborate::Module   |
-			| UML::Package          |
-			| Prolaborate::ProlTask |
+    Then dropdown should display following values:
+      | Prolaborate::Module   |
+      | UML::Package          |
+      | Prolaborate::ProlTask |
 
   @tag14
   Scenario: TC16 Check if the user is able to quickly find the Type or Stereotype from the search in the drop-down
@@ -583,7 +583,7 @@ Feature: Nested Pie chart widget TestCases
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
     And  User select "Application Domains" from source selection
-		And  User click "Add Level 2" button
+    And  User click "Add Level 2" button
     And  User open "Type" dropdown 1 in designer configuration level 2
     And  User select from dropdown "Association"
     And  User open "Type" dropdown 1 in designer configuration level 2
@@ -608,7 +608,7 @@ Feature: Nested Pie chart widget TestCases
     And  User select from dropdown "Basic Properties"
     And  User open "Color-code pie based on" dropdown 2 in designer configuration level 1
     And  User select from dropdown "Status"
-		And  User click "Add Level 2" button
+    And  User click "Add Level 2" button
     And  User open "Type" dropdown 1 in designer configuration level 2
     And  User select from dropdown "Association"
     And  User open "Type" dropdown 1 in designer configuration level 2
@@ -629,7 +629,7 @@ Feature: Nested Pie chart widget TestCases
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
     And  User select "Application Domains" from source selection
-		And  User click "Add Level 2" button
+    And  User click "Add Level 2" button
     And  User "ON" fully qualified name level 2
     And  User open "Stereotype" dropdown 1 in designer configuration level 2
     Then Validate connector stereotype dropdown should be shown MDG technology based names "TC36 Check if the MDG technology of the connector stereotype is shown when the fully qualified name toggle is ON"
@@ -649,7 +649,7 @@ Feature: Nested Pie chart widget TestCases
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
     And  User select "Application Domains" from source selection
-		And  User click "Add Level 2" button
+    And  User click "Add Level 2" button
     And  User "ON" fully qualified name level 2
     And  User open "Type" dropdown 1 in designer configuration level 2
     And  User select from dropdown "Association"

@@ -112,10 +112,7 @@ Feature: Validating SignUp Setting Scenarios
 
 		When Sign out the user
     And  User click "Sign Up" button
-		And Create User with details and click Create Account:
-			| First Name | Signup                  |
-			| Last Name  | user                    |
-			| Email      | test@prolaborate.local  |
+		And  Create User with details and click Create Account
 		And  Activate the invite user account
 		And  User click "Click here to Login" link
 		And  Login as "inviteUser"

@@ -1214,7 +1214,7 @@ SELECT o.Name AS displayname, o.Author AS Owner, o.Object_Type AS basetype, o.Na
 	Scenario: Verify that a profile-based Roadmap Detailed View inherits filters, renders cleanly, honours profile constraints, and data matches
 
 		And  User click on "Charts" widget plus icon
-		And  User selects "RoadMap_Query_MY" from the Report selection popup
+		And  User selects "RoadMap_Query" from the Report selection popup
 		And  User click "Use Report" button
 		And  User choose "Road Map" chart type
 		And  User click "Next" button

@@ -36,7 +36,8 @@ public class RepositorySteps extends BaseSteps {
         WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//table//tbody//tr[1]")));
         wait.until(driver -> !element.getAttribute("class").contains("disable"));
         getDriver().findElement(By.xpath("//td[1]//a//span[text()='" + repositoryName + "']")).click();
-        System.out.println("Repository opened");
+        waitForAppReady();
+        waitForCommonLoader();
     }
 
     @And("^Note (all|active) the repositories names$")
@@ -115,7 +116,7 @@ public class RepositorySteps extends BaseSteps {
         if (Protocol_type != null && !Protocol_type.isEmpty()) {
             WebElement dropdown = getDriver().findElement(By.xpath("//label[contains(text(),'Protocol')]/following-sibling::app-select/ng-select"));
             dropdown.click();
-            getDriver().findElement(By.xpath("//ng-dropdown-panel//span[text()='"+Protocol_type+"://']")).click();
+            getDriver().findElement(By.xpath("//ng-dropdown-panel//span[text()='" + Protocol_type + "://']")).click();
         }
 
         String server = inputMap.get("Server");

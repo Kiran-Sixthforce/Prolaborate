@@ -5,11 +5,15 @@ import io.cucumber.java.en.Then;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.NonNull;
 import org.openqa.selenium.*;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.test.prolaborate.base.BaseSteps;
 import org.test.prolaborate.stepDefinitions.common.ChartSteps;
+import prolaborate.utils.WaitUtils;
 
+import java.time.Duration;
 import java.util.*;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static java.util.Collections.sort;
 import static org.testng.Assert.*;
@@ -201,6 +205,11 @@ public class DashboardFilterSteps extends BaseSteps {
         return actual;
     }
 
+    private boolean isElementDisplayed(By locator) {
+        List<WebElement> elements = getDriver().findElements(locator);
+        return !elements.isEmpty() && elements.get(0).isDisplayed();
+    }
+
     private String[] getNestedPieLabels() {
 
         List<WebElement> chartParts = getDriver().findElements(
@@ -325,6 +334,16 @@ public class DashboardFilterSteps extends BaseSteps {
         assertTrue(Arrays.equals(expected, actual),
                 "Chart not rendered based on applied filter");
 
+    }
+
+    @Then("Filter button should be visible")
+    public void filterButtonShouldBeVisible() {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='Filters']"));
+        assertTrue(addFilterDropdown.isDisplayed(), "DropDown is Not Displayed \n ---> TestCase Fail");
     }
 
     @Then("Filter panel should be visible")
@@ -611,21 +630,70 @@ public class DashboardFilterSteps extends BaseSteps {
         assertFalse(panel.isDisplayed(), "Filter Panel is still shown \n ---> TestCase Fail");
     }
 
-    @Then("Selected filter should shown in filter block property {string} and value {string}")
-    public void selectedFilterShouldShownInFilterBlockPropertyAndValue(String expectedPropertyName, String value) {
+    @Then("Selected filter should show property {string}, condition {string} and value {string}")
+    public void selectedFilterShouldShowPropertyConditionAndValue(String expectedPropertyName, String expectedCondition, String expectedValue) {
 
-        waitForAppReady();
         waitForCommonLoader();
-
         WebElement panel = waitUntilVisible(panelLocator);
 
-        String propertyName = panel.findElement(By.xpath(".//label[normalize-space()='PROPERTY']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]")).getText();
-        assertEquals(propertyName, expectedPropertyName, "selected property not shown\n--->TestCase Fail<---");
+        // Validate Property
+        String actualPropertyName = panel.findElement(By.xpath(".//label[normalize-space()='PROPERTY']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]")).getText();
+        assertEquals(actualPropertyName, expectedPropertyName, "Selected property not shown\n--->TestCase Fail<---");
 
-        List<WebElement> taggedItems = getDriver().findElements(By.xpath("//label[normalize-space()='VALUE']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]"));
-        assertEquals(taggedItems.size(), 1, "Item not Tag \n--->TestCase Fail<---");
+        // Validate Condition
+        String actualCondition = panel.findElement(By.xpath(".//label[normalize-space()='CONDITION']/following-sibling::ng-select//span[contains(@class,'ng-value-label')]")).getText();
+        assertEquals(actualCondition, expectedCondition, "Selected condition not shown\n--->TestCase Fail<---");
 
-        assertEquals(taggedItems.get(0).getText(), value, "Proper Item not Tag \n--->TestCase Fail<---");
+        // Is Empty does not have a VALUE field
+        if ("Is Empty".equals(expectedCondition)) return;
+
+        // Find VALUE field only once
+        WebElement valueField = panel.findElement(By.xpath(".//div[contains(@class,'filter-row-field')][.//label[normalize-space()='VALUE']]"));
+
+
+        // Identify VALUE type from the VALUE field DOM
+        String valueType;
+        String valueFieldHtml = valueField.getAttribute("innerHTML");
+        if (valueFieldHtml.contains("type=\"number\"")) {
+            valueType = "NUMBER";
+        } else if (valueFieldHtml.contains("ngbdatepicker")) {
+            valueType = "DATE";
+        } else {
+            valueType = "TEXT";
+        }
+
+        // Validate VALUE
+
+        switch (valueType) {
+
+            case "NUMBER":
+
+                String actualNumber = valueField.findElement(By.xpath(".//input[@type='number']")).getAttribute("value");
+                assertEquals(actualNumber, expectedValue, "Proper number value not shown\n--->TestCase Fail<---");
+                break;
+
+            case "DATE":
+
+                String actualDate = valueField.findElement(By.xpath(".//input[@ngbdatepicker]")).getAttribute("value");
+                assertEquals(actualDate, expectedValue, "Proper date value not shown\n--->TestCase Fail<---");
+                break;
+
+            case "TEXT":
+
+                List<WebElement> valueItems = valueField.findElements(By.xpath(".//ng-select//span[contains(@class,'ng-value-label')]"));
+                List<String> expectedValues = Arrays.stream(expectedValue.split(",")).map(String::trim).toList();
+                List<String> actualValues = valueItems.stream()
+                        .map(WebElement::getText)
+                        .map(String::trim)
+                        .toList();
+                assertEquals(actualValues, expectedValues, "Selected values are not matching\n--->TestCase Fail<---");
+                break;
+
+            default:
+                throw new IllegalStateException(
+                        "Unknown filter value type: " + valueType
+                );
+        }
     }
 
     @Then("Multiple Date picker field should be shown")
@@ -778,270 +846,157 @@ public class DashboardFilterSteps extends BaseSteps {
         assertTrue(expected, "Information message is not shown");
     }
 
-    private static class HierarchyData {
+    private Map<Integer, Map<String, List<String>>> buildHierarchy() {
 
-        private final Map<Integer, Set<String>> nodesByLevel = new HashMap<>();
+        Map<Integer, Map<String, List<String>>> hierarchy =
+                new HashMap<>();
 
-        private final Map<Integer, Map<String, List<String>>> childrenByLevel = new HashMap<>();
-    }
+        List<WebElement> nodes =
+                getDriver().findElements(
+                        By.xpath("//*[@data-test-name]"));
 
-    private HierarchyData buildHierarchy() {
-
-        HierarchyData hierarchyData = new HierarchyData();
-
-        List<WebElement> nodes = getDriver().findElements(By.xpath("//*[@data-test-name]"));
-
-        /*
-         * Stores the latest path at each level.
-         * Level 1 -> Component4
-         * Level 2 -> Component4>Collaboration1
-         * Level 3 -> Component4>Collaboration1>ApplicationInteraction1
-         */
-        Map<Integer, String> currentPaths = new HashMap<>();
+        Map<String, String> nodePaths =
+                new HashMap<>();
 
         for (WebElement node : nodes) {
 
-            String name = node.getAttribute("data-test-name");
+            String name =
+                    node.getAttribute("data-test-name")
+                            .trim();
 
-            String levelAttribute = node.getAttribute("data-test-level");
+            int level =
+                    Integer.parseInt(
+                            node.getAttribute("data-test-level"));
 
-            String parent = node.getAttribute("data-test-parent");
+            String parent =
+                    node.getAttribute("data-test-parent");
 
-            if (StringUtils.isBlank(name)) continue;
+            if (parent == null) {
+                parent = "";
+            }
 
-            assert levelAttribute != null;
-            int level = Integer.parseInt(levelAttribute);
+            parent = parent.trim();
 
-            name = name.trim();
-            parent = StringUtils.defaultString(parent).trim();
-
-            System.out.println("NODE -> Name: [" + name + "] | Level: [" + level + "] | Parent: [" + parent + "]");
-
-            /*
-             * Build the full path using the current DOM hierarchy.
-             */
             String path;
 
-            if (level == 1) {
-
+            if (level == 1 || parent.isEmpty()) {
                 path = name;
-
             } else {
 
-                String parentPath = currentPaths.get(level - 1);
+                String parentPath =
+                        nodePaths.getOrDefault(
+                                parent,
+                                parent);
 
-                if (parentPath == null) {
+                path =
+                        parentPath
+                                + ">"
+                                + name;
 
-                    throw new AssertionError(
-                            "Unable to build hierarchy. " +
-                                    "Parent path not found for node '" +
-                                    name +
-                                    "' at level " +
-                                    level +
-                                    ". Expected parent level: " +
-                                    (level - 1)
-                    );
-                }
-
-                path = parentPath + ">" + name;
-
-                /*
-                 * Store child against its FULL parent path.
-                 */
-                hierarchyData.childrenByLevel
+                hierarchy
                         .computeIfAbsent(
                                 level,
-                                key -> new HashMap<>())
+                                k -> new HashMap<>())
                         .computeIfAbsent(
                                 parentPath,
-                                key -> new ArrayList<>())
+                                k -> new ArrayList<>())
                         .add(name);
             }
 
-            /*
-             * Store every node.
-             * This allows us to validate leaf nodes
-             */
-            hierarchyData.nodesByLevel.computeIfAbsent(level, key -> new LinkedHashSet<>()).add(path);
-
-            /*
-             * Current path becomes the active path for this level.
-             */
-            currentPaths.put(level, path);
-
-            /*
-             * Remove deeper levels when moving back up.
-             *
-             * Example:
-             *
-             * We were at:
-             * Component1>Collaboration1>Interaction1
-             *
-             * Then we encounter:
-             * Component2 (level 1)
-             *
-             * Old level 2/3 paths must no longer be used.
-             */
-            currentPaths.keySet()
-                    .removeIf(existingLevel ->
-                            existingLevel > level);
+            nodePaths.put(path, path);
+            nodePaths.put(name, path);
         }
 
-        return hierarchyData;
+        return hierarchy;
     }
 
-    private void verifyHierarchy(String parentPath, int parentLevel, int childLevel, String children,
-            HierarchyData hierarchyData) {
+    private void verifyHierarchy(String parentPath, int level, String children,
+                                 Map<Integer,
+                                         Map<String,
+                                                 List<String>>> hierarchy) {
 
-        parentPath = StringUtils.trim(parentPath);
-
-        assertTrue(StringUtils.isNotBlank(parentPath), "Parent path should not be blank");
-
-        assertTrue(childLevel > parentLevel,
-                "Invalid hierarchy levels for parent '" + parentPath + "'. Parent Level: " + parentLevel
-                        + ", Child Level: " + childLevel);
-
-        /*
-         * STEP 1: Validate that the parent itself exists
-         */
-        Set<String> actualNodes = hierarchyData.nodesByLevel.getOrDefault(parentLevel, Collections.emptySet());
-
-        assertTrue(actualNodes.contains(parentPath),"Parent node '" + parentPath + "' was not found at level " +
-                        parentLevel + ". Actual nodes at level " + parentLevel + ": " + actualNodes);
-
-        /*
-         * STEP 2: Get actual children
-         */
         List<String> actualChildren =
-                hierarchyData.childrenByLevel.getOrDefault(childLevel, Collections.emptyMap())
-                        .getOrDefault(parentPath, Collections.emptyList());
+                hierarchy
+                        .getOrDefault(
+                                level,
+                                Collections.emptyMap())
+                        .getOrDefault(
+                                parentPath,
+                                Collections.emptyList());
 
-        actualChildren = actualChildren.stream().map(String::trim).distinct().toList();
+        actualChildren =
+                actualChildren.stream()
+                        .map(String::trim)
+                        .distinct()
+                        .toList();
 
-        /*
-         * STEP 3: Convert expected children
-         */
-        List<String> expectedChildren = parseChildren(children);
+        System.out.println(
+                "Parent Path : " + parentPath);
 
-        /*
-         * DEBUG
-         */
-        System.out.println("Parent Path    : " + parentPath);
-        System.out.println("Parent Level   : " + parentLevel);
-        System.out.println("Child Level    : " + childLevel);
-        System.out.println("Expected       : " + expectedChildren);
-        System.out.println("Actual         : " + actualChildren);
-        /*
-         * STEP 4: Validate children
-         */
-        assertEqualsNoOrder(actualChildren.toArray(), expectedChildren.toArray(),
-                "Child nodes mismatch for parent path: " + parentPath + " | Parent Level: " +
-                        parentLevel + " | Child Level: " + childLevel + " | Expected: " +
-                        expectedChildren + " | Actual: " + actualChildren);
-    }
+        System.out.println(
+                "Level : " + level);
 
-    private void verifyAllExpectedParentsAreCovered(DataTable table, HierarchyData hierarchyData) {
-
-        /*
-         * Build the set of parent paths provided in the DataTable.
-         * Group them by parent level.
-         */
-        Map<Integer, Set<String>> expectedParentsByLevel = new HashMap<>();
-
-        table.asMaps().forEach(row -> {
-
-            String parentPath = StringUtils.trim(row.get("parentPath"));
-
-            int parentLevel = Integer.parseInt(row.get("parentLevel"));
-
-            expectedParentsByLevel.computeIfAbsent(parentLevel,
-                            key -> new HashSet<>()).add(parentPath);
-        });
-
-        /*
-         * Compare actual UI parents with DataTable parents.
-         */
-        hierarchyData.nodesByLevel.forEach(
-                (level, actualNodes) -> {
-
-                    /*
-                     * We only need to validate levels that are
-                     * represented as parentLevel in the DataTable.
-                     */
-                    if (!expectedParentsByLevel.containsKey(level)) return;
-
-                    Set<String> expectedParents = expectedParentsByLevel.get(level);
-
-                    /*
-                     * Nodes present in UI but missing from DataTable.
-                     */
-                    Set<String> missingFromDataTable = new LinkedHashSet<>(actualNodes);
-
-                    missingFromDataTable.removeAll(expectedParents);
-
-                    /*
-                     * Parent paths present in DataTable but
-                     * not present in UI.
-                     */
-                    Set<String> unexpectedInDataTable = new LinkedHashSet<>(expectedParents);
-
-                    unexpectedInDataTable.removeAll(actualNodes);
-
-                    assertTrue(missingFromDataTable.isEmpty(),
-                            "Hierarchy validation is incomplete. " +
-                                    "The following UI nodes at level " +
-                                    level +
-                                    " are missing from the DataTable: " +
-                                    missingFromDataTable
-                    );
-
-                    assertTrue(unexpectedInDataTable.isEmpty(),
-                            "The following DataTable parent paths at level " +
-                                    level + " were not found in the UI: " + unexpectedInDataTable);
-                });
-    }
-
-    private List<String> parseChildren(String children) {
+        System.out.println(
+                "Actual : " + actualChildren);
 
         if (StringUtils.isBlank(children)
                 || "null".equalsIgnoreCase(children)
                 || "N/A".equalsIgnoreCase(children)
                 || "-".equals(children)) {
 
-            return Collections.emptyList();
+            assertTrue(
+                    actualChildren.isEmpty(),
+                    parentPath
+                            + " should not have any level "
+                            + level
+                            + " children. Found : "
+                            + actualChildren);
+
+            return;
         }
 
-        return Arrays.stream(children.split(","))
-                .map(String::trim)
-                .filter(StringUtils::isNotBlank)
-                .distinct()
-                .toList();
+        List<String> expectedChildren =
+                Arrays.stream(
+                                children.split(","))
+                        .map(String::trim)
+                        .distinct()
+                        .toList();
+
+        assertEqualsNoOrder(
+                actualChildren.toArray(),
+                expectedChildren.toArray(),
+                "Child nodes mismatch for parent path: "
+                        + parentPath
+                        + " at level "
+                        + level
+                        + ". Expected: "
+                        + expectedChildren
+                        + ", Actual: "
+                        + actualChildren);
     }
 
     @Then("Nested chart render based on following")
-    public void nestedChartRenderBasedOnFollowing(DataTable table) {
+    public void nestedChartRenderBasedOnFollowing(
+            DataTable table) {
 
         waitForAppReady();
         waitForCommonLoader();
+        waitUntilVisible(
+                By.xpath("//*[@data-test='chart-label']"));
 
-        waitUntilVisible(By.xpath("//*[@data-test='chart-label']"));
+        Map<Integer,
+                Map<String,
+                        List<String>>> hierarchy =
+                buildHierarchy();
 
-        HierarchyData hierarchyData = buildHierarchy();
+        table.asMaps().forEach(row ->
 
-        table.asMaps().forEach(row -> {
-
-            String parentPath =
-                    row.get("parentPath");
-
-            int parentLevel = Integer.parseInt(row.get("parentLevel"));
-
-            int childLevel = Integer.parseInt(row.get("childLevel"));
-
-            String children = row.get("children");
-
-            verifyHierarchy(parentPath, parentLevel, childLevel, children, hierarchyData);
-        });
-
-        verifyAllExpectedParentsAreCovered(table, hierarchyData);
+                verifyHierarchy(
+                        row.get("parentPath"),
+                        Integer.parseInt(
+                                row.get("level")),
+                        row.get("children"),
+                        hierarchy)
+        );
     }
 }

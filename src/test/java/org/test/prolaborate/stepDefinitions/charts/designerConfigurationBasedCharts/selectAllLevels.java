@@ -16,7 +16,7 @@ import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.scroll;
 import static prolaborate.utils.WaitUtils.sleep;
 
-public class selectAllLevels extends BaseSteps  {
+public class selectAllLevels extends BaseSteps {
 
 
     @Then("Validate the child package should not be selected {string} {string}")
@@ -32,7 +32,7 @@ public class selectAllLevels extends BaseSteps  {
         System.out.println("Child packages check box sate : " + checkBoxs);
         boolean childPackageCheckBox = checkBoxs.contains("true");
         assertFalse(childPackageCheckBox, "Testcase Fail");
-        
+
 
     }
 
@@ -40,7 +40,7 @@ public class selectAllLevels extends BaseSteps  {
     public void validateTheChildElementsShouldBeSelectedRow(String packageName, String testCase) {
         sleep();
         System.out.println(testCase);
-        List<String> validationResults  = new ArrayList<>();
+        List<String> validationResults = new ArrayList<>();
         List<WebElement> children = getDriver().findElements(By.xpath("//li[@aria-label='" + packageName + "']//li[@role='treeitem']"));
         for (WebElement child : children) {
 
@@ -61,9 +61,9 @@ public class selectAllLevels extends BaseSteps  {
                 System.out.println("Child Artifact is Element/Diagram\n");
                 isValid = checkBox.equals("true");
             }
-            validationResults .add(String.valueOf(isValid));
+            validationResults.add(String.valueOf(isValid));
         }
-        assertFalse(validationResults.contains("false"),"Children Package Selected or Children Element/Diagram Not Selected \nTestCase Fail");
+        assertFalse(validationResults.contains("false"), "Children Package Selected or Children Element/Diagram Not Selected \nTestCase Fail");
         System.out.println("Children Elements/Diagram Only Selected\nTestCase Pass");
     }
 

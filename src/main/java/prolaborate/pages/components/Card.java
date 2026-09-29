@@ -3,10 +3,10 @@ package prolaborate.pages.components;
 public enum Card {
 
     Create_Survey("Create Survey", "survey-manage-create-card"),
-    Cloud_Readiness_Assessment("Cloud Readiness Assessment","survey-manage-cloud-card"),
-    Lifecycle_Assessment("Lifecycle Assessment","survey-manage-lifecycle-card"),
-    Application_Rationalization("Application Rationalization","survey-manage-rationalization-card"),
-    Stakeholder_Assessment("Stakeholder Assessment","survey-manage-stakeholder-card");
+    Cloud_Readiness_Assessment("Cloud Readiness Assessment", "survey-manage-cloud-card"),
+    Lifecycle_Assessment("Lifecycle Assessment", "survey-manage-lifecycle-card"),
+    Application_Rationalization("Application Rationalization", "survey-manage-rationalization-card"),
+    Stakeholder_Assessment("Stakeholder Assessment", "survey-manage-stakeholder-card");
 
     private final String displayName;
     private final String dataTest;

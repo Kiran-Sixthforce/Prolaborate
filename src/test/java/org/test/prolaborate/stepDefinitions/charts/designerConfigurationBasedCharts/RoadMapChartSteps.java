@@ -17,7 +17,7 @@ import static prolaborate.utils.ActionUtils.mouseHover;
 import static prolaborate.utils.ActionUtils.scroll;
 import static prolaborate.utils.WaitUtils.sleep;
 
-public class RoadMapChartSteps extends BaseSteps  {
+public class RoadMapChartSteps extends BaseSteps {
 
 
     @Then("Designer configuration page should be shown when choose road map chart type {string}")
@@ -28,8 +28,8 @@ public class RoadMapChartSteps extends BaseSteps  {
         if (designerConfiguration == 1) {
             boolean designerConfigurationSection = getDriver().findElement(By.xpath("(//div[contains(@class,'container-fluid')])[1]")).isDisplayed();
             Assert.assertTrue(designerConfigurationSection, "Testcase Fail");
-            
-           
+
+
         }
     }
 
@@ -42,7 +42,7 @@ public class RoadMapChartSteps extends BaseSteps  {
         boolean errorMessageShown = getDriver().findElement(By.xpath("//div[text()='" + errorMessage + "']")).isDisplayed();
         System.out.println("Error message is shown : " + errorMessageShown);
         Assert.assertTrue(errorMessageShown, "Testcase Fail");
-        
+
 
     }
 
@@ -50,7 +50,7 @@ public class RoadMapChartSteps extends BaseSteps  {
     public void roadmapChartShouldBeDisplayedBasedOnBasicPropertiesChosenRow(String testCase) {
         sleep();
         System.out.println(testCase);
-        List<String> expectedGroupRoadName = new ArrayList<>(Arrays.asList("Module","ProlTask"));
+        List<String> expectedGroupRoadName = new ArrayList<>(Arrays.asList("Module", "ProlTask"));
         List<String> actualGroupRoadName = new ArrayList<>();
         List<WebElement> roadsGroup = getDriver().findElements(By.xpath("//*[contains(@class,'highcharts-treegrid-node-expanded')]"));
         for (WebElement roadGroup : roadsGroup) {
@@ -58,16 +58,16 @@ public class RoadMapChartSteps extends BaseSteps  {
         }
         System.out.println("Actual Road Group Names: " + actualGroupRoadName);
         System.out.println("Expected Road Group Names: " + expectedGroupRoadName);
-        assertEquals(actualGroupRoadName,expectedGroupRoadName, "Testcase Fail");
-        
-       
+        assertEquals(actualGroupRoadName, expectedGroupRoadName, "Testcase Fail");
+
+
     }
 
     @Then("RoadMap chart should be displayed based on Tagged value chosen {string}")
     public void roadmapChartShouldBeDisplayedBasedOnTaggedValueChosenRow(String testCase) {
         sleep();
         System.out.println(testCase);
-        List<String> expectedGroupRoadName = new ArrayList<String>(Arrays.asList("1","2"));
+        List<String> expectedGroupRoadName = new ArrayList<String>(Arrays.asList("1", "2"));
         List<String> actualGroupRoadName = new ArrayList<String>();
         List<WebElement> roadsGroup = getDriver().findElements(By.xpath("//*[contains(@class,'highcharts-treegrid-node-expanded')]"));
         for (WebElement roadGroup : roadsGroup) {
@@ -77,8 +77,8 @@ public class RoadMapChartSteps extends BaseSteps  {
         sort(expectedGroupRoadName);
         System.out.println("Actual Road Group Names: " + actualGroupRoadName);
         System.out.println("Expected Road Group Names: " + expectedGroupRoadName);
-        Assert.assertEquals(actualGroupRoadName,expectedGroupRoadName, "Testcase Fail");
-        
+        Assert.assertEquals(actualGroupRoadName, expectedGroupRoadName, "Testcase Fail");
+
 
     }
 
@@ -99,8 +99,8 @@ public class RoadMapChartSteps extends BaseSteps  {
         System.out.println("actualMessage: " + actualMessage);
         System.out.println("expectedMessage: " + expectedMessage);
         assertEquals(actualMessage, expectedMessage, "Testcase Fail");
-        
-       
+
+
     }
 
     @Then("RoadMap chart should be displayed error message for end date is prior to start date {string}")
@@ -111,15 +111,15 @@ public class RoadMapChartSteps extends BaseSteps  {
         boolean errorMessageShown = getDriver().findElement(By.xpath("//div[text()='" + errorMessage + "']")).isDisplayed();
         System.out.println("Error message is shown : " + errorMessageShown);
         Assert.assertTrue(errorMessageShown, "Testcase Fail");
-        
-       
+
+
     }
 
     @Then("RoadMap chart should be displayed based on with dependency query {string}")
     public void roadmapChartShouldBeDisplayedBasedOnWithDependencyQueryRow(String testCase) {
         sleep();
         System.out.println(testCase);
-        List<String> expectedRoadName = new ArrayList<>(Arrays.asList("Activation System_1","Alert DB_1","Billing System_1","Cognos_1","CRM_1","Customer Management System_1","Data Relationship Management_1","Decision Log System_1","Genesys_1","Hyperion_1","Identity Management_1","Invoicing System_1","MIDAS - App_1","PPM_1","Product Catalog_1","Remedy_1","SAM","Self Service Portal_1","TMS"));
+        List<String> expectedRoadName = new ArrayList<>(Arrays.asList("Activation System_1", "Alert DB_1", "Billing System_1", "Cognos_1", "CRM_1", "Customer Management System_1", "Data Relationship Management_1", "Decision Log System_1", "Genesys_1", "Hyperion_1", "Identity Management_1", "Invoicing System_1", "MIDAS - App_1", "PPM_1", "Product Catalog_1", "Remedy_1", "SAM", "Self Service Portal_1", "TMS"));
         List<String> actualRoadName = new ArrayList<>();
         List<WebElement> roads = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-data-labels')]/*"));
         for (int i = 0; i < roads.size(); i++) {
@@ -131,9 +131,9 @@ public class RoadMapChartSteps extends BaseSteps  {
         }
         System.out.println("Actual Road Names: " + actualRoadName);
         System.out.println("Expected Road Names: " + expectedRoadName);
-        assertEquals(actualRoadName,expectedRoadName, "Testcase Fail");
-        
-       
+        assertEquals(actualRoadName, expectedRoadName, "Testcase Fail");
+
+
     }
 
 }

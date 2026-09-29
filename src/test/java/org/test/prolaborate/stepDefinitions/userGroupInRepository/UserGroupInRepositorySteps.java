@@ -117,8 +117,8 @@ public class UserGroupInRepositorySteps extends BaseSteps {
             boolean checkBox = allCheckbox.isSelected();
             boolean checkBoxIsEnabled = allCheckbox.isEnabled();
             assertFalse(checkBoxIsEnabled, "Feature - " + allCheckbox.getAttribute("aria-label") + " Check Box is Enabled\n ---TestCase Fail---");
-            if(checkBox){
-                assertEquals(allCheckbox.getAttribute("aria-label"),selected);
+            if (checkBox) {
+                assertEquals(allCheckbox.getAttribute("aria-label"), selected);
                 System.out.println("Feature - " + allCheckbox.getAttribute("aria-label") + " is Selected and Disabled");
             }
         }
@@ -184,7 +184,7 @@ public class UserGroupInRepositorySteps extends BaseSteps {
 
     @Then("Tooltip should be appears when hover the check box of the {string} User")
     public void tooltipShouldBeAppearsWhenHoverTheCheckBoxOfTheUser(String userName) {
-        WebElement checkBox = waitUntilVisible(By.xpath("//span[text()='"+userName+"']/ancestor::td/preceding-sibling::td//p-tablecheckbox"));
+        WebElement checkBox = waitUntilVisible(By.xpath("//span[text()='" + userName + "']/ancestor::td/preceding-sibling::td//p-tablecheckbox"));
         mouseHover(checkBox);
         String Tooltip = getDriver().findElement(By.xpath("//ngb-tooltip-window")).getText();
         System.out.println("Tooltip message for Disabled Remove Button" + Tooltip);
@@ -209,7 +209,7 @@ public class UserGroupInRepositorySteps extends BaseSteps {
 
         String beforeSelectWidget = getDriver().findElement(xpath).getAttribute("class");//add widget button
         assert beforeSelectWidget != null;
-        assertTrue(beforeSelectWidget.contains("disabled"),"-->TestCase Fail<--\nAdd button is Enabled");
+        assertTrue(beforeSelectWidget.contains("disabled"), "-->TestCase Fail<--\nAdd button is Enabled");
         System.out.println("Add Button is Disabled \n--->TestCase Pass<---");
     }
 
@@ -220,7 +220,7 @@ public class UserGroupInRepositorySteps extends BaseSteps {
 
         String beforeSelectWidget = getDriver().findElement(xpath).getAttribute("class");//add widget button
         assert beforeSelectWidget != null;
-        assertFalse(beforeSelectWidget.contains("disabled"),"-->TestCase Fail<--\nAdd button is Disabled");
+        assertFalse(beforeSelectWidget.contains("disabled"), "-->TestCase Fail<--\nAdd button is Disabled");
         System.out.println("Add Button is Enabled \n--->TestCase Pass<---");
     }
 

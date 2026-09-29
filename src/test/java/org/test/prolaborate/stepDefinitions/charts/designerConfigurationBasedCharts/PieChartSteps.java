@@ -11,7 +11,6 @@ import java.util.List;
 
 import static java.util.Collections.sort;
 import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.mouseHover;
 import static prolaborate.utils.WaitUtils.*;
@@ -33,7 +32,7 @@ public class PieChartSteps extends BaseSteps {
         System.out.println("Actual Pie Names: " + actualPieName);
         System.out.println("Expected Pie Names: " + expectedPieName);
         assertEquals(actualPieName, expectedPieName, "Testcase Fail");
-        
+
     }
 
     @Then("Chart legends should be displayed based on chosen in Build Chart based on {string} {string}")
@@ -56,7 +55,7 @@ public class PieChartSteps extends BaseSteps {
         System.out.println("Actual Legend Names: " + actualLegend);
         System.out.println("Expected Legend Names: " + expectedLegend);
         assertEquals(actualLegend, expectedLegend, "Testcase Fail");
-        
+
     }
 
     @Then("Chart Build Chart Based On field validation message should be shown when click next without specify {string}")
@@ -76,7 +75,7 @@ public class PieChartSteps extends BaseSteps {
         System.out.println("actualMessage: " + actualMessage);
         System.out.println("expectedMessage: " + expectedMessage);
         assertEquals(actualMessage, expectedMessage, "Testcase Fail");
-        
+
 
     }
 

@@ -3,11 +3,13 @@ package org.test.prolaborate.stepDefinitions.multiFactorAuthentication;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
-import org.openqa.selenium.*;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 import org.test.prolaborate.stepDefinitions.common.MFASteps;
 import prolaborate.utils.ConfigReader;
-import prolaborate.utils.*;
+import prolaborate.utils.FileUtil;
+import prolaborate.utils.TableUtil;
 
 import java.awt.*;
 import java.awt.datatransfer.DataFlavor;
@@ -41,7 +43,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("MFA toggle button label name should be available")
     public void mfaToggleButtonLabelNameShouldBeAvailable() {
-        
+
         boolean toggleButtonLabelName = getDriver().findElement(By.xpath("//h3[text()='Security']/following-sibling::div//label[text()=' Mandate MFA for all users ']")).isDisplayed();
         System.out.println("MFA toggle button Label Name is shown : " + toggleButtonLabelName);
         assertTrue(toggleButtonLabelName, "MFA toggle button Label Name is Unavailable\n--->TestCase Fail<---");
@@ -67,7 +69,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("Toggle switch should be available for {string}")
     public void toggleSwitchShouldBeAvailableFor(String toggle) {
-        
+
         String[] text = toggle.split("-");
         boolean toggleSwitch = getDriver().findElement(By.id(text[1])).isDisplayed();
         System.out.println("Toggle Switch of " + text[0] + " is available : " + toggleSwitch);
@@ -76,7 +78,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("MFA toggle button should be OFF by default")
     public void mfaToggleButtonShouldBeOFFByDefault() {
-        
+
         boolean toggleButtonOfMFA = getDriver().findElement(By.id("isMFAMust")).isSelected();
         System.out.println("MFA toggle button is ON/OFF : " + toggleButtonOfMFA);
         assertFalse(toggleButtonOfMFA, "MFA toggle button is ON by default\n--->TestCase Fail<---");
@@ -260,7 +262,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
         String currentPage = getTitle();
 
         assertEquals(currentPage, "Repositories | Prolaborate", "MFA is enabled\n--->TestCase Fail<---");
-        
+
 
     }
 
@@ -422,7 +424,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
         boolean mfaDropdown = getDriver().findElement(By.xpath("//div[contains(@class, 'dropdown') and @data-popper-placement]")).isDisplayed();
         System.out.println("MFA dropdown button is clickable : " + mfaDropdown);
         assertTrue(mfaDropdown, "MFA dropdown button is not clickable\n--->TestCase Fail<---");
-        
+
     }
 
     @Then("MFA configuration reset button should be visible")
@@ -450,7 +452,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
     @Then("MFA Reset option should be shown in more only MFA configured users")
     public void mfaResetOptionShouldBeShownInMoreOnlyMFAConfiguredUsers() {
         sleep();
-        
+
         getDriver().findElement(By.xpath("//span[text()='Super Admin']//following::span[text()='More'][1]")).click();//super admin more option
         boolean mfaResetForSuperAdmin;
         try {
@@ -469,26 +471,26 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
         boolean mfaResetOption = mfaResetForSuperAdmin && !mfaResetForRegisteredUser;
         System.out.println("MFA Reset option is shown only MFA configured users : " + mfaResetOption);
         assertTrue(mfaResetOption, "MFA Reset option is shown all users\n--->TestCase Fail<---");
-        
+
     }
 
     @Then("MFA dropdown button should be appeared")
     public void mfaDropdownButtonShouldBeAppeared() {
-        
+
         sleep();
         boolean mfaDropdownButton = getDriver().findElement(By.linkText("MFA")).isDisplayed();
         System.out.println("MFA Drop-down button is appeared  : " + mfaDropdownButton);
         assertTrue(mfaDropdownButton, "MFA Drop-down button is not appeared\n--->TestCase Fail<---");
-        
+
     }
 
     @Then("MFA Enforced toggle button label Name should be available")
     public void mfaEnforcedToggleButtonLabelNameShouldBeAvailable() {
-        
+
         boolean isMFAEnforcedLabel = getDriver().findElement(By.xpath("(//label[@for='isMFAEnabled'])[1]")).isDisplayed();
         System.out.println("MFA Enforced Toggle Button Label Name is available  : " + isMFAEnforcedLabel);
         assertTrue(isMFAEnforcedLabel, "MFA Enforced Toggle Button Label Name is Unavailable\n--->TestCase Fail<---");
-        
+
     }
 
     @Then("Set Password window should be shown")
@@ -621,7 +623,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("In verify your device page should be contain verify and back button")
     public void inVerifyYourDevicePageShouldBeContainVerifyAndBackButton() {
-        
+
         boolean verifyButton = getDriver().findElement(By.xpath("//button[text()='Verify']")).isDisplayed();
         boolean backButton = getDriver().findElement(By.xpath("//a[text()='Back']")).isDisplayed();
         assertTrue(backButton && verifyButton, "verify your device Page is not contain Verify and Back button\n--->TestCase Fail<---");
@@ -630,7 +632,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("OTP enter field validation message should be shown for {string}")
     public void otpEnterFieldValidationMessageShouldBeShownFor(String fieldCondition) {
-        
+
         String validationSummary = getDriver().findElement(By.id("lblValidationSummary")).getText();
         System.out.println("Validation summary: " + validationSummary);
         boolean validationText;
@@ -645,7 +647,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("MFA configured successfully page should be appeared")
     public void mfaConfiguredSuccessfullyPageShouldBeAppeared() {
-        
+
         boolean successPage = getDriver().findElement(By.xpath("//h2[text()='MFA Configured Successfully!']")).isDisplayed();
         assertTrue(successPage, "MFA configured success page is not appeared\n--->TestCase Fail<---");
         System.out.println("MFA configured success page is appeared \n--->TestCase Pass<---");
@@ -653,7 +655,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("MFA configured successfully page must have click here link text")
     public void mfaConfiguredSuccessfullyPageMustHaveClickHereLinkText() {
-        
+
         boolean clickHereLink = getDriver().findElement(By.linkText("Click here")).isDisplayed();
         assertTrue(clickHereLink, "[ClickHere] Link text is Unavailable\n--->TestCase Fail<---");
         System.out.println("[ClickHere] Link Text is available \n--->TestCase Pass<---");
@@ -661,6 +663,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("User should be navigate to the {string} page")
     public void userShouldBeNavigateToThePage(String expectedPage) {
+        sleep();
         waitForAppReady();
         waitForCommonLoader();
 
@@ -670,7 +673,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("OTP Authenticator set up now window should not contains Skip option")
     public void otpAuthenticatorSetUpNowWindowShouldNotContainsSkipOption() {
-        
+
         String pageTitle = getTitle();
         boolean page = pageTitle.equals("ConfigureMFA | Prolaborate");
         boolean otpAuthenticatorWindow = getDriver().findElement(By.xpath("//h3[text()='OTP Authenticator  ']")).isDisplayed();
@@ -730,7 +733,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
     @Then("Authenticate MFA window should be shown")
     public void authenticateMFAWindowShouldBeShown() {
         sleep();
-        
+
         String pageTitle = getTitle();
         System.out.println("Page Title: " + pageTitle);
         boolean page = pageTitle.equals("AuthenticateMFA | Prolaborate");
@@ -934,7 +937,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
     @Then("Validation message should be shown for invalid password {string}")
     public void validationMessageShouldBeShownForInvalidPassword(String errorMessage) {
         sleep();
-        
+
         String actualErrorMessage = getDriver().findElement(By.className("font-weight-bold")).getText();
         System.out.println("Error message - " + actualErrorMessage);
         assertEquals(actualErrorMessage, errorMessage, "Error message is not shown properly\n--->TestCase Fail<---");
@@ -969,17 +972,17 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
         String noteText = getDriver().findElement(By.xpath("//div[@class='col-6']/following-sibling::small")).getText();
         System.out.println("Note : - " + noteText);
         assertEquals(noteText, expectedText, "Note is not shown properly\n--->TestCase Fail<---");
-        
+
     }
 
     @Then("Remove MFA Configuration and Configure MFA Option available In security Page")
     public void removeMFAConfigurationAndConfigureMFAOptionAvailableInSecurityPage() {
-        
+
         boolean removeMFAConfiguration = getDriver().findElement(By.xpath("//label[text()[normalize-space()='Remove MFA Configuration']]")).isDisplayed();
         boolean configureMFA = getDriver().findElement(By.xpath("//label[text()[normalize-space()='Configure MFA']]")).isDisplayed();
         boolean recoveryOptionFieldText = getDriver().findElement(By.xpath("//small[text()='BACKUP VERIFICATION CODES']")).isDisplayed();
         assertTrue(removeMFAConfiguration & configureMFA & recoveryOptionFieldText, "Both options are Unavailable\n--->TestCase Fail<---");
-        
+
     }
 
     @Then("Generate new Codes Button must be available {string}")
@@ -987,7 +990,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
         System.out.println(testCase);
         boolean generateNewCodesButton = getDriver().findElement(By.xpath("//button[text()='Generate new codes']")).isDisplayed();
         assertTrue(generateNewCodesButton, "Generate new codes button is Unavailable\n--->TestCase Fail<---");
-        
+
     }
 
     @Then("Backup verification codes window should be appeared {string}")
@@ -1040,7 +1043,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("It shown download file {string}")
     public void itShownDownloadFile(String fileName) {
-        
+
         sleep();
         boolean fileDownloaded = FileUtil.isFileDownloaded(fileName, 60);
         assertTrue(fileDownloaded, "File is not downloaded\n--->TestCase Fail<---");
@@ -1049,7 +1052,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("Proper message should be shown for copied confirmation")
     public void properMessageShouldBeShownForCopiedConfirmation() {
-        
+
         String tooltipMessage = getDriver().findElement(By.xpath("//div[@role='tooltip']")).getText();
         System.out.println(tooltipMessage);
         assertEquals(tooltipMessage, "Copied to clipboard", "Confirmation for copy is not shown\n--->TestCase Fail<---");
@@ -1115,7 +1118,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("Tooltip message should be shown when mouseover the remove MFA configuration button")
     public void tooltipMessageShouldBeShownWhenMouseoverTheRemoveMFAConfigurationButton() {
-        
+
         WebElement removeMfaConfigurationButton = getDriver().findElement(By.xpath("//label[text()[normalize-space()='Remove MFA Configuration']]"));
         mouseHover(removeMfaConfigurationButton);
         sleep();
@@ -1127,7 +1130,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("Change password security page must be contains button for back to my profile")
     public void changePasswordSecurityPageMustBeContainsButtonForBackToMyProfile() {
-        
+
         WebElement goBackToMyProfile = getDriver().findElement(By.linkText("Go Back to My Profile"));
         assertTrue(goBackToMyProfile.isDisplayed(), "Back to profile button is not available\n--->TestCase Fail<---");
         System.out.println("Back to profile button is available\n---> TestCase Pass<---");
@@ -1135,7 +1138,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("Security link should not be available")
     public void securityLinkShouldNotBeAvailable() {
-        
+
         int securityFieldHeader = getDriver().findElements(By.xpath("//h3[text()='Security']")).size();
         System.out.println("Security field header is shown : " + securityFieldHeader);
         assertEquals(securityFieldHeader, 0, "Security field header is available\n--->TestCase Fail<---");

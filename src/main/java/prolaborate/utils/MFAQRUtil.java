@@ -137,7 +137,7 @@ public class MFAQRUtil {
     private static String extractFromCanvas(WebDriver driver) {
 
         try {
-           JavascriptExecutor js = (JavascriptExecutor) getDriver();
+            JavascriptExecutor js = (JavascriptExecutor) getDriver();
             return (String) js.executeScript(
                     "var c=document.querySelector('canvas');" +
                             "return c?c.toDataURL('image/png').split(',')[1]:null;"

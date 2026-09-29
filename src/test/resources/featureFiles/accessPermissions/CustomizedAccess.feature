@@ -472,7 +472,7 @@ Feature: This is for Access Permission
 		And  Login as "testuser1@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
-		And  User click top menu "Diagrams"
+		And  User click in top menu "Diagrams"
 		Then Validate my Diagrams shown properly
 
 	@TC31 @TC32
@@ -497,7 +497,7 @@ Feature: This is for Access Permission
 		And  Login as "testuser1@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
-		And  User click top menu "Diagrams"
+		And  User click in top menu "Diagrams"
 		Then Validate my Diagrams shown properly
 
 	@TC33 @TC34
@@ -522,7 +522,7 @@ Feature: This is for Access Permission
 		And  User click "Add" button
 		And  Sign out the user
 		And  Login as "AD user"
-		And  User click top menu "Diagrams"
+		And  User click in top menu "Diagrams"
 		Then Validate my Diagrams shown properly
 
 	@TC35 @TC36
@@ -547,7 +547,7 @@ Feature: This is for Access Permission
 		And  User click "Add" button
 		And  Sign out the user
 		And  Login as "AD groupuser"
-		And  User click top menu "Diagrams"
+		And  User click in top menu "Diagrams"
 		Then Validate my Diagrams shown properly
 
 	@TC37 @TC38
@@ -570,7 +570,7 @@ Feature: This is for Access Permission
 		And  Sign out the user
 		And  Login as "SAML User"
 		And  User open repository
-		And  User click top menu "Diagrams"
+		And  User click in top menu "Diagrams"
 		Then Validate my Diagrams shown properly
 
 	@TC39 @TC40
@@ -603,7 +603,7 @@ Feature: This is for Access Permission
 		And  Login as "testuser1@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
-		And  User click top menu "Diagrams"
+		And  User click in top menu "Diagrams"
 		Then Validate my Diagrams shown properly
 
 	@TC41 @TC42
@@ -630,7 +630,7 @@ Feature: This is for Access Permission
 		And  Sign out the user
 		And  Login as "inviteUser"
 		And  User click "Skip for now" link
-		And  User click top menu "Diagrams"
+		And  User click in top menu "Diagrams"
 		Then Validate my Diagrams shown properly
 
 	@TC43 @TC44

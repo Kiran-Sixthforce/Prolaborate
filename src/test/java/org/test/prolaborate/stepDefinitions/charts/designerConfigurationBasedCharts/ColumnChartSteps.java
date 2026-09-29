@@ -6,15 +6,15 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;
-import static prolaborate.utils.WaitUtils.waitForCommonLoader;
 
-public class ColumnChartSteps extends BaseSteps  {
+public class ColumnChartSteps extends BaseSteps {
 
     private List<String> getBarChartXAxis() {
 
@@ -94,6 +94,18 @@ public class ColumnChartSteps extends BaseSteps  {
     public void detailedReportShouldDisplayDataFor(String expectedElementName) {
         waitForAppReady();
         waitForCommonLoader();
+        //For check
+
+        System.out.println("Current URL: " + getDriver().getCurrentUrl());
+        System.out.println("Page Title: " + getDriver().getTitle());
+
+        System.out.println("app-mdg-table count: " +
+                getDriver().findElements(
+                        By.xpath("//app-mdg-table-view")).size());
+
+        System.out.println("table count: " +
+                getDriver().findElements(
+                        By.xpath("//app-mdg-table-view//table")).size());
 
         WebElement table = waitUntilVisible(
                 By.xpath("//app-mdg-table-view//table"));

@@ -7,18 +7,16 @@ import org.test.prolaborate.base.BaseSteps;
 
 import java.util.List;
 
-import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertFalse;
-import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.*;
 
 /**
  * Step-2 question structural edit rules and option list editing (TC-SURV-N116, N282-N287,
  * N322-N324, N331).
-
+ * <p>
  * Kept separate from {@link SurveyManagerSteps} and {@link SurveyWizardSteps} so each class holds
  * one concern; Cucumber scans the whole {@code stepDefinitions} package, so no runner change is
  * needed.
-
+ * <p>
  * Reuse-first: creating and reopening the survey, adding questions, saving and publishing all use
  * existing steps — {@code User click the "Create Survey" card}, {@code User enter {string} into
  * {string}}, {@code Select a (From|To) Date "{value}"}, {@code User add a Q{int} {string} question

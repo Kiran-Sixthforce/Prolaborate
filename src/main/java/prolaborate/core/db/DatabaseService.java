@@ -14,6 +14,7 @@ public interface DatabaseService {
     void smartRestore(List<String> modifiedTables) throws Exception;
 
     // 4 & 5. Update specific demo values required for your test setup
-    void updateObjectProperty(String objectId, String propertyName, String value) throws Exception;
-
+    void updateDemoValueFor14036() throws Exception;
+    void updateDemoValueFor13775() throws Exception;
+    void updateDemoValueFor12159() throws Exception;
 }

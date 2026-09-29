@@ -15,7 +15,7 @@ import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.sleep;
 
-public class FilterByPropertySteps extends BaseSteps  {
+public class FilterByPropertySteps extends BaseSteps {
 
     @Then("Condition drop-down field should be shown IN default {string}")
     public void conditionDropDownFieldShouldBeShownINDefaultRow(String testCase) {
@@ -23,8 +23,7 @@ public class FilterByPropertySteps extends BaseSteps  {
         System.out.println(testCase);
         String conditionType = getDriver().findElement(By.xpath("//label[text()='Condition (on how this works)']/parent::div//div//span[2]")).getText();
         assertEquals(conditionType, "IN", "Testcase Fail");
-        
-        
+
 
     }
 
@@ -54,8 +53,8 @@ public class FilterByPropertySteps extends BaseSteps  {
         boolean afterChoseProperty = afterConditionField.contains("disable") && afterFilterValueField.contains("disable");
         boolean conditionField = beforeChoseProperty && !afterChoseProperty;
         assertTrue(conditionField, "Testcase Fail");
-        
-        
+
+
     }
 
     @Then("Bar chart should be displayed based on Filter by property multiple IN condition {string}")
@@ -71,8 +70,8 @@ public class FilterByPropertySteps extends BaseSteps  {
         System.out.println("ActualYAxisLabelNames: " + actualYAxisLabelNames);
         System.out.println("ExpectedYAxisLabelNames: " + expectedYAxisLabelNames);
         assertEquals(actualYAxisLabelNames, expectedYAxisLabelNames, "Testcase Fail");
-        
-        
+
+
     }
 
     @Then("Bar chart should be displayed based on Filter by property multiple NOT IN condition {string}")
@@ -88,8 +87,8 @@ public class FilterByPropertySteps extends BaseSteps  {
         System.out.println("ActualYAxisLabelNames: " + actualYAxisLabelNames);
         System.out.println("ExpectedYAxisLabelNames: " + expectedYAxisLabelNames);
         assertEquals(actualYAxisLabelNames, expectedYAxisLabelNames, "Testcase Fail");
-        
-        
+
+
     }
 
     @Then("Bar chart should be displayed based on Filter by property filter value with special character {string}")
@@ -105,8 +104,8 @@ public class FilterByPropertySteps extends BaseSteps  {
         System.out.println("ActualYAxisLabelNames: " + actualYAxisLabelNames);
         System.out.println("ExpectedYAxisLabelNames: " + expectedYAxisLabelNames);
         assertEquals(actualYAxisLabelNames, expectedYAxisLabelNames, "Testcase Fail");
-        
-        
+
+
     }
 }
 

@@ -18,8 +18,8 @@ public class MySurveysPage extends BasePage {
 
     private final WebDriverWait wait;
 
-    private final By pageRoot     = By.cssSelector("app-my-surveys-page");
-    private final By searchInput  = By.cssSelector(
+    private final By pageRoot = By.cssSelector("app-my-surveys-page");
+    private final By searchInput = By.cssSelector(
             "app-my-surveys-page input[type='search'], app-my-surveys-page input[placeholder*='Search']");
 
     public MySurveysPage(WebDriver driver) {
@@ -28,12 +28,13 @@ public class MySurveysPage extends BasePage {
     }
 
 
-
     // --- Additions for testcase automation (N046, N047, N050, N070) ---
     // Row-scoped reads of the assigned-survey list. The locators need the table's internal
     // row structure, so they stay on the page object rather than in a step definition.
 
-    /** True when the given survey is listed in My Surveys. */
+    /**
+     * True when the given survey is listed in My Surveys.
+     */
     public boolean isSurveyListed(String name) {
         return isElementDisplayed(surveyRow(name));
     }
@@ -48,7 +49,9 @@ public class MySurveysPage extends BasePage {
     // action-button selectors are PROVISIONAL — there is no `.ai/dom` snapshot of My Surveys.
     // Recapture and correct them if they miss.
 
-    /** Types into the My Surveys global search box. */
+    /**
+     * Types into the My Surveys global search box.
+     */
     public void search(String text) {
         WebElement box = WaitUtils.waitUntilVisible(searchInput);
         box.clear();
@@ -57,23 +60,29 @@ public class MySurveysPage extends BasePage {
         WaitUtils.sleep();
     }
 
-    /** Applies the My Status column filter for a participation status. */
+    /**
+     * Applies the My Status column filter for a participation status.
+     */
     public void filterByStatus(String status) {
         waitForClickable(By.xpath("//th//span[text()='My Status']/following-sibling::div")).click();
         waitForClickable(By.xpath("//p-columnfilterformelement//p-multiselect")).click();
-        By option = By.xpath("//p-multiselect-item[.='"+status+"']");
+        By option = By.xpath("//p-multiselect-item[.='" + status + "']");
         WaitUtils.waitForClickable(option).click();
         sleep(2000);
         waitForClickable(By.xpath("//th//span[text()='My Status']/following-sibling::div")).click();
     }
 
-    /** True when the given column header carries a sort control. */
+    /**
+     * True when the given column header carries a sort control.
+     */
     public boolean isColumnSortable(String columnName) {
         WaitUtils.waitUntilVisible(pageRoot);
         return !driver.findElements(columnHeaderXpath(columnName)).isEmpty();
     }
 
-    /** Visible cell text of the given column for every listed row, in display order. */
+    /**
+     * Visible cell text of the given column for every listed row, in display order.
+     */
     public List<String> getColumnValues(String columnName) {
         WaitUtils.waitUntilVisible(pageRoot);
         List<WebElement> headers = driver.findElements(
@@ -94,7 +103,9 @@ public class MySurveysPage extends BasePage {
                 .collect(Collectors.toList());
     }
 
-    /** Navigates the My Surveys paginator to the given 1-based page. */
+    /**
+     * Navigates the My Surveys paginator to the given 1-based page.
+     */
     public void goToPage(int page) {
         waitForAppReady();
         WaitUtils.waitForClickable(By.xpath(
@@ -102,7 +113,9 @@ public class MySurveysPage extends BasePage {
         WaitUtils.sleep();
     }
 
-    /** Number of survey rows currently rendered. */
+    /**
+     * Number of survey rows currently rendered.
+     */
     public int getRowCount() {
         WaitUtils.waitUntilVisible(pageRoot);
         return driver.findElements(By.cssSelector("app-my-surveys-page table tbody tr")).size();
@@ -131,7 +144,9 @@ public class MySurveysPage extends BasePage {
         }
     }
 
-    /** Tooltip shown when hovering a disabled action on the given survey's row. */
+    /**
+     * Tooltip shown when hovering a disabled action on the given survey's row.
+     */
     public String getActionTooltip(String action, String surveyName) {
         WebElement control = WaitUtils.waitUntilVisible(actionControl(action, surveyName));
         ActionUtils.mouseHover(control);
@@ -170,7 +185,75 @@ public class MySurveysPage extends BasePage {
     }
 
     private By columnHeaderXpath(String columnName) {
-        return By.xpath("//app-my-surveys-page//table//th[normalize-space()='"+columnName+"']//p-sorticon");
+        return By.xpath("//app-my-surveys-page//table//th[normalize-space()='" + columnName + "']//p-sorticon");
+    }
+
+    private String surveyRowXpath(String name) {
+        return "//app-my-surveys-page//tr[.//*[normalize-space()='" + name + "']]";
+    }
+
+    private By surveyRow(String name) {
+        return By.xpath(surveyRowXpath(name));
+    }
+
+    // --- Additions for testcase automation (N046, N047, N050, N070) ---
+    // Row-scoped reads of the assigned-survey list. The locators need the table's internal
+    // row structure, so they stay on the page object rather than in a step definition.
+
+    /**
+     * True when the given survey is listed in My Surveys.
+     */
+    public boolean isSurveyListed(String name) {
+        return isElementDisplayed(surveyRow(name));
+    }
+
+    /**
+     * The participation status shown for the given assigned survey.
+     */
+    public String getMyStatus(String name) {
+        By statusCell = By.xpath(surveyRowXpath(name)
+                + "//td[contains(@class,'survey-status') or contains(@class,'my-status')]");
+        return WaitUtils.waitUntilVisible(statusCell).getText().trim();
+    }
+
+    /**
+     * Opens an assigned survey by clicking its name link.
+     */
+    public void openSurvey(String name) {
+        By link = By.xpath(surveyRowXpath(name) + "//a[normalize-space()='" + name + "']");
+        WaitUtils.waitForClickable(link).click();
+        WaitUtils.waitForAppReady();
+    }
+
+    private String surveyRowXpath(String name) {
+        return "//app-my-surveys-page//tr[.//*[normalize-space()='" + name + "']]";
+    }
+
+    private By surveyRow(String name) {
+        return By.xpath(surveyRowXpath(name));
+    }
+
+    // --- Additions for testcase automation (N046, N047, N050, N070) ---
+    // Row-scoped reads of the assigned-survey list. The locators need the table's internal
+    // row structure, so they stay on the page object rather than in a step definition.
+
+    /** True when the given survey is listed in My Surveys. */
+    public boolean isSurveyListed(String name) {
+        return isElementDisplayed(surveyRow(name));
+    }
+
+    /** The participation status shown for the given assigned survey. */
+    public String getMyStatus(String name) {
+        By statusCell = By.xpath(surveyRowXpath(name)
+                + "//td[contains(@class,'survey-status') or contains(@class,'my-status')]");
+        return WaitUtils.waitUntilVisible(statusCell).getText().trim();
+    }
+
+    /** Opens an assigned survey by clicking its name link. */
+    public void openSurvey(String name) {
+        By link = By.xpath(surveyRowXpath(name) + "//a[normalize-space()='" + name + "']");
+        WaitUtils.waitForClickable(link).click();
+        WaitUtils.waitForAppReady();
     }
 
     private String surveyRowXpath(String name) {

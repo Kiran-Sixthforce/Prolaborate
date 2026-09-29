@@ -17,46 +17,46 @@ import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.scroll;
 import static prolaborate.utils.WaitUtils.sleep;
 
-public class NestedPieChartSteps extends BaseSteps  {
-    
+public class NestedPieChartSteps extends BaseSteps {
+
 
     //tag1
     @Then("Source selection panel should be appeared in window {string}")
-    public void sourceSelectionPanelShouldBeAppearedInWindowRow(String testCase){
+    public void sourceSelectionPanelShouldBeAppearedInWindowRow(String testCase) {
         sleep();
         System.out.println(testCase);
         boolean sourceSelectionPanel = getDriver().findElement(By.xpath("//div[contains(@class,'selected-source')]")).isDisplayed();
         assertTrue(sourceSelectionPanel, "-->TestCase Fail<--\nSource Selection Panel not appeared");
         System.out.println("-->TestCase pass<--\nSource Selection Panel appeared");
-        
+
     }
 
     //tag2
     @Then("select all level check box should be checked {string}")
-    public void selectAllLevelCheckBoxShouldBeCheckedRow(String testCase){
+    public void selectAllLevelCheckBoxShouldBeCheckedRow(String testCase) {
         sleep();
         System.out.println(testCase);
         boolean selectAllLevelCheckBox = getDriver().findElement(By.id("0")).isSelected();
         assertTrue(selectAllLevelCheckBox, "-->TestCase Fail<--\nSelect all level check box is unchecked");
         System.out.println("-->TestCase pass<--\nSelect all level check box is checked");
-        
+
 
     }
 
     //tag3
     @Then("Package in source section is based on sections {string}")
-    public void packageInSourceSectionIsBasedOnSectionsRow(String testCase){
+    public void packageInSourceSectionIsBasedOnSectionsRow(String testCase) {
         sleep();
         System.out.println(testCase);
         boolean packageName = getDriver().findElement(By.xpath("//li[@aria-label='Enterprise Architecture Model']")).isDisplayed();
         assertTrue(packageName, "-->TestCase Fail<--\nPackage is not shown based on section");
         System.out.println("-->TestCase pass<--\nPackage is shown based on section");
-        
+
     }
 
     //tag4
     @Then("Parent package should be disabled when child package checked {string} {string}")
-    public void parentPackageShouldBeDisabledWhenChildPackageCheckedRow(String packageName, String testCase){
+    public void parentPackageShouldBeDisabledWhenChildPackageCheckedRow(String packageName, String testCase) {
         sleep();
         System.out.println(testCase);
         String parentPackage = getDriver().findElement(By.xpath("//li[@aria-label='" + packageName + "']")).getAttribute("class");
@@ -66,23 +66,23 @@ public class NestedPieChartSteps extends BaseSteps  {
         assertTrue(parentPackageState, "Testcase Fail");
         assertTrue(true, "-->TestCase Fail<--\nPackage is not disabled");
         System.out.println("-->TestCase pass<--\nPackage is disabled");
-        
+
     }
 
     //tag7
     @Then("Validate selected package should be added in selected source {string} {string}")
-    public void validateSelectedPackageShouldBeAddedInSelectedSourceRow(String packageName, String testCase){
+    public void validateSelectedPackageShouldBeAddedInSelectedSourceRow(String packageName, String testCase) {
         sleep();
         System.out.println(testCase);
         boolean selectedPackage = getDriver().findElement(By.xpath("//label[text()='Selected Source']/following-sibling::div//p[text()='" + packageName + "']")).isDisplayed();
         assertTrue(selectedPackage, "-->TestCase Fail<--\nSelected package is not shown in selected source");
         System.out.println("-->TestCase pass<--\nSelected package is shown in selected source");
-        
+
     }
 
     //tag8
     @Then("Validate user should able to remove selected package in selected source {string} {string}")
-    public void validateUserShouldAbleToRemoveSelectedPackageInSelectedSourceRow(String packageName, String testCase){
+    public void validateUserShouldAbleToRemoveSelectedPackageInSelectedSourceRow(String packageName, String testCase) {
         sleep();
         System.out.println(testCase);
         List<String> artifacts = new ArrayList<>();
@@ -98,24 +98,24 @@ public class NestedPieChartSteps extends BaseSteps  {
         boolean artifactStatus = !artifacts.contains("false") && Objects.equals(parentPackage.getAttribute("aria-checked"), "false");
         assertTrue(artifactStatus, "-->TestCase Fail<--\nUser can't remove artifact from selected source");
         System.out.println("-->TestCase pass<--\nUser can remove artifact from selected source");
-        
+
 
     }
 
     //tag9
     @Then("Validate MDG based report toggle button should be ON state {string}")
-    public void validateMDGBasedReportToggleButtonShouldBeONStateRow(String testCase){
+    public void validateMDGBasedReportToggleButtonShouldBeONStateRow(String testCase) {
         sleep();
         System.out.println(testCase);
         boolean chartDesignerSubreport = getDriver().findElement(By.id("chartDesignerSubreport")).isSelected();
         assertTrue(chartDesignerSubreport, "-->TestCase Fail<--\nMDG based report toggle button is OFF state");
         System.out.println("-->TestCase pass<--\nMDG based report toggle button is ON state");
-        
+
     }
 
     //tag10
     @Then("Validate designer configuration panel should enable after chose package in source selection {string}")
-    public void validateDesignerConfigurationPanelShouldEnableAfterChosePackageInSourceSelectionRow(String testCase){
+    public void validateDesignerConfigurationPanelShouldEnableAfterChosePackageInSourceSelectionRow(String testCase) {
         sleep();
         System.out.println(testCase);
         WebElement designerConfiguration = getDriver().findElement(By.xpath("//div[@class='designer-configuration']/div[2]"));//designer configuration part
@@ -127,14 +127,13 @@ public class NestedPieChartSteps extends BaseSteps  {
         boolean designConfig = designerConfigPanel1 && designerConfigPanel2;
         assertTrue(designConfig, "-->TestCase Fail<--\nDesigner configuration panel is enable/disable not properly");
         System.out.println("-->TestCase pass<--\nDesigner configuration panel is enable/disable properly");
-        
 
 
     }
 
     //tag11
     @Then("Validate user should not able to do next without chose package {string}")
-    public void validateUserShouldNotAbleToDoNextWithoutChosePackageRow(String testCase){
+    public void validateUserShouldNotAbleToDoNextWithoutChosePackageRow(String testCase) {
         sleep();
         System.out.println(testCase);
         String aClassValueOfNextButton = getDriver().findElement(By.xpath("//span[text()='Next']/parent::button")).getAttribute("class");
@@ -143,13 +142,13 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Next button is disable: " + nextButton);
         assertTrue(nextButton, "-->TestCase Fail<--\nNext button is enable with-out select package");
         System.out.println("-->TestCase pass<--\nNext button is disbale with-out select package");
-        
+
 
     }
 
     //tag12
     @Then("Validate type and stereotype dropdown should shown list based on chosen package {string}")
-    public void validateTypeAndStereotypeDropdownShouldShownListBasedOnChosenPackageRow(String testCase){
+    public void validateTypeAndStereotypeDropdownShouldShownListBasedOnChosenPackageRow(String testCase) {
         sleep();
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//label/span[text()='Type']//following::span[@class='ng-arrow-wrapper'][1]")).click();//Type dropdown
@@ -177,12 +176,12 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Type and StereoType Dropdowns shown properly : " + dropDowns);
         assertTrue(dropDowns, "-->TestCase Fail<--\nType and StereoType Dropdowns not shown properly");
         System.out.println("-->TestCase pass<--\nType and StereoType Dropdowns shown properly");
-        
+
     }
 
     //tag14
     @Then("Validate user should able to find type and stereotype from dropdown by search {string}")
-    public void validateUserShouldAbleToFindTypeAndStereotypeFromDropdownBySearchRow(String testCase){
+    public void validateUserShouldAbleToFindTypeAndStereotypeFromDropdownBySearchRow(String testCase) {
         sleep();
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//span[text()='Type']/following::input[1]")).sendKeys("Component");//Type dropdown
@@ -210,12 +209,12 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Type and StereoType Dropdowns shown properly : " + dropDowns);
         assertTrue(dropDowns, "-->TestCase Fail<--\nType and StereoType Dropdowns not shown properly");
         System.out.println("-->TestCase pass<--\nType and StereoType Dropdowns shown properly");
-        
+
     }
 
     //tag15
     @Then("Validate tagged values in filter by property should shown based on type or stereotype  {string}")
-    public void validateTaggedValuesInFilterByPropertyShouldShownBasedOnTypeOrStereotypeRow(String testCase){
+    public void validateTaggedValuesInFilterByPropertyShouldShownBasedOnTypeOrStereotypeRow(String testCase) {
         sleep();
         System.out.println(testCase);
         //-----------1st type
@@ -315,12 +314,12 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Filter By Property Tagged Values shown properly : " + taggedValuesDropDown);
         assertTrue(taggedValuesDropDown, "-->TestCase Fail<--\nFilter By Property Tagged Values not shown properly");
         System.out.println("-->TestCase pass<--\nFilter By Property Tagged Values shown properly");
-        
+
     }
 
     //tag16
     @Then("Validate basic properties should shown default all properties {string}")
-    public void validateBasicPropertiesShouldShownDefaultAllPropertiesRow(String testCase){
+    public void validateBasicPropertiesShouldShownDefaultAllPropertiesRow(String testCase) {
         sleep();
         System.out.println(testCase);
         List<String> expectedBasicProperties = new ArrayList<>(Arrays.asList("Alias", "Author", "Complexity", "CreatedDate", "Keywords", "ModifiedDate", "Name", "Phase", "Status", "Stereotype", "Version"));
@@ -338,12 +337,12 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Filter By Property Basic Properties shown properly : " + basicPropertiesList);
         assertTrue(basicPropertiesList, "-->TestCase Fail<--\nFilter By Property Basic Properties not shown properly");
         System.out.println("-->TestCase pass<--\nFilter By Property Basic Properties shown properly");
-        
+
     }
 
     //tag17
     @Then("Validate user should able to search in tagged values dropdown field  {string}")
-    public void validateUserShouldAbleToSearchInTaggedValuesDropdownFieldRow(String testCase){
+    public void validateUserShouldAbleToSearchInTaggedValuesDropdownFieldRow(String testCase) {
         sleep();
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//label/span[text()='Filter by Property']//following::input[2]")).sendKeys("demo");
@@ -360,12 +359,12 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Filter By Property Tagged Values shown based on search : " + taggedValuesList);
         assertTrue(taggedValuesList, "-->TestCase Fail<--\nFilter By Property Tagged Values not shown based on search properly");
         System.out.println("-->TestCase pass<--\nFilter By Property Tagged Values shown based on search properly");
-        
+
     }
 
     //tag18
     @Then("Validate user should able to select only one tagged values or basic property dropdown field in filter by property {string}")
-    public void validateUserShouldAbleToSelectOnlyOneTaggedValuesOrBasicPropertyDropdownFieldInFilterByPropertyRow(String testCase){
+    public void validateUserShouldAbleToSelectOnlyOneTaggedValuesOrBasicPropertyDropdownFieldInFilterByPropertyRow(String testCase) {
         sleep();
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//label/span[text()='Filter by Property']//following::span[@class='ng-arrow-wrapper'][1]")).click();//Filter by Property type dropdown
@@ -401,13 +400,13 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("User can't select multiple values in dropdown field :" + dropDownField);
         assertTrue(dropDownField, "-->TestCase Fail<--\nUser can select multiple values in dropdown field");
         System.out.println("-->TestCase pass<--\nUser can't select multiple values in dropdown field");
-        
+
 
     }
 
     //tag19
     @Then("Validate user should able to entered multiple values in filter value field {string}")
-    public void validateUserShouldAbleToEnteredMultipleValuesInFilterValueFieldRow(String testCase){
+    public void validateUserShouldAbleToEnteredMultipleValuesInFilterValueFieldRow(String testCase) {
         sleep();
         System.out.println(testCase);
         List<String> expectedValues = new ArrayList<>();
@@ -424,12 +423,12 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("User can entered multiple values in filter Values field :" + filterValues);
         assertTrue(filterValues, "-->TestCase Fail<--\nUser can't entered multiple values in filter Values field");
         System.out.println("-->TestCase pass<--\nUser can entered multiple values in filter Values field");
-        
+
     }
 
     //tag20
     @Then("Validate filter values field should be disabled when remove filter by property {string}")
-    public void validateFilterValuesFieldShouldBeDisabledWhenRemoveFilterByPropertyRow(String testCase){
+    public void validateFilterValuesFieldShouldBeDisabledWhenRemoveFilterByPropertyRow(String testCase) {
         sleep();
         System.out.println(testCase);
         WebElement filterValues = getDriver().findElement(By.xpath("//span[text()='Filter by Property']/following::div[contains(@class,'designer-filter-value')]/div"));
@@ -442,13 +441,13 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Filter Values field is enable/disable properly :" + filterValuesField);
         assertTrue(filterValuesField, "-->TestCase Fail<--\nFilter Values field is enable/disable not properly");
         System.out.println("-->TestCase pass<--\nFilter Values field is enable/disable properly");
-        
+
 
     }
 
     //tag21
     @Then("Validate tagged values value drop down shown based on stereotype {string}")
-    public void validateTaggedValuesValueDropDownShownBasedOnStereotypeRow(String testCase){
+    public void validateTaggedValuesValueDropDownShownBasedOnStereotypeRow(String testCase) {
         sleep();
         System.out.println(testCase);
         List<String> expectedTaggedValuesStereotype = new ArrayList<>(List.of("ChartProperties"));
@@ -464,13 +463,13 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Tagged Values shown Based on Stereotype : " + taggedValuesValue);
         assertTrue(taggedValuesValue, "-->TestCase Fail<--\nTagged Values in not shown properly");
         System.out.println("-->TestCase pass<--\nTagged Values in shown properly");
-        
+
     }
 
 
     //tag25
     @Then("Validate display label default basic properties and name should be selected in field {string}")
-    public void validateDisplayLabelDefaultBasicPropertiesAndNameShouldBeSelectedInFieldRow(String testCase){
+    public void validateDisplayLabelDefaultBasicPropertiesAndNameShouldBeSelectedInFieldRow(String testCase) {
         sleep();
         System.out.println(testCase);
         String displayLabelType = getDriver().findElement(By.xpath("(//span[contains(text(),'Display Label')]/../parent::div/following-sibling::div[1]//span[contains(@class,'label')])[1]")).getText();
@@ -479,13 +478,13 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Display Label selected by default Basic Properties and Name : " + defaultSelected);
         assertTrue(defaultSelected, "-->TestCase Fail<--\nDisplay label not selected by default Basic Properties and Name");
         System.out.println("-->TestCase pass<--\nDisplay label selected by default Basic Properties and Name");
-        
+
 
     }
 
     //tag26
     @Then("Validate display label fields should shown selected values {string} {string} {string}")
-    public void validateDisplayLabelFieldsShouldShownSelectedValuesRow(String displayLabelProperty, String displayLabelValue, String testCase){
+    public void validateDisplayLabelFieldsShouldShownSelectedValuesRow(String displayLabelProperty, String displayLabelValue, String testCase) {
         sleep();
         System.out.println(testCase);
         String LabelType = getDriver().findElement(By.xpath("(//span[contains(text(),'Display Label')]/../parent::div/following-sibling::div[1]//span[contains(@class,'label')])[1]")).getText();
@@ -496,12 +495,12 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Display Label filed shown properly chosen : " + Selected);
         assertTrue(Selected, "-->TestCase Fail<--\nDisplay Label filed not shown properly chosen");
         System.out.println("-->TestCase pass<--\nDisplay Label filed shown properly chosen");
-        
+
     }
 
     //tag27
     @Then("Validate user should able to select only one tagged values or basic property dropdown field in display label field {string}")
-    public void validateUserShouldAbleToSelectOnlyOneTaggedValuesOrBasicPropertyDropdownFieldInDisplayLabelFieldRow(String testCase){
+    public void validateUserShouldAbleToSelectOnlyOneTaggedValuesOrBasicPropertyDropdownFieldInDisplayLabelFieldRow(String testCase) {
         sleep();
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//label/span[text()='Display Label *']//following::span[@class='ng-arrow-wrapper'][1]")).click();//Display Label * type dropdown
@@ -538,13 +537,13 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("User can't select multiple values in dropdown field :" + dropDownField);
         assertTrue(dropDownField, "-->TestCase Fail<--\nUser can select multiple values in dropdown field");
         System.out.println("-->TestCase pass<--\nUser can't select multiple values in dropdown field");
-        
+
     }
 
 
     //tag28
     @Then("Validate user should not able add another level without display label select {string}")
-    public void validateUserShouldNotAbleAddAnotherLevelWithoutDisplayLabelSelectRow(String testCase){
+    public void validateUserShouldNotAbleAddAnotherLevelWithoutDisplayLabelSelectRow(String testCase) {
         sleep();
         System.out.println(testCase);
 //        String[] propertyTypes = {"Basic Properties","Tagged Values"};
@@ -588,13 +587,13 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("User can't add level 2 without display label : " + addLevel2_1);
         assertTrue(addLevel2_1, "-->TestCase Fail<--\nUser can add level 2 without display label ");
         System.out.println("-->TestCase pass<--\nUser can't add level 2 without display label ");
-        
+
 
     }
 
     //tag29
     @Then("Validate connector direction in level two by default Both {string}")
-    public void validateConnectorDirectionInLevelTwoByDefaultBothRow(String testCase){
+    public void validateConnectorDirectionInLevelTwoByDefaultBothRow(String testCase) {
         sleep();
         System.out.println(testCase);
         String connectorDirection = getDriver().findElement(By.xpath("(//label[text()='Choose connector direction']//following::div[contains(@class,'select-container')]/div)[1]")).getText();
@@ -603,11 +602,11 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Choose Connector Direction field shown properly : " + connectorDirectionField);
         assertTrue(connectorDirectionField, "-->TestCase Fail<--\nChoose Connector Direction field not shown properly");
         System.out.println("-->TestCase pass<--\nChoose Connector Direction field shown properly");
-        
+
     }
 
     @Then("Validate level two should not get reset when remove display label in level one {string}")
-    public void validateLevelTwoShouldNotGetResetWhenRemoveDisplayLabelInLevelOneRow(String testCase){
+    public void validateLevelTwoShouldNotGetResetWhenRemoveDisplayLabelInLevelOneRow(String testCase) {
         sleep();
         System.out.println(testCase);
         getDriver().findElement(By.xpath("(//label/span[text()='Display Label *']//following::span[@title='Clear'][1])[1]")).click();//remove display label
@@ -615,13 +614,13 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Choose Connector Type field shown properly : " + connectorType);
         assertTrue(connectorType, "-->TestCase Fail<--\nChoose Connector Type field Reseted");
         System.out.println("-->TestCase pass<--\nChoose Connector Type field not Reseted");
-        
+
 
     }
 
     //tag31
     @Then("Validate level two should not get reset when remove color code section in level one {string}")
-    public void validateLevelTwoShouldNotGetResetWhenRemoveColorCodeSectionInLevelOneRow(String testCase){
+    public void validateLevelTwoShouldNotGetResetWhenRemoveColorCodeSectionInLevelOneRow(String testCase) {
         sleep();
         System.out.println(testCase);
         getDriver().findElement(By.xpath("(//label/span[text()='Color-code pie based on']//following::span[@title='Clear'][1])[1]")).click();//remove display label
@@ -629,12 +628,12 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Choose Connector Type field shown properly : " + connectorType);
         assertTrue(connectorType, "-->TestCase Fail<--\nChoose Connector Type field Reseted");
         System.out.println("-->TestCase pass<--\nChoose Connector Type field not Reseted");
-        
+
     }
 
     //tag32
     @Then("Validate connector stereotype dropdown should be shown MDG technology based names {string}")
-    public void validateConnectorStereotypeDropdownShouldBeShownMDGTechnologyBasedNamesRow(String testCase){
+    public void validateConnectorStereotypeDropdownShouldBeShownMDGTechnologyBasedNamesRow(String testCase) {
         sleep();
         System.out.println(testCase);
         List<String> expectedStereoType = new ArrayList<>(Arrays.asList("ArchiMate3::ArchiMate_Association", "UML::Association", "Archimate::ArchiMate_Association"));
@@ -646,13 +645,13 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Expected StereoType     : " + expectedStereoType);
         System.out.println("Actual StereoType shown : " + actualStereoType);
         assertEquals(actualStereoType, expectedStereoType, "Testcase Fail");
-        
-        
+
+
     }
 
     //tag33
     @Then("Validate user should not able next step without display label select in level two {string}")
-    public void validateUserShouldNotAbleNextStepWithoutDisplayLabelSelectInLevelTwoRow(String testCase){
+    public void validateUserShouldNotAbleNextStepWithoutDisplayLabelSelectInLevelTwoRow(String testCase) {
         sleep();
         System.out.println(testCase);
         getDriver().findElement(By.xpath("((//label/span[text()='Display Label *'])[2]//following::div[contains(@class,'select-container')]/span)[1]")).click();//remove property Type
@@ -673,7 +672,7 @@ public class NestedPieChartSteps extends BaseSteps  {
         System.out.println("Error message is shown in display label field : " + errorMessage_1);
         assertTrue(errorMessage_1, "-->TestCase Fail<--\nUser can do next without display label ");
         System.out.println("-->TestCase pass<--\nUser can't do next without display label ");
-        
+
     }
 }
 

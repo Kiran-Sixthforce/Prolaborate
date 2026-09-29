@@ -19,8 +19,7 @@ import java.time.format.TextStyle;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 
-import static org.test.prolaborate.stepDefinitions.common.CommonUiSteps.resolveDate;
-import static org.test.prolaborate.stepDefinitions.common.CommonUiSteps.selectedToDate;
+import static org.test.prolaborate.stepDefinitions.common.DashboardFilterPanelSteps.selectedToDate;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
@@ -116,11 +115,6 @@ public class SurveyManagerSteps extends BaseSteps {
         createSurveyPage().addQuestion(questionNum, type, text);
     }
 
-    @When("User update a Q{int} question {string}")
-    public void userUpdateAQuestion(int questionNum, String text) {
-        createSurveyPage().updateQuestion(questionNum, text);
-    }
-
     @When("User add a Q{int} {string} question {string} with options:")
     public void userAddAQuestionWithOptions(int questionNum, String type, String text, DataTable options) {
         createSurveyPage().addChoiceQuestion(questionNum, type, text, options.asList());
@@ -194,8 +188,8 @@ public class SurveyManagerSteps extends BaseSteps {
         }
     }
 
-    @Then("Due Date card should show a days-left sub-label {string}")
-    public void dueDateCardShouldShowDaysLeftSubLabel(String date) {
+    @Then("Due Date card should show a days-left sub-label")
+    public void dueDateCardShouldShowDaysLeftSubLabel() {
         waitForAppReady();
         waitForCommonLoader();
 
@@ -203,9 +197,7 @@ public class SurveyManagerSteps extends BaseSteps {
 
         int actualDays = Integer.parseInt(text.replaceAll("\\D+", ""));
 
-        LocalDate expectedDate = resolveDate(date);
-
-        long expectedDays = ChronoUnit.DAYS.between(LocalDate.now(), expectedDate);
+        long expectedDays = ChronoUnit.DAYS.between(LocalDate.now(), selectedToDate);
 
         assertEquals(actualDays, expectedDays,
                 "Incorrect days left displayed.");
@@ -273,8 +265,7 @@ public class SurveyManagerSteps extends BaseSteps {
                         .findFirst()
                         .orElseThrow(() -> new RuntimeException("Question not found : " + question));
 
-            }
-            else {
+            } else {
 
                 String source = row.get("Source");
                 String attribute = row.get("Attribute");
@@ -286,143 +277,13 @@ public class SurveyManagerSteps extends BaseSteps {
         }
     }
 
-    private void answerQuestion(WebElement card, String answer) {
-
-        // Short Answer
-
-        if (!card.findElements(
-                By.cssSelector("[data-test^='survey-respond-answer-input']")).isEmpty()) {
-
-            WebElement input = card.findElement(By.tagName("input"));
-            input.clear();
-            input.sendKeys(answer);
-
-            return;
-        }
-
-        // Paragraph
-
-        if (!card.findElements(
-                        By.cssSelector("[data-test^='survey-respond-answer-textarea']"))
-                .isEmpty()) {
-
-            WebElement textarea = card.findElement(By.tagName("textarea"));
-            textarea.clear();
-            textarea.sendKeys(answer);
-
-            return;
-        }
-
-        // Multiple Choice
-
-        if (!card.findElements(
-                        By.cssSelector("[data-test^='survey-respond-answer-checkbox']"))
-                .isEmpty()) {
-
-            for (String option : answer.split(",")) {
-                card.findElement(
-                        By.xpath(".//label[normalize-space()='" + option.trim() + "']")).click();
-            }
-
-            return;
-        }
-
-        // Single Choice
-
-        if (!card.findElements(
-                By.cssSelector("[data-test^='survey-respond-answer-radio']")).isEmpty()) {
-
-            WebElement option = card.findElement(
-                    By.xpath(".//label[normalize-space()='" + answer + "']"));
-
-            ActionUtils.scroll(option);
-            option.click();
-
-            return;
-        }
-
-        // Dropdown
-
-        if (!card.findElements(
-                        By.cssSelector("[data-test^='survey-respond-answer-dropdown']"))
-                .isEmpty()) {
-
-            card.findElement(By.cssSelector(".ng-select")).click();
-
-            getDriver().findElement(
-                    By.xpath("//ng-dropdown-panel//span[normalize-space()='" + answer + "']")).click();
-
-            return;
-        }
-
-        // Rating
-
-        if (!card.findElements(
-                By.cssSelector("[data-test^='survey-respond-star']")).isEmpty()) {
-
-            int rating = Integer.parseInt(answer);
-
-            card.findElements(
-                    By.cssSelector("[data-test^='survey-respond-star']")).get(rating - 1).click();
-
-            return;
-        }
-
-        // Date
-
-        if (!card.findElements(
-                        By.cssSelector("[data-test^='survey-respond-answer-datepicker']"))
-                .isEmpty()) {
-
-            WebElement dateInput = card.findElement(
-                    By.cssSelector(
-                            "[data-test^='survey-respond-answer-datepicker']")
-            );
-
-            dateInput.click();
-
-            LocalDate selectedDate = LocalDate.parse(
-                    answer,
-                    DateTimeFormatter.ofPattern("dd/MMM/yyyy")
-            );
-
-            String day = String.valueOf(selectedDate.getDayOfMonth());
-            String month = selectedDate.getMonth()
-                    .getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
-            String year = String.valueOf(selectedDate.getYear());
-
-            new Select(
-                    getDriver().findElement(
-                            By.xpath("//select[@title='Select year']"))).selectByVisibleText(year);
-
-            new Select(
-                    getDriver().findElement(
-                            By.xpath("//select[@title='Select month']"))).selectByVisibleText(month);
-
-            By dateSelect = By.xpath(
-                    "//div[contains(@aria-label,'" + month + "')]/div[text()='" + day + "']");
-
-            waitUntilVisible(dateSelect);
-            waitForClickable(dateSelect).click();
-
-            return;
-        }
-
-        throw new IllegalArgumentException(
-                "Unsupported question type for answer: " + answer
-        );
-    }
-
     private WebElement findGeneratedQuestion(List<WebElement> questionCards, String source, String attribute) {
 
         return questionCards.stream()
                 .filter(card -> {
-                    List<WebElement> sourceElements =
-                            card.findElements(By.cssSelector(".badge-source-element"));
-
-                    if (sourceElements.isEmpty()) return false;
-
-                    String sourceText = sourceElements.get(0).getText().trim();
+                    String sourceText = card.findElement(
+                            By.cssSelector(".badge-source-element")
+                    ).getText().trim();
 
                     String questionText = card.findElement(By.cssSelector(".q-body")).getText().trim();
 
@@ -442,7 +303,10 @@ public class SurveyManagerSteps extends BaseSteps {
 
     private WebElement findGeneratedResponseCard(String source, String attribute) {
 
-        List<WebElement> cards = getDriver().findElements(By.cssSelector(".response-card"));
+        List<WebElement> cards =
+                getDriver().findElements(
+                        By.cssSelector(".response-card")
+                );
 
         return cards.stream()
                 .filter(card -> {
@@ -465,9 +329,92 @@ public class SurveyManagerSteps extends BaseSteps {
                 );
     }
 
+    private void answerQuestion(WebElement card, String answer) {
+
+        // Short Answer
+        if (!card.findElements(By.cssSelector("[data-test^='survey-respond-answer-input']")).isEmpty()) {
+
+            WebElement input = card.findElement(By.tagName("input"));
+            input.clear();
+            input.sendKeys(answer);
+        }
+
+        // Paragraph
+        else if (!card.findElements(By.cssSelector("[data-test^='survey-respond-answer-textarea']")).isEmpty()) {
+
+            WebElement textarea = card.findElement(By.tagName("textarea"));
+            textarea.clear();
+            textarea.sendKeys(answer);
+        }
+
+        // Multiple Choice
+        else if (!card.findElements(By.cssSelector("[data-test^='survey-respond-answer-checkbox']")).isEmpty()) {
+
+            String[] options = answer.split(",");
+
+            for (String option : options) {
+
+                card.findElement(By.xpath(".//label[normalize-space()='"
+                        + option.trim() + "']")).click();
+            }
+        }
+
+        // Single Choice
+        else if (!card.findElements(By.cssSelector("[data-test^='survey-respond-answer-radio']")).isEmpty()) {
+
+            ActionUtils.scroll(card.findElement(By.xpath(".//label[normalize-space()='" + answer + "']")));
+            card.findElement(By.xpath(".//label[normalize-space()='" + answer + "']")).click();
+        }
+
+        // Dropdown
+        else if (!card.findElements(By.cssSelector("[data-test^='survey-respond-answer-dropdown']")).isEmpty()) {
+
+            card.findElement(By.cssSelector(".ng-select")).click();
+
+            getDriver().findElement(By.xpath("//ng-dropdown-panel//span[normalize-space()='"
+                    + answer + "']")).click();
+        }
+
+        // Rating
+        else if (!card.findElements(By.cssSelector("[data-test^='survey-respond-star']")).isEmpty()) {
+
+            int rating = Integer.parseInt(answer);
+
+            card.findElements(By.cssSelector("[data-test^='survey-respond-star']"))
+                    .get(rating - 1)
+                    .click();
+        }
+
+        // Date
+        else if (!card.findElements(By.cssSelector("[data-test^='survey-respond-answer-datepicker']")).isEmpty()) {
+
+            WebElement dateInput =
+                    card.findElement(By.cssSelector("[data-test^='survey-respond-answer-datepicker']"));
+
+            dateInput.click();
+
+            LocalDate selectedDate = LocalDate.parse(answer,
+                    DateTimeFormatter.ofPattern("dd/MMM/yyyy"));
+
+            String day = String.valueOf(selectedDate.getDayOfMonth());
+            String month = selectedDate.getMonth().getDisplayName(TextStyle.SHORT, Locale.ENGLISH);
+            String year = String.valueOf(selectedDate.getYear());
+
+            new Select(getDriver().findElement(By.xpath("//select[@title='Select year']")))
+                    .selectByVisibleText(year);
+
+            new Select(getDriver().findElement(By.xpath("//select[@title='Select month']")))
+                    .selectByVisibleText(month);
+
+            By dateSelect = By.xpath("//div[contains(@aria-label,'" + month + "')]/div[text()='" + day + "']");
+            waitUntilVisible(dateSelect);
+            waitForClickable(dateSelect).click();
+
+        }
+    }
+
     @And("User answers the survey:")
     public void userAnswersSurvey(DataTable table) {
-
         waitForAppReady();
         waitForCommonLoader();
         answerSurvey(table.asMaps(String.class, String.class));
@@ -567,9 +514,7 @@ public class SurveyManagerSteps extends BaseSteps {
     @Then("Manager Survey page should display message {string}")
     public void managerSurveyPageShouldDisplayMessage(String expectedMessage) {
         waitForAppReady();
-
-        waitForCommonLoader();
-        String msg = getDriver().findElement(By.xpath("//tbody/tr")).getText();
+        String msg = waitUntilVisible(By.xpath("//table//h3")).getText().trim();
 
         assertEquals(msg, expectedMessage, "Unexpected message");
     }
@@ -596,8 +541,12 @@ public class SurveyManagerSteps extends BaseSteps {
                             " | Actual: " + actualValue
             );
 
-            assertEquals(actualValue, expectedValue,
-                    "Incorrect value for Survey: " + surveyName + " in column: " + columnName);
+            assertEquals(
+                    actualValue,
+                    expectedValue,
+                    "Incorrect value for Survey: " + surveyName +
+                            " in column: " + columnName
+            );
         }
     }
 
@@ -737,32 +686,6 @@ public class SurveyManagerSteps extends BaseSteps {
             assertEquals(actualPercentage, expectedPercentage, "Incorrect recommendation percentage for "
                             + "source: " + source
                             + ", attribute: " + attribute);
-        }
-    }
-
-    @Then("Delete Survey confirmation window should be displayed with message {string}")
-    public void deleteSurveyConfirmationWindowShouldBeDisplayedWithMessage(String expectedMessage) {
-        waitForAppReady();
-        waitForCommonLoader();
-        assertTrue(manageSurveysPage().isDeleteSurveyConfirmationDisplayed(expectedMessage),
-                "Delete Survey confirmation window message mismatch");
-    }
-
-    @Then("{string} responses should be:")
-    public void responsesShouldBe(String user, DataTable table) {
-
-        Map<String, String> actual = surveyResponsesPage().getUserAnswers();
-        Map<String, String> expected = table.asMap(String.class, String.class);
-
-        for (Map.Entry<String, String> entry : expected.entrySet()) {
-
-            assertEquals(
-                    actual.get(entry.getKey()),
-                    entry.getValue(),
-                    "Incorrect answer for question: " + entry.getKey()
-                            + " | Expected: " + entry.getValue()
-                            + " | Actual: " + actual.get(entry.getKey())
-            );
         }
     }
 }

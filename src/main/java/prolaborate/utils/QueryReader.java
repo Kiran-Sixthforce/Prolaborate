@@ -1,14 +1,14 @@
 package prolaborate.utils;
 
 import org.json.JSONObject;
-import prolaborate.utils.ConfigReader;
 
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
 public class QueryReader {
 
-    private static final String QUERY_FILE_PATH = ConfigReader.get("queryFilePath");;
+    private static final String QUERY_FILE_PATH = ConfigReader.get("queryFilePath");
+    ;
     private static JSONObject queryObject;
 
     // Load JSON only once (Performance improvement)
