@@ -116,7 +116,7 @@ public class RepositorySteps extends BaseSteps {
         if (Protocol_type != null && !Protocol_type.isEmpty()) {
             WebElement dropdown = getDriver().findElement(By.xpath("//label[contains(text(),'Protocol')]/following-sibling::app-select/ng-select"));
             dropdown.click();
-            getDriver().findElement(By.xpath("//ng-dropdown-panel//span[text()='"+Protocol_type+"://']")).click();
+            getDriver().findElement(By.xpath("//ng-dropdown-panel//span[text()='" + Protocol_type + "://']")).click();
         }
 
         String server = inputMap.get("Server");

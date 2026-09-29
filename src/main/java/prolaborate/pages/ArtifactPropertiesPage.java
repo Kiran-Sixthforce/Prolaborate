@@ -6,7 +6,7 @@ import prolaborate.utils.WaitUtils;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
 
-public class ArtifactPropertiesPage extends BasePage{
+public class ArtifactPropertiesPage extends BasePage {
     // --- Locators ---
     private final By propertiesButton = By.xpath("//button[.//span[normalize-space(text())='Properties']]");
     private final By writeInputLocator = By.xpath("(//label[contains(text(),'Name')])[2]/following-sibling::div//input");

@@ -2,7 +2,6 @@ package org.test.prolaborate.stepDefinitions.typesOfWidgets;
 
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import prolaborate.utils.QueryReader;
@@ -26,8 +25,8 @@ public class ReportWidgetSteps {
     public void userSelectsFromTheSelectionPopup(String entityName, String entityType) {
         waitForAppReady();
         waitForCommonLoader();
-        By radioButton  = By.xpath("//tr[.//span[normalize-space()='"+entityName+"']]//p-radiobutton");
-        waitForClickable(radioButton ).click();
+        By radioButton = By.xpath("//tr[.//span[normalize-space()='" + entityName + "']]//p-radiobutton");
+        waitForClickable(radioButton).click();
     }
 
 
@@ -107,7 +106,7 @@ public class ReportWidgetSteps {
 
     @And("User enter column name in search field {string}")
     public void userEnterColumnNameInSearchField(String columnName) {
-       waitUntilVisible(By.xpath("//input[@role='searchbox']")).sendKeys(columnName);
+        waitUntilVisible(By.xpath("//input[@role='searchbox']")).sendKeys(columnName);
     }
 
     @Then("Searched column only shown in dropdown {string} {string}")
@@ -198,10 +197,10 @@ public class ReportWidgetSteps {
         System.out.println(testCase);
 
         String header = waitUntilVisible(By.xpath("//h3")).getText().trim();
-        assertEquals(header,"Detailed Reports - test");
+        assertEquals(header, "Detailed Reports - test");
 
         String subHeader = waitUntilVisible(By.xpath("//h4")).getText().trim();
-        assertEquals(subHeader,"Detailed Reports - test :: Subreport");
+        assertEquals(subHeader, "Detailed Reports - test :: Subreport");
 
         System.out.println("Detailed Report with Sub Report shown Properly\nTestCase Pass");
 

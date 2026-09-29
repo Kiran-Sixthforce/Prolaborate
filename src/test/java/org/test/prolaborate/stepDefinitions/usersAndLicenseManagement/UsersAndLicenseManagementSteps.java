@@ -1,6 +1,5 @@
 package org.test.prolaborate.stepDefinitions.usersAndLicenseManagement;
 
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -11,7 +10,6 @@ import prolaborate.utils.TableUtil;
 import java.util.ArrayList;
 import java.util.List;
 
-import static java.util.Collections.sort;
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;
@@ -76,7 +74,7 @@ public class UsersAndLicenseManagementSteps extends BaseSteps {
 
         String statusOfUser = getDriver().findElement(By.xpath("//span[text()='" + userName + "']//following::td[" + (statusColumnIndex - userNameColumnIndex) + "]")).getText();
 
-        assertEquals(statusOfUser,expectedStatus, "Status is not shown properly\n--->TestCase Fail<---");
+        assertEquals(statusOfUser, expectedStatus, "Status is not shown properly\n--->TestCase Fail<---");
 
     }
 
@@ -117,15 +115,15 @@ public class UsersAndLicenseManagementSteps extends BaseSteps {
 
         List<WebElement> listedUsers = getDriver().findElements(By.xpath("//div[contains(@class,'user-groups-user-list')]//ul//span[text()]"));
 
-        for(WebElement presentedUser : listedUsers){
+        for (WebElement presentedUser : listedUsers) {
             presentedUsers.add(presentedUser.getText());
         }
 
-        for(String absentUser : expectedAbsentUsers){
-            assertFalse(presentedUsers.contains(absentUser),"AbsentUser available: "+absentUser);
+        for (String absentUser : expectedAbsentUsers) {
+            assertFalse(presentedUsers.contains(absentUser), "AbsentUser available: " + absentUser);
         }
         System.out.println("Users properly listed\nTestCase Pass");
-        System.out.println("Verified users are NOT listed: " + userNames+"\nTestCase Pass");
+        System.out.println("Verified users are NOT listed: " + userNames + "\nTestCase Pass");
     }
 
     @Then("Validate the repository membership window is disappeared when click close button")
@@ -140,7 +138,7 @@ public class UsersAndLicenseManagementSteps extends BaseSteps {
     @Then("Validate the user can able to login by temporary password {string}")
     public void validateTheUserCanAbleToLoginByTemporaryPasswordUserTempPasswordRow(String tempPassword) {
         sleep();
-        loginPage().login(ConfigReader.get("user.email"),tempPassword);
+        loginPage().login(ConfigReader.get("user.email"), tempPassword);
         sleep();
         String pageSource = getDriver().getPageSource();
         assert pageSource != null;

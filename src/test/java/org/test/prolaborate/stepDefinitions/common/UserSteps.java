@@ -14,7 +14,6 @@ import java.util.List;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;
-import static prolaborate.utils.WaitUtils.waitForClickable;
 
 public class UserSteps extends BaseSteps {
 
@@ -78,7 +77,7 @@ public class UserSteps extends BaseSteps {
     }
 
     @And("^Note the (active|all|ProlaborateAdmin) users from user list$")
-    public void noteTheUsersFromUserList(String basedON){
+    public void noteTheUsersFromUserList(String basedON) {
         sleep();
         int columnNumber = -1;
         List<WebElement> userTableHeaders = getDriver().findElements(By.xpath("//table//th"));
@@ -139,14 +138,14 @@ public class UserSteps extends BaseSteps {
             headers.add(tableHeader.getText().trim());
         }
         System.out.println(headers);
-        int statusIndex = headers.indexOf("Status")+1;
+        int statusIndex = headers.indexOf("Status") + 1;
         System.out.println(statusIndex);
         List<WebElement> rows = getDriver().findElements(By.xpath("//table/tbody/tr"));
         if (ConfigReader.get("application").equalsIgnoreCase("prolaborate")) {
             for (WebElement row : rows) {
                 String userName = row.findElement(By.xpath("./td[2]")).getText();
                 String type = row.findElement(By.xpath("./td[4]")).getText();
-                String status = row.findElement(By.xpath("./td["+statusIndex+"]")).getText().toLowerCase();
+                String status = row.findElement(By.xpath("./td[" + statusIndex + "]")).getText().toLowerCase();
                 if (type.startsWith("Active")) {
                     type = "AD";
                 } else {
@@ -161,18 +160,18 @@ public class UserSteps extends BaseSteps {
                 System.out.println(details);
             }
         } else {
-            int licenseTypeIndex = headers.indexOf("License Type")+1;
+            int licenseTypeIndex = headers.indexOf("License Type") + 1;
             for (WebElement row : rows) {
                 String userName = row.findElement(By.xpath("./td[2]")).getText();
                 String type = row.findElement(By.xpath("./td[4]")).getText();
-                String status = row.findElement(By.xpath("./td["+statusIndex+"]")).getText().toLowerCase();
-                String licenseType = row.findElement(By.xpath("./td["+licenseTypeIndex+"]")).getText().trim();
+                String status = row.findElement(By.xpath("./td[" + statusIndex + "]")).getText().toLowerCase();
+                String licenseType = row.findElement(By.xpath("./td[" + licenseTypeIndex + "]")).getText().trim();
                 if (type.startsWith("Active")) {
                     type = "AD";
                 } else {
                     type = "N/A";
                 }
-                String formattedDetails = userName + (type.equals("N/A") ? "" : " " + type) + " [ " + status + " ]" +" [ " +licenseType+ " ]";
+                String formattedDetails = userName + (type.equals("N/A") ? "" : " " + type) + " [ " + status + " ]" + " [ " + licenseType + " ]";
                 if (status.equals("active")) {
                     userDetailsForValidating.add(formattedDetails);
                 }

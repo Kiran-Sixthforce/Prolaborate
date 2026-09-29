@@ -36,7 +36,6 @@ import static prolaborate.base.BaseClass.getUrl;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.scroll;
 import static prolaborate.utils.ClickUtils.*;
-import static prolaborate.utils.ClickUtils.isDisabled;
 import static prolaborate.utils.WaitUtils.*;
 
 public class CommonUiSteps extends BaseSteps {
@@ -164,7 +163,7 @@ public class CommonUiSteps extends BaseSteps {
         WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
 
         WebElement option = wait.until(ExpectedConditions.elementToBeClickable(
-                        By.xpath("//div[contains(@class,'dropdown-menu') and contains(@class,'show')]//*[text()[normalize-space()='" + optionText + "']]")));
+                By.xpath("//div[contains(@class,'dropdown-menu') and contains(@class,'show')]//*[text()[normalize-space()='" + optionText + "']]")));
 
         option.click();
     }
@@ -223,7 +222,7 @@ public class CommonUiSteps extends BaseSteps {
                     );
                     return;
                 }
-                if (buttonName.equalsIgnoreCase("Add Widget")&&action.equals("icon")) {
+                if (buttonName.equalsIgnoreCase("Add Widget") && action.equals("icon")) {
                     clickFirstVisible(By.xpath("//a[@class='dropdown-toggle cursor-pointer btn btn-theme' or @class='dropdown-toggle btn btn-theme']"),
                             buttonName
                     );
@@ -835,12 +834,12 @@ public class CommonUiSteps extends BaseSteps {
     public void userOpensRecordFromTable(String recordName, String tableName) {
         waitForAppReady();
         waitForCommonLoader();
-        waitForClickable(By.xpath("//table//tbody//a[.//span[normalize-space()='"+recordName+"']]")).click();
+        waitForClickable(By.xpath("//table//tbody//a[.//span[normalize-space()='" + recordName + "']]")).click();
     }
 
     @When("User select {string} tab")
     public void userSelectTab(String tabName) {
-        waitForClickable(By.xpath("//a[@role='tab' and normalize-space()='"+tabName+"']")).click();
+        waitForClickable(By.xpath("//a[@role='tab' and normalize-space()='" + tabName + "']")).click();
     }
 
     @Then("{string} should not exist in table {string} column {int}")
@@ -865,7 +864,7 @@ public class CommonUiSteps extends BaseSteps {
         waitForCommonLoader();
 
         List<WebElement> buttons = getDriver().findElements(By.xpath(
-                        "//button[normalize-space()='" + buttonName + "']"));
+                "//button[normalize-space()='" + buttonName + "']"));
 
         boolean isVisible = buttons.stream().anyMatch(WebElement::isDisplayed);
 
@@ -879,7 +878,7 @@ public class CommonUiSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='"+buttonName+"']"));
+        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='" + buttonName + "']"));
         assertTrue(addFilterDropdown.isDisplayed(), "DropDown is Not Displayed \n ---> TestCase Fail");
     }
 

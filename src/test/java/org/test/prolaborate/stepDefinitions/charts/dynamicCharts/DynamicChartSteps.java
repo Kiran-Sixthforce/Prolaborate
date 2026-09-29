@@ -245,7 +245,8 @@ public class DynamicChartSteps extends BaseSteps {
         waitForCommonLoader();
 
         getDriver().findElement(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select//span[@class='ng-arrow-wrapper']")).click();//widget dropdown
-        boolean optionsList  = isDisplayed(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel"));;
+        boolean optionsList = isDisplayed(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel"));
+        ;
         assertTrue(optionsList, "Dropdown Options list is not shown\n--->TestCase Fail<---");
         System.out.println("Dropdown Options list is shown\n--->TestCase Pass<---");
     }
@@ -356,7 +357,7 @@ public class DynamicChartSteps extends BaseSteps {
     @Then("Validate widget dropdown search properly working {string}")
     public void validateWidgetDropdownSearchProperlyWorking(String testCase) {
         waitForCommonLoader();
-        
+
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select/div//input")).sendKeys("demo");//common dropdown search field
         int dropdownOptionsCount = getDriver().findElements(By.xpath("//div[text()=' View ']/following-sibling::div//ng-select//ng-dropdown-panel//div[@role='group'][1]//following-sibling::div")).size();
@@ -386,7 +387,7 @@ public class DynamicChartSteps extends BaseSteps {
     @Then("Validate dashboard common dropdown should shown hidden properties {string} {string}")
     public void validateDashboardCommonDropdownShouldShownHiddenProperties(String hiddenProperty, String testCase) {
         waitForCommonLoader();
-        
+
         System.out.println(testCase);
         List<String> taggedValueNames = new ArrayList<>();
         List<WebElement> dropdownOptions = getDriver().findElements(By.xpath("//div[contains(@class,'dashboard-common-filter')]//ng-dropdown-panel//div[@role='group'][1]//following-sibling::div"));
@@ -402,7 +403,7 @@ public class DynamicChartSteps extends BaseSteps {
     @Then("Validate widget dropdown should shown hidden basic properties {string} {string}")
     public void validateWidgetDropdownShouldShownHiddenBasicProperties(String hiddenProperty, String testCase) {
         waitForCommonLoader();
-        
+
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//div[text()=' View ']/following::span[@class='ng-arrow-wrapper']")).click();//widget dropdown
         List<String> basicPropertiesNames = new ArrayList<>();
@@ -438,7 +439,7 @@ public class DynamicChartSteps extends BaseSteps {
     @Then("Widget dropdown should not contain created other attribute {string} {string}")
     public void widgetDropdownShouldNotContainCreatedOtherAttribute(String propertyName, String testCase) {
         waitForCommonLoader();
-        
+
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//div[text()=' View ']/following::span[@class='ng-arrow-wrapper']")).click();//widget dropdown
         List<String> taggedValuesName = new ArrayList<>();
@@ -456,7 +457,7 @@ public class DynamicChartSteps extends BaseSteps {
     @Then("Detailed reports table should be shown based on chosen property in widget dropdown {string} {string}")
     public void detailedReportsTableShouldBeShownBasedOnChosenPropertyInWidgetDropdown(String property, String testCase) {
         waitForCommonLoader();
-        
+
         System.out.println(testCase);
         String[] text = property.split("=");
         String propertyName = text[0].trim();

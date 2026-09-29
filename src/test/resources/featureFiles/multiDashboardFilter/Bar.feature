@@ -1963,7 +1963,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 
 		#The Features added by saravanan as follows
 
-@TC434 @TC435
+  @TC434 @TC435
   Scenario: Validating chart filter with invalid date format - Bar
 
     And  User click on "Charts" widget plus icon

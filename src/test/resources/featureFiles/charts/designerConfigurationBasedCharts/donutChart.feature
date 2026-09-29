@@ -7,21 +7,21 @@ Feature: Donut chart widget TestCases
     Given Login as "Admin"
 
   @TC01
-	Scenario: Check if we can create the chart using the Type alone
+  Scenario: Check if we can create the chart using the Type alone
 
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Donut" chart type
     And  User config single level "Donut" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                | Component                     |
@@ -33,12 +33,12 @@ Feature: Donut chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
-		Then Chart should render based on following "Module1"
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
+    Then Chart should render based on following "Module1"
 
   @TC02
   Scenario: Check if we can create the chart using the stereotype alone
@@ -46,16 +46,16 @@ Feature: Donut chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Donut" chart type
     And  User config single level "Donut" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                |                               |
@@ -67,29 +67,29 @@ Feature: Donut chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "Module1"
 
   @TC03
-	Scenario: Check if we can create the chart using the Type and stereotype of the element
+  Scenario: Check if we can create the chart using the Type and stereotype of the element
 
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Donut" chart type
     And  User config single level "Donut" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                | Component,Requirement         |
@@ -101,29 +101,29 @@ Feature: Donut chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
-		Then Chart should render based on following "Module1"
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
+    Then Chart should render based on following "Module1"
 
   @TC04
-	Scenario: Check if we can create the chart using the IN filter condition
+  Scenario: Check if we can create the chart using the IN filter condition
 
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Donut" chart type
     And  User config single level "Donut" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                | Requirement                   |
@@ -135,29 +135,29 @@ Feature: Donut chart widget TestCases
       | Filter Value(s)             | ProlTask2                     |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
-		Then Chart should render based on following "ProlTask2"
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
+    Then Chart should render based on following "ProlTask2"
 
   @TC05
-	Scenario: Check if we can create the chart using NOT IN filter condition
+  Scenario: Check if we can create the chart using NOT IN filter condition
 
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Donut" chart type
     And  User config single level "Donut" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                | Requirement                   |
@@ -169,29 +169,29 @@ Feature: Donut chart widget TestCases
       | Filter Value(s)             | ProlTask2                     |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "ProlTask1"
 
   @TC06
-	Scenario: Check if we can create the chart using incorrect value in the Filter IN
+  Scenario: Check if we can create the chart using incorrect value in the Filter IN
 
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Donut" chart type
     And  User config single level "Donut" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                | Requirement                   |
@@ -203,29 +203,29 @@ Feature: Donut chart widget TestCases
       | Filter Value(s)             | test                          |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
-		Then Chart "Widget1" should display no data message "No matching records. Try adjusting your filters."
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
+    Then Chart "Widget1" should display no data message "No matching records. Try adjusting your filters."
 
   @TC07
-	Scenario: Check if we can create the chart based on the Basic properties
+  Scenario: Check if we can create the chart based on the Basic properties
 
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Donut" chart type
     And  User config single level "Donut" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                |                               |
@@ -237,29 +237,29 @@ Feature: Donut chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Author                        |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "HP"
 
   @TC08
-	Scenario: Check if we can create the chart using Tagged values
+  Scenario: Check if we can create the chart using Tagged values
 
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Donut" chart type
     And  User config single level "Donut" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                |                               |
@@ -271,15 +271,15 @@ Feature: Donut chart widget TestCases
       | Filter Value(s)             | 2                             |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "ProlTask1,ProlTask2"
 
   @TC09
-	Scenario: Check if we can create the chart using the edited query of designer configuration
+  Scenario: Check if we can create the chart using the edited query of designer configuration
 
     When User open repository
     And  User click on burger menu
@@ -288,7 +288,7 @@ Feature: Donut chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Donut" chart type
@@ -320,21 +320,21 @@ Feature: Donut chart widget TestCases
     Then Chart should render based on following "Module1"
 
   @TC10
-	Scenario: Check if the legends are render based on the tagged value we chose in Build Chart Based On
+  Scenario: Check if the legends are render based on the tagged value we chose in Build Chart Based On
 
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Donut" chart type
     And  User config single level "Donut" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                |                               |
@@ -346,29 +346,29 @@ Feature: Donut chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Tagged Values                 |
       | Build Chart based on Search | demo                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart legends should be displayed based on chosen in Build Chart based on "1,2" "TC10 Check if the legends are render based on the tagged value we chose in Build Chart Based On"
 
   @TC11
-	Scenario: Check if the legends are rendering based on the basic property we choose in Build Chart Based ON
+  Scenario: Check if the legends are rendering based on the basic property we choose in Build Chart Based ON
 
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Donut" chart type
     And  User config single level "Donut" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                |                               |
@@ -380,29 +380,29 @@ Feature: Donut chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart legends should be displayed based on chosen in Build Chart based on "Module1,ProlTask1,ProlTask2" "TC11 Check if the legends are rendering based on the basic property we choose in Build Chart Based ON"
 
   @TC12
-	Scenario: Check if we can create the chart using multiple stereotypes
+  Scenario: Check if we can create the chart using multiple stereotypes
 
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Donut" chart type
     And  User config single level "Donut" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                |                               |
@@ -414,29 +414,29 @@ Feature: Donut chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "Module1,ProlTask1,ProlTask2"
 
   @TC13
-	Scenario: Check if we can create the chart using multiple types
+  Scenario: Check if we can create the chart using multiple types
 
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Donut" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Donut" chart type
     And  User config single level "Donut" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                | Component,Requirement         |
@@ -448,15 +448,15 @@ Feature: Donut chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "Module1,ProlTask1,ProlTask2"
 
   @TC14
-	Scenario: Check if the chart can't be created without specifying the value in Build Chart Based On
+  Scenario: Check if the chart can't be created without specifying the value in Build Chart Based On
 
     When User open repository
     And  User click on burger menu

@@ -12,14 +12,14 @@ import java.util.stream.Collectors;
  * {@code User open "Templates" from the Survey sidebar} step
  * ({@code survey-sidebar-templates-link}). Shows a System Templates section listing the four
  * shipped templates and a Custom Templates section for templates saved from a survey.
- *
+ * <p>
  * Reuse-first: opening the page, the breadcrumb assertion
  * ({@code Breadcrumbs should shown {string}}), the Cancel / Use This Template buttons
  * ({@code {string} button should be visible}) and the delete confirmation
  * ({@code User click "Delete Anyway" in model window}) all reuse existing steps. Saving a
  * survey as a template is composed entirely from existing generic steps in the feature file
  * (row More menu -> dropdown -> name input -> Save), so no action method is needed here.
- *
+ * <p>
  * Locator provenance: {@code survey-manage-template-card} is confirmed from
  * {@code .ai/dom/manage-survey.html}; the page root, section headings and preview-modal
  * selectors are PROVISIONAL — there is no {@code .ai/dom} snapshot of the Templates page or
@@ -28,17 +28,17 @@ import java.util.stream.Collectors;
 public class SurveyTemplatesPage extends BasePage {
 
     // --- Locators (PROVISIONAL where noted) ---
-    private final By pageRoot        = By.cssSelector("app-survey-templates-page");
-    private final By pageTitle       = By.xpath("//app-title//span[@role='heading' and normalize-space()='Survey Templates']");
-    private final By systemSection   = By.xpath("//*[self::div or self::section][.//*[normalize-space()='System Templates']]");
-    private final By customSection   = By.xpath("//*[self::div or self::section][.//*[normalize-space()='Custom Templates']]");
-    private final By systemCards     = By.xpath("//*[.//*[normalize-space()='System Templates']]//div[contains(@class,'survey-card')]");
-    private final By customCards     = By.xpath("//*[.//*[normalize-space()='Custom Templates']]//div[contains(@class,'survey-card')]");
+    private final By pageRoot = By.cssSelector("app-survey-templates-page");
+    private final By pageTitle = By.xpath("//app-title//span[@role='heading' and normalize-space()='Survey Templates']");
+    private final By systemSection = By.xpath("//*[self::div or self::section][.//*[normalize-space()='System Templates']]");
+    private final By customSection = By.xpath("//*[self::div or self::section][.//*[normalize-space()='Custom Templates']]");
+    private final By systemCards = By.xpath("//*[.//*[normalize-space()='System Templates']]//div[contains(@class,'survey-card')]");
+    private final By customCards = By.xpath("//*[.//*[normalize-space()='Custom Templates']]//div[contains(@class,'survey-card')]");
 
     // Preview modal
-    private final By previewModal    = By.cssSelector("ngb-modal-window .template-preview, ngb-modal-window app-survey-template-preview");
-    private final By previewHeader   = By.cssSelector("ngb-modal-window .modal-header");
-    private final By previewRows     = By.cssSelector("ngb-modal-window .template-preview-question, ngb-modal-window .question-item");
+    private final By previewModal = By.cssSelector("ngb-modal-window .template-preview, ngb-modal-window app-survey-template-preview");
+    private final By previewHeader = By.cssSelector("ngb-modal-window .modal-header");
+    private final By previewRows = By.cssSelector("ngb-modal-window .template-preview-question, ngb-modal-window .question-item");
 
     public SurveyTemplatesPage(WebDriver driver) {
         super(driver);
@@ -62,12 +62,16 @@ public class SurveyTemplatesPage extends BasePage {
         return isElementDisplayed(customSection);
     }
 
-    /** Names of the templates listed under System Templates, in order. */
+    /**
+     * Names of the templates listed under System Templates, in order.
+     */
     public List<String> getSystemTemplateNames() {
         return cardNames(systemCards);
     }
 
-    /** Names of the templates listed under Custom Templates, in order. */
+    /**
+     * Names of the templates listed under Custom Templates, in order.
+     */
     public List<String> getCustomTemplateNames() {
         return cardNames(customCards);
     }
@@ -78,7 +82,9 @@ public class SurveyTemplatesPage extends BasePage {
 
     // --- Template actions ---
 
-    /** Opens a template's preview modal by clicking its card. */
+    /**
+     * Opens a template's preview modal by clicking its card.
+     */
     public void openTemplatePreview(String name) {
         WaitUtils.waitForClickable(templateCard(name)).click();
         WaitUtils.waitForAppReady();
@@ -92,12 +98,16 @@ public class SurveyTemplatesPage extends BasePage {
         return isElementDisplayed(deleteControl(name));
     }
 
-    /** Clicks the per-template delete control; the confirm dialog is handled by an existing step. */
+    /**
+     * Clicks the per-template delete control; the confirm dialog is handled by an existing step.
+     */
     public void deleteTemplate(String name) {
         WaitUtils.waitForClickable(deleteControl(name)).click();
     }
 
-    /** How many times a template with the given name appears under Custom Templates. */
+    /**
+     * How many times a template with the given name appears under Custom Templates.
+     */
     public int countCustomTemplate(String name) {
         return (int) getCustomTemplateNames().stream()
                 .filter(n -> n.equalsIgnoreCase(name))
@@ -117,7 +127,9 @@ public class SurveyTemplatesPage extends BasePage {
         return isElementDisplayed(previewModal);
     }
 
-    /** Header text of the preview modal — carries the template name, question count and primary type. */
+    /**
+     * Header text of the preview modal — carries the template name, question count and primary type.
+     */
     public String getPreviewHeaderText() {
         return WaitUtils.waitUntilVisible(previewHeader).getText().trim();
     }
@@ -127,7 +139,9 @@ public class SurveyTemplatesPage extends BasePage {
         return driver.findElements(previewRows).size();
     }
 
-    /** Full text of each previewed question row (number, text, required marker and type badge). */
+    /**
+     * Full text of each previewed question row (number, text, required marker and type badge).
+     */
     public List<String> getPreviewQuestionRows() {
         WaitUtils.waitUntilVisible(previewModal);
         return driver.findElements(previewRows).stream()

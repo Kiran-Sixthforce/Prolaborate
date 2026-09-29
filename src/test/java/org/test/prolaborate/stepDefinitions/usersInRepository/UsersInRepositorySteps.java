@@ -14,14 +14,15 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.test.prolaborate.base.BaseSteps;
 import org.test.prolaborate.stepDefinitions.common.DashboardSteps;
 import org.test.prolaborate.stepDefinitions.common.UserGroupSteps;
-import org.testng.Assert;
 import prolaborate.utils.ActionUtils;
 import prolaborate.utils.ConfigReader;
 import prolaborate.utils.TableUtil;
 import prolaborate.utils.WaitUtils;
 
 import java.time.Duration;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import static java.util.Collections.sort;
 import static org.testng.Assert.*;
@@ -39,7 +40,7 @@ public class UsersInRepositorySteps extends BaseSteps {
         int email = TableUtil.getColumnIndex("Email");
 
         List<String> emails = new ArrayList<>();
-        List<WebElement> emailsList = getDriver().findElements(By.xpath("//td["+email+"]//span[text()][1]"));
+        List<WebElement> emailsList = getDriver().findElements(By.xpath("//td[" + email + "]//span[text()][1]"));
         for (WebElement mail : emailsList) {
             emails.add(mail.getText().trim());
         }
@@ -97,13 +98,13 @@ public class UsersInRepositorySteps extends BaseSteps {
         waitForCommonLoader();
         List<String> users = new ArrayList<>();
         accessPermissionPage().openUserOrGroupSelectorDropdown();
-        By userSection = By.xpath("//div[contains(@class,'ng-optgroup') and normalize-space()='"+sessionName+"']");
+        By userSection = By.xpath("//div[contains(@class,'ng-optgroup') and normalize-space()='" + sessionName + "']");
         List<WebElement> usersName = getDriver().findElements(RelativeLocator.with(By.xpath("//div[@role='option']//span[1]")).below(userSection));
         for (WebElement user : usersName) {
             users.add(user.getText().trim());
         }
         System.out.println(users);
-        assertTrue(users.contains(expectedText), "Expected "+sessionName+" not listed\n TestCase Fail" );
+        assertTrue(users.contains(expectedText), "Expected " + sessionName + " not listed\n TestCase Fail");
     }
 
     @Then("^User and UserGroup dropdown in access permissions page should not list \"([^\"]*)\" (User Group|User)$")
@@ -111,13 +112,13 @@ public class UsersInRepositorySteps extends BaseSteps {
         waitForCommonLoader();
         List<String> users = new ArrayList<>();
         accessPermissionPage().openUserOrGroupSelectorDropdown();
-        By userSection = By.xpath("//div[contains(@class,'ng-optgroup') and normalize-space()='"+sessionName+"']");
+        By userSection = By.xpath("//div[contains(@class,'ng-optgroup') and normalize-space()='" + sessionName + "']");
         List<WebElement> usersName = getDriver().findElements(RelativeLocator.with(By.xpath("//div[@role='option']//span[1]")).below(userSection));
         for (WebElement user : usersName) {
             users.add(user.getText().trim());
         }
         System.out.println(users);
-        assertFalse(users.contains(expectedText), "Expected "+sessionName+" listed\n TestCase Fail" );
+        assertFalse(users.contains(expectedText), "Expected " + sessionName + " listed\n TestCase Fail");
     }
 
     @Then("User should be see active user groups in dropdown")
@@ -300,7 +301,7 @@ public class UsersInRepositorySteps extends BaseSteps {
     public void userShouldRedirectedToDefaultDashboardPage(String expectedDashboardName) {
         waitForAppReady();
 
-        waitUntilVisible(By.xpath("//h3[normalize-space()='"+expectedDashboardName+"']"));
+        waitUntilVisible(By.xpath("//h3[normalize-space()='" + expectedDashboardName + "']"));
     }
 
     @Then("User should redirected to Welcome to Prolaborate Page")
@@ -342,7 +343,7 @@ public class UsersInRepositorySteps extends BaseSteps {
     }
 
     @Then("Email ID , First Name and Last Name of the user should be visible {string} {string} {string}")
-    public void email_ID_First_Name_and_Last_Name_of_the_user_should_be_visible(String expectedFirstName,String expectedLastName,String expectedEmail) {
+    public void email_ID_First_Name_and_Last_Name_of_the_user_should_be_visible(String expectedFirstName, String expectedLastName, String expectedEmail) {
 
         WaitUtils.waitForCommonLoader();
 
@@ -507,7 +508,7 @@ public class UsersInRepositorySteps extends BaseSteps {
         System.out.println("Search Properly working\nTestCase Pass");
     }
 
-/*Saravanan added the integer as argument and refresh and line 4 and 6 in this method*/
+    /*Saravanan added the integer as argument and refresh and line 4 and 6 in this method*/
     @Then("Validate the user can able to change pagination value to {int}")
     public void validate_the_user_can_able_to_change_pagination_value_rowNo(Integer paginationValue) {
 
@@ -636,6 +637,7 @@ public class UsersInRepositorySteps extends BaseSteps {
         sleep();
         getDriver().findElement(By.xpath("//th//span[text()='" + columnHeader + "']")).click();
     }
+
     @Then("^Validate list should be ascending order in (User Name|Email|Type) column in Add Existing Users page$")
     public void validateAscendingOrder(String column) {
         validateSortOrder(getColumnXpath(column), false);
@@ -732,7 +734,7 @@ public class UsersInRepositorySteps extends BaseSteps {
             String userMail = ConfigReader.get("user.firstname") + ConfigReader.get("user.lastname");
             waitUntilVisible(By.xpath("//input[@placeholder='Enter Email of an user']")).sendKeys(userMail + i + "@mail.com");
             waitUntilVisible(By.xpath("//input[@placeholder='Enter the First Name of the user']")).sendKeys(ConfigReader.get("user.firstname"));
-            waitUntilVisible(By.xpath("//input[@placeholder='Enter the Last Name of the user']")).sendKeys(ConfigReader.get("user.lastname")+ i);
+            waitUntilVisible(By.xpath("//input[@placeholder='Enter the Last Name of the user']")).sendKeys(ConfigReader.get("user.lastname") + i);
             waitUntilVisible(By.xpath("//input[@placeholder='Enter a Password']")).sendKeys(ConfigReader.get("user.password"));
             sleep();
             getDriver().findElement(By.xpath("//span[text()='Save']")).click();
@@ -935,10 +937,10 @@ public class UsersInRepositorySteps extends BaseSteps {
 
         WebElement row = waitUntilVisible(userRow);
 
-        String actualName = row.findElement(By.xpath("./td["+TableUtil.getColumnIndex("User Name")+"]//a")).getText().trim();
-        String actualEmail = row.findElement(By.xpath("./td["+TableUtil.getColumnIndex("Email")+"]")).getText().trim();
-        String actualType = row.findElement(By.xpath("./td["+TableUtil.getColumnIndex("Type")+"]")).getText().trim();
-        String actualStatus = row.findElement(By.xpath("./td["+TableUtil.getColumnIndex("Status")+"]")).getText().trim();
+        String actualName = row.findElement(By.xpath("./td[" + TableUtil.getColumnIndex("User Name") + "]//a")).getText().trim();
+        String actualEmail = row.findElement(By.xpath("./td[" + TableUtil.getColumnIndex("Email") + "]")).getText().trim();
+        String actualType = row.findElement(By.xpath("./td[" + TableUtil.getColumnIndex("Type") + "]")).getText().trim();
+        String actualStatus = row.findElement(By.xpath("./td[" + TableUtil.getColumnIndex("Status") + "]")).getText().trim();
 
 
         assertEquals(actualName, expectedName, "User name mismatch");
@@ -1004,9 +1006,9 @@ public class UsersInRepositorySteps extends BaseSteps {
 
             int repositoryMembership = TableUtil.getColumnIndex("Repository Membership");
             System.out.println(repositoryMembership);
-            WebElement repoMembershipCell = row.findElement(By.xpath("./td["+ repositoryMembership +"]"));
+            WebElement repoMembershipCell = row.findElement(By.xpath("./td[" + repositoryMembership + "]"));
 
-            List<WebElement> editButtons = repoMembershipCell.findElements(By.xpath(".//a[normalize-space()='"+button+"']"));
+            List<WebElement> editButtons = repoMembershipCell.findElements(By.xpath(".//a[normalize-space()='" + button + "']"));
 
             assertFalse(editButtons.isEmpty(), "Edit option not found in Repository Membership column");
 
@@ -1052,7 +1054,7 @@ public class UsersInRepositorySteps extends BaseSteps {
         sleep();
         System.out.println(testCase);
         String actualValue = getDriver().findElement(By.xpath("//p-select/span")).getText();
-        assertEquals(actualValue,expectedValue);
+        assertEquals(actualValue, expectedValue);
         System.out.println("Pagination default value shown properly\nTestCase Pass");
     }
 
@@ -1069,7 +1071,7 @@ public class UsersInRepositorySteps extends BaseSteps {
         int listedRowInPage = getDriver().findElements(By.xpath("//td[2]")).size();
         System.out.println("Number of user shown in page one - " + listedRowInPage);
 
-        assertEquals(listedRowInPage,selectedRowsPerPage);
+        assertEquals(listedRowInPage, selectedRowsPerPage);
         System.out.println("List is shown properly");
 
     }
@@ -1078,8 +1080,8 @@ public class UsersInRepositorySteps extends BaseSteps {
     public void user_enter_the_valid_user_credentials(String specialCharacter1, String specialCharacter2) {
 
         waitUntilVisible(By.xpath("//input[@placeholder='Enter Email of an user']")).sendKeys(ConfigReader.get("user.email"));
-        waitUntilVisible(By.xpath("//input[@placeholder='Enter the First Name of the user']")).sendKeys(ConfigReader.get("user.firstname")+specialCharacter1);
-        waitUntilVisible(By.xpath("//input[@placeholder='Enter the Last Name of the user']")).sendKeys(ConfigReader.get("user.lastname")+specialCharacter2);
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter the First Name of the user']")).sendKeys(ConfigReader.get("user.firstname") + specialCharacter1);
+        waitUntilVisible(By.xpath("//input[@placeholder='Enter the Last Name of the user']")).sendKeys(ConfigReader.get("user.lastname") + specialCharacter2);
         waitUntilVisible(By.xpath("//input[@placeholder='Enter a Password']")).sendKeys(ConfigReader.get("user.password"));
     }
 
@@ -1099,7 +1101,7 @@ public class UsersInRepositorySteps extends BaseSteps {
 
         List<WebElement> Names = getDriver().findElements(By.xpath("//tr//td[2]"));
         for (WebElement name : Names) {
-            assertEquals(name.getText().trim(),expectedName);
+            assertEquals(name.getText().trim(), expectedName);
             System.out.println("List is shown based on search\nTestCase Pass");
         }
     }
@@ -1116,7 +1118,7 @@ public class UsersInRepositorySteps extends BaseSteps {
 
         waitForCommonLoader();
         String text = getDriver().findElement(By.xpath("//tbody/tr")).getText();
-        assertEquals(text,expectedMessage);
+        assertEquals(text, expectedMessage);
         System.out.println("Message is shown properly\nTestCase Pass");
     }
 

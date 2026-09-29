@@ -12,16 +12,16 @@ Feature: Pie chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Pie" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Pie" chart type
     And  User config single level "Pie" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                | Component                     |
@@ -33,11 +33,11 @@ Feature: Pie chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "Module1"
 
   @tag2
@@ -46,16 +46,16 @@ Feature: Pie chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Pie" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Pie" chart type
     And  User config single level "Pie" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                |                               |
@@ -67,11 +67,11 @@ Feature: Pie chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "Module1"
 
   @tag3
@@ -80,16 +80,16 @@ Feature: Pie chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Pie" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Pie" chart type
     And  User config single level "Pie" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                | Component,Requirement         |
@@ -101,11 +101,11 @@ Feature: Pie chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "Module1"
 
   @tag4
@@ -114,16 +114,16 @@ Feature: Pie chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Pie" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Pie" chart type
     And  User config single level "Pie" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                | Requirement                   |
@@ -135,11 +135,11 @@ Feature: Pie chart widget TestCases
       | Filter Value(s)             | ProlTask2                     |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "ProlTask2"
 
   @tag5
@@ -148,16 +148,16 @@ Feature: Pie chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Pie" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Pie" chart type
     And  User config single level "Pie" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                | Requirement                   |
@@ -169,11 +169,11 @@ Feature: Pie chart widget TestCases
       | Filter Value(s)             | ProlTask2                     |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "ProlTask1"
 
   @tag6
@@ -182,16 +182,16 @@ Feature: Pie chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Pie" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Pie" chart type
     And  User config single level "Pie" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                | Requirement                   |
@@ -203,12 +203,12 @@ Feature: Pie chart widget TestCases
       | Filter Value(s)             | test                          |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
-		Then Chart "Widget1" should display no data message "No matching records. Try adjusting your filters."
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
+    Then Chart "Widget1" should display no data message "No matching records. Try adjusting your filters."
 
   @tag7
   Scenario: TC07 Check if we can create the chart based on the Basic properties
@@ -216,16 +216,16 @@ Feature: Pie chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Pie" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Pie" chart type
     And  User config single level "Pie" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                |                               |
@@ -237,11 +237,11 @@ Feature: Pie chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Author                        |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "HP"
 
   @tag8
@@ -250,16 +250,16 @@ Feature: Pie chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Pie" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Pie" chart type
     And  User config single level "Pie" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                |                               |
@@ -271,11 +271,11 @@ Feature: Pie chart widget TestCases
       | Filter Value(s)             | 2                             |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "ProlTask1,ProlTask2"
 
   @tag9
@@ -287,8 +287,8 @@ Feature: Pie chart widget TestCases
     And  User click "Create Dashboard" button
     And  User click "Create New" button
     And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Pie" chart type
@@ -325,16 +325,16 @@ Feature: Pie chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Pie" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Pie" chart type
     And  User config single level "Pie" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                |                               |
@@ -346,11 +346,11 @@ Feature: Pie chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Tagged Values                 |
       | Build Chart based on Search | demo                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart legends should be displayed based on chosen in Build Chart based on "1,2" "TC10 Check if the legends are render based on the tagged value we chose in Build Chart Based On"
 
   @tag11
@@ -359,16 +359,16 @@ Feature: Pie chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Pie" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Pie" chart type
     And  User config single level "Pie" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                |                               |
@@ -380,11 +380,11 @@ Feature: Pie chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart legends should be displayed based on chosen in Build Chart based on "Module1,ProlTask1,ProlTask2" "TC11 Check if the legends are rendering based on the basic property we choose in Build Chart Based ON"
 
   @tag12
@@ -393,16 +393,16 @@ Feature: Pie chart widget TestCases
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Pie" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Pie" chart type
     And  User config single level "Pie" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                |                               |
@@ -414,28 +414,29 @@ Feature: Pie chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "Module1,ProlTask1,ProlTask2"
+
   @tag13
   Scenario: TC13 Check if we can create the chart using multiple types
 
     When User open repository
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
-		And  User close the choose report window
-		And  User choose "Pie" chart type
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Pie" chart type
     And  User config single level "Pie" chart
-      
+
       | RootPackage                 | Enterprise Architecture Model |
       | Source Name                 | Charts1                       |
       | Specify Type                | Component,Requirement         |
@@ -447,11 +448,11 @@ Feature: Pie chart widget TestCases
       | Filter Value(s)             |                               |
       | Build Chart based on        | Basic Properties              |
       | Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
     Then Chart should render based on following "Module1,ProlTask1,ProlTask2"
 
   @tag14
@@ -463,8 +464,8 @@ Feature: Pie chart widget TestCases
     And  User click "Create Dashboard" button
     And  User click "Create New" button
     And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Pie" chart type

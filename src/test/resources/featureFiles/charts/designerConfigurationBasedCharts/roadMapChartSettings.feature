@@ -15,7 +15,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -44,7 +44,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -64,7 +64,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "End Date"
     And  User click "Next" button
     And  User click "Next" button
-		And  User disable the "Chart Info On Hover" toggle
+    And  User disable the "Chart Info On Hover" toggle
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -81,7 +81,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -117,7 +117,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -153,7 +153,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -194,7 +194,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -235,7 +235,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -276,7 +276,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -296,7 +296,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "End Date"
     And  User click "Next" button
     And  User click "Next" button
-		And  User disable the "Use default color from Color Palette Configuration" toggle
+    And  User disable the "Use default color from Color Palette Configuration" toggle
     And User select color range "Theme-2"
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
@@ -314,7 +314,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -338,7 +338,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Stereotype"
     And  User click "Next" button
     And  User click "Next" button
-		And  User disable the "Use default color from Color Palette Configuration" toggle
+    And  User disable the "Use default color from Color Palette Configuration" toggle
     And User select color range "Theme-2"
     And User set color for specific data "Module"
     And  User click "Save" in model window
@@ -357,7 +357,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -382,7 +382,7 @@ Feature: RoadMap chart Settings TestCases
     And User select from dropdown "Strategic Importance"
     And  User click "Next" button
     And  User click "Next" button
-		And  User disable the "Use default color from Color Palette Configuration" toggle
+    And  User disable the "Use default color from Color Palette Configuration" toggle
     And User select color range "Theme-2"
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
@@ -400,7 +400,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -419,8 +419,8 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
-		And  User open Font Family dropdown
-		And  User select from dropdown "Sans serif"
+    And  User open Font Family dropdown
+    And  User select from dropdown "Sans serif"
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -437,7 +437,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -456,7 +456,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
-		And  User enter "15" into "Font Size"
+    And  User enter "15" into "Font Size"
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -473,7 +473,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -509,7 +509,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -528,7 +528,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
-		And  User enter "25" into "Height"
+    And  User enter "25" into "Height"
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -545,7 +545,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -576,7 +576,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -610,7 +610,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -629,7 +629,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And  User click "Next" button
     And User click on "Road Map Settings" in chart settings
-		And  User disable the "Chart Click Through Capability" toggle
+    And  User disable the "Chart Click Through Capability" toggle
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -646,7 +646,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -670,10 +670,10 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And  User click "Next" button
     #Legend Filter Off
-		And  User disable the "Chart Legend" toggle
+    And  User disable the "Chart Legend" toggle
     And User click on "Road Map Settings" in chart settings
     #Expand Parent Off
-		And  User disable the "Expand Parent" toggle
+    And  User disable the "Expand Parent" toggle
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -690,7 +690,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -729,7 +729,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -753,10 +753,10 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And  User click "Next" button
     #Legend Filter Off
-		And  User disable the "Chart Legend" toggle
+    And  User disable the "Chart Legend" toggle
     And User click on "Road Map Settings" in chart settings
     #Expand Parent Off
-		And  User disable the "Expand Parent" toggle
+    And  User disable the "Expand Parent" toggle
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -773,7 +773,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -804,7 +804,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -823,7 +823,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And  User click "Next" button
     And User click on "Timeline" in chart settings
-		And  User disable the "Chart Timeline" toggle
+    And  User disable the "Chart Timeline" toggle
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -840,7 +840,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -876,7 +876,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -912,7 +912,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -950,7 +950,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -988,7 +988,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1023,7 +1023,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1061,7 +1061,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1081,8 +1081,8 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And  User click "Next" button
     And User click on "Timeline" in chart settings
-		And  User open Display Date Format dropdown
-		And  User select from dropdown "dd/MM/yy"
+    And  User open Display Date Format dropdown
+    And  User select from dropdown "dd/MM/yy"
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -1099,7 +1099,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1134,7 +1134,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1169,7 +1169,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1193,7 +1193,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Timeline" in chart settings
     #Separator toggle OFF
-		And  User disable the "Chart Separators" toggle
+    And  User disable the "Chart Separators" toggle
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -1210,7 +1210,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1234,7 +1234,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Timeline" in chart settings
     #Separator
-		And  User enter "0.5" into "Width"
+    And  User enter "0.5" into "Width"
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -1251,7 +1251,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1275,7 +1275,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Next" button
     And User click on "Timeline" in chart settings
     #Separator
-		And  User enter "2" into "Width"
+    And  User enter "2" into "Width"
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
@@ -1292,7 +1292,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1333,7 +1333,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1370,7 +1370,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1410,7 +1410,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1450,7 +1450,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1488,7 +1488,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1529,7 +1529,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1556,10 +1556,10 @@ Feature: RoadMap chart Settings TestCases
     And User add milestone "2" with name "test2" and date "10/Feb/2016"
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click Edit on action column of "testDashboard" Dashboards
+    And  User click Edit on action column of "testDashboard" Dashboards
     And User click on chart configure icon
     And  User click "Next" button
     And  User click "Next" button
@@ -1580,7 +1580,7 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Road Map" chart type
@@ -1607,10 +1607,10 @@ Feature: RoadMap chart Settings TestCases
     And User add milestone "2" with name "test2" and date "10/Feb/2016"
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
+    And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
-		And  User click Edit on action column of "testDashboard" Dashboards
+    And  User click Edit on action column of "testDashboard" Dashboards
     And User click on chart configure icon
     And  User click "Next" button
     And  User click "Next" button

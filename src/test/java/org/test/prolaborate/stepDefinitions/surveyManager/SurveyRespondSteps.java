@@ -8,16 +8,14 @@ import org.test.prolaborate.base.BaseSteps;
 import java.util.List;
 import java.util.Map;
 
-import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertFalse;
-import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.*;
 import static prolaborate.utils.WaitUtils.waitForAppReady;
 import static prolaborate.utils.WaitUtils.waitForCommonLoader;
 
 /**
  * Participant-facing Respond page and My Surveys steps for TC-SURV-N046, N048-N053, N070,
  * N080, N081, N097.
- *
+ * <p>
  * Reuse-first: navigation ({@code User open "My Surveys" from the Survey sidebar},
  * {@code User open top menu {string}}, {@code User (select|unselect) from dropdown {string}}),
  * answering ({@code User answers the survey:} in {@link SurveyManagerSteps}), the Save Progress

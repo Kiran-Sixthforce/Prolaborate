@@ -17,7 +17,7 @@ import static prolaborate.utils.ActionUtils.scroll;
 import static prolaborate.utils.WaitUtils.*;
 
 
-public class RoadMapChartSettingsSteps extends BaseSteps  {
+public class RoadMapChartSettingsSteps extends BaseSteps {
 
 
     @Then("Information on Hover toggle should be show state {string}")
@@ -27,7 +27,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         boolean chartInfoOnHover = getDriver().findElement(By.id("chartInfoOnHover")).isSelected();
         System.out.println("chartInfoOnHover is Show state : " + chartInfoOnHover);
         assertTrue(chartInfoOnHover, "Testcase Fail");
-        
+
 
     }
 
@@ -41,7 +41,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         boolean informationOnHover = toolTip == 1;
         System.out.println("Information on hover shown : " + informationOnHover);
         assertFalse(informationOnHover, "Testcase Fail");
-        
+
 
     }
 
@@ -55,7 +55,6 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         boolean informationOnHover = toolTip == 1;
         System.out.println("Information on hover shown : " + informationOnHover);
         assertTrue(informationOnHover, "Testcase Fail");
-        
 
 
     }
@@ -71,7 +70,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         boolean displayName = toolTip.getText().equalsIgnoreCase("Module1");
         System.out.println("displayName is shown in Tooltip : " + displayName);
         assertTrue(displayName, "Testcase Fail");
-        
+
 
     }
 
@@ -85,7 +84,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         boolean propertyValue = toolTip.isDisplayed();
         System.out.println("propertyValue is shown in Tooltip : " + propertyValue);
         assertTrue(propertyValue, "Testcase Fail");
-        
+
 
     }
 
@@ -100,7 +99,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         boolean propertyValueColor = toolTip.getCssValue("color").equals("rgba(31, 119, 180, 1)");
         System.out.println("propertyValueColor is shown in Tooltip : " + propertyValueColor);
         assertTrue(propertyValueColor, "Testcase Fail");
-        
+
 
     }
 
@@ -140,7 +139,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
             System.out.println("Color of road : " + hexValueOfColor);
             boolean colorOfRoad = hexValueOfColor.equals(WidgetConfigurationSteps.selectedColors.get(i));
             assertTrue(colorOfRoad, "Testcase Fail");
-            
+
 
         }
 
@@ -168,7 +167,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         }
         boolean colorOfRoadShownProperly = !shown.contains(false);
         assertTrue(colorOfRoadShownProperly, "Testcase Fail");
-        
+
 
     }
 
@@ -215,7 +214,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         System.out.println(shown);
         boolean colorOfRoadShownProperly = !shown.contains(false);
         assertTrue(colorOfRoadShownProperly, "Testcase Fail");
-        
+
 
     }
 
@@ -240,7 +239,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         boolean textStyle = fontFamilyExpected.equals(fontFamilyOfText);
         System.out.println("Font style shown properly : " + textStyle);
         assertTrue(textStyle, "Testcase Fail");
-        
+
 
     }
 
@@ -261,7 +260,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         boolean textSize = fontSizeExpected.equals(fontSizeOfText);
         System.out.println("Font size shown properly : " + textSize);
         assertTrue(textSize, "Testcase Fail");
-        
+
 
     }
 
@@ -282,7 +281,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         boolean textColor = textColorExpected.equals(colorOfText);
         System.out.println("Text Color shown properly : " + textColor);
         assertTrue(textColor, "Testcase Fail");
-        
+
 
     }
 
@@ -303,7 +302,6 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         boolean roadHeight = heightExpected.equals(heightOfBar);
         System.out.println("Height shown properly : " + roadHeight);
         assertTrue(roadHeight, "Testcase Fail");
-        
 
 
     }
@@ -315,7 +313,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         boolean chartClickThroughCapability = getDriver().findElement(By.id("chartClickThroughCapability")).isSelected();
         System.out.println("chartClickThroughCapability toggle is ON : " + chartClickThroughCapability);
         assertTrue(chartClickThroughCapability, "Testcase Fail");
-        
+
 
     }
 
@@ -348,7 +346,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
     }
 
     @Then("Road map bar of group item should not be clickable {string}")
-    public void roadMapBarOfGroupItemShouldNotBeClickableRow(String testCase)  {
+    public void roadMapBarOfGroupItemShouldNotBeClickableRow(String testCase) {
         sleep();
         System.out.println(testCase);
         WebElement elementBar = getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-data-labels')]/*"));
@@ -374,7 +372,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         System.out.println("Actual Road Names: " + actualRoadName);
         System.out.println("Expected Road Names: " + expectedRoadName);
         assertEquals(actualRoadName, expectedRoadName, "Testcase Fail");
-        
+
 
     }
 
@@ -391,7 +389,6 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         System.out.println("Actual Road Names: " + actualRoadName);
         System.out.println("Expected Road Names: " + expectedRoadName);
         assertEquals(actualRoadName, expectedRoadName, "Testcase Fail");
-        
 
 
     }
@@ -403,7 +400,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         boolean chartTimeline = getDriver().findElement(By.id("chartTimeline")).isSelected();
         System.out.println("chartTimeline toggle is ON : " + chartTimeline);
         assertTrue(chartTimeline, "Testcase Fail");
-        
+
 
     }
 
@@ -414,7 +411,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         int chartTimeline = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-axis-labels')]//*[text()='02-Aug-22']")).size();
         System.out.println("chartTimeline is not shown : " + chartTimeline);
         assertEquals(chartTimeline, 0, "Testcase Fail");
-        
+
 
     }
 
@@ -425,7 +422,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         String chartTimelineStartDate = getDriver().findElement(By.xpath("//*[@data-test='road-map-xaxis-labels-0']/*[1]")).getAttribute("textContent");
         System.out.println("chartTimeline start date  : " + chartTimelineStartDate);
         assertEquals(chartTimelineStartDate, date, "Testcase Fail");
-        
+
 
     }
 
@@ -442,8 +439,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
                 actualTimeline.add(chartTimelineStartDate);
             }
         }
-        assertEquals(actualTimeline.get(actualTimeline.size()-1), date, "Testcase Fail");
-        
+        assertEquals(actualTimeline.get(actualTimeline.size() - 1), date, "Testcase Fail");
+
     }
 
     @Then("Timeline of chart should be shown in road map chart as year wise {string}")
@@ -460,10 +457,10 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
             }
         }
         assertFalse(actualTimeline.isEmpty());
-        for (String formate : actualTimeline){
+        for (String formate : actualTimeline) {
             boolean dateFormat = GenericValidator.isDate(formate, "yyyy", true);
             assertTrue(dateFormat, "Testcase Fail");
-            
+
         }
     }
 
@@ -481,10 +478,10 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
             }
         }
         assertFalse(actualTimeline.isEmpty());
-        for (String formate : actualTimeline){
+        for (String formate : actualTimeline) {
             boolean dateFormat = formate.contains("Week");
             assertTrue(dateFormat, "Testcase Fail");
-            
+
         }
 
     }
@@ -503,10 +500,10 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
             }
         }
         assertFalse(actualTimeline.isEmpty());
-        for (String formate : actualTimeline){
+        for (String formate : actualTimeline) {
             boolean dateFormat = GenericValidator.isDate(formate, "dd-MMM-yy", true);
             assertTrue(dateFormat, "Testcase Fail");
-            
+
         }
     }
 
@@ -518,7 +515,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         System.out.println("chartTimeline date  : " + chartTimelineDate);
         boolean dateFormat = GenericValidator.isDate(chartTimelineDate, "MMM", true);
         assertTrue(dateFormat, "Testcase Fail");
-        
+
 
     }
 
@@ -530,7 +527,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         System.out.println("chartTimeline date  : " + chartTimelineDate);
         boolean dateFormat = GenericValidator.isDate(chartTimelineDate, selectedDateFormat, true);
         assertTrue(dateFormat, "Testcase Fail");
-        
+
 
     }
 
@@ -542,7 +539,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         System.out.println("Timeline by default Position is->" + timelinePositionField);
         boolean timelinePosition = timelinePositionField.equalsIgnoreCase("Top");
         assertTrue(timelinePosition, "Testcase Fail");
-        
+
 
     }
 
@@ -553,7 +550,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         boolean separatorsToggle = getDriver().findElement(By.id("chartSeparators")).isSelected();
         System.out.println("Separators toggle is Yes state -> " + separatorsToggle);
         assertTrue(separatorsToggle, "Testcase Fail");
-        
+
 
     }
 
@@ -565,7 +562,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         System.out.println("chartSeparators in charts->" + chartSeparators);
         boolean separators = chartSeparators == 0;
         assertTrue(separators, "Testcase Fail");
-        
+
 
     }
 
@@ -574,11 +571,11 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         sleep();
         System.out.println(testCase);
         List<WebElement> chartSeparators = getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-grid highcharts')])[1]/*"));
-        for (WebElement chartSeparator : chartSeparators){
+        for (WebElement chartSeparator : chartSeparators) {
             String cssValue = chartSeparator.getCssValue("stroke-width");
-            assertEquals(cssValue, width+"px");
+            assertEquals(cssValue, width + "px");
         }
-        
+
 
     }
 
@@ -587,11 +584,11 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         sleep();
         System.out.println(testCase);
         List<WebElement> chartSeparators = getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-grid highcharts')])[1]/*"));
-        for (WebElement chartSeparator : chartSeparators){
+        for (WebElement chartSeparator : chartSeparators) {
             String cssValue = chartSeparator.getCssValue("stroke-width");
-            assertEquals(cssValue, width+"px");
+            assertEquals(cssValue, width + "px");
         }
-        
+
 
     }
 
@@ -601,11 +598,11 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         System.out.println(testCase);
         List<WebElement> chartSeparators = getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-grid highcharts')])[1]/*"));
         assertFalse(chartSeparators.isEmpty());
-        for (WebElement chartSeparator : chartSeparators){
+        for (WebElement chartSeparator : chartSeparators) {
             String cssValue = Color.fromString(chartSeparator.getCssValue("stroke")).asHex();
             assertEquals(cssValue, WidgetConfigurationSteps.separatorColor);
         }
-        
+
 
     }
 
@@ -621,7 +618,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         }
         System.out.println("Milestone names: " + actualMilestoneNames);
         assertEquals(actualMilestoneNames, expectedMilestoneNames, "Testcase Fail");//milestone in chart
-        
+
 
     }
 
@@ -632,7 +629,6 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         List<WebElement> milestoneName = getDriver().findElements(By.xpath("//highcharts-chart//span/span"));
         boolean milestoneDisplayed = milestoneName.isEmpty();
         assertTrue(milestoneDisplayed, "Testcase Fail");//milestone in chart
-        
 
 
     }
@@ -645,12 +641,12 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         String milestoneColorHex = Color.fromString(milestoneColor).asHex();
         System.out.println("Milestone Color Hex: " + milestoneColorHex);
         assertEquals(milestoneColorHex, expectedMilestoneColor, "Testcase Fail");//milestone in chart
-        
+
 
     }
 
     @Then("Multiple Milestone should be shown in road map chart with milestone name {string} {string} {string}")
-    public void multipleMilestoneShouldBeShownInRoadMapChartWithMilestoneNameRow(String milestoneName1, String milestoneName2, String testCase)  {
+    public void multipleMilestoneShouldBeShownInRoadMapChartWithMilestoneNameRow(String milestoneName1, String milestoneName2, String testCase) {
         sleep();
         System.out.println(testCase);
         List<String> expectedMilestoneNames = new ArrayList<>(Arrays.asList(milestoneName1, milestoneName2));
@@ -661,7 +657,7 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
         }
         System.out.println("Milestone names: " + actualMilestoneNames);
         assertEquals(actualMilestoneNames, expectedMilestoneNames, "Testcase Fail");//milestone in chart
-        
+
 
     }
 

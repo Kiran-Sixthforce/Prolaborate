@@ -15,7 +15,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -48,7 +48,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And User click on "Charts" widget plus icon
     And User close the choose report window
     And User choose "Column" chart type
@@ -90,7 +90,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -122,7 +122,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -143,7 +143,7 @@ Feature: Dynamic charts - Column
 
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -175,7 +175,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -197,9 +197,9 @@ Feature: Dynamic charts - Column
     And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Modeling Languages" option under Repository Configuration
-		And  User click Edit on action column of "ProlaborateMDG" MDG
-		And  User disable the "Add MDG Active" toggle
-		And  User click "Update" button
+    And  User click Edit on action column of "ProlaborateMDG" MDG
+    And  User disable the "Add MDG Active" toggle
+    And  User click "Update" button
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User open "testDashboard" from the "Dashboards" table
@@ -215,7 +215,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -238,17 +238,17 @@ Feature: Dynamic charts - Column
     Then Dashboard should contain common dropdown
     Then Dashboard common dropdown should be clickable "@TC10 Check if user can able to access the Common dropdown options by clicking on it."
     Then Dashboard common dropdown should contain basic property and tagged values
-		Then Dashboard common dropdown should display following tagged values:
-			| Tagged Values    |
-			| Iteration        |
-			| Prol Priority    |
-			| Prol Status      |
-			| Release Versions |
-			| boolean          |
-			| demo             |
-			| äöüandß          |
-			| Добропожаловать  |
-			| أهلًاسهلًا       |
+    Then Dashboard common dropdown should display following tagged values:
+      | Tagged Values    |
+      | Iteration        |
+      | Prol Priority    |
+      | Prol Status      |
+      | Release Versions |
+      | boolean          |
+      | demo             |
+      | äöüandß          |
+      | Добропожаловать  |
+      | أهلًاسهلًا       |
 
   @TC12
   Scenario: Verify specify stereotype Multiple charts are created with different properties, those properties are shown in common dropdown under 'BAsic properties'
@@ -260,7 +260,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -280,9 +280,9 @@ Feature: Dynamic charts - Column
     And  User click "Save" in model window
 
     And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget2"
+    And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -301,11 +301,11 @@ Feature: Dynamic charts - Column
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-		And  User open Dashboard Filter dropdown
-		Then Dashboard common dropdown should display following basic properties:
-			| Basic Properties |
-			| Name             |
-			| Author           |
+    And  User open Dashboard Filter dropdown
+    Then Dashboard common dropdown should display following basic properties:
+      | Basic Properties |
+      | Name             |
+      | Author           |
 
   @TC14 @TC15 @TC20
   Scenario: Validate all charts are render based on selection and it is back to created state when click 'Reset to default'
@@ -358,10 +358,10 @@ Feature: Dynamic charts - Column
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-		And  User open Dashboard Filter dropdown
-		And  User select from dropdown "demo"
+    And  User open Dashboard Filter dropdown
+    And  User select from dropdown "demo"
     Then Validate all charts are rendered based on the choose property in common dropdown "demo=1"
-		And  User open Dashboard Filter dropdown
+    And  User open Dashboard Filter dropdown
     Then Dashboard common dropdown should contain reset to default option
     And  User select from dropdown "Reset to default"
     And  User click "View" on the "Widget1" widget toolbar
@@ -380,7 +380,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -400,9 +400,9 @@ Feature: Dynamic charts - Column
     And  User click "Save" in model window
 
     And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget2"
+    And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -433,7 +433,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -454,16 +454,16 @@ Feature: Dynamic charts - Column
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Dashboard common dropdown search should properly working for multi language
-			| InputData        |
-			| Iteration        |
-			| Prol Priority    |
-			| Prol Status      |
-			| Release Versions |
-			| boolean          |
-			| demo             |
-			| äöüandß          |
-			| Добропожаловать  |
-			| أهلًاسهلًا       |
+      | InputData        |
+      | Iteration        |
+      | Prol Priority    |
+      | Prol Status      |
+      | Release Versions |
+      | boolean          |
+      | demo             |
+      | äöüandß          |
+      | Добропожаловать  |
+      | أهلًاسهلًا       |
 
   @TC21
   Scenario: Verify user can select Multi language properties in 'common dropdown', the charts are render based on selection
@@ -475,7 +475,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -495,9 +495,9 @@ Feature: Dynamic charts - Column
     And  User click "Save" in model window
 
     And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget2"
+    And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -516,8 +516,8 @@ Feature: Dynamic charts - Column
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-		And  User open Dashboard Filter dropdown
-		And  User select from dropdown "äöüandß"
+    And  User open Dashboard Filter dropdown
+    And  User select from dropdown "äöüandß"
     Then Validate all charts are rendered based on the choose property in common dropdown "äöüandß=3"
 
   @TC22 @TC23
@@ -530,7 +530,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -552,11 +552,11 @@ Feature: Dynamic charts - Column
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-		And  User open Dashboard Filter dropdown
-		Then Dashboard common dropdown should display following tagged values:
-			| Tagged Values |
-			| isClosed      |
-		And  User select from dropdown "isClosed"
+    And  User open Dashboard Filter dropdown
+    Then Dashboard common dropdown should display following tagged values:
+      | Tagged Values |
+      | isClosed      |
+    And  User select from dropdown "isClosed"
     Then Chart should render based on following "false"
 
   @TC24 @TC25
@@ -569,7 +569,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -591,31 +591,31 @@ Feature: Dynamic charts - Column
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-		And  User open Dashboard Filter dropdown
-		Then Dashboard common dropdown should display following tagged values:
-			| Tagged Values            |
-			| demo                     |
-			| activityType             |
-			| adHoc                    |
-			| adHocOrdering            |
-			| cancelRemainingInstances |
-			| implementation           |
-			| instantiate              |
-			| isATransaction           |
-			| isForCompensation        |
-			| loopCharacteristics      |
-			| state                    |
-			| taskType                 |
-			| triggeredByEvent         |
-			| behavior                 |
-			| testBefore               |
-			| isACalledActivity        |
-			| isSequential             |
-			| boolean                  |
-			| äöüandß                  |
-			| Добропожаловать          |
-			| أهلًاسهلًا               |
-		And  User select from dropdown "adHoc"
+    And  User open Dashboard Filter dropdown
+    Then Dashboard common dropdown should display following tagged values:
+      | Tagged Values            |
+      | demo                     |
+      | activityType             |
+      | adHoc                    |
+      | adHocOrdering            |
+      | cancelRemainingInstances |
+      | implementation           |
+      | instantiate              |
+      | isATransaction           |
+      | isForCompensation        |
+      | loopCharacteristics      |
+      | state                    |
+      | taskType                 |
+      | triggeredByEvent         |
+      | behavior                 |
+      | testBefore               |
+      | isACalledActivity        |
+      | isSequential             |
+      | boolean                  |
+      | äöüandß                  |
+      | Добропожаловать          |
+      | أهلًاسهلًا               |
+    And  User select from dropdown "adHoc"
     Then Chart should render based on following "false"
 
   @TC26 @mdgUpdate
@@ -628,7 +628,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -657,7 +657,7 @@ Feature: Dynamic charts - Column
     And  User hides specific property "adHoc" in form designer
     And  User click "Save" button
     And  User open top menu "Dashboards"
-		And  User select from dropdown "testDashboard"
+    And  User select from dropdown "testDashboard"
     Then Dashboard common dropdown should not contains following property "adHoc"
 
   @TC27 @mdgUpdate
@@ -670,7 +670,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -699,8 +699,8 @@ Feature: Dynamic charts - Column
     And  User hides specific property "adHoc" in form designer
     And  User click "Save" button
     And  User open top menu "Dashboards"
-		And  User select from dropdown "testDashboard"
-		And  User open Dashboard Filter dropdown
+    And  User select from dropdown "testDashboard"
+    And  User open Dashboard Filter dropdown
     Then Validate dashboard common dropdown should shown hidden properties "adHoc" "@TC27 Verify if suppose user create one chart with one property , that property are hide in form designer, common dropdown are shown created property"
 
   @TC28
@@ -713,7 +713,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -746,7 +746,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -770,17 +770,17 @@ Feature: Dynamic charts - Column
     Then Widget should contain filter dropdown
     Then Widget filter dropdown should be clickable
     Then Widget filter dropdown should contain basic property and tagged values
-		Then Widget filter dropdown should display following tagged values:
-			| Tagged Values    |
-			| Iteration        |
-			| Prol Priority    |
-			| Prol Status      |
-			| Release Versions |
-			| boolean          |
-			| demo             |
-			| äöüandß          |
-			| Добропожаловать  |
-			| أهلًاسهلًا       |
+    Then Widget filter dropdown should display following tagged values:
+      | Tagged Values    |
+      | Iteration        |
+      | Prol Priority    |
+      | Prol Status      |
+      | Release Versions |
+      | boolean          |
+      | demo             |
+      | äöüandß          |
+      | Добропожаловать  |
+      | أهلًاسهلًا       |
 
   @TC31
   Scenario: Verify chart created properties are only shown in widget dropdown 'Basic properties'
@@ -846,7 +846,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -868,7 +868,7 @@ Feature: Dynamic charts - Column
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     And  User open Widget Filter dropdown
-		And  User select from dropdown "demo"
+    And  User select from dropdown "demo"
     Then Chart should render based on following "1"
     And  User click "Refresh" button
     Then Chart should render based on following "Module1"
@@ -883,7 +883,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -916,7 +916,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -937,9 +937,9 @@ Feature: Dynamic charts - Column
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
-		And  User open Widget Filter dropdown
-		And  User select from dropdown "äöüandß"
-		Then Chart should render based on following "3"
+    And  User open Widget Filter dropdown
+    And  User select from dropdown "äöüandß"
+    Then Chart should render based on following "3"
 
   @TC37 @mdgUpdate
   Scenario: Verify Hide property are shown in dropdown, when user create a chart with that property
@@ -951,7 +951,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -980,7 +980,7 @@ Feature: Dynamic charts - Column
     And  User hides specific property "Name" in form designer
     And  User click "Save" button
     And  User open top menu "Dashboards"
-		And  User select from dropdown "testDashboard"
+    And  User select from dropdown "testDashboard"
     And  User click "View" on the "Widget1" widget toolbar
     Then Validate widget dropdown should shown hidden basic properties "Name" "@TC37 Verify Hide property are shown in dropdown, when user create a chart with that property"
 
@@ -994,7 +994,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1015,9 +1015,9 @@ Feature: Dynamic charts - Column
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
-		And  User open Widget Filter dropdown
-		And  User select from dropdown "boolean"
-		Then Chart should render based on following "True"
+    And  User open Widget Filter dropdown
+    And  User select from dropdown "boolean"
+    Then Chart should render based on following "True"
 
   @TC43
   Scenario: Verify Query based charts does not contain 'widget dropdown' when 'MDG based toggle' button are disable
@@ -1029,7 +1029,7 @@ Feature: Dynamic charts - Column
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1055,7 +1055,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1081,7 +1081,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1103,9 +1103,9 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Modeling Languages" option under Repository Configuration
-		And  User click Edit on action column of "ProlaborateMDG" MDG
-		And  User disable the "Add MDG Active" toggle
-		And  User click "Update" button
+    And  User click Edit on action column of "ProlaborateMDG" MDG
+    And  User disable the "Add MDG Active" toggle
+    And  User click "Update" button
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User open "testDashboard" from the "Dashboards" table
@@ -1122,7 +1122,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1146,9 +1146,9 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Modeling Languages" option under Repository Configuration
-		And  User click More on action column of "BPMN 2.0" MDG
-		And  User click "Delete" button
-		And  User click "Delete" in model window
+    And  User click More on action column of "BPMN 2.0" MDG
+    And  User click "Delete" button
+    And  User click "Delete" in model window
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User open "testDashboard" from the "Dashboards" table
@@ -1165,7 +1165,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1192,9 +1192,9 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "BPMN 2.0" link
     And  User click "Create Profile" button
     And  User enter "Test" into "Profile Name *"
-		And  User disable the "Technology Properties Group" toggle
+    And  User disable the "Technology Properties Group" toggle
     And  User click "Save" button
-	  And  Close Configure window
+    And  Close Configure window
     And  User click More on action column of "Test" Profile
     And  User click "Make Default" link
     And  User click on burger menu
@@ -1213,7 +1213,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1238,8 +1238,8 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "View" on the "Widget1" widget toolbar
     Then Widget should contain filter dropdown
     And  User open Widget Filter dropdown
-		And  User select from dropdown "demo"
-		Then Chart should render based on following "2"
+    And  User select from dropdown "demo"
+    Then Chart should render based on following "2"
 
   @TC53 @TC54
   Scenario: Validation 'BPMN 1.0' MDG
@@ -1251,7 +1251,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1275,9 +1275,9 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     Then Widget should contain filter dropdown
-		And  User open Widget Filter dropdown
-		And  User select from dropdown "ActivityType"
-		Then Chart should render based on following "Task"
+    And  User open Widget Filter dropdown
+    And  User select from dropdown "ActivityType"
+    Then Chart should render based on following "Task"
 
   @TC55 @TC56
   Scenario: Validation 'Prolaborate' MDG
@@ -1289,7 +1289,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1312,8 +1312,8 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     Then Widget should contain filter dropdown
-		And  User open Widget Filter dropdown
-		And  User select from dropdown "Fix Version"
+    And  User open Widget Filter dropdown
+    And  User select from dropdown "Fix Version"
     Then Chart should render based on following "V3.1"
 
   @TC57 @TC58
@@ -1326,7 +1326,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1350,7 +1350,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "View" on the "Widget1" widget toolbar
     Then Widget should contain filter dropdown
     And  User open Widget Filter dropdown
-		And  User select from dropdown "demo"
+    And  User select from dropdown "demo"
     Then Chart should render based on following "3"
 
   @TC59
@@ -1363,100 +1363,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Column" chart type
-    And  User expand the "Enterprise Architecture Model"
-    And  User expand the "LifeCycleRoadMap"
-    And  User select "testingElement3" from source selection
-    #Designer Configuration
-    And  User open "Stereotype" dropdown 1 in designer configuration level 0
-    And  User select from dropdown "APM_ApplicationService"
-   #Propertie type Build Chart based on
-    And  User open "X-Axis *" dropdown 1 in designer configuration level 0
-    And  User select from dropdown "Basic Properties"
-    #Propertie name
-    And  User open "X-Axis *" dropdown 2 in designer configuration level 0
-    And  User select from dropdown "Name"
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
-    And  User click "View" on the "Widget1" widget toolbar
-		And  User open Share dropdown
-		And  User click "Copy" icon
-    And  Sign out the user
-    And  Get copy url link
-    Then Widget should contain filter dropdown
-    And  User open Widget Filter dropdown
-		And  User select from dropdown "demo"
-    Then Chart should render based on following "3"
-
-  @TC60
-  Scenario: Verify widget dropdown can shown, when user access private share. for widget share
-
-    When User open repository
-    And  User click on burger menu
-    And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
-    And  User close the choose report window
-    And  User choose "Column" chart type
-    And  User expand the "Enterprise Architecture Model"
-    And  User expand the "LifeCycleRoadMap"
-    And  User select "testingElement3" from source selection
-    #Designer Configuration
-    And  User open "Stereotype" dropdown 1 in designer configuration level 0
-    And  User select from dropdown "APM_ApplicationService"
-   #Propertie type Build Chart based on
-    And  User open "X-Axis *" dropdown 1 in designer configuration level 0
-    And  User select from dropdown "Basic Properties"
-    #Propertie name
-    And  User open "X-Axis *" dropdown 2 in designer configuration level 0
-    And  User select from dropdown "Name"
-    And  User click "Next" button
-    And  User click "Next" button
-    And  User click "Save" in model window
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Save" button
-    And  User click on burger menu
-    And  User click on the "Users" option under Repository Configuration
-    And  User click Edit on action column of "Registered User" User
-		And  Select Default Dashboard "testDashboard"
-    And  User click "Save" button
-    And  User click on burger menu
-    And  User click on the "Dashboards" option under Repository Configuration
-    And  User open "testDashboard" from the "Dashboards" table
-    And  User click "View" on the "Widget1" widget toolbar
-		And  User open Share dropdown
-		And  User open share link type dropdown
-		And  User select from dropdown "Private"
-		And  User click "Copy" icon
-    And  Sign out the user
-    And  Get copy url link
-    And  Login as "registereduser@mail.com"
-    Then Widget should contain filter dropdown
-    And  User open Widget Filter dropdown
-		And  User select from dropdown "demo"
-    Then Chart should render based on following "3"
-
-  @TC61
-  Scenario: Verify widget dropdown can able to access by 'anonymous' user for Dashboard shares
-
-    When User open repository
-    And  User click on burger menu
-    And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1484,11 +1391,11 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  Get copy url link
     Then Widget should contain filter dropdown
     And  User open Widget Filter dropdown
-		And  User select from dropdown "demo"
+    And  User select from dropdown "demo"
     Then Chart should render based on following "3"
 
-  @TC62
-  Scenario: Verify widget dropdown can shown, when user access private share. for Dashboard share
+  @TC60
+  Scenario: Verify widget dropdown can shown, when user access private share. for widget share
 
     When User open repository
     And  User click on burger menu
@@ -1497,7 +1404,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1521,23 +1428,116 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click on burger menu
     And  User click on the "Users" option under Repository Configuration
     And  User click Edit on action column of "Registered User" User
-		And  Select Default Dashboard "testDashboard"
+    And  Select Default Dashboard "testDashboard"
     And  User click "Save" button
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User open "testDashboard" from the "Dashboards" table
     And  User click "View" on the "Widget1" widget toolbar
-		And  User open Share dropdown
-		And  User open share link type dropdown
-		And  User select from dropdown "Private"
-		And  User click "Copy" icon
+    And  User open Share dropdown
+    And  User open share link type dropdown
+    And  User select from dropdown "Private"
+    And  User click "Copy" icon
+    And  Sign out the user
+    And  Get copy url link
+    And  Login as "registereduser@mail.com"
+    Then Widget should contain filter dropdown
+    And  User open Widget Filter dropdown
+    And  User select from dropdown "demo"
+    Then Chart should render based on following "3"
+
+  @TC61
+  Scenario: Verify widget dropdown can able to access by 'anonymous' user for Dashboard shares
+
+    When User open repository
+    And  User click on burger menu
+    And  User click on the "Dashboards" option under Repository Configuration
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Column" chart type
+    And  User expand the "Enterprise Architecture Model"
+    And  User expand the "LifeCycleRoadMap"
+    And  User select "testingElement3" from source selection
+    #Designer Configuration
+    And  User open "Stereotype" dropdown 1 in designer configuration level 0
+    And  User select from dropdown "APM_ApplicationService"
+   #Propertie type Build Chart based on
+    And  User open "X-Axis *" dropdown 1 in designer configuration level 0
+    And  User select from dropdown "Basic Properties"
+    #Propertie name
+    And  User open "X-Axis *" dropdown 2 in designer configuration level 0
+    And  User select from dropdown "Name"
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
+    And  User click "View" on the "Widget1" widget toolbar
+    And  User open Share dropdown
+    And  User click "Copy" icon
+    And  Sign out the user
+    And  Get copy url link
+    Then Widget should contain filter dropdown
+    And  User open Widget Filter dropdown
+    And  User select from dropdown "demo"
+    Then Chart should render based on following "3"
+
+  @TC62
+  Scenario: Verify widget dropdown can shown, when user access private share. for Dashboard share
+
+    When User open repository
+    And  User click on burger menu
+    And  User click on the "Dashboards" option under Repository Configuration
+    And  User click "Create Dashboard" button
+    And  User click "Create New" button
+    And  User click "Add Widget" icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget1"
+    And  User click on "Charts" widget plus icon
+    And  User close the choose report window
+    And  User choose "Column" chart type
+    And  User expand the "Enterprise Architecture Model"
+    And  User expand the "LifeCycleRoadMap"
+    And  User select "testingElement3" from source selection
+    #Designer Configuration
+    And  User open "Stereotype" dropdown 1 in designer configuration level 0
+    And  User select from dropdown "APM_ApplicationService"
+   #Propertie type Build Chart based on
+    And  User open "X-Axis *" dropdown 1 in designer configuration level 0
+    And  User select from dropdown "Basic Properties"
+    #Propertie name
+    And  User open "X-Axis *" dropdown 2 in designer configuration level 0
+    And  User select from dropdown "Name"
+    And  User click "Next" button
+    And  User click "Next" button
+    And  User click "Save" in model window
+    And  User enter "testDashboard" into "Name *"
+    And  User click "Save" button
+    And  User click on burger menu
+    And  User click on the "Users" option under Repository Configuration
+    And  User click Edit on action column of "Registered User" User
+    And  Select Default Dashboard "testDashboard"
+    And  User click "Save" button
+    And  User click on burger menu
+    And  User click on the "Dashboards" option under Repository Configuration
+    And  User open "testDashboard" from the "Dashboards" table
+    And  User click "View" on the "Widget1" widget toolbar
+    And  User open Share dropdown
+    And  User open share link type dropdown
+    And  User select from dropdown "Private"
+    And  User click "Copy" icon
     And  Sign out the user
     And  Get copy url link
     And  Login as "registereduser@mail.com"
     And  User click "Maximize" on the "Widget1" widget toolbar
     Then Widget should contain filter dropdown
     And  User open Widget Filter dropdown
-		And  User select from dropdown "demo"
+    And  User select from dropdown "demo"
     Then Chart should render based on following "3"
 
   @TC65
@@ -1550,7 +1550,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1581,8 +1581,8 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click on the "Dashboards" option under Repository Configuration
     And  User open "testDashboard" from the "Dashboards" table
     And  User click "View" on the "Widget1" widget toolbar
-		And  User open Widget Filter dropdown
-		And  User select from dropdown "activityType"
+    And  User open Widget Filter dropdown
+    And  User select from dropdown "activityType"
     Then Chart and legend color should be shown based on property chosen
 
   @TC66
@@ -1595,7 +1595,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Bar" chart type
@@ -1626,7 +1626,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User open "testDashboard" from the "Dashboards" table
     And  User click "View" on the "Widget1" widget toolbar
     And  User open Widget Filter dropdown
-		And  User select from dropdown "demo"
+    And  User select from dropdown "demo"
     Then Chart and legend color should be shown based on property chosen
 
   @TC70
@@ -1639,7 +1639,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1661,7 +1661,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     And  User open Widget Filter dropdown
-		And  User select from dropdown "demo"
+    And  User select from dropdown "demo"
     And  User click chart
     Then Detailed reports table should be shown based on chosen property in widget dropdown "demo=1" "@TC70 Check report datatable should shown based on property chosen in widget dropdown when click pie chart"
 
@@ -1675,7 +1675,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1698,10 +1698,10 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
-		And  User open Widget Filter dropdown
-		And  User select from dropdown "adHoc"
-		And  User open Chart Settings dropdown
-		And  User select from dropdown "View As Bar"
+    And  User open Widget Filter dropdown
+    And  User select from dropdown "adHoc"
+    And  User open Chart Settings dropdown
+    And  User select from dropdown "View As Bar"
     Then Chart should render based on following "false"
 
   @TC73 @mdgUpdate
@@ -1714,7 +1714,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1743,7 +1743,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User remove "adHoc" from Form designer
     And  User click "Save" button
     And  User open top menu "Dashboards"
-		And  User select from dropdown "testDashboard"
+    And  User select from dropdown "testDashboard"
     And  User click "View" on the "Widget1" widget toolbar
     Then Validate widget dropdown should shown not hidden properties "adHoc" "@TC73 Verify user can removed the properties in form designer, the widget dropdown not shown that properties."
 
@@ -1757,7 +1757,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1777,9 +1777,9 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" in model window
 
     And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget2"
+    And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1807,7 +1807,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1827,9 +1827,9 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" in model window
 
     And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+    And  User click "Add New" button
+    And  Enter the widget title "Widget2"
+    And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Bar" chart type
     And  User click "Skip to Query" button
@@ -1853,7 +1853,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type
@@ -1882,7 +1882,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User hides specific property "adHoc" in form designer
     And  User click "Save" button
     And  User open top menu "Dashboards"
-		And  User select from dropdown "testDashboard"
+    And  User select from dropdown "testDashboard"
     And  User click "View" on the "Widget1" widget toolbar
     Then Validate widget dropdown should shown not hidden properties "adHoc" "@TC78 Verify Hide property are not shown, when user create chart with different properties"
 
@@ -1896,7 +1896,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-		And  Enter the widget title "Widget1"
+    And  Enter the widget title "Widget1"
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Column" chart type

@@ -4,17 +4,15 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.test.prolaborate.base.BaseSteps;
 import prolaborate.utils.WaitUtils;
 
 import java.util.List;
 
-import static org.testng.Assert.assertEquals;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.ActionUtils.*;
+import static prolaborate.utils.ActionUtils.leftClick;
+import static prolaborate.utils.ActionUtils.mouseHover;
 import static prolaborate.utils.WaitUtils.*;
 
 public class DashboardOverviewSteps extends BaseSteps {
@@ -91,7 +89,7 @@ public class DashboardOverviewSteps extends BaseSteps {
 
                 mouseHover(chartBars.get(i));
 
-               chartBars.get(i).click();
+                chartBars.get(i).click();
                 return;
             }
         }
@@ -285,8 +283,7 @@ public class DashboardOverviewSteps extends BaseSteps {
                 sleep(300);
 
             }
-        }
-        else if (chart_Name.equalsIgnoreCase("Bubble")) {
+        } else if (chart_Name.equalsIgnoreCase("Bubble")) {
             chartParts = getDriver().findElements(By.xpath("//*[@data-test='chart-node']"));
 
             for (WebElement chartPart : chartParts) {
@@ -299,8 +296,7 @@ public class DashboardOverviewSteps extends BaseSteps {
                 }
             }
 
-        }
-        else if (chart_Name.equalsIgnoreCase("Lifecycle Road Map")) {
+        } else if (chart_Name.equalsIgnoreCase("Lifecycle Road Map")) {
             List<WebElement> elementsOnChart = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-data-labels')]/*"));
             chartParts = getDriver().findElements(By.xpath("//*[contains(@class,'highcharts-yaxis-labels')]/*"));
             for (int i = 0; i < chartParts.size(); i++) {
@@ -310,8 +306,7 @@ public class DashboardOverviewSteps extends BaseSteps {
                 }
             }
 
-        }
-        else {
+        } else {
             List<WebElement> elementsOnChart = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-data-labels')]/*"));
             for (WebElement element : elementsOnChart) {
                 mouseHover(element);

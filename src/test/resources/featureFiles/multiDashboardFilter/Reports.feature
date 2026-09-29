@@ -389,14 +389,9 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
     Then Report table should contain following artifacts "ProlTask1"
 
 
-
-
-
-		#The Features added by saravanan as follows
+  #The Features added by saravanan as follows
   @TC301 @TC302
-  Scenario:After applying the 'Author' property in Filter 1  blocks,
-  verify that the Report is rendered using the 'Author' property, After Edit the Filters ,
-  check if the Report  is Render with Edited Data
+  Scenario: verify that the Report is rendered using the 'Author' property
 
     And  User click on "Reports" widget plus icon
     And  User close the choose report window
@@ -423,7 +418,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
     And  User click "Apply" button
     And  User click "View all" button
     Then Report table should contain following artifacts "Activation System,Billing System,CRM,Customer Management,Data Relationship,MIDAS - App"
-    #
+
     And  User click the applied filter chip edit icon
     And  Select a Property Name in add filter model window "Name"
     And  Select a Condition "Equals"
@@ -431,9 +426,8 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
     And  User click "Apply" button
     Then Report table should contain following artifacts "CRM"
 
-
   @TC304 @TC305
-  Scenario:After applying the 'Enum' property in Filter 1  blocks, verify that the Report is rendered using the 'Enum' property, After Edit the Filters , check if the Report  is Render with Edited Datas
+  Scenario: verify that the Report is rendered using the 'Enum' property
 
     And  User click on "Reports" widget plus icon
     And  User close the choose report window
@@ -462,7 +456,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
     And  User click "Apply" button
     And  User click "View all" button
     Then Report table should contain following artifacts "FMS"
-    #
+
     And  User click the applied filter chip edit icon
     And  Select a Property Name in add filter model window "boolean"
     And  Select a Condition "Includes"
@@ -472,9 +466,8 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
     And  User click "Apply" button
     Then Report table should contain following artifacts "CRM"
 
-
   @TC307 @TC308
-  Scenario:After applying the 'Boolean' property in Filter 1  blocks, verify that the Report is rendered using the 'Boolean' property, After Edit the Filters , check if the Report  is Render with Edited Datas
+  Scenario: verify that the Report is rendered using the 'Boolean' property
 
     And  User click on "Reports" widget plus icon
     And  User close the choose report window
@@ -501,7 +494,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
     And  User click "Apply" button
     And  User click "View all" button
     Then Report table should contain following artifacts "TMS"
-    #
+
     And  User click the applied filter chip edit icon
     And  Select a Property Name in add filter model window "Date"
     And  Select a Condition "Before"
@@ -509,10 +502,8 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
     And  User click "Apply" button
     Then Report table should contain following artifacts "Cognos"
 
-
   @TC310 @TC311
-  Scenario:After applying the 'Date' property in Filter 1  blocks, verify that the Report is rendered using the 'Date' property,
-  After Edit the Filters , check if the Report  is Render with Edited Datas
+  Scenario: verify that the Report is rendered using the 'Date' property
 
     And  User click on "Reports" widget plus icon
     And  User close the choose report window
@@ -537,7 +528,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
     And  User click "Apply" button
     And  User click "View all" button
     Then Report table should contain following artifacts "Cognos"
-    #
+
     And  User click the applied filter chip edit icon
     And  Select a Property Name in add filter model window "demo"
     And  Select a Condition "Includes"

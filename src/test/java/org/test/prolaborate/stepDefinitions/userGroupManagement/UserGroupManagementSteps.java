@@ -2,7 +2,9 @@ package org.test.prolaborate.stepDefinitions.userGroupManagement;
 
 import io.cucumber.java.en.Then;
 import org.jspecify.annotations.NonNull;
-import org.openqa.selenium.*;
+import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.Color;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.test.prolaborate.base.BaseSteps;
@@ -81,7 +83,7 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void breadcrumbsShouldShown(String expected) {
         waitForCommonLoader();
         String breadcrumbsText = getDriver().findElement(By.xpath("//app-breadcrumbs")).getText().trim();
-        assertEquals(breadcrumbsText,expected, "Breadcrumbs not shown properly\n--->TestCase Fail<---");
+        assertEquals(breadcrumbsText, expected, "Breadcrumbs not shown properly\n--->TestCase Fail<---");
         System.out.println("Breadcrumbs shown properly\n--->TestCase Pass<---");
     }
 
@@ -497,7 +499,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitForCommonLoader();
         System.out.println(testCase);
         String[] split = accesses.split(",");
-        List<String> expectedAccesses = new ArrayList<>(Arrays.asList("Reviews", "Matrices", "Resources Manager","Surveys"));
+        List<String> expectedAccesses = new ArrayList<>(Arrays.asList("Reviews", "Matrices", "Resources Manager", "Surveys"));
         for (String item : split) {
             expectedAccesses.add(item.trim());
         }
@@ -522,7 +524,7 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void validateDashboardDropdownFieldShouldBeContainRemoveOptionAndItsShouldBeRemovedWhenClicking(String repositoryName) {
         waitForCommonLoader();
 
-        WebElement repository = getDriver().findElement(By.xpath("//app-new-repo-dashboard-access//div[contains(@class,'table-body-items')][.//label[normalize-space()='"+repositoryName+"']]"));
+        WebElement repository = getDriver().findElement(By.xpath("//app-new-repo-dashboard-access//div[contains(@class,'table-body-items')][.//label[normalize-space()='" + repositoryName + "']]"));
 
         WebElement dashboardField = repository.findElement(By.xpath(".//ng-select"));
 
@@ -548,7 +550,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
         String statusOfUser = getDriver().findElement(By.xpath("//span[text()='" + GroupName + "']//following::td[" + (statusColumnIndex - userNameColumnIndex) + "]")).getText();
 
-        assertEquals(statusOfUser,expectedStatus, "Status is not shown properly\n--->TestCase Fail<---");
+        assertEquals(statusOfUser, expectedStatus, "Status is not shown properly\n--->TestCase Fail<---");
 
     }
 
@@ -706,7 +708,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitForCommonLoader();
         int columnIndex = TableUtil.getColumnIndex(columnName);
         List<String> user = new ArrayList<>();
-        List<WebElement> list = getDriver().findElements(By.xpath("//td["+columnIndex+"]//span[text()]"));
+        List<WebElement> list = getDriver().findElements(By.xpath("//td[" + columnIndex + "]//span[text()]"));
         for (WebElement webElement : list) {
             user.add(webElement.getText());
         }
@@ -930,11 +932,11 @@ public class UserGroupManagementSteps extends BaseSteps {
 
         mouseHover(deleteButton);
         String toolTipTextOfDeleteButton = waitUntilVisible(By.xpath("//ngb-tooltip-window")).getText().trim();
-        assertEquals(toolTipTextOfDeleteButton,"The active User Group cannot be deleted! Other features make use of this User Group.");
+        assertEquals(toolTipTextOfDeleteButton, "The active User Group cannot be deleted! Other features make use of this User Group.");
 
         mouseHover(userGroupCheckBox);
         String toolTipTextOfUserGroupCheckBox = waitUntilVisible(By.xpath("//ngb-tooltip-window")).getText().trim();
-        assertEquals(toolTipTextOfUserGroupCheckBox,"The active User Group cannot be deleted! Other features make use of this User Group.");
+        assertEquals(toolTipTextOfUserGroupCheckBox, "The active User Group cannot be deleted! Other features make use of this User Group.");
 
         System.out.println("Tool Tip message not shown properly\n--->TestCase Pass<---");
     }
@@ -1135,7 +1137,7 @@ public class UserGroupManagementSteps extends BaseSteps {
     @Then("Repository {string} should be displayed in Associated Repositories column for group {string}")
     public void repositoryShouldBeDisplayedInAssociatedRepositoriesColumnForGroup(String RepositoryName, String GroupName) {
         waitForCommonLoader();
-        WebElement columnValue = getDriver().findElement(By.xpath("//td[.//a[normalize-space()='"+GroupName+"']]//following::td[1]"));
+        WebElement columnValue = getDriver().findElement(By.xpath("//td[.//a[normalize-space()='" + GroupName + "']]//following::td[1]"));
         System.out.println("Displayed in Associated Repositories column of " + GroupName + " Group is - " + columnValue.getText());
         assertEquals(columnValue.getText(), RepositoryName, "Selected Repository is not shown\n--->TestCase Fail<---");
         System.out.println("Selected Repository is shown Associated Repositories column \n--->TestCase Pass<---");
@@ -1573,7 +1575,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-         boolean pagination = getDriver().findElement(By.xpath("//p-select")).isDisplayed();
+        boolean pagination = getDriver().findElement(By.xpath("//p-select")).isDisplayed();
 
         assertTrue(pagination, "Pagination option is not shown\n--->TestCase Fail<---");
         System.out.println("Pagination option is shown\n--->TestCase Pass<---");
@@ -1602,7 +1604,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitForCommonLoader();
         waitUntilVisible(By.xpath("//h3[contains(text(),'Permission Denied!')]"));
         boolean errorMSG2 = getDriver().getPageSource().contains("You don't have permission to view the information. Please contact your administrator for assistance.");
-        assertTrue( errorMSG2, "Error Message is not shown\n--->TestCase Fail<---");
+        assertTrue(errorMSG2, "Error Message is not shown\n--->TestCase Fail<---");
         System.out.println("Error Message is shown\n--->TestCase Pass<---");
     }
 
@@ -1876,7 +1878,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("Validate Associated Repositories filter dropdown should be listed properly {string}")
     public void validateAssociatedRepositoriesFilterDropdownShouldBeListedProperly(String testCase) {
-       sleep();
+        sleep();
         List<String> actualList = new ArrayList<>();
         getDriver().findElement(By.xpath("//p-columnfilterformelement//p-multiselect")).click();
         List<WebElement> list = getDriver().findElements(By.xpath("//p-multiselect-item"));
@@ -1977,9 +1979,9 @@ public class UserGroupManagementSteps extends BaseSteps {
         assertEquals(count, 1, "Associated Repositories table not shown properly");
         String repositoryName = "";
         String groupName = "";
-        for (WebElement row :rows){
-             repositoryName = row.findElement(By.xpath("./div[1]")).getText();
-             groupName =  row.findElement(By.xpath("./div[2]")).getText();
+        for (WebElement row : rows) {
+            repositoryName = row.findElement(By.xpath("./div[1]")).getText();
+            groupName = row.findElement(By.xpath("./div[2]")).getText();
         }
 
         boolean result = repositoryName.equals(expectedRepository) && groupName.equals(expectedGroup);
@@ -1996,9 +1998,9 @@ public class UserGroupManagementSteps extends BaseSteps {
         assertEquals(count, 1, "Associated Repositories table not shown properly");
         String repositoryName = "";
         String groupName = "";
-        for (WebElement row :rows){
+        for (WebElement row : rows) {
             repositoryName = row.findElement(By.xpath("./div[1]")).getText();
-            groupName =  row.findElement(By.xpath("./div[2]")).getText();
+            groupName = row.findElement(By.xpath("./div[2]")).getText();
         }
         boolean result = repositoryName.equals(expectedRepository) && groupName.equals(expectedGroup);
         assertTrue(result, "Associated Repository not Updated\n--->TestCase Fail<---");

@@ -1,6 +1,5 @@
 package org.test.prolaborate.stepDefinitions.common;
 
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
@@ -48,7 +47,7 @@ public class PropertiesWindowSteps extends BaseSteps {
             if (name.equalsIgnoreCase(attribute)) {
 
                 String actualValue = row.findElement(By.cssSelector("td:nth-child(2)")).getText().trim();
-                Assert.assertEquals(actualValue,expected);
+                Assert.assertEquals(actualValue, expected);
             }
         }
     }

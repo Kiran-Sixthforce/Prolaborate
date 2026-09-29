@@ -3,7 +3,6 @@ package prolaborate.utils;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.apache.poi.ss.usermodel.*;
-import prolaborate.utils.ConfigReader;
 
 import java.io.*;
 import java.net.URL;
@@ -81,7 +80,9 @@ public class FileUtil {
     // .xlsx is a zip of XML parts. sharedStrings.xml holds all cell text; workbook.xml lists
     // sheet names. This validates content presence without adding an Excel library.
 
-    /** All string values stored in the workbook's shared string table. */
+    /**
+     * All string values stored in the workbook's shared string table.
+     */
     public static List<String> readXlsxStrings(String fileName) throws IOException {
 
         File file = new File(ConfigReader.get("downloadPath"), fileName);
@@ -108,12 +109,16 @@ public class FileUtil {
         return values;
     }
 
-    /** True when every expected column label is present in the workbook's cell text. */
+    /**
+     * True when every expected column label is present in the workbook's cell text.
+     */
     public static boolean xlsxContainsColumns(String fileName, java.util.List<String> columns) throws IOException {
         return readXlsxStrings(fileName).containsAll(columns);
     }
 
-    /** True when the workbook declares a sheet with the given name. */
+    /**
+     * True when the workbook declares a sheet with the given name.
+     */
     public static boolean xlsxHasSheet(String fileName, String sheetName) throws IOException {
         File file = new File(ConfigReader.get("downloadPath"), fileName);
         try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(file)) {

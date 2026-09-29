@@ -16,21 +16,17 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertFalse;
-import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.WaitUtils.isDisplayed;
-import static prolaborate.utils.WaitUtils.waitForAppReady;
-import static prolaborate.utils.WaitUtils.waitForCommonLoader;
+import static prolaborate.utils.WaitUtils.*;
 
 /**
  * Create Survey wizard, Manage Surveys table and Survey Detail steps for TC-SURV-N044,
  * N069, N071, N077, N078, N079, N082, N083, N084, N085, N088, N090, N096, N100.
-
+ * <p>
  * Kept separate from {@link SurveyManagerSteps} so the shipped survey glue is left untouched;
  * Cucumber scans the whole {@code stepDefinitions} package, so no runner change is needed.
-
+ * <p>
  * Reuse-first: every click, input, dropdown, toggle, tab, table row action, breadcrumb and
  * alert assertion in the matching scenarios comes from the existing common steps. Only the
  * assertions with no reusable equivalent are defined here, and each one delegates to a page
@@ -205,8 +201,8 @@ public class SurveyWizardSteps extends BaseSteps {
         int columnIndex = TableUtil.getColumnIndex("Status");
 
         WebElement container = getDriver().findElement(By.xpath(
-                        "//tr[.//span[normalize-space(text())='" + surveyName + "']]" +
-                                "/td[" + columnIndex + "]"));
+                "//tr[.//span[normalize-space(text())='" + surveyName + "']]" +
+                        "/td[" + columnIndex + "]"));
 
         WebElement icon = container.findElement(By.xpath(".//*[name()='svg']"));
 
@@ -393,7 +389,7 @@ public class SurveyWizardSteps extends BaseSteps {
     private void selectElementFromResults(String elementName) {
 
         By elementRow = By.xpath(
-                "//tr[@data-test='survey-attr-element-row'][.//span[normalize-space()='"+elementName+"']]");
+                "//tr[@data-test='survey-attr-element-row'][.//span[normalize-space()='" + elementName + "']]");
 
         WebElement row = WaitUtils.waitUntilVisible(elementRow);
 
@@ -440,9 +436,9 @@ public class SurveyWizardSteps extends BaseSteps {
 
         if (recommendations.isEmpty()) {
             throw new RuntimeException("No recommended value found for source: "
-                            + source
-                            + ", attribute: "
-                            + attribute
+                    + source
+                    + ", attribute: "
+                    + attribute
             );
         }
 
@@ -465,19 +461,19 @@ public class SurveyWizardSteps extends BaseSteps {
             }
 
             WebElement recommendation = recommendations.stream().filter(element ->
-                                    element.getText()
-                                            .trim()
-                                            .equals(recommendedValue))
-                            .findFirst()
-                            .orElseThrow(() ->
-                                    new RuntimeException(
-                                            "Recommended value '"
-                                                    + recommendedValue
-                                                    + "' not found for source: "
-                                                    + source
-                                                    + ", attribute: "
-                                                    + attribute
-                                    ));
+                            element.getText()
+                                    .trim()
+                                    .equals(recommendedValue))
+                    .findFirst()
+                    .orElseThrow(() ->
+                            new RuntimeException(
+                                    "Recommended value '"
+                                            + recommendedValue
+                                            + "' not found for source: "
+                                            + source
+                                            + ", attribute: "
+                                            + attribute
+                            ));
 
             ActionUtils.scroll(recommendation);
             WaitUtils.waitForClickable(recommendation).click();

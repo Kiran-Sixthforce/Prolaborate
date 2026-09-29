@@ -18,7 +18,7 @@ import static prolaborate.utils.WaitUtils.*;
 /**
  * Create Survey wizard (Survey Manager module) — models the wizard stepper and the
  * Step 1 "Basic Details" form as exposed by create-survey.html.
- *
+ * <p>
  * Reuse-first: buttons (Next / Save Draft / Cancel) use the generic
  * {@code User click "{button}" (button|icon)} step; Survey Name uses
  * {@code User enter {string} into {string}} (field "Survey Name *"); the Template and
@@ -29,47 +29,47 @@ import static prolaborate.utils.WaitUtils.*;
 public class CreateSurveyPage extends BasePage {
 
     // --- Locators ---
-    private final By pageRoot        = By.cssSelector("app-create-survey-page");
-    private final By wizardStages    = By.cssSelector("app-wizard .w-stage");
-    private final By activeStage     = By.cssSelector("app-wizard .w-stage.active");
+    private final By pageRoot = By.cssSelector("app-create-survey-page");
+    private final By wizardStages = By.cssSelector("app-wizard .w-stage");
+    private final By activeStage = By.cssSelector("app-wizard .w-stage.active");
     private final By descriptionArea = By.cssSelector("[data-test='survey-step1-description-textarea']");
-    private final By startDateInput  = By.cssSelector("[data-test='survey-step1-start-date-datepicker'] input");
-    private final By endDateInput    = By.cssSelector("[data-test='survey-step1-end-date-datepicker'] input");
+    private final By startDateInput = By.cssSelector("[data-test='survey-step1-start-date-datepicker'] input");
+    private final By endDateInput = By.cssSelector("[data-test='survey-step1-end-date-datepicker'] input");
     private final By startDateToggle = By.cssSelector("[data-test='survey-step1-start-date-datepicker'] button");
-    private final By endDateToggle   = By.cssSelector("[data-test='survey-step1-end-date-datepicker'] button");
+    private final By endDateToggle = By.cssSelector("[data-test='survey-step1-end-date-datepicker'] button");
 
     // Step 2 — Design (id 'cdk-drop-list-N' is CDK-generated; use the class instead)
-    private final By designRoot        = By.cssSelector("app-create-survey-step-two");
-    private final By surveyHeaderName  = By.cssSelector("app-create-survey-step-two .survey-header h5");
-    private final By dueDateText       = By.cssSelector("app-create-survey-step-two .survey-header p");
-    private final By noQuestionsMsg    = By.cssSelector("app-create-survey-step-two .preview-no-questions");
-    private final By addQuestionLink   = By.cssSelector("[data-test='survey-step2-add-question-link']");
+    private final By designRoot = By.cssSelector("app-create-survey-step-two");
+    private final By surveyHeaderName = By.cssSelector("app-create-survey-step-two .survey-header h5");
+    private final By dueDateText = By.cssSelector("app-create-survey-step-two .survey-header p");
+    private final By noQuestionsMsg = By.cssSelector("app-create-survey-step-two .preview-no-questions");
+    private final By addQuestionLink = By.cssSelector("[data-test='survey-step2-add-question-link']");
     private final By gatherElementLink = By.cssSelector("[data-test='survey-step2-gather-element-link']");
 
     // Step 3 — Invite (ngb-nav-* ids are dynamic; target tabs by data-test / aria-label)
-    private final By inviteRoot        = By.cssSelector("app-create-survey-step-three");
-    private final By inviteMessage     = By.cssSelector("[data-test='survey-step3-message-textarea'] textarea");
-    private final By userSearchInput   = By.cssSelector("[data-test='survey-step3-user-search-input']");
-    private final By availableUsersList= By.cssSelector("app-create-survey-step-three .invite-inner-content");
-    private final By selectedHeader    = By.cssSelector("app-create-survey-step-three .invite-selected-header span[role='heading']");
+    private final By inviteRoot = By.cssSelector("app-create-survey-step-three");
+    private final By inviteMessage = By.cssSelector("[data-test='survey-step3-message-textarea'] textarea");
+    private final By userSearchInput = By.cssSelector("[data-test='survey-step3-user-search-input']");
+    private final By availableUsersList = By.cssSelector("app-create-survey-step-three .invite-inner-content");
+    private final By selectedHeader = By.cssSelector("app-create-survey-step-three .invite-selected-header span[role='heading']");
     private final By noParticipantsMsg = By.cssSelector("app-create-survey-step-three .invite-selected-content .text-muted");
 
     // Step 4 — Preview (read-only enforced by the wrapping fieldset[disabled])
-    private final By previewRoot       = By.cssSelector("app-create-survey-step-four");
-    private final By previewFieldset   = By.cssSelector("app-create-survey-step-four fieldset.survey-design-page[disabled]");
-    private final By previewBadge      = By.cssSelector("app-create-survey-step-four .badge-preview");
-    private final By previewName       = By.cssSelector("app-create-survey-step-four .survey-header h5");
-    private final By previewDueDate    = By.cssSelector("app-create-survey-step-four .survey-header p");
-    private final By previewQuestions  = By.cssSelector("app-create-survey-step-four .question-item");
+    private final By previewRoot = By.cssSelector("app-create-survey-step-four");
+    private final By previewFieldset = By.cssSelector("app-create-survey-step-four fieldset.survey-design-page[disabled]");
+    private final By previewBadge = By.cssSelector("app-create-survey-step-four .badge-preview");
+    private final By previewName = By.cssSelector("app-create-survey-step-four .survey-header h5");
+    private final By previewDueDate = By.cssSelector("app-create-survey-step-four .survey-header p");
+    private final By previewQuestions = By.cssSelector("app-create-survey-step-four .question-item");
 
     // --- Additions for testcase automation (N013, N016, N018-N022) ---
-    private final By designQuestions      = By.cssSelector("app-create-survey-step-two .question-item");
+    private final By designQuestions = By.cssSelector("app-create-survey-step-two .question-item");
     private final By designQuestionTitles = By.xpath("//input[contains(@data-test,'survey-step2-question-input-')]");
-    private final By questionTextInput    = By.xpath("//input[@aria-label='Question 1 Question text']");
-    private final By addOptionBtn         = By.cssSelector("[data-test='survey-step2-add-option-link-3']");
-    private final By optionInputs         = By.cssSelector("[data-test='survey-step2-option-input'] input");
-    private final By publishSuccess       = By.xpath("//*[contains(@class,'toast-success') or contains(normalize-space(),'published successfully')]");
-    private final By choiceValidation     = By.cssSelector(".choice-validation-error, .options-error");
+    private final By questionTextInput = By.xpath("//input[@aria-label='Question 1 Question text']");
+    private final By addOptionBtn = By.cssSelector("[data-test='survey-step2-add-option-link-3']");
+    private final By optionInputs = By.cssSelector("[data-test='survey-step2-option-input'] input");
+    private final By publishSuccess = By.xpath("//*[contains(@class,'toast-success') or contains(normalize-space(),'published successfully')]");
+    private final By choiceValidation = By.cssSelector(".choice-validation-error, .options-error");
 
     public CreateSurveyPage(WebDriver driver) {
         super(driver);
@@ -81,19 +81,25 @@ public class CreateSurveyPage extends BasePage {
         return isElementDisplayed(pageRoot);
     }
 
-    /** Label of the currently active wizard stage (e.g. "Basic Details"). */
+    /**
+     * Label of the currently active wizard stage (e.g. "Basic Details").
+     */
     public String getActiveStageName() {
         return WaitUtils.waitUntilVisible(activeStage).getText().trim();
     }
 
-    /** True when a wizard stage with the given label is present (e.g. "Preview"). */
+    /**
+     * True when a wizard stage with the given label is present (e.g. "Preview").
+     */
     public boolean isStageDisplayed(String stageName) {
         By stage = By.xpath(
                 "//app-wizard//div[contains(@class,'w-stage') and normalize-space()='" + stageName + "']");
         return isElementDisplayed(stage);
     }
 
-    /** All wizard stage labels, in order. */
+    /**
+     * All wizard stage labels, in order.
+     */
     public List<String> getStageNames() {
         return driver.findElements(wizardStages).stream()
                 .map(e -> e.getText().trim())
@@ -131,7 +137,9 @@ public class CreateSurveyPage extends BasePage {
         WaitUtils.waitForClickable(startDateToggle).click();
     }
 
-    /** Opens the End Date calendar popup. See {@link #openStartDatePicker()} for the deferral note. */
+    /**
+     * Opens the End Date calendar popup. See {@link #openStartDatePicker()} for the deferral note.
+     */
     public void openEndDatePicker() {
         WaitUtils.waitForClickable(endDateToggle).click();
     }
@@ -146,12 +154,16 @@ public class CreateSurveyPage extends BasePage {
         return isElementDisplayed(designRoot);
     }
 
-    /** Survey name shown in the Design-step header (carried over from Step 1). */
+    /**
+     * Survey name shown in the Design-step header (carried over from Step 1).
+     */
     public String getSurveyHeaderName() {
         return WaitUtils.waitUntilVisible(surveyHeaderName).getText().trim();
     }
 
-    /** Due-date line in the Design-step header (e.g. "Due: 16/7/2026"). */
+    /**
+     * Due-date line in the Design-step header (e.g. "Due: 16/7/2026").
+     */
     public String getDueDateText() {
         return WaitUtils.waitUntilVisible(dueDateText).getText().trim();
     }
@@ -191,13 +203,17 @@ public class CreateSurveyPage extends BasePage {
         driver.findElement(inviteMessage).sendKeys(message);
     }
 
-    /** Types into the available-users search box (no {@code <label>}, so the generic input step can't target it). */
+    /**
+     * Types into the available-users search box (no {@code <label>}, so the generic input step can't target it).
+     */
     public void searchInviteUser(String text) {
         WaitUtils.waitUntilVisible(userSearchInput).clear();
         driver.findElement(userSearchInput).sendKeys(text);
     }
 
-    /** True when the given user appears in the left (available) list. */
+    /**
+     * True when the given user appears in the left (available) list.
+     */
     public boolean isUserAvailableToInvite(String name) {
         return isElementDisplayed(availableUserRow(name));
     }
@@ -213,12 +229,16 @@ public class CreateSurveyPage extends BasePage {
         waitForClickable(By.xpath("//div[normalize-space(text())='" + name + "']/following::span[1]")).click();// add user in review
     }
 
-    /** Full "Selected Participants (N)" header text. */
+    /**
+     * Full "Selected Participants (N)" header text.
+     */
     public String getSelectedParticipantsHeader() {
         return WaitUtils.waitUntilVisible(selectedHeader).getText().trim();
     }
 
-    /** Parsed participant count from the "Selected Participants (N)" header. */
+    /**
+     * Parsed participant count from the "Selected Participants (N)" header.
+     */
     public int getSelectedParticipantsCount() {
         String header = getSelectedParticipantsHeader();
         return Integer.parseInt(header.replaceAll("\\D+", ""));
@@ -254,7 +274,9 @@ public class CreateSurveyPage extends BasePage {
         return WaitUtils.waitUntilVisible(previewBadge).getText().trim();
     }
 
-    /** True when the whole preview is read-only, i.e. the wrapping fieldset carries @disabled. */
+    /**
+     * True when the whole preview is read-only, i.e. the wrapping fieldset carries @disabled.
+     */
     public boolean isPreviewReadOnly() {
         return isElementDisplayed(previewFieldset);
     }
@@ -272,7 +294,9 @@ public class CreateSurveyPage extends BasePage {
         return driver.findElements(previewQuestions).size();
     }
 
-    /** All question texts in order (question number prefix and required '*' stripped). */
+    /**
+     * All question texts in order (question number prefix and required '*' stripped).
+     */
     public List<String> getPreviewQuestionTexts() {
         return driver.findElements(By.cssSelector(
                         "app-create-survey-step-four .question-item .preview-q-text")).stream()
@@ -280,13 +304,17 @@ public class CreateSurveyPage extends BasePage {
                 .collect(Collectors.toList());
     }
 
-    /** Question text for the 1-based question index (question number prefix and required '*' stripped). */
+    /**
+     * Question text for the 1-based question index (question number prefix and required '*' stripped).
+     */
     public String getPreviewQuestionText(int index) {
         By q = By.xpath("(//app-create-survey-step-four//span[contains(@class,'preview-q-text')])[" + index + "]");
         return WaitUtils.waitUntilVisible(q).getText().replace("*", "").trim();
     }
 
-    /** True when the 1-based question is marked required (has the '*' asterisk). */
+    /**
+     * True when the 1-based question is marked required (has the '*' asterisk).
+     */
     public boolean isPreviewQuestionRequired(int index) {
         By asterisk = By.xpath(
                 "(//app-create-survey-step-four//span[contains(@class,'preview-q-text')])[" + index + "]"
@@ -306,7 +334,9 @@ public class CreateSurveyPage extends BasePage {
         return ariaLabel.replaceFirst("(?i)\\s*preview$", "").trim();
     }
 
-    /** True when the answer control of the 1-based question is disabled (read-only). */
+    /**
+     * True when the answer control of the 1-based question is disabled (read-only).
+     */
     public boolean isAnswerControlDisabled(int index) {
         By control = By.xpath(
                 "(//app-create-survey-step-four//div[contains(@class,'preview-answer-area')])[" + index + "]"
@@ -333,41 +363,47 @@ public class CreateSurveyPage extends BasePage {
         return cards.get(questionNo - 1);
     }
 
-    /** Number of question cards currently on the Design (Step 2) view. */
+    /**
+     * Number of question cards currently on the Design (Step 2) view.
+     */
     public int getQuestionCount() {
         WaitUtils.waitUntilVisible(designRoot);
         return driver.findElements(designQuestions).size();
     }
 
-    /** Adds a question of the given type with the given text via the "+ Add Question" menu. */
+    /**
+     * Adds a question of the given type with the given text via the "+ Add Question" menu.
+     */
     public void addQuestion(int questionNum, String type, String text) {
 
         ActionUtils.scroll(addQuestionLink);
         WaitUtils.waitForClickable(addQuestionLink).click();
 
-        WebElement input = WaitUtils.waitUntilVisible(By.cssSelector("[data-test='survey-step2-question-input-"+questionNum+"']"));
+        WebElement input = WaitUtils.waitUntilVisible(By.cssSelector("[data-test='survey-step2-question-input-" + questionNum + "']"));
         input.clear();
         input.sendKeys(text);
 
-        driver.findElement(By.cssSelector("ng-select[data-test='survey-step2-question-type-dropdown-"+questionNum+"']")).click();
+        driver.findElement(By.cssSelector("ng-select[data-test='survey-step2-question-type-dropdown-" + questionNum + "']")).click();
         By typeOption = By.xpath("//ng-dropdown-panel//span[normalize-space()='" + type + "']");
         WaitUtils.waitForClickable(typeOption).click();
 
     }
 
-    /** Adds a choice-based question and fills its options (adding option rows as needed). */
+    /**
+     * Adds a choice-based question and fills its options (adding option rows as needed).
+     */
     public void addChoiceQuestion(int questionNum, String type, String text, List<String> options) {
 
         addQuestion(questionNum, type, text);
 
         for (int i = 0; i < options.size(); i++) {
 
-            WebElement addOption = getDriver().findElement(By.cssSelector("[data-test='survey-step2-add-option-link-"+questionNum+"']"));
+            WebElement addOption = getDriver().findElement(By.cssSelector("[data-test='survey-step2-add-option-link-" + questionNum + "']"));
 
             ActionUtils.scroll(addOption);
             WaitUtils.waitForClickable(addOption).click();
 
-            WebElement input = getDriver().findElement(By.cssSelector("input[data-test='survey-step2-option-input-"+questionNum+"-"+(i+1)+"']"));
+            WebElement input = getDriver().findElement(By.cssSelector("input[data-test='survey-step2-option-input-" + questionNum + "-" + (i + 1) + "']"));
             input.clear();
             input.sendKeys(options.get(i));
         }
@@ -381,7 +417,9 @@ public class CreateSurveyPage extends BasePage {
         return WaitUtils.waitUntilVisible(choiceValidation).getText().trim();
     }
 
-    /** Drag-reorders a question so {@code source} is dropped above {@code target}. */
+    /**
+     * Drag-reorders a question so {@code source} is dropped above {@code target}.
+     */
     public void dragQuestionAbove(String source, String target) {
 
         WebElement sourceHandle = WaitUtils.waitUntilVisible(questionHandle(source));
@@ -405,14 +443,18 @@ public class CreateSurveyPage extends BasePage {
         sleep(2000);
     }
 
-    /** Question titles in current visual order on the Design step. */
+    /**
+     * Question titles in current visual order on the Design step.
+     */
     public List<String> getQuestionOrder() {
         return driver.findElements(designQuestionTitles).stream()
                 .map(e -> e.getAttribute("value").trim())
                 .collect(Collectors.toList());
     }
 
-    /** True when the "+ Add Question" control is enabled (Draft); false when locked (Active). */
+    /**
+     * True when the "+ Add Question" control is enabled (Draft); false when locked (Active).
+     */
     public boolean isAddQuestionEnabled() {
         try {
             WebElement link = WaitUtils.waitUntilVisible(By.xpath("//a[@data-test='survey-step2-add-question-link']/../.."));
@@ -426,14 +468,16 @@ public class CreateSurveyPage extends BasePage {
     private By questionHandle(String questionNumber) {
         return By.xpath(
                 "//app-create-survey-step-two//div[contains(@class,'question-item')]" +
-                        "//span[normalize-space(text())='"+questionNumber+".']" +
+                        "//span[normalize-space(text())='" + questionNumber + ".']" +
                         "//preceding-sibling::*[contains(@class,'drag-handle')]"
         );
     }
 
     // --- Additions: Step-1 date & Step-3 participants/co-author validations (N023-N027, N029) ---
 
-    /** True when the question at the 1-based index exposes an editable control. */
+    /**
+     * True when the question at the 1-based index exposes an editable control.
+     */
     public boolean isQuestionEditable(int index) {
         By qInput = By.xpath("(//app-create-survey-step-two//div[contains(@class,'question-item')]"
                 + "//*[@contenteditable='true' or self::input or self::textarea])[" + index + "]");
@@ -444,7 +488,9 @@ public class CreateSurveyPage extends BasePage {
         }
     }
 
-    /** Selects a concrete Start Date from the calendar popup. */
+    /**
+     * Selects a concrete Start Date from the calendar popup.
+     */
     public void selectStartDate(String date) {
         openStartDatePicker();
         By dateCell = By.xpath("//div[contains(@class,'datepicker') or contains(@class,'ngb-dp')]"
@@ -452,7 +498,9 @@ public class CreateSurveyPage extends BasePage {
         WaitUtils.waitForClickable(dateCell).click();
     }
 
-    /** Switches to the User Groups tab and adds a group as a participant. */
+    /**
+     * Switches to the User Groups tab and adds a group as a participant.
+     */
     public void addParticipantGroup(String group) {
         By groupsTab = By.xpath("//app-create-survey-step-three//a[normalize-space()='User Groups']");
         WaitUtils.waitForClickable(groupsTab).click();
@@ -460,7 +508,9 @@ public class CreateSurveyPage extends BasePage {
         clickAddForUser(group);
     }
 
-    /** Names in the selected-participants (right) list. */
+    /**
+     * Names in the selected-participants (right) list.
+     */
     public List<String> getParticipantNames() {
         return driver.findElements(By.xpath(
                         "//div[@aria-label='Selected Participants']//span[contains(@class,'flex')]")).stream()
@@ -469,7 +519,9 @@ public class CreateSurveyPage extends BasePage {
                 .collect(Collectors.toList());
     }
 
-    /** True when an Active Directory group can be selected directly as a participant. */
+    /**
+     * True when an Active Directory group can be selected directly as a participant.
+     */
     public boolean isAdGroupDirectlySelectable(String group) {
         searchInviteUser(group);
         By adRow = By.xpath("//div[contains(@class,'invite-inner-content')]"
@@ -482,7 +534,9 @@ public class CreateSurveyPage extends BasePage {
         }
     }
 
-    /** Validation text shown when a user is both co-author and participant. */
+    /**
+     * Validation text shown when a user is both co-author and participant.
+     */
     public String getCoAuthorParticipantConflictError() {
         By err = By.cssSelector("[data-test='coauthor-participant-conflict'], .coauthor-conflict-error, .invalid-feedback");
         return WaitUtils.waitUntilVisible(err).getText().trim();
@@ -502,7 +556,7 @@ public class CreateSurveyPage extends BasePage {
         String dataTest = "Start Date".equalsIgnoreCase(field)
                 ? "startDate"
                 : "endDate";
-        By err = By.xpath("//*[@controlname='"+dataTest+"']//following-sibling::div[contains(@class,'form-error-msg')]");
+        By err = By.xpath("//*[@controlname='" + dataTest + "']//following-sibling::div[contains(@class,'form-error-msg')]");
         return WaitUtils.waitUntilVisible(err).getText().trim();
     }
 
@@ -529,7 +583,9 @@ public class CreateSurveyPage extends BasePage {
         }
     }
 
-    /** Tooltip text explaining why a structural wizard control is locked. */
+    /**
+     * Tooltip text explaining why a structural wizard control is locked.
+     */
     public String getWizardControlTooltip(String control) {
         WebElement element = WaitUtils.waitUntilVisible(wizardControl(control));
         ActionUtils.mouseHover(element);
@@ -541,7 +597,9 @@ public class CreateSurveyPage extends BasePage {
         return WaitUtils.waitUntilVisible(tooltip).getText().trim();
     }
 
-    /** Question type labels offered by the Step-2 question type selector. */
+    /**
+     * Question type labels offered by the Step-2 question type selector.
+     */
     public List<String> getQuestionTypeOptions() {
         WaitUtils.waitForClickable(addQuestionLink).click();
         By typeSelector = By.cssSelector(
@@ -558,7 +616,9 @@ public class CreateSurveyPage extends BasePage {
 
     // --- Step 2: element attribute (Gather Input) modal ---
 
-    /** Opens the EA element attribute selection modal from the Step-2 Gather Input link. */
+    /**
+     * Opens the EA element attribute selection modal from the Step-2 Gather Input link.
+     */
     public void openAttributeModal() {
         WaitUtils.waitForClickable(gatherElementLink).click();
         WaitUtils.waitForAppReady();
@@ -580,19 +640,25 @@ public class CreateSurveyPage extends BasePage {
         }
     }
 
-    /** True when the attribute modal lists a row for the given tagged-value type at all. */
+    /**
+     * True when the attribute modal lists a row for the given tagged-value type at all.
+     */
     public boolean isAttributeTypeListed(String type) {
         return isElementDisplayed(attributeTypeRow(type));
     }
 
-    /** The question type generated for the question at the 1-based index. */
+    /**
+     * The question type generated for the question at the 1-based index.
+     */
     public String getGeneratedQuestionType(int index) {
         By type = By.xpath("(//app-create-survey-step-two//div[contains(@class,'question-item')])["
                 + index + "]//*[contains(@class,'question-type') or contains(@class,'type-badge')]");
         return WaitUtils.waitUntilVisible(type).getText().trim();
     }
 
-    /** The originating EA attribute name shown on the source badge of a generated question. */
+    /**
+     * The originating EA attribute name shown on the source badge of a generated question.
+     */
     public String getQuestionSourceBadge(int index) {
         By badge = By.xpath("(//app-create-survey-step-two//div[contains(@class,'question-item')])["
                 + index + "]//*[contains(@class,'source-badge') or contains(@class,'badge-source')]");
@@ -648,7 +714,7 @@ public class CreateSurveyPage extends BasePage {
     private WebElement expandElement(String elementName) {
 
         By elementHeader = By.xpath(
-                "//div[@role='heading' and .//span[contains(normalize-space(),'"+elementName+" (')]]");
+                "//div[@role='heading' and .//span[contains(normalize-space(),'" + elementName + " (')]]");
 
         WebElement header = WaitUtils.waitUntilVisible(elementHeader);
 

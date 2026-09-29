@@ -31,8 +31,8 @@ public class CustomizedAccessSteps extends BaseSteps {
         waitForCommonLoader();
 
         List<String> expectedAccess = Arrays.stream(accessList.split(","))
-                        .map(String::trim)
-                        .toList();
+                .map(String::trim)
+                .toList();
 
         List<String> allAccessTypes = Arrays.asList("Read", "Write", "Collaborate");
 
@@ -179,7 +179,7 @@ public class CustomizedAccessSteps extends BaseSteps {
                 .findElements(By.xpath("//li[@aria-label='Local test package']//p-treenode"))
                 .size();
         System.out.println("Total Elements actual -" + actualCount);
-        assertEquals(actualCount,size);
+        assertEquals(actualCount, size);
 
     }
 
@@ -196,7 +196,7 @@ public class CustomizedAccessSteps extends BaseSteps {
         waitForCommonLoader();
         sleep();
         int addElement = getDriver().findElements(By.xpath("//button[normalize-space()='Add Element']")).size();
-        assertEquals(addElement,0);
+        assertEquals(addElement, 0);
     }
 
     @Then("Add element option should be visible to the user")
@@ -204,7 +204,7 @@ public class CustomizedAccessSteps extends BaseSteps {
         waitForCommonLoader();
         sleep();
         int addElement = getDriver().findElements(By.xpath("//button[normalize-space()='Add Element']")).size();
-        assertEquals(addElement,2);
+        assertEquals(addElement, 2);
     }
 
     @And("Select artifact in repository browser {string}")

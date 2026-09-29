@@ -1,29 +1,21 @@
 package org.test.prolaborate.stepDefinitions.dashboardFilters;
 
 import io.cucumber.datatable.DataTable;
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.NonNull;
-import org.openqa.selenium.*;
-import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 import org.test.prolaborate.stepDefinitions.common.ChartSteps;
-import prolaborate.utils.WaitUtils;
 
-import java.time.Duration;
 import java.util.*;
-import java.util.List;
-import java.util.stream.Collectors;
 
 import static java.util.Collections.sort;
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.ActionUtils.*;
+import static prolaborate.utils.ActionUtils.mouseHover;
 import static prolaborate.utils.WaitUtils.*;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
-import java.util.Locale;
 
 
 public class DashboardFilterSteps extends BaseSteps {
@@ -652,7 +644,7 @@ public class DashboardFilterSteps extends BaseSteps {
         WebElement valueField = panel.findElement(By.xpath(".//div[contains(@class,'filter-row-field')][.//label[normalize-space()='VALUE']]"));
 
 
-         // Identify VALUE type from the VALUE field DOM
+        // Identify VALUE type from the VALUE field DOM
         String valueType;
         String valueFieldHtml = valueField.getAttribute("innerHTML");
         if (valueFieldHtml.contains("type=\"number\"")) {
@@ -663,7 +655,7 @@ public class DashboardFilterSteps extends BaseSteps {
             valueType = "TEXT";
         }
 
-         // Validate VALUE
+        // Validate VALUE
 
         switch (valueType) {
 
@@ -860,7 +852,8 @@ public class DashboardFilterSteps extends BaseSteps {
         Set<String> expectedPaths =
                 new HashSet<>();
     }
-    private HierarchyData buildHierarchy()  {
+
+    private HierarchyData buildHierarchy() {
         HierarchyData data = new HierarchyData();
 
         List<WebElement> nodes =
@@ -926,6 +919,7 @@ public class DashboardFilterSteps extends BaseSteps {
 
         return data;
     }
+
     private void verifyHierarchy(String parentPath, int level, String children, HierarchyData data) {
         String[] pathParts = parentPath.split(">");
 

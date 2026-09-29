@@ -1,8 +1,8 @@
 package prolaborate.pages.components;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.By;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.FindBys;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -15,7 +15,7 @@ import java.util.List;
 public class TopNavigationBar extends BasePage {
     private final WebDriverWait wait;
 
-    public TopNavigationBar (WebDriver driver){
+    public TopNavigationBar(WebDriver driver) {
         super(driver);
         this.wait = new WebDriverWait(driver, java.time.Duration.ofSeconds(10));
     }
@@ -72,6 +72,7 @@ public class TopNavigationBar extends BasePage {
         wait.until(ExpectedConditions.elementToBeClickable(profileIcon));
         profileIcon.click();
     }
+
     public void clickTopNavigationBarBackButton() {
         backButton.click();
     }
@@ -81,7 +82,7 @@ public class TopNavigationBar extends BasePage {
     }
 
     private By topMenuItemByAriaLabel(String ariaLabel) {
-        return By.cssSelector("header a[aria-label='"+ariaLabel+"']");
+        return By.cssSelector("header a[aria-label='" + ariaLabel + "']");
     }
 
     public void openTopMenu(String ariaLabel) {
@@ -115,13 +116,17 @@ public class TopNavigationBar extends BasePage {
             "//div[contains(@class,'dropdown-menu') and contains(@class,'show')]"
                     + "//*[contains(@class,'notification-item') or contains(@class,'notification-msg')]");
 
-    /** Opens the header notification dropdown. */
+    /**
+     * Opens the header notification dropdown.
+     */
     public void openNotificationPanel() {
         WaitUtils.waitForClickable(notificationBellIcon).click();
         WaitUtils.waitForAppReady();
     }
 
-    /** Text of every notification currently listed in the panel. */
+    /**
+     * Text of every notification currently listed in the panel.
+     */
     public List<String> getNotificationTexts() {
         WaitUtils.waitForCommonLoader();
         return driver.findElements(notificationItems).stream()
@@ -130,7 +135,9 @@ public class TopNavigationBar extends BasePage {
                 .toList();
     }
 
-    /** True when any listed notification contains the given text fragment. */
+    /**
+     * True when any listed notification contains the given text fragment.
+     */
     public boolean hasNotificationContaining(String text) {
         return getNotificationTexts().stream()
                 .anyMatch(n -> n.toLowerCase().contains(text.toLowerCase()));

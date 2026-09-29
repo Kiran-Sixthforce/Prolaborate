@@ -15,6 +15,8 @@ public interface DatabaseService {
 
     // 4 & 5. Update specific demo values required for your test setup
     void updateDemoValueFor14036() throws Exception;
+
     void updateDemoValueFor13775() throws Exception;
+
     void updateDemoValueFor12159() throws Exception;
 }

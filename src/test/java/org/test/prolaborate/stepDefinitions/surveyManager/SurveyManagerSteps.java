@@ -20,9 +20,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 import static org.test.prolaborate.stepDefinitions.common.DashboardFilterPanelSteps.selectedToDate;
-import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertFalse;
-import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.TableUtil.getTableColumnValue;
 import static prolaborate.utils.WaitUtils.*;
@@ -456,8 +454,8 @@ public class SurveyManagerSteps extends BaseSteps {
                         .trim();
 
                 int actualPercentage = Integer.parseInt(recommendation.findElement(By.cssSelector(" .tied-value-pct"))
-                                .getText()
-                                .replace("%", ""));
+                        .getText()
+                        .replace("%", ""));
 
                 int expectedPercentage = (int) Math.round(answerCount.get(answer) * 100.0 / totalResponses);
 
@@ -622,12 +620,12 @@ public class SurveyManagerSteps extends BaseSteps {
             for (WebElement recommendation : tiedRecommendations) {
 
                 String answer = recommendation.findElement(By.cssSelector(".tied-value-name"))
-                                .getText()
-                                .trim();
+                        .getText()
+                        .trim();
 
                 int actualPercentage = Integer.parseInt(recommendation.findElement(By.cssSelector(".tied-value-pct"))
-                                        .getText()
-                                        .replace("%", ""));
+                        .getText()
+                        .replace("%", ""));
 
                 int expectedPercentage = (int) Math.round(answerCount.get(answer) * 100.0 / totalResponses);
 
@@ -655,8 +653,8 @@ public class SurveyManagerSteps extends BaseSteps {
             // Single recommendation
 
             String recommendedAnswer = card.findElement(By.cssSelector(".resp-rec-value"))
-                            .getText()
-                            .trim();
+                    .getText()
+                    .trim();
 
             // Rating questions
             if (recommendedAnswer.contains("/")) {
@@ -664,8 +662,8 @@ public class SurveyManagerSteps extends BaseSteps {
             }
 
             int actualPercentage = Integer.parseInt(card.findElement(By.cssSelector(".resp-rec-pct"))
-                                    .getText()
-                                    .replace("%", ""));
+                    .getText()
+                    .replace("%", ""));
 
             int answerCountForRecommendation = answerCount.getOrDefault(recommendedAnswer, 0);
 
@@ -684,8 +682,8 @@ public class SurveyManagerSteps extends BaseSteps {
             System.out.println("---------------------------------------");
 
             assertEquals(actualPercentage, expectedPercentage, "Incorrect recommendation percentage for "
-                            + "source: " + source
-                            + ", attribute: " + attribute);
+                    + "source: " + source
+                    + ", attribute: " + attribute);
         }
     }
 }

@@ -7,6 +7,7 @@ import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 
 import static prolaborate.utils.WaitUtils.*;
+
 public class BurgerMenuSteps extends BaseSteps {
 
     @When("User click on burger menu")
@@ -14,6 +15,7 @@ public class BurgerMenuSteps extends BaseSteps {
         waitForAppReady();
         waitForClickable(By.xpath("//*[@id='dropdownManual']")).click();
     }
+
     /**
      * @param option menu option
      * @param under  Header section

@@ -1,7 +1,6 @@
 package prolaborate.utils;
 
 import org.json.JSONObject;
-import prolaborate.utils.ConfigReader;
 
 import java.io.FileWriter;
 import java.nio.file.Files;
@@ -25,6 +24,7 @@ public class MFAUtil {
             e.printStackTrace();
         }
     }
+
     public static String readSecretFromJson(String user) {
         try {
             String content = new String(Files.readAllBytes(Paths.get(path)));

@@ -343,6 +343,7 @@ import org.openqa.selenium.WebDriver;
 import prolaborate.core.context.ScenarioContext;
 import prolaborate.core.driver.DriverManager;
 import prolaborate.utils.LoggerUtil;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -355,7 +356,7 @@ public class BaseSteps {
     public void setUp(Scenario scenario) {
         logger = LoggerUtil.getInstance();
         logger.info("========== Starting Scenario: " + scenario.getName() + " ==========");
-        
+
         WebDriver driver = DriverManager.getDriver();
         PAGE_OBJECTS.set(new PageObjectManager(driver));
         SCENARIO_CONTEXT.set(new ScenarioContext());
@@ -369,7 +370,7 @@ public class BaseSteps {
         } else {
             logger.info("Scenario PASSED: " + scenario.getName());
         }
-        
+
         clearPages();
         clearContext();
         logger.info("========== Scenario Complete ==========\n");
@@ -691,6 +692,7 @@ public class ScreenshotListener {
 ## 5. EXAMPLE: OPTIMIZED TEST FLOW
 
 ### Feature File: User Login Flow
+
 ```gherkin
 Feature: User Authentication
   Background:
@@ -890,30 +892,35 @@ public class UserAuthenticationSteps extends BaseSteps {
 ## MIGRATION STRATEGY FROM CURRENT TO ENTERPRISE FRAMEWORK
 
 ### Phase 1: Infrastructure (Week 1-2)
+
 - Create new folder structure
 - Implement WaitStrategy interface & DefaultWaitStrategy
 - Create LoggerUtil with SLF4J
 - Implement enhanced ConfigReader
 
 ### Phase 2: Base Classes (Week 2-3)
+
 - Update BasePage with new methods
 - Create BaseAction classes
 - Refactor BaseSteps with dependency injection
 - Implement PageObjectManager 2.0
 
 ### Phase 3: Step Definitions (Week 3-4)
+
 - Refactor existing steps to use new patterns
 - Create shared/common steps
 - Remove duplicate step implementations
 - Add logging to all steps
 
 ### Phase 4: Reporting & Listeners (Week 4-5)
+
 - Implement Cucumber listeners
 - Add screenshot capture on failure
 - Integrate ExtentReports properly
 - Create HTML report templates
 
 ### Phase 5: Testing & Validation (Week 5-6)
+
 - Run regression tests
 - Validate all existing tests work
 - Performance testing
@@ -923,17 +930,17 @@ public class UserAuthenticationSteps extends BaseSteps {
 
 ## KEY IMPROVEMENTS SUMMARY
 
-| Aspect | Current | Enterprise-Grade |
-|--------|---------|------------------|
-| **Wait Strategy** | Mixed in utils | Centralized interface with factory |
-| **Driver Handling** | Basic ThreadLocal | Enhanced with capability builder |
-| **Logging** | System.out.println | SLF4J with structured logging |
-| **Exceptions** | Generic exceptions | Custom exception hierarchy |
-| **Configuration** | Single config file | Environment-specific configs |
-| **Step Definitions** | Large mixed files | Feature-based organization |
-| **Code Reusability** | Limited | Action layer + Components |
-| **Reporting** | Basic ExtentReports | Full listener + screenshot capture |
-| **API Testing** | Not supported | ApiClient wrapper |
-| **Retry Logic** | Not implemented | Built-in retry mechanism |
-| **Database** | Basic utilities | Transaction support + pooling |
+| Aspect               | Current             | Enterprise-Grade                   |
+|----------------------|---------------------|------------------------------------|
+| **Wait Strategy**    | Mixed in utils      | Centralized interface with factory |
+| **Driver Handling**  | Basic ThreadLocal   | Enhanced with capability builder   |
+| **Logging**          | System.out.println  | SLF4J with structured logging      |
+| **Exceptions**       | Generic exceptions  | Custom exception hierarchy         |
+| **Configuration**    | Single config file  | Environment-specific configs       |
+| **Step Definitions** | Large mixed files   | Feature-based organization         |
+| **Code Reusability** | Limited             | Action layer + Components          |
+| **Reporting**        | Basic ExtentReports | Full listener + screenshot capture |
+| **API Testing**      | Not supported       | ApiClient wrapper                  |
+| **Retry Logic**      | Not implemented     | Built-in retry mechanism           |
+| **Database**         | Basic utilities     | Transaction support + pooling      |
 

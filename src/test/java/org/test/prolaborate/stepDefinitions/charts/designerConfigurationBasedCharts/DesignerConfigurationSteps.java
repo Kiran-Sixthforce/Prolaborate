@@ -8,15 +8,18 @@ import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 import org.test.prolaborate.stepDefinitions.common.SectionSteps;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
 
 import static java.util.Collections.sort;
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;
 
-public class DesignerConfigurationSteps extends BaseSteps  {
-    
+public class DesignerConfigurationSteps extends BaseSteps {
+
     List<String> actualTypesForTwoPackage;
 
     private String getQueryFieldValue() {
@@ -121,7 +124,7 @@ public class DesignerConfigurationSteps extends BaseSteps  {
                 boolean designerConfigurationSection = getDriver().findElement(By.xpath("(//div[contains(@class,'container-fluid')])[1]")).isDisplayed();
                 System.out.println(chartType.getText() + " Designer configuration section is displayed : " + designerConfigurationSection);
                 assertTrue(designerConfigurationSection, "Testcase Fail");
-               
+
             }
         }
     }
@@ -149,8 +152,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
             boolean selectAllLevels = getDriver().findElement(By.id("0")).isSelected();
             System.out.println(chartType.getText() + " SELECT ALL LEVELS check-box checked : " + selectAllLevels);
             assertTrue(selectAllLevels, "Testcase Fail");
-            
-           
+
+
         }
     }
 
@@ -160,8 +163,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
         System.out.println(testCase);
         WebElement elementName = getDriver().findElement(By.xpath("//span[text()=' Module1 ']"));
         assertTrue(elementName.isDisplayed(), "Testcase Fail");
-        
-       
+
+
     }
 
     @Then("Diagram should not be shown in under expanded package {string}")
@@ -171,8 +174,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
         int elementName = getDriver().findElements(By.xpath("(//div[@aria-label='New wlemen'])[2]")).size();
         boolean elementNotShown = elementName == 0;
         assertTrue(elementNotShown, "Testcase Fail");
-        
-       
+
+
     }
 
     @Then("Designer configuration section should be disable state for all chart types {string}")
@@ -186,8 +189,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
             boolean designerConfigurationSection = Objects.requireNonNull(designerConfiguration.getAttribute("class")).contains("disable");
             System.out.println(chartType.getText() + " Designer configuration section is disabled : " + designerConfigurationSection);
             assertTrue(designerConfigurationSection, "Testcase Fail");
-            
-           
+
+
         }
     }
 
@@ -222,8 +225,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
         System.out.println("Expected Values  : " + expectedTypeFieldValues);
         System.out.println("Actual Values    : " + actualTypeFieldValues);
         assertEquals(actualTypeFieldValues, expectedTypeFieldValues, "Testcase Fail");
-        
-       
+
+
     }
 
     @Then("Validate all basic properties in designer configuration loads all the attributes of the selected artifact {string}")
@@ -252,8 +255,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
             System.out.println("Actual attributes: " + actualAttributes);
             assertEquals(actualAttributes, expectedAttributes, "Testcase Fail");
             actualAttributes.clear();
-            
-           
+
+
         }
     }
 
@@ -280,8 +283,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
             System.out.println("Actual TaggedValues: " + actualTaggedValues);
             assertEquals(actualTaggedValues, expectedTaggedValues, "Testcase Fail");
             actualTaggedValues.clear();
-            
-           
+
+
         }
     }
 
@@ -308,8 +311,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
             System.out.println("Actual TaggedValues: " + actualTaggedValues);
             assertEquals(actualTaggedValues, expectedTaggedValues, "Testcase Fail");
             actualTaggedValues.clear();
-            
-           
+
+
         }
     }
 
@@ -320,8 +323,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
         WebElement queryConfigurationPage = getDriver().findElement(By.xpath("(//div[contains(@class,'query-configuration')])[1]"));
         System.out.println("Query configuration page Appeared : " + queryConfigurationPage.isDisplayed());
         assertTrue(queryConfigurationPage.isDisplayed(), "Testcase Fail");
-        
-       
+
+
     }
 
     @Then("Designer configuration modal dialog should be appeared {string}")
@@ -336,8 +339,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
         System.out.println(dialogWindowText);
         assertTrue(dialogWindowText.contains(resetDescription), "Testcase Fail");//popup window reset text
         assertTrue(dialogWindowText.contains(retainDescription), "Testcase Fail");//popup window retain text
-        
-       
+
+
     }
 
     @Then("Designer configuration selected data should be retain {string}")
@@ -347,8 +350,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
         String typeShown = getDriver().findElement(By.xpath("//label/span[text()='Type']//following::ng-select[1]/div//span[contains(@class,'select-option-label')]")).getText();
         System.out.println("Type : " + typeShown);
         assertTrue(typeShown.contains("Component"), "Testcase Fail");
-        
-       
+
+
     }
 
     @Then("Designer configuration selected data should be rested {string}")
@@ -359,8 +362,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
         boolean typeRemoved = typeShown == 0;
         System.out.println("Type is removed : " + typeRemoved);
         assertTrue(typeRemoved, "Testcase Fail");
-        
-       
+
+
     }
 
     @Then("Query entry field should be disabled state {string}")
@@ -379,8 +382,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
         boolean enterQueryField = !queryField && !queryFieldText;
         System.out.println("Query enter field is not editable: " + enterQueryField);
         assertTrue(enterQueryField, "Testcase Fail");
-        
-       
+
+
     }
 
     @Then("Configuration note should be shown in bottom of the query configuration window {string}")
@@ -391,8 +394,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
         boolean confirmationNoteWindow = getDriver().findElement(By.xpath("//p[text()[normalize-space()='" + confirmationNote + "']]")).isDisplayed();
         System.out.println("confirmation Note is displayed : " + confirmationNoteWindow);
         assertTrue(confirmationNoteWindow, "Testcase Fail");
-        
-       
+
+
     }
 
     @Then("Edit auto generated query confirmation dialog window should be displayed {string}")
@@ -404,8 +407,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
         getDriver().findElement(By.xpath("//span[text()='Ok']")).click();
         System.out.println("confirmation dialog window is displayed : " + confirmationNoteWindow);
         assertTrue(confirmationNoteWindow, "Testcase Fail");
-        
-       
+
+
     }
 
     @Then("Query entry field should be editable {string}")
@@ -424,8 +427,7 @@ public class DesignerConfigurationSteps extends BaseSteps  {
         boolean enterQueryField = queryField && queryFieldText;
         System.out.println("Query enter field is editable: " + enterQueryField);
         assertTrue(enterQueryField, "Testcase Fail");
-        
-       
+
 
     }
 
@@ -440,8 +442,7 @@ public class DesignerConfigurationSteps extends BaseSteps  {
         }
         boolean checkBoxStatus = actualCheckBoxStatus.contains("true");
         assertFalse(checkBoxStatus, "Testcase Fail");
-        
-       
+
 
     }
 

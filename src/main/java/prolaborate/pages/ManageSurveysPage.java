@@ -13,17 +13,17 @@ import static prolaborate.utils.WaitUtils.waitForClickable;
 public class ManageSurveysPage extends BasePage {
 
     // --- Locators ---
-    private final By pageRoot          = By.cssSelector("app-manage-surveys-page");
-    private final By pageTitle         = By.xpath("//app-title//span[@role='heading' and normalize-space()='Manage Surveys']");
+    private final By pageRoot = By.cssSelector("app-manage-surveys-page");
+    private final By pageTitle = By.xpath("//app-title//span[@role='heading' and normalize-space()='Manage Surveys']");
     private final By templateCardsRoot = By.cssSelector("app-survey-template-cards");
-    private final By createSurveyCard  = By.cssSelector("[data-test='survey-manage-create-card']");
-    private final By mgmtTable         = By.cssSelector("app-survey-management-table");
-    private final By noSurveysTitle    = By.xpath("//app-survey-management-table//div[contains(@class,'no-data-title') and normalize-space()='No surveys found']");
-    private final By noSurveysHint     = By.cssSelector("app-survey-management-table .no-data-hint");
+    private final By createSurveyCard = By.cssSelector("[data-test='survey-manage-create-card']");
+    private final By mgmtTable = By.cssSelector("app-survey-management-table");
+    private final By noSurveysTitle = By.xpath("//app-survey-management-table//div[contains(@class,'no-data-title') and normalize-space()='No surveys found']");
+    private final By noSurveysHint = By.cssSelector("app-survey-management-table .no-data-hint");
 
     // --- Additions for testcase automation (N006-N011) ---
-    private final By tableHeaders   = By.cssSelector("app-survey-management-table table thead th");
-    private final By statusFilter   = By.cssSelector("[data-test='survey-status-filter']");
+    private final By tableHeaders = By.cssSelector("app-survey-management-table table thead th");
+    private final By statusFilter = By.cssSelector("[data-test='survey-status-filter']");
     private final By rowStatusCells = By.cssSelector("app-survey-management-table table tbody tr td.survey-status");
 
     public ManageSurveysPage(WebDriver driver) {
@@ -79,7 +79,9 @@ public class ManageSurveysPage extends BasePage {
     //     features via the existing generic steps; only the reads/actions with no reusable
     //     equivalent live here. ---
 
-    /** Column header labels of the survey management table, in order. */
+    /**
+     * Column header labels of the survey management table, in order.
+     */
     public List<String> getTableColumnHeaders() {
         WaitUtils.waitUntilVisible(mgmtTable);
         return driver.findElements(tableHeaders).stream()
@@ -88,16 +90,20 @@ public class ManageSurveysPage extends BasePage {
                 .collect(Collectors.toList());
     }
 
-    /** Applies the Status column filter for the given status value. */
+    /**
+     * Applies the Status column filter for the given status value.
+     */
     public void filterByStatus(String status) {
         waitForClickable(By.xpath("//th//span[text()='Status']/following-sibling::div")).click();
         waitForClickable(By.xpath("//p-columnfilterformelement//p-multiselect")).click();
-        By option = By.xpath("//p-multiselect-item[.='"+status+"']");
+        By option = By.xpath("//p-multiselect-item[.='" + status + "']");
         WaitUtils.waitForClickable(option).click();
         sleep();
     }
 
-    /** Status text of every survey row currently listed. */
+    /**
+     * Status text of every survey row currently listed.
+     */
     public List<String> getListedSurveyStatuses() {
         return driver.findElements(rowStatusCells).stream()
                 .map(e -> e.getText().trim())
@@ -114,7 +120,9 @@ public class ManageSurveysPage extends BasePage {
         return WaitUtils.waitUntilVisible(statusCell).getText().trim();
     }
 
-    /** True when the per-row Delete action is available for the given survey. */
+    /**
+     * True when the per-row Delete action is available for the given survey.
+     */
     public boolean isDeleteOptionVisibleForSurvey(String name) {
         By deleteOpt = By.xpath(surveyRowXpath(name)
                 + "//button[@data-test='survey-row-delete' or normalize-space()='Delete']");
@@ -125,13 +133,17 @@ public class ManageSurveysPage extends BasePage {
         }
     }
 
-    /** Opens a survey (edit/detail) by clicking its name link in the table. */
+    /**
+     * Opens a survey (edit/detail) by clicking its name link in the table.
+     */
     public void openSurvey(String name) {
         WaitUtils.waitForClickable(surveyLink(name)).click();
         WaitUtils.waitForAppReady();
     }
 
-    /** Copies a survey via its row More menu -> Copy. */
+    /**
+     * Copies a survey via its row More menu -> Copy.
+     */
     public void copySurvey(String name) {
         By more = By.xpath(surveyRowXpath(name)
                 + "//button[@data-test='survey-row-more' or contains(@aria-label,'More')]");
