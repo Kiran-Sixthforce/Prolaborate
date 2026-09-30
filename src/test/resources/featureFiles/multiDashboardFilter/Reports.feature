@@ -387,3 +387,161 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
 		Then Applied filter chip 1 should display "Name Equals ProlTask1"
 		Then Report table should contain following artifacts "ProlTask1"
+
+
+
+
+		#The Features added by saravanan as follows
+	@TC301 @TC302
+	Scenario:After applying the 'Author' property in Filter 1  blocks,
+	verify that the Report is rendered using the 'Author' property, After Edit the Filters ,
+	check if the Report  is Render with Edited Data
+
+		And  User click on "Reports" widget plus icon
+		And  User close the choose report window
+		And  User config level 0 Report with:
+			| RootPackage             | Enterprise Architecture Model > Charts2 > Application Domain > Application Repository |
+			| Source Name             | ApplicationComponents                                                                 |
+			| Type                    |                                                                                       |
+			| Stereotype              |                                                                                       |
+			| Fully Qualified Name    |                                                                                       |
+			| Filter by Property Type |                                                                                       |
+			| Property Search         |                                                                                       |
+			| Condition               |                                                                                       |
+			| Filter Value(s)         |                                                                                       |
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User click "Save" button
+		And  User click "Filters" button
+		And  User open Stereotype* dropdown
+		And  User select from dropdown "ArchiMate_ApplicationComponent"
+		And  User click "Add Filter (1/15)" button
+		And  Select a Property Name in add filter model window "Author"
+		And  Select a Condition "Equals"
+		And  Enter the Filter Value in add filter model window "Prolaborate"
+		And  User click "Apply" button
+		And  User click "View all" button
+		Then Report table should contain following artifacts "Activation System,Billing System,CRM,Customer Management,Data Relationship,MIDAS - App"
+    #
+		And  User click the applied filter chip edit icon
+		And  Select a Property Name in add filter model window "Name"
+		And  Select a Condition "Equals"
+		And  Enter the Filter Value in add filter model window "CRM"
+		And  User click "Apply" button
+		Then Report table should contain following artifacts "CRM"
+
+
+	@TC304 @TC305
+	Scenario:After applying the 'Enum' property in Filter 1  blocks, verify that the Report is rendered using the 'Enum' property, After Edit the Filters , check if the Report  is Render with Edited Datas
+
+		And  User click on "Reports" widget plus icon
+		And  User close the choose report window
+		And  User config level 0 Report with:
+			| RootPackage             | Enterprise Architecture Model > Charts2 > Application Domain > Application Repository |
+			| Source Name             | ApplicationComponents                                                                 |
+			| Type                    |                                                                                       |
+			| Stereotype              |                                                                                       |
+			| Fully Qualified Name    |                                                                                       |
+			| Filter by Property Type |                                                                                       |
+			| Property Search         |                                                                                       |
+			| Condition               |                                                                                       |
+			| Filter Value(s)         |                                                                                       |
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User click "Save" button
+		And  User click "Filters" button
+		And  User open Stereotype* dropdown
+		And  User select from dropdown "ArchiMate_ApplicationComponent"
+		And  User click "Add Filter (1/15)" button
+		And  Select a Property Name in add filter model window "demo"
+		And  Select a Condition "Includes"
+		And  User open Value dropdown
+		And  User select from dropdown "2"
+		And  User open Value dropdown
+		And  User click "Apply" button
+		And  User click "View all" button
+		Then Report table should contain following artifacts "FMS"
+    #
+		And  User click the applied filter chip edit icon
+		And  Select a Property Name in add filter model window "boolean"
+		And  Select a Condition "Includes"
+		And  User open Value dropdown
+		And  User select from dropdown "False"
+		And  User open Value dropdown
+		And  User click "Apply" button
+		Then Report table should contain following artifacts "CRM"
+
+
+	@TC307 @TC308
+	Scenario:After applying the 'Boolean' property in Filter 1  blocks, verify that the Report is rendered using the 'Boolean' property, After Edit the Filters , check if the Report  is Render with Edited Datas
+
+		And  User click on "Reports" widget plus icon
+		And  User close the choose report window
+		And  User config level 0 Report with:
+			| RootPackage             | Enterprise Architecture Model |
+			| Source Name             | DateFilter                    |
+			| Type                    |                               |
+			| Stereotype              |                               |
+			| Fully Qualified Name    |                               |
+			| Filter by Property Type |                               |
+			| Property Search         |                               |
+			| Condition               |                               |
+			| Filter Value(s)         |                               |
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User click "Save" button
+		And  User click "Filters" button
+		And  User click "Add Filter (1/15)" button
+		And  Select a Property Name in add filter model window "boolean"
+		And  Select a Condition "Includes"
+		And  User open Value dropdown
+		And  User select from dropdown "True"
+		And  User open Value dropdown
+		And  User click "Apply" button
+		And  User click "View all" button
+		Then Report table should contain following artifacts "TMS"
+    #
+		And  User click the applied filter chip edit icon
+		And  Select a Property Name in add filter model window "Date"
+		And  Select a Condition "Before"
+		And  Select a From Date "18/Jul/2025"
+		And  User click "Apply" button
+		Then Report table should contain following artifacts "Cognos"
+
+
+	@TC310 @TC311
+	Scenario:After applying the 'Date' property in Filter 1  blocks, verify that the Report is rendered using the 'Date' property,
+	After Edit the Filters , check if the Report  is Render with Edited Datas
+
+		And  User click on "Reports" widget plus icon
+		And  User close the choose report window
+		And  User config level 0 Report with:
+			| RootPackage             | Enterprise Architecture Model |
+			| Source Name             | DateFilter                    |
+			| Type                    |                               |
+			| Stereotype              |                               |
+			| Fully Qualified Name    |                               |
+			| Filter by Property Type |                               |
+			| Property Search         |                               |
+			| Condition               |                               |
+			| Filter Value(s)         |                               |
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User click "Save" button
+		And  User click "Filters" button
+		And  User click "Add Filter (1/15)" button
+		And  Select a Property Name in add filter model window "Date"
+		And  Select a Condition "Before"
+		And  Select a From Date "18/Jul/2025"
+		And  User click "Apply" button
+		And  User click "View all" button
+		Then Report table should contain following artifacts "Cognos"
+    #
+		And  User click the applied filter chip edit icon
+		And  Select a Property Name in add filter model window "demo"
+		And  Select a Condition "Includes"
+		And  User open Value dropdown
+		And  User select from dropdown "2"
+		And  User open Value dropdown
+		And  User click "Apply" button
+		Then Report table should contain following artifacts "PPM,TMS"

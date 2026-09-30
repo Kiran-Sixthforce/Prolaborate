@@ -93,6 +93,7 @@ public class DriverFactory {
         // -------- Disable password manager & autofill --------
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
+        prefs.put("profile.password_manager_leak_detection", false);
         prefs.put("autofill.profile_enabled", false);
         prefs.put("autofill.password_enabled", false);
         prefs.put("autofill.credit_card_enabled", false);

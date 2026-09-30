@@ -5,6 +5,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.locators.RelativeLocator;
 import org.test.prolaborate.base.BaseSteps;
@@ -493,14 +494,23 @@ public class UsersInRepositorySteps extends BaseSteps {
         System.out.println("Search Properly working\nTestCase Pass");
     }
 
-    @Then("Validate the user can able to change pagination value")
-    public void validate_the_user_can_able_to_change_pagination_value_rowNo() {
-        sleep();
+    /*Saravanan added the integer as argument and refresh and line 4 and 6 in this method*/
+    @Then("Validate the user can able to change pagination value to {int}")
+    public void validate_the_user_can_able_to_change_pagination_value_rowNo(Integer paginationValue) {
+
+        waitForAppReady();
+        waitForCommonLoader();
 
         getDriver().findElement(By.xpath("//p-select")).click();
-        getDriver().findElement(By.xpath("//span[text()=10]")).click();
+
+        getDriver().findElement(By.xpath("//span[text()=" + paginationValue + "]")).click();
+
         String displayedValue = getDriver().findElement(By.xpath("//p-select/span")).getText();
-        assertEquals(displayedValue, "10");
+
+        assertEquals(displayedValue, String.valueOf(paginationValue));
+
+        getDriver().navigate().refresh();
+
         System.out.println("User can change the pagination value\nTestCase Pass");
     }
 
@@ -513,7 +523,7 @@ public class UsersInRepositorySteps extends BaseSteps {
         System.out.println("Total Number of users - " + totalNumberOfUser);
         int size = getDriver().findElements(By.xpath("//td[2]")).size();
         System.out.println("Number of user shown in page one - " + size);
-        getDriver().navigate().refresh();
+//        getDriver().navigate().refresh(); //Refresh page is comment by saravanan
         assertTrue(size == numberOfUser && totalNumberOfUser != size);
         System.out.println("Entries Count is shown properly\nTestCase Pass");
     }
@@ -535,7 +545,9 @@ public class UsersInRepositorySteps extends BaseSteps {
         getDriver().findElement(By.xpath("//p-paginator//button[contains(@class,'next')]")).click();
         waitForCommonLoader();
         List<String> secondPageList = new ArrayList<>();
-        List<WebElement> secondPage = getDriver().findElements(By.xpath("//h3//span[text()='Add Existing Users']//following::tbody//td[2]"));
+        // Following line is comment by saravanan
+//        List<WebElement> secondPage = getDriver().findElements(By.xpath("//h3//span[text()='Add Existing Users']//following::tbody//td[2]"));
+        List<WebElement> secondPage = getDriver().findElements(By.xpath("//td[2]"));
         for (WebElement webElement : secondPage) {
             secondPageList.add(webElement.getText());
         }
@@ -543,7 +555,9 @@ public class UsersInRepositorySteps extends BaseSteps {
         getDriver().findElement(By.xpath("//p-paginator//button[contains(@class,'prev')]")).click();
         waitForCommonLoader();
         List<String> firstPageList = new ArrayList<>();
-        List<WebElement> firstPage = getDriver().findElements(By.xpath("//h3//span[text()='Add Existing Users']//following::tbody//td[2]"));
+        // Following line is comment by saravanan
+//        List<WebElement> firstPage = getDriver().findElements(By.xpath("//h3//span[text()='Add Existing Users']//following::tbody//td[2]"));
+        List<WebElement> firstPage = getDriver().findElements(By.xpath("//td[2]"));
         for (WebElement webElement : firstPage) {
             firstPageList.add(webElement.getText());
         }
@@ -608,93 +622,61 @@ public class UsersInRepositorySteps extends BaseSteps {
     }
 
     @Then("^Validate list should be ascending order in (User Name|Email|Type) column in Add Existing Users page$")
-    public void validate_list_should_be_ascending_order_in_column_in_Add_Existing_Users_Page(String action, DataTable dataTable) {
-        sleep();
-        List<List<String>> rows = dataTable.asLists(String.class);
-        List<String> values = rows.get(0); // [A, B, C, D]
-        String[] Type = {"Prolaborate Admin", "Prolaborate Admin", "Registered User", "Registered User"};
-        List<String> expectType = new ArrayList<>(Arrays.asList(Type));
-        System.out.println(expectType);
-        List<String> actualType = new ArrayList<>();
-        List<Boolean> list = new ArrayList<>();
-
-        switch (action) {
-            case "User Name" -> {
-                List<WebElement> nameList = getDriver().findElements(By.xpath("//tr//td[2]"));
-                for (int i = 0; i < nameList.size(); i++) {
-                    boolean startsWith = nameList.get(i).getText().startsWith(values.get(i));
-                    list.add(startsWith);
-                }
-                assertFalse(list.contains(false));
-                System.out.println("List shows ASCENDING order\nTestCase Pass");
-
-            }
-            case "Email" -> {
-                List<WebElement> nameList = getDriver().findElements(By.xpath("//tr//td[3]"));
-                for (int i = 0; i < nameList.size(); i++) {
-                    boolean startsWith = nameList.get(i).getText().startsWith(values.get(i));
-                    list.add(startsWith);
-                }
-                assertFalse(list.contains(false));
-                System.out.println("List shows ASCENDING order\nTestCase Pass");
-
-            }
-            case "Type" -> {
-                List<WebElement> nameList = getDriver().findElements(By.xpath("//tr//td[4]"));
-                for (WebElement webElement : nameList) {
-                    String startsWith = webElement.getText();
-                    actualType.add(startsWith);
-                }
-                assertEquals(actualType, expectType);
-                System.out.println("List shows ASCENDING order\nTestCase Pass");
-            }
-        }
-
+    public void validateAscendingOrder(String column) {
+        validateSortOrder(getColumnXpath(column), false);
     }
 
     @Then("^Validate list should be descending order in (User Name|Email|Type) column in Add Existing Users page$")
-    public void validate_list_should_be_descending_order_in_column_in_Add_Existing_Users_Page(String action, DataTable dataTable) {
-        sleep();
+    public void validateDescendingOrder(String column) {
+        validateSortOrder(getColumnXpath(column), true);
+    }
 
-        List<List<String>> rows = dataTable.asLists(String.class);
-        List<String> values = rows.get(0); // [A, B, C, D]
-        String[] Type = {"Registered User", "Registered User", "Prolaborate Admin", "Prolaborate Admin"};
-        List<String> expectType = new ArrayList<>(Arrays.asList(Type));
-        System.out.println(expectType);
-        List<String> actualType = new ArrayList<>();
-        List<Boolean> list = new ArrayList<>();
+    private String getColumnXpath(String column) {
+        switch (column) {
+            case "User Name":
+                return "//tbody//tr//td[2]";
 
-        switch (action) {
-            case "User Name" -> {
-                List<WebElement> nameList = getDriver().findElements(By.xpath("//tr//td[2]"));
-                for (int i = 0; i < nameList.size(); i++) {
-                    boolean startsWith = nameList.get(i).getText().startsWith(values.get(i));
-                    list.add(startsWith);
+            case "Email":
+                return "//tbody//tr//td[3]";
+
+            case "Type":
+                return "//tbody//tr//td[4]";
+
+            default:
+                throw new IllegalArgumentException("Invalid column: " + column);
+        }
+    }
+
+    private void validateSortOrder(String columnXpath, boolean descending) {
+
+        List<String> actual = new ArrayList<>();
+
+        for (int attempt = 0; attempt < 3; attempt++) {
+            try {
+                List<WebElement> elements =
+                        getDriver().findElements(By.xpath(columnXpath));
+
+                actual.clear();
+
+                for (WebElement element : elements) {
+                    actual.add(element.getText().trim());
                 }
-                assertFalse(list.contains(false));
-                System.out.println("List shows DESCENDING order\nTestCase Pass");
 
-            }
-            case "Email" -> {
-                List<WebElement> nameList = getDriver().findElements(By.xpath("//tr//td[3]"));
-                for (int i = 0; i < nameList.size(); i++) {
-                    boolean startsWith = nameList.get(i).getText().startsWith(values.get(i));
-                    list.add(startsWith);
-                }
-                assertFalse(list.contains(false));
-                System.out.println("List shows DESCENDING order\nTestCase Pass");
+                break;
 
-            }
-            case "Type" -> {
-                List<WebElement> nameList = getDriver().findElements(By.xpath("//tr//td[4]"));
-                for (WebElement webElement : nameList) {
-                    String startsWith = webElement.getText();
-                    actualType.add(startsWith);
-                }
-                assertEquals(actualType, expectType);
-                System.out.println("List shows DESCENDING order\nTestCase Pass");
+            } catch (StaleElementReferenceException e) {
+                // Table refreshed. Re-fetch elements.
             }
         }
+
+        List<String> expected = new ArrayList<>(actual);
+        Collections.sort(expected);
+
+        if (descending) {
+            Collections.reverse(expected);
+        }
+
+        assertEquals(actual, expected);
     }
 
     @And("^Select AD (user|group)$")
@@ -1061,9 +1043,11 @@ public class UsersInRepositorySteps extends BaseSteps {
     @Then("Validate if user select pagination option {int},user list shown based on pagination")
     public void validate_if_user_select_pagination_option_user_list_shown_based_on_pagination(Integer selectedRowsPerPage) {
         sleep();
-
-        getDriver().findElement(By.xpath("(//p-select//div)[2]")).click();
-        getDriver().findElement(By.xpath("//span[text()=" + selectedRowsPerPage + "]")).click();
+//        Xpath for  following two lines are changed by saravanan
+        getDriver().findElement(By.xpath("//p-select//span[@role='combobox']")).click();
+        getDriver().findElement(By.xpath("//li[@role='option' and @aria-label='" + selectedRowsPerPage + "']")).click();
+//        getDriver().findElement(By.xpath("(//p-select//div)[2]")).click();
+//        getDriver().findElement(By.xpath("//span[text()=" + selectedRowsPerPage + "]")).click();
         sleep(3000);
         int listedRowInPage = getDriver().findElements(By.xpath("//td[2]")).size();
         System.out.println("Number of user shown in page one - " + listedRowInPage);

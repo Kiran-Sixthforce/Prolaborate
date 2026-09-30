@@ -192,27 +192,17 @@ Feature: Users in Repository TestCase
 			| Type      |
 		And  User click column header "User Name"
 		Then Validate list should be ascending order in User Name column in Add Existing Users page
-			| A | B | C | D |
-
 		And  User click column header "User Name"
 		Then Validate list should be descending order in User Name column in Add Existing Users page
-			| D | C | B | A |
-
 		And  User click column header "Email"
 		Then Validate list should be ascending order in Email column in Add Existing Users page
-			| A | B | C | D |
-
 		And  User click column header "Email"
 		Then Validate list should be descending order in Email column in Add Existing Users page
-			| D | C | B | A |
-
 		And  User click column header "Type"
 		Then Validate list should be ascending order in Type column in Add Existing Users page
-			| A | B | C | D |
-
 		And  User click column header "Type"
 		Then Validate list should be descending order in Type column in Add Existing Users page
-			| D | C | B | A |
+
 
 	@TC13 @TC14 @TC15 @TC16 @TC17
 	Scenario: Checking another repository users shown in add existing user list page

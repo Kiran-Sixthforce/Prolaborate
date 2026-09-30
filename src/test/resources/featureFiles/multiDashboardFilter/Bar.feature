@@ -1958,3 +1958,65 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User click "testDashboard" in breadcrumbs
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
+
+
+
+			#The Features added by saravanan as follows
+
+	@TC434 @TC435
+	Scenario: Validating chart filter with invalid date format - Bar
+
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Bar" chart type
+		And  User config single level "Bar" chart
+
+			| RootPackage                          | Enterprise Architecture Model              |
+			| Source Name                          | DateFilter                                 |
+			| Specify Type                         |                                            |
+			| Specify Stereotype                   | ArchiMate3::ArchiMate_ApplicationComponent |
+			| Fully Qualified Name                 | true                                       |
+			| Filter by Property Type              |                                            |
+			| Property Search                      |                                            |
+			| Condition                            |                                            |
+			| Filter Value(s)                      |                                            |
+			| Y-Axis Property Type                 | Basic Properties                           |
+			| Y-Axis Property Name                 | Name                                       |
+			| Group values in Y-axis Property Type |                                            |
+			| Group values in Y-axis Property Name |                                            |
+			| Group values By                      |                                            |
+			| X-Axis By                            |                                            |
+			| X-Axis Property Type                 |                                            |
+			| X-Axis Property Name                 |                                            |
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User click "Save" button
+		And  User click on burger menu
+		And  User click on the "General Settings" option under Portal Settings
+		And  User open EA Date Format dropdown
+		And  User select from dropdown "d/M/yyyy"
+		And  User click "Save" button
+		And  User click prolaborate header
+		And  User open repository
+		And  User open top menu "Dashboards"
+		And  User select from dropdown "testDashboard"
+		And  User click "Filters" button
+		And  User click "Add Filter (1/15)" button
+
+		And  Select a Property Name in add filter model window "Date"
+		And  Select a Condition "Before"
+		And  Select a From Date "20/Jul/2025"
+		And  User click "Apply" button
+		Then Widget should display no data message "No matching records. Try adjusting your filters."
+		And  User click on burger menu
+		And  User click on the "General Settings" option under Portal Settings
+		And  User open EA Date Format dropdown
+		And  User select from dropdown "yyyy-MM-dd"
+		And  User click "Save" button
+		And  User click prolaborate header
+		And  User open repository
+		And  User open top menu "Dashboards"
+		And  User select from dropdown "testDashboard"
+		Then Chart should render based on following "CRM,Cognos"
+

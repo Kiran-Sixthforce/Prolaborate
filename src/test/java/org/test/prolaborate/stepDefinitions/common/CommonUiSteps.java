@@ -481,7 +481,7 @@ public class CommonUiSteps extends BaseSteps {
     @And("Get copy url link")
     public void getCopyUrlLink() throws IOException, UnsupportedFlavorException {
 
-        waitForAppReady();
+//        waitForAppReady(); // This line is commented by Saravanan for the issue which is come run the test whole but it not come during the test run individually
 
         String url = (String) Toolkit.getDefaultToolkit()
                 .getSystemClipboard()

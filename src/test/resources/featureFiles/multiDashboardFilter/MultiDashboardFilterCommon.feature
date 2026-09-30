@@ -1753,3 +1753,233 @@ Feature: Multi Dashboard Filters
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
 		Then Applied filter chip 1 should display "demo Includes 2"
 		Then Chart should render based on following "ProlTask1,ProlTask2"
+
+
+		#The Features added by saravanan as follows
+
+	@TC129 @TC130
+	Scenario:When you Click the Filters Button , ensure that the Model window is closed and After adding filter values and close the modal window, verify that the added values are removed
+
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Bar" chart type
+		And  User config single level "Bar" chart
+			| RootPackage                          | Enterprise Architecture Model |
+			| Source Name                          | Charts1                       |
+			| Specify Type                         |                               |
+			| Specify Stereotype                   |                               |
+			| Fully Qualified Name                 |                               |
+			| Filter by Property Type              |                               |
+			| Property Search                      |                               |
+			| Condition                            |                               |
+			| Filter Value(s)                      |                               |
+			| Y-Axis Property Type                 | Basic Properties              |
+			| Y-Axis Property Name                 | Name                          |
+			| Group values in Y-axis Property Type |                               |
+			| Group values in Y-axis Property Name |                               |
+			| Group values By                      |                               |
+			| X-Axis By                            |                               |
+			| X-Axis Property Type                 |                               |
+			| X-Axis Property Name                 |                               |
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User click "Save" button
+		And  User click "Filters" button
+		#Then Filter panel should be visible
+		And  User open Stereotype* dropdown
+		And  User select from dropdown "Module"
+		And  User click "Add Filter (1/15)" button
+		And  Select a Property Name in add filter model window "äöüandß"
+		And  Select a Condition "Includes"
+		And  User open Value dropdown
+		And  User select from dropdown "3"
+		And  User open Value dropdown
+		And  User click "Filters" button
+		Then Filter panel should be Closed
+		And  User click "Filters" button
+		Then Empty state should be shown when no stereotype is selected
+
+	@TC184
+	Scenario:In the opened 'Filter Model' window, verify that the values for 15 Filter blocks are displayed correctly
+
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Bar" chart type
+		And  User config single level "Bar" chart
+			| RootPackage                          | Enterprise Architecture Model |
+			| Source Name                          | Charts1                       |
+			| Specify Type                         |                               |
+			| Specify Stereotype                   |                               |
+			| Fully Qualified Name                 |                               |
+			| Filter by Property Type              |                               |
+			| Property Search                      |                               |
+			| Condition                            |                               |
+			| Filter Value(s)                      |                               |
+			| Y-Axis Property Type                 | Basic Properties              |
+			| Y-Axis Property Name                 | Name                          |
+			| Group values in Y-axis Property Type |                               |
+			| Group values in Y-axis Property Name |                               |
+			| Group values By                      |                               |
+			| X-Axis By                            |                               |
+			| X-Axis Property Type                 |                               |
+			| X-Axis Property Name                 |                               |
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User click "Save" button
+		And  User click "Filters" button
+		And  User open Stereotype* dropdown
+		And  User select from dropdown "Module"
+		Then Add Filter button should be enabled
+		And  User click "Add Filter (1/15)" button
+		And  Select a Property Name in add filter model window "äöüandß"
+		And  Select a Condition "Includes"
+		Then Add Filter button should be disabled
+		And  User open Value dropdown
+		And  User select from dropdown "3"
+		And  User open Value dropdown
+		And  User click "Add Filter (2/15)" button
+		And  Select a Property Name in add filter model window "boolean"
+		And  Select a Condition "Includes"
+		And  User open Value dropdown
+		And  User select from dropdown "True"
+		And  User open Value dropdown
+		And  User click "Add Filter (3/15)" button
+		And  Select a Property Name in add filter model window "Date"
+		And  Select a Condition "After"
+		And  Select a From Date "13/Jul/2025"
+		And  User click "Add Filter (4/15)" button
+		And  Select a Property Name in add filter model window "demo"
+		And  Select a Condition "Includes"
+		And  User open Value dropdown
+		And  User select from dropdown "1"
+		And  User open Value dropdown
+		And  User click "Add Filter (5/15)" button
+		And  Select a Property Name in add filter model window "أهلًاسهلًا"
+		And  Select a Condition "Includes"
+		And  User open Value dropdown
+		And  User select from dropdown "2"
+		And  User open Value dropdown
+		And  User click "Add Filter (6/15)" button
+		And  Select a Property Name in add filter model window "Добропожаловать"
+		And  Select a Condition "Includes"
+		And  User open Value dropdown
+		And  User select from dropdown "4"
+		And  User open Value dropdown
+		And  User click "Add Filter (7/15)" button
+		And  Select a Property Name in add filter model window "Started Date"
+		And  Select a Condition "After"
+		And  Select a From Date "11/Aug/2022"
+		And  User click "Add Filter (8/15)" button
+		And  Select a Property Name in add filter model window "Integer"
+		And  Select a Condition "Is Empty"
+		And  User click "Add Filter (9/15)" button
+		And  Select a Property Name in add filter model window "End Date"
+		And  Select a Condition "Is Empty"
+		And  User click "Add Filter (10/15)" button
+		And  Select a Property Name in add filter model window "Iteration"
+		And  Select a Condition "Includes"
+		And  User open Value dropdown
+		And  User select from dropdown "Milestone 1"
+		And  User open Value dropdown
+		And  User click "Add Filter (11/15)" button
+		And  Select a Property Name in add filter model window "Prol Priority"
+		And  Select a Condition "Includes"
+		And  User open Value dropdown
+		And  User select from dropdown "High"
+		And  User open Value dropdown
+		And  User click "Add Filter (12/15)" button
+		And  Select a Property Name in add filter model window "Prol Status"
+		And  Select a Condition "Includes"
+		And  User open Value dropdown
+		And  User select from dropdown "Unplanned"
+		And  User open Value dropdown
+		And  User click "Add Filter (13/15)" button
+		And  Select a Property Name in add filter model window "Release Versions"
+		And  Select a Condition "Includes"
+		And  User open Value dropdown
+		And  User select from dropdown "V4.4.1"
+		And  User open Value dropdown
+		And  User click "Add Filter (14/15)" button
+		And  Select a Property Name in add filter model window "Name"
+		And  Select a Condition "Equals"
+		And  Enter the Filter Value in add filter model window "Module1"
+    #And  Store all configured filters for validation
+		And  User click "Apply" button
+		And  User click "Filters" button
+    #Then All configured filters should be displayed correctly
+		And  User expand filter row 1
+		Then Selected filter should show property "äöüandß", condition "Includes" and value "3"
+		And User expand filter row 2
+		Then Selected filter should show property "boolean", condition "Includes" and value "True"
+		And User expand filter row 3
+		Then Selected filter should show property "Date", condition "After" and value "13/07/2025"
+		And User expand filter row 4
+		Then Selected filter should show property "demo", condition "Includes" and value "1"
+		And User expand filter row 5
+		Then Selected filter should show property "أهلًاسهلًا", condition "Includes" and value "2"
+		And User expand filter row 6
+		Then Selected filter should show property "Добропожаловать", condition "Includes" and value "4"
+		And User expand filter row 7
+		Then Selected filter should show property "Started Date", condition "After" and value "11/08/2022"
+		And User expand filter row 8
+		Then Selected filter should show property "Integer", condition "Is Empty" and value ""
+		And User expand filter row 9
+		Then Selected filter should show property "End Date", condition "Is Empty" and value ""
+		And User expand filter row 10
+		Then Selected filter should show property "Iteration", condition "Includes" and value "Milestone 1"
+		And User expand filter row 11
+		Then Selected filter should show property "Prol Priority", condition "Includes" and value "High"
+		And User expand filter row 12
+		Then Selected filter should show property "Prol Status", condition "Includes" and value "Unplanned"
+		And User expand filter row 13
+		Then Selected filter should show property "Release Versions", condition "Includes" and value "V4.4.1"
+		And User expand filter row 14
+		Then Selected filter should show property "Name", condition "Equals" and value "Module1"
+
+
+	@TC433
+	Scenario: Check that the chart is rendered properly  when change the  Property
+
+		And  User click on "Charts" widget plus icon
+		And  User close the choose report window
+		And  User choose "Bar" chart type
+		And  User config single level "Bar" chart
+
+			| RootPackage                          | Enterprise Architecture Model |
+			| Source Name                          | Charts1                       |
+			| Specify Type                         |                               |
+			| Specify Stereotype                   | ProlTask                      |
+			| Fully Qualified Name                 |                               |
+			| Filter by Property Type              |                               |
+			| Property Search                      |                               |
+			| Condition                            |                               |
+			| Filter Value(s)                      |                               |
+			| Y-Axis Property Type                 | Basic Properties              |
+			| Y-Axis Property Name                 | Name                          |
+			| Group values in Y-axis Property Type |                               |
+			| Group values in Y-axis Property Name |                               |
+			| Group values By                      |                               |
+			| X-Axis By                            |                               |
+			| X-Axis Property Type                 |                               |
+			| X-Axis Property Name                 |                               |
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User click "Save" button
+		And  User click "Filters" button
+		And  User click "Add Filter (1/15)" button
+		And  Select a Property Name in add filter model window "Date"
+		And  Select a Condition "Between"
+		Then Multiple Date picker field should be shown
+		And  Select a From Date "17/Jul/2025"
+		And  Select a To Date "19/Jul/2025"
+		And  User click "Apply" button
+		Then Chart should render based on following "ProlTask2"
+		And  User click the applied filter chip edit icon
+		And  Select a Property Name in add filter model window "Name"
+		And  Select a Condition "Equals"
+		And  Enter the Filter Value in add filter model window "ProlTask1"
+		Then Chart should render based on following "ProlTask1"
+
