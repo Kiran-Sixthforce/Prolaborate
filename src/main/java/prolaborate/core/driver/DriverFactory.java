@@ -79,7 +79,7 @@ public class DriverFactory {
 
         // -------- Fresh Chrome Profile (NO INCOGNITO) --------
 //        String profilePath = ConfigReader.get("chrome.profile.dir") + "/Automation_Run_" + System.currentTimeMillis();
-        String profilePath = ConfigReader.get("chrome.profile.dir") + "/Automation_Run_" + java.util.UUID.randomUUID().toString();
+        String profilePath = ConfigReader.get("chrome.profile.dir") + "/Automation_Run_" + java.util.UUID.randomUUID();
         options.addArguments("user-data-dir=" + profilePath);
 
         // -------- Download & Browser Preferences --------

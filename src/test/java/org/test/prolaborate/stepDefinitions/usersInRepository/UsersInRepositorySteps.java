@@ -383,8 +383,8 @@ public class UsersInRepositorySteps extends BaseSteps {
         System.out.println("Search Field is Available\nTestCase Pass");
     }
 
-    @Then("Validating search results shown properly based on username {string}")
-    public void validating_search_results_shown_properly_based_on_username(String testCase) {
+    @Then("Validating search results shown properly based on username")
+    public void validating_search_results_shown_properly_based_on_username() {
         waitForAppReady();
         waitForCommonLoader();
 
@@ -632,19 +632,12 @@ public class UsersInRepositorySteps extends BaseSteps {
     }
 
     private String getColumnXpath(String column) {
-        switch (column) {
-            case "User Name":
-                return "//tbody//tr//td[2]";
-
-            case "Email":
-                return "//tbody//tr//td[3]";
-
-            case "Type":
-                return "//tbody//tr//td[4]";
-
-            default:
-                throw new IllegalArgumentException("Invalid column: " + column);
-        }
+        return switch (column) {
+            case "User Name" -> "//tbody//tr//td[2]";
+            case "Email" -> "//tbody//tr//td[3]";
+            case "Type" -> "//tbody//tr//td[4]";
+            default -> throw new IllegalArgumentException("Invalid column: " + column);
+        };
     }
 
     private void validateSortOrder(String columnXpath, boolean descending) {
