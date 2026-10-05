@@ -99,7 +99,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Cards" widget plus icon
-    Then Validate Designer Configuration browser section of create card widget should contain "Integration map" "TC17 Check whether Artifacts based on Sections is displayed on Designer Configuration Page under Browser Selection"
+    Then Repository Browser should contain the following packages "Integration map"
 
   @TC20
   Scenario: TC20 Check whether Select All levels option can be Checked under specification
@@ -185,7 +185,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User find artifact from selected source "Module1"
-    Then Validate find button clicked artifact should be highlighted in browser "Module1" "TC25 Check whether Items can be viewed in Source Selection when Eye Button is Clicked"
+    Then Artifact should be highlighted in browser "Module1"
 
   @TC30 @TC31
   Scenario: TC30 Check whether Specify Type dropdown is displayed under Designer Configuration

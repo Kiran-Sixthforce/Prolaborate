@@ -41,7 +41,7 @@ Feature: Select all level feature TestCases
     And  User Unchecked select all levels
     And User expand the "Enterprise Architecture Model"
     And User select "LifeCycleRoadMap" from source selection
-    Then Validate the child elements should be selected "LifeCycleRoadMap" "TC01 Check if a selected package alone get added when user choose a package with children packages while Select All level option is disabled"
+		Then Level one artifacts only should be selected for "LifeCycleRoadMap"
 
   @tag3
   Scenario: TC03 Check if the parent element alone get selected when user select package with second level children while select all levels option is disabled
@@ -101,7 +101,7 @@ Feature: Select all level feature TestCases
     Then Validate User should able to remove package and children when uncheck package "Charts1" "TC05 Check if the user can remove  package and its children elements through repository browser while select all level disabled"
 
   @tag6
-  Scenario: TC06 Check if the all levels of sub packages, elements get selected when a parent package is choosed while select all levels option enabled
+  Scenario: TC06 Check if the all levels of sub packages, elements get selected when a parent package is chose while select all levels option enabled
 
     When User open repository
     And  User click on burger menu
@@ -118,7 +118,7 @@ Feature: Select all level feature TestCases
     Then Validate the child elements and packages should be selected "LifeCycleRoadMap" "TC01 Check if a selected package alone get added when user choose a package with children packages while Select All level option is disabled"
 
   @tag7
-  Scenario: TC07 Check if the all levels of sub packages, elements get selected and gray out when a parent package is choosed while select all levels option enabled
+  Scenario: TC07 Check if the all levels of sub packages, elements get selected and gray out when a parent package is chose while select all levels option enabled
 
     When User open repository
     And  User click on burger menu
@@ -132,7 +132,7 @@ Feature: Select all level feature TestCases
     And User choose "Road Map" chart type
     And User expand the "Enterprise Architecture Model"
     And User select "LifeCycleRoadMap" from source selection
-    Then Validate the child elements and packages should be grayout "LifeCycleRoadMap" "TC07 Check if the all levels of sub packages, elements get selected and gray out when a parent package is choosed while select all levels option enabled"
+    Then All level artifacts should be grayout "LifeCycleRoadMap"
 
   @tag8
   Scenario: TC08 Check if the select all level option disabled  user can't uncheck the sub packages, elements which are selected recursively
@@ -192,7 +192,8 @@ Feature: Select all level feature TestCases
     And User expand the "ApplicationComponents"
     And User expand the "Customer Management"
     And User select "Applications - By Vendor" from source selection
-    Then Validate all the hierarchical parent artifacts should be disabled "Applications - By Vendor" "TC10 Check if a children element in 12 th level package is selected then all its hierarchical parent packages /elements get grayed out while select all level is enabled"
+		Then All the hierarchical parent artifacts should be disabled "Applications - By Vendor"
+#    Then Validate all the hierarchical parent artifacts should be disabled "Applications - By Vendor" "TC10 Check if a children element in 12 th level package is selected then all its hierarchical parent packages /elements get grayed out while select all level is enabled"
 
   @tag11
   Scenario: TC11 Check if the parent package is selected non recursively then it will gray out when select all levels option is enabled
@@ -210,7 +211,7 @@ Feature: Select all level feature TestCases
     And  User Unchecked select all levels
     And User expand the "Enterprise Architecture Model"
     And User select "Charts1" from source selection
-    Then Validate selected package should be disabled when select all level checkbox checked "Charts1" "TC11 Check if the parent  package is selected non recursively then it will gray out when select all levels option is enabled"
+    Then Selected package should be disabled "Charts1"
 
   @tag12
   Scenario: TC12 Check if the children elements/packages gray out in recursive selection still be the same when select All level option is disabled
@@ -264,7 +265,8 @@ Feature: Select all level feature TestCases
     And User expand the "Enterprise Architecture Model"
     And User select "Charts1" from source selection
     And User remove artifact from selected source "Charts1"
-    Then Validate package only should unchecked in browser child elements should be checked "Charts1" "TC14 Check when select all level is disabled the Parent package alone get unchecked when we remove that package from selected items"
+		Then Following artifact should be unchecked "Charts1"
+		Then Level one artifacts only should be selected for "Charts1"
 
   @tag15
   Scenario: TC15 Check if all level elements/packages get unchecked when the recursively selected package is removed from selected items list
@@ -320,5 +322,5 @@ Feature: Select all level feature TestCases
     And User expand the "Enterprise Architecture Model"
     And User select "Charts1" from source selection
     And User find artifact from selected source "Module1"
-    Then Validate find button clicked artifact should be highlighted in browser "Module1" "TC17 Check if the find in browser option locate the elements/packages in browser"
+    Then Artifact should be highlighted in browser "Module1"
 

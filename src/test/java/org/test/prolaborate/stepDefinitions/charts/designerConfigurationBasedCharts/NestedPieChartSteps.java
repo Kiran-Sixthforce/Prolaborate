@@ -16,6 +16,7 @@ import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.scroll;
 import static prolaborate.utils.WaitUtils.sleep;
+import static prolaborate.utils.WaitUtils.waitForAppReady;
 
 public class NestedPieChartSteps extends BaseSteps  {
     
@@ -32,15 +33,15 @@ public class NestedPieChartSteps extends BaseSteps  {
     }
 
     //tag2
-    @Then("select all level check box should be checked {string}")
-    public void selectAllLevelCheckBoxShouldBeCheckedRow(String testCase){
-        sleep();
-        System.out.println(testCase);
-        boolean selectAllLevelCheckBox = getDriver().findElement(By.id("0")).isSelected();
-        assertTrue(selectAllLevelCheckBox, "-->TestCase Fail<--\nSelect all level check box is unchecked");
-        System.out.println("-->TestCase pass<--\nSelect all level check box is checked");
-        
+    @Then("^select all level check box should be (checked|unchecked)$")
+    public void selectAllLevelCheckBoxShouldBe(String expectedState){
+        waitForAppReady();
 
+        boolean actualState = getDriver().findElement(By.id("0")).isSelected();
+        boolean expectedStateValue = expectedState.equalsIgnoreCase("checked");
+        assertEquals(actualState, expectedStateValue,
+                "Select all level checkbox state mismatch. Expected: "
+                        + expectedState + ", Actual: " + (actualState ? "checked" : "unchecked"));
     }
 
     //tag3

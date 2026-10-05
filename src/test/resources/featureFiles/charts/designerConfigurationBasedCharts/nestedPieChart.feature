@@ -34,7 +34,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click on "Charts" widget plus icon
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
-    Then select all level check box should be checked "TC02 Check if the Select All Levels toggle is ON by default"
+    Then select all level check box should be checked
 
   @tag3
   Scenario: TC03 Check if the Packages under the Choose packages are from the Sections
@@ -108,7 +108,7 @@ Feature: Nested Pie chart widget TestCases
 		And  User Unchecked select all levels
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
-    Then Validate the child elements should be selected "LifeCycleRoadMap" "TC07 Check if the Children packages are not selected when a package is chose under Select All Levels Off mode"
+		Then Level one artifacts only should be selected for "LifeCycleRoadMap"
 
    @tag7
   Scenario: TC08 Check if the Selected Packages are added to the selected source section below the Choose Package section

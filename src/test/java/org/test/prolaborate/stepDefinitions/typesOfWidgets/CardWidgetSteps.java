@@ -20,6 +20,7 @@ import java.awt.datatransfer.UnsupportedFlavorException;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -236,20 +237,24 @@ public class CardWidgetSteps extends BaseSteps  {
         System.out.println("Designer Configuration displayed\nTestcase Pass");
     }
 
-    @Then("Validate Designer Configuration browser section of create card widget should contain {string} {string}")
-    public void validateDesignerConfigurationBrowserSectionOfCreateCardWidgetShouldContain(String packages, String testCase) {
-        sleep();
-        System.out.println(testCase);
-        List<String> expectedPackages = new ArrayList<>(List.of(packages.split(",")));
-        List<String> actualPackages = new ArrayList<>();
-        List<WebElement> browserPackages = getDriver().findElements(By.xpath("//app-tree-repository//p-treenode//span[text()]"));
-        for (WebElement browserPackage : browserPackages) {
-            actualPackages.add(browserPackage.getText().trim());
-        }
-        sort(expectedPackages);
-        sort(actualPackages);
-        assertEquals(actualPackages, expectedPackages, "Artifacts not listed based on section\nTestcase Fail");
-        System.out.println("Artifacts listed based on section\nTestcase Pass");
+    @Then("Repository Browser should contain the following packages {string}")
+    public void repositoryBrowserShouldContainTheFollowingPackages (String packages) {
+        waitForAppReady();
+
+        List<String> expectedPackages = Arrays.stream(packages.split(","))
+                .map(String::trim)
+                .sorted()
+                .toList();
+
+        List<String> actualPackages = getDriver()
+                .findElements(By.xpath("//app-tree-repository//p-treenode//span[text()]"))
+                .stream()
+                .map(WebElement::getText)
+                .map(String::trim)
+                .sorted()
+                .toList();
+
+        assertEquals(actualPackages, expectedPackages, "Artifacts not listed based on section");
     }
 
     @Then("Validate recursive icon should be shown for following artifacts {string} {string}")

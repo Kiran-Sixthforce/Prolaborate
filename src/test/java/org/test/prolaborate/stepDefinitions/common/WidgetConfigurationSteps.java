@@ -218,9 +218,23 @@ public class WidgetConfigurationSteps extends BaseSteps {
 
     @And("User (Checked|Unchecked) select all levels$")
     public void userSelectAllLevels(String checkBox) {
-        sleep();
-        System.out.println("Select all levels : " + checkBox);
-        getDriver().findElement(By.id("0")).click();
+        waitForAppReady();
+
+        WebElement selectAllLevels = getDriver().findElement(By.id("0"));
+
+        boolean isCurrentlyChecked = selectAllLevels.isSelected();
+        boolean shouldBeChecked = checkBox.equalsIgnoreCase("Checked");
+
+        System.out.println(
+                "Select all levels | Expected: " +
+                        (shouldBeChecked ? "Checked" : "Unchecked") +
+                        " | Actual: " +
+                        (isCurrentlyChecked ? "Checked" : "Unchecked")
+        );
+
+        if (isCurrentlyChecked != shouldBeChecked) {
+            selectAllLevels.click();
+        }
     }
 
     @And("User click on configure of Widget {string}")
@@ -344,7 +358,7 @@ public class WidgetConfigurationSteps extends BaseSteps {
     @And("User find artifact from selected source {string}")
     public void userFindArtifactFromSelectedSource(String artifactName) {
         waitForCommonLoader();
-        getDriver().findElement(By.xpath("//p[text()='" + artifactName + "']/following-sibling::fa-icon")).click();//find icon
+        getDriver().findElement(By.xpath("//p[text()='" + artifactName + "']/following-sibling::fa-icon | //fa-icon[@data-test-name='"+artifactName+"']")).click();//find icon
     }
 
     @And("User config level {int} Report with:")

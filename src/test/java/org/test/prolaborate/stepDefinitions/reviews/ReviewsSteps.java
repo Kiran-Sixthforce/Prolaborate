@@ -65,12 +65,14 @@ public class ReviewsSteps extends BaseSteps {
 
     @Then("Moderator checkbox for {string} should not be editable")
     public void moderatorCheckboxForReviewCreatorShouldNotBeEditable(String creatorName) {
+        waitForAppReady();
         assertFalse(reviewPage().isContributorModeratorEditable(creatorName),
                 "Moderator checkbox should not be editable for : " + creatorName);
     }
 
     @Then("{string} should not be removable from review")
     public void shouldNotBeRemovableFromReview(String creatorName) {
+        waitForAppReady();
         assertFalse(reviewPage().isContributorRemovable(creatorName),
                 "Review creator should not be removable: " + creatorName);
     }
@@ -96,6 +98,7 @@ public class ReviewsSteps extends BaseSteps {
         waitForCommonLoader();
         By groupsTab = By.xpath("//app-create-review-step-three-section//a[normalize-space()='Groups']");
         WaitUtils.waitForClickable(groupsTab).click();
+        sleep();
         List<String> expected = table.asList();
         List<String> actual = reviewPage().getPickerNames();
 
@@ -368,6 +371,17 @@ public class ReviewsSteps extends BaseSteps {
         assertEquals(actualItems.size(), expectedItems.size(), "Review item count mismatch.");
 
         assertTrue(actualItems.containsAll(expectedItems), "Review item list mismatch.");
+    }
+
+    @Then("Review items list should be empty")
+    public void reviewItemsListShouldBeEmpty() {
+
+        List<String> actualItems = reviewPage().getReviewItemNames();
+
+        System.out.println("Actual Review Items: " + actualItems);
+
+        assertTrue(actualItems.isEmpty(),
+                "Review items list should be empty, but found: " + actualItems);
     }
 
     @And("User remove item from review {string}")

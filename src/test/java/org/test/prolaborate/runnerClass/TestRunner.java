@@ -4,7 +4,7 @@ import io.cucumber.testng.AbstractTestNGCucumberTests;
 import io.cucumber.testng.CucumberOptions;
 
 @CucumberOptions(
-        features = "src/test/resources/featureFiles/reviews/create/ReviewSettings.feature",
+        features = "",
 
         glue = {"org.test.prolaborate.stepDefinitions",
                 "org.test.prolaborate.hooks"},
@@ -12,7 +12,7 @@ import io.cucumber.testng.CucumberOptions;
         plugin = {"pretty",
                 "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"},
         dryRun = false,
-        tags = "@TC18")
+        tags = "")
 public class TestRunner extends AbstractTestNGCucumberTests {
 
 }

@@ -84,7 +84,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click on "Charts" widget plus icon
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
-		And  User Checked select all levels
+		And  User Unchecked select all levels
 		And  User expand the "Enterprise Architecture Model"
 		And  User expand the "Integration map"
 		And  User expand the "TestPackage1"

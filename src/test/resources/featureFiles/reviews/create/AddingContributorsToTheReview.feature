@@ -190,7 +190,7 @@ Feature: Adding Contributors To Review
 			| Registered User    |
 			| Autotest user      |
 			| Autotest groupuser |
-			| Signup User        |
+			| Signup user        |
 			| test user1         |
 			| kiran kumar        |
 
@@ -327,6 +327,7 @@ Feature: Adding Contributors To Review
 
 		And  User click "Change Status" button
 		And  User click "Set as Moderator" button
+		And  User click "Change Status" button
 		And  User click "Set as Approver" button
 
 		Then Contributor "Admin User" should have role "Approver"

@@ -42,7 +42,7 @@ public class ReviewPage extends BasePage {
     private final By selectedContributorNames = By.cssSelector("app-create-review-right-section " +
                     "div[class^='d-flex align-items-center'] > div:last-child");
 
-    private final By reviewItemNames = By.cssSelector("div[data-test='review-item-open-link']");
+    private final By reviewItemNames = By.cssSelector("div[data-test='review-item-open-link'], app-create-review-step-two-right-section a");
 
     private final By reviewContributorNames = By.xpath(
             "//app-review-detail-view-charts-status-contributors//tbody//tr//td[1]");

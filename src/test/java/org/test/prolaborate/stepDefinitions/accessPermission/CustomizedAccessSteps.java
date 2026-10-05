@@ -4,6 +4,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.jspecify.annotations.NonNull;
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 
@@ -207,12 +208,30 @@ public class CustomizedAccessSteps extends BaseSteps {
         assertEquals(addElement,2);
     }
 
-    @And("Select artifact in repository browser {string}")
-    public void selectArtifactInRepositoryBrowser(String artifactName) {
+    @And("^(Select|Unselect) artifact in repository browser \"([^\"]*)\"$")
+    public void selectOrUnselectArtifactInRepositoryBrowser(String action, String artifactName) {
+
         waitForAppReady();
         waitForCommonLoader();
-        waitForClickable(By.xpath("//li[@role='treeitem' and @aria-label='" + artifactName + "']/div")).click();
-        selectedRepositoryBrowser = artifactName;
+
+        WebElement artifact = getDriver().findElement(
+                By.xpath("//li[@role='treeitem' and @aria-label='" + artifactName + "']"));
+
+        boolean isSelected = "true".equalsIgnoreCase(artifact.getAttribute("aria-checked"));
+
+        boolean shouldBeSelected = action.equalsIgnoreCase("Select");
+
+        if (isSelected != shouldBeSelected) {
+            try {
+                WebElement checkbox = artifact.findElement(By.cssSelector("p-checkbox"));
+                checkbox.click();
+            } catch (NoSuchElementException e) {
+                // Some artifacts may not contain a checkbox
+                artifact.click();
+            }
+        }
+
+        selectedRepositoryBrowser = shouldBeSelected ? artifactName : null;
     }
 
     @And("Note the artifacts under the selected package {string}")

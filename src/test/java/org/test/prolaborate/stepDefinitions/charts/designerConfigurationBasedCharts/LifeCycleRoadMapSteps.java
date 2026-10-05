@@ -117,7 +117,17 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
             assert iconClass != null;
             boolean isPackage = iconClass.contains("Package");
 
-            System.out.println("RelativeLevel: " + relativeLevel + " | Status: " + status + " | Type: " + iconClass);
+            String nodeName = node.getAttribute("aria-label");
+
+            String type = isPackage ? "Package" : "Element/Diagram";
+
+            System.out.printf(
+                    "%-35s %-5d %-7s %-20s%n",
+                    nodeName,
+                    relativeLevel,
+                    status,
+                    type
+            );
 
             boolean shouldBeSelected = !isPackage && relativeLevel == 1;
             assertEquals(status, String.valueOf(shouldBeSelected),
@@ -130,29 +140,31 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         }
     }
 
-    @Then("All level artifacts should be selected for {string}")
-    public void allLevelArtifactsShouldBeSelectedFor(String artifactName) {
+    @Then("^All level artifacts should be (selected|unselected) for \"([^\"]*)\"$")
+    public void allLevelArtifactsShouldBeFor(String expectedState, String artifactName) {
         waitForCommonLoader();
 
-        WebElement parent = getDriver().findElement(By.xpath("//li[@role='treeitem' and @aria-label='" + artifactName + "']"));
+        WebElement parent = getDriver().findElement(
+                By.xpath("//li[@role='treeitem' and @aria-label='" + artifactName + "']"));
 
-        int parentLevel = Integer.parseInt(Objects.requireNonNull(parent.getAttribute("aria-level")));
+        boolean expectedChecked = expectedState.equalsIgnoreCase("Selected");
+
+        String parentStatus = parent.getAttribute("aria-checked");
 
         // parent
-        assertEquals(parent.getAttribute("aria-checked"), "true", "Parent should be selected");
+        assertEquals(parentStatus, String.valueOf(expectedChecked), "Parent should be selected");
 
         List<WebElement> allNodes = parent.findElements(By.xpath(".//li"));
 
         for (WebElement node : allNodes) {
 
-            int nodeLevel = Integer.parseInt(Objects.requireNonNull(node.getAttribute("aria-level")));
-            int relativeLevel = nodeLevel - parentLevel;
-
+            String nodeName = node.getAttribute("aria-label");
             String status = node.getAttribute("aria-checked");
 
-            System.out.println("RelativeLevel: " + relativeLevel + " | Status: " + status);
-
-            assertEquals(status, "true", "All levels are not selected");
+            assertEquals(status, String.valueOf(expectedChecked), "Artifact: " + nodeName +
+                    " | Expected: " + expectedState +
+                    " | Actual: " +
+                    (Boolean.parseBoolean(status) ? "Selected" : "Unselected"));
 
         }
     }
