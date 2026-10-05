@@ -162,7 +162,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Apply" button
 		Then Filter panel should be Closed
 	  And  User click the applied filter chip edit icon
-		Then Selected filter should shown in filter block property "demo" and value "2"
+		Then Selected filter should show property "demo", condition "Includes" and value "2"
 
 	@TC035 @TC036
 	Scenario: Validating browser refresh in Stacked Column
@@ -204,7 +204,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Apply" button
 		And  User performs browser action Refresh
 		And  User click the applied filter chip edit icon
-		Then Selected filter should shown in filter block property "demo" and value "2"
+		Then Selected filter should show property "demo", condition "Includes" and value "2"
 
 	@TC047 @TC048 @TC049
 	Scenario: Validating Filter Values is shown according Match Type in Stacked Column
@@ -309,7 +309,7 @@ Feature: Dashboard Filter Scenarios
 		Then Applied filter chips should show stereotype "Stereotype: ArchiMate_ApplicationComponent"
 		Then Applied filter chips should show filters "demo Includes 2"
 		And  User click the applied filter chip edit icon
-		Then Selected filter should shown in filter block property "demo" and value "2"
+		Then Selected filter should show property "demo", condition "Includes" and value "2"
 
 	@TC057 @TC058
 	Scenario: Validating Applied Filters by chart with filter by property in Stacked Column

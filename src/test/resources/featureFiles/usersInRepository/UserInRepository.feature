@@ -133,7 +133,7 @@ Feature: Users in Repository TestCase
 		And  User click "Add User" button
 		And  User click "Add Existing Users" button
 		Then Search option should be shown "TC03 Check whether Search option is available"
-		Then Validating search results shown properly based on username "TC04 Check whether Search shows results based on User Name"
+		Then Validating search results shown properly based on username
 		Then Validating search results shown properly based on mail "TC05 Check whether Search shows results based on Email"
 		Then Validating search results shown properly based on type "TC06 Check whether Search shows results based on Type of User"
 		Then Validating search results shown based on search content contains "TC07 Check whether it shows results based on search content contains"
@@ -142,7 +142,7 @@ Feature: Users in Repository TestCase
 		Then Validate column search results is shown properly based on search (column 3) (searchContent 2) "TC27 Check whether Search Option based on Email  Below  Email Column should display results as per search"
 		Then Validate type column search results is shown properly based on search (searchContent "Prolaborate Admin") "TC36 Check whether Search Option based on Type of User  Below  Type of User Column should display results as per search"
 
-	@TC08 @TC09 @TC10 @TC75 @TC76 @TC77 @TC78
+	@TC08 @TC09 @TC10 @TC75 @TC76 @TC77 @TC78 @AddExistingUser
 	Scenario: Checking Pagination in add existing user list page
 
 		And  User click on burger menu
@@ -164,8 +164,8 @@ Feature: Users in Repository TestCase
 		And  User click "Add User" button
 		And  User click "Add Existing Users" button
 		Then Pagination option should be shown
-		Then Validate the user can able to change pagination value
-		Then Validate the user limit is reached 20 then balance user is shown in next page
+		Then Validate the user can able to change pagination value to 20
+		Then Validate the user limit is reached 10 then balance user is shown in next page
 		Then Validate Next and previous should be shown
 		Then Validate next and previous button redirect to respective page
 		Then Validate FirstPage FinalPage Option is shown "TC77 Check whether First Page/Final Page Option is Available"
@@ -192,27 +192,17 @@ Feature: Users in Repository TestCase
 			| Type      |
 		And  User click column header "User Name"
 		Then Validate list should be ascending order in User Name column in Add Existing Users page
-			| A | B | C | D |
-
 		And  User click column header "User Name"
 		Then Validate list should be descending order in User Name column in Add Existing Users page
-			| D | C | B | A |
-
 		And  User click column header "Email"
 		Then Validate list should be ascending order in Email column in Add Existing Users page
-			| A | B | C | D |
-
 		And  User click column header "Email"
 		Then Validate list should be descending order in Email column in Add Existing Users page
-			| D | C | B | A |
-
 		And  User click column header "Type"
 		Then Validate list should be ascending order in Type column in Add Existing Users page
-			| A | B | C | D |
-
 		And  User click column header "Type"
 		Then Validate list should be descending order in Type column in Add Existing Users page
-			| D | C | B | A |
+
 
 	@TC13 @TC14 @TC15 @TC16 @TC17
 	Scenario: Checking another repository users shown in add existing user list page
@@ -1008,18 +998,23 @@ Feature: Users in Repository TestCase
 		And  User click on the "Users" option under Repository Configuration
 		Then Validate user is listed with name "kiran kumar", email "kiran.elangovan@6thforce.com", type "Identity Provider User" and status "Active"
 
-	@Pagination_in_repository_user_list @TC01 @TC02 @TC03 @TC04 @TC05 @TC06 @TC07
+	@Pagination_in_repository_user_list @UserTable
 	Scenario: checking Pagination in repository user list page
 
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
 		Then Pagination option should be shown
+#    Change form 10 to 20
 		Then The pagination should be by default "20"
-		Then Validate the user can able to change pagination value
+		Then Validate the user can able to change pagination value to 10
+    #Change from 100 to 50
 		And  Adding multiple number of users in portal (i = 50)
+#    Change form 10 to 20
 		Then Validate the user limit is reached 20 then balance user is shown in next page
+    # Change from 20 to 30
 		Then Validate if user select pagination option 30,user list shown based on pagination
+#    Change from 100 to 50
 		Then Validate if user select pagination option 50,user list shown based on pagination
 		Then Validate Next and previous should be shown
 		Then Validate next and previous button redirect to respective page
@@ -1055,7 +1050,7 @@ Feature: Users in Repository TestCase
 		And  User click "Add User" button
 		And  User enter the user credentials userNo 2
 		And  User click "Save" button
-		Then Validating search results shown properly based on username "TC03 check if based on value enter in search options ,only shown in datatable"
+		Then Validating search results shown properly based on username
 		And  User click "Add User" button
 		And  User enter the valid user credentials "@" "$"
 		And  User click "Save" button
