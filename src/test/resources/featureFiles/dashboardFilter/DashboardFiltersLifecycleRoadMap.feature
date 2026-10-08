@@ -133,7 +133,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Apply" button
 		Then Filter panel should be Closed
 	  And  User click the applied filter chip edit icon
-		Then Selected filter should shown in filter block property "demo" and value "2"
+		Then Selected filter should show property "demo", condition "Includes" and value "2"
 
 	@TC035 @TC036
 	Scenario: Validating browser refresh in LifeCycle Road Map
@@ -168,7 +168,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Apply" button
 		And  User performs browser action Refresh
 		And  User click the applied filter chip edit icon
-		Then Selected filter should shown in filter block property "demo" and value "2"
+		Then Selected filter should show property "demo", condition "Includes" and value "2"
 
 	@TC047 @TC048 @TC049
 	Scenario: Validating Filter Values is shown according Match Type in LifeCycle Road Map
@@ -252,7 +252,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Apply" button
 		Then Applied filter chips should show filters "demo Includes 2"
 		And  User click the applied filter chip edit icon
-		Then Selected filter should shown in filter block property "demo" and value "2"
+		Then Selected filter should show property "demo", condition "Includes" and value "2"
 
 	@TC057 @TC058
 	Scenario: Validating Applied Filters by chart with filter by property in LifeCycle Road Map

@@ -58,6 +58,11 @@ public final class ClickUtils {
 
     public static By buildLocator(String buttonName, String action) {
 
+        if (action.contains("notification")) {
+            return By.xpath(
+                    "//a[@data-module='NotificationMenu' and @data-name=\"" + buttonName + "\"]");
+        }
+
         if (action.equals("button")) {
             return By.xpath(
                     "//button[@aria-label='" + buttonName + "']" +
