@@ -3,7 +3,7 @@
     <configuration>
         <theme>dark</theme>
         <timelineEnabled>true</timelineEnabled>
-        <documentTitle>Prolaborate Angular 20 Update Build</documentTitle>
+        <documentTitle>Automation Report</documentTitle>
         <reportName>Execution Summary</reportName>
     </configuration>
 </extentreports>

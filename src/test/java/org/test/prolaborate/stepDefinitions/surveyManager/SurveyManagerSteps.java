@@ -207,8 +207,7 @@ public class SurveyManagerSteps extends BaseSteps {
 
         long expectedDays = ChronoUnit.DAYS.between(LocalDate.now(), expectedDate);
 
-        assertEquals(actualDays, expectedDays,
-                "Incorrect days left displayed.");
+        assertEquals(actualDays, expectedDays, "Incorrect days left displayed.");
     }
 
     @Then("Downloaded survey file {string} should have sheet {string} with columns:")

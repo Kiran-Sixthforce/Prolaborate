@@ -216,12 +216,24 @@ public class ReviewsSteps extends BaseSteps {
 
         System.out.println("Reviews listed: " + reviewNames);
 
-        if (!reviewNames.contains(expectedReview)) {
-            throw new AssertionError(
-                    "Review '" + expectedReview + "' is not listed. " +
-                            "Available reviews: " + reviewNames
-            );
-        }
+        assertTrue(reviewNames.contains(expectedReview), "Review '" + expectedReview + "' is not listed. ");
+    }
+
+    @Then("Review {string} should not be listed")
+    public void reviewShouldNotBeListed(String expectedReview) {
+        waitForAppReady();
+        waitForCommonLoader();
+        List<WebElement> reviews = getDriver().findElements(By.cssSelector("div[data-test^='review-card'][class^='review-heading']"));
+
+        List<String> reviewNames = reviews.stream()
+                .map(WebElement::getText)
+                .map(String::trim)
+                .filter(name -> !name.isEmpty())
+                .toList();
+
+        System.out.println("Reviews listed: " + reviewNames);
+
+        assertFalse(reviewNames.contains(expectedReview), "Review '" + expectedReview + "' is listed. ");
     }
 
     @Then("Review start date field should be disabled")
@@ -438,18 +450,91 @@ public class ReviewsSteps extends BaseSteps {
         reviewPage().enterDescription(text);
     }
 
-    @Then("^Review Defaults settings should be \"(Enable|Disable)\"$")
+    @Then("^Review Defaults settings should be (Enable|Disable)$")
     public void validateReviewDefaultsSettings(String expectedState) {
         sleep(3000);
         WebElement fieldset = getDriver().findElement(By.cssSelector("app-review-settings-page fieldset"));
 
         boolean isDisabled = fieldset.getDomAttribute("disabled") != null;
 
-        boolean expectedDisabled = "Disable".equalsIgnoreCase(expectedState);
+        boolean expected = "Disable".equalsIgnoreCase(expectedState);
 
-        assertEquals(isDisabled, expectedDisabled,
+        assertEquals(isDisabled, expected,
                 "Review Defaults settings are not in expected state: " + expectedState);
 
 
+    }
+
+    @Then("^The review \"([^\"]*)\" checkbox should be (Enable|Disable)$")
+    public void theReviewCheckboxShouldBe(String reviewName, String expectedState) {
+
+        By checkboxLocator = By.xpath(
+                "//div[@role='button' and @aria-label='Review Name is " + reviewName + "']" +
+                        "/ancestor::app-review-management-single-card[1]" +
+                        "//input[starts-with(@data-test,'review-card-select-checkbox-')]"
+        );
+
+        WebElement checkbox = waitUntilVisible(checkboxLocator);
+
+        boolean isEnabled = checkbox.isEnabled();
+        boolean expected = "Enable".equalsIgnoreCase(expectedState);
+        assertEquals(isEnabled, expected,
+                "Expected review '" + reviewName + "' checkbox to be "+expectedState+", but it is "+isEnabled+".");
+    }
+
+    @Then("^Author name should be displayed as \"([^\"]*)\" for Review \"([^\"]*)\"$")
+    public void authorNameShouldBeDisplayedAs(String expectedAuthor, String reviewName) {
+        waitForAppReady();
+        String actualAuthor = reviewPage().getReviewAuthor(reviewName);
+
+        assertEquals(actualAuthor, expectedAuthor, "Author name is not displayed correctly");
+    }
+
+    @Then("Review days left should be displayed as {string} for Review {string}")
+    public void reviewDaysLeftShouldBeDisplayedAs(String expectedDays, String reviewName) {
+        waitForAppReady();
+        String actualDays = reviewPage().getReviewDaysLeft(reviewName);
+
+        assertEquals(actualDays, expectedDays, "Review days left is not displayed correctly");
+    }
+
+    @Then("My status should be displayed as {string} for Review {string}")
+    public void myStatusShouldBeDisplayedAs(String expectedStatus, String reviewName) {
+        waitForAppReady();
+        String actualStatus = reviewPage().getMyStatus(reviewName);
+
+        assertEquals(actualStatus, expectedStatus, "My status is not displayed correctly");
+    }
+
+    @Then("My status section should not be displayed for {string}")
+    public void myStatusSectionShouldNotBeDisplayed(String reviewName) {
+        assertFalse(
+                reviewPage().isMyStatusDisplayed(reviewName),
+                "My status section is displayed"
+        );
+    }
+
+    @Then("All Reviews option should be selected by default")
+    public void allReviewsOptionShouldBeSelectedByDefault() {
+        waitForAppReady();
+        assertTrue(reviewPage().isAllReviewsSelected(), "\"All Reviews\" option is not selected by default");
+    }
+
+    @When("^User (select|unselect) \"([^\"]*)\" in the Reviews filter$")
+    public void userInTheReviewsFilter(String action, String filterOption) {
+        System.out.println("User do: " + action + " - " + filterOption);
+        reviewPage().selectReviewFilterOption(filterOption);
+    }
+
+    @Then("User should see the following options in the Reviews filter")
+    public void userShouldSeeTheFollowingOptionsInTheReviewsFilter(DataTable dataTable) {
+
+        List<String> actualOptions = reviewPage().getReviewFilterOptions();
+        List<String> expectedOptions = dataTable.asList();
+
+        System.out.println("Expected Review Filter Options: " + expectedOptions);
+        System.out.println("Actual Review Filter Options  : " + actualOptions);
+
+        assertEquals(actualOptions, expectedOptions, "Review filter options are not displayed correctly");
     }
 }

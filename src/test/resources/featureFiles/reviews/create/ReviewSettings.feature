@@ -72,9 +72,9 @@ Feature: Scenarios of Review Default
 
 		When User click on burger menu
 		And  User click on the "Review Defaults" option under Portal Settings
-		Then Review Defaults settings should be "Enable"
+		Then Review Defaults settings should be Enable
 		And  User Disable ReviewDefault
-		Then Review Defaults settings should be "Disable"
+		Then Review Defaults settings should be Disable
 
 	@TC09
 	Scenario: Check if the "Approval Dates" toggle is OFF in create review page when the "Approval process starts separately" option is disabled in the Review Settings

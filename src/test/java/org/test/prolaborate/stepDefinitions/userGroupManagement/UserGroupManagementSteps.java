@@ -865,12 +865,11 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Delete button is clickable\n--->TestCase Pass<---");
     }
 
-    @Then("Validate delete confirmation popup should be shown {string}")
-    public void validateDeleteConfirmationPopupShouldBeShown(String testCase) {
-        System.out.println(testCase);
+    @Then("Delete confirmation popup should be shown")
+    public void deleteConfirmationPopupShouldBeShown() {
+        waitForAppReady();
         WebElement confirmationDialogWindow = getDriver().findElement(By.xpath("//ngb-modal-window//app-confirmdialog"));
         assertTrue(confirmationDialogWindow.isDisplayed(), "Delete confirmation popup is not shown\n--->TestCase Fail<---");
-        System.out.println("Delete confirmation popup is shown\n--->TestCase Pass<---");
     }
 
     @Then("Validate the confirmation popup message {string}")

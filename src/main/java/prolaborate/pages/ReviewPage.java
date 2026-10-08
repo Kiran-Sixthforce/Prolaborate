@@ -313,4 +313,68 @@ public class ReviewPage extends BasePage {
                     ", but found: " + actualContributors);
         }
     }
+
+    public String getReviewAuthor(String reviewName) {
+        String xpath = "//div[contains(@class,'review-single-card')]" +
+                "[.//div[contains(@data-test,'review-card-') and normalize-space()=\"" + reviewName + "\"]]" +
+                "//div[contains(@data-test,'review-card-author-link-')]//span";
+
+        return driver.findElement(By.xpath(xpath)).getText().trim();
+    }
+
+    public String getReviewDaysLeft(String reviewName) {
+
+        String xpath = "//div[contains(@class,'review-single-card')]" +
+                "[.//div[contains(@data-test,'review-card-') and normalize-space()=\"" + reviewName + "\"]]" +
+                "//div[contains(@class,'review-card-footer')]//div[contains(@class,'text-muted')]";
+
+        return driver.findElement(By.xpath(xpath)).getText().trim();
+    }
+
+    public String getMyStatus(String reviewName) {
+
+        String xpath = "//div[contains(@class,'review-single-card')]" +
+                "[.//div[contains(@data-test,'review-card-') and normalize-space()=\"" + reviewName + "\"]]" +
+                "//div[contains(@class,'review-card-item')]" +
+                "[.//div[contains(@class,'txtlbl') and normalize-space()='My status']]" +
+                "/div/div[not(contains(@class,'txtlbl'))][1]";
+
+        return driver.findElement(By.xpath(xpath)).getText().trim();
+    }
+
+    public boolean isMyStatusDisplayed(String reviewName) {
+
+        String xpath = "//div[contains(@class,'review-single-card')]" +
+                "[.//div[contains(@data-test,'review-card-') and normalize-space()=\"" + reviewName + "\"]]" +
+                "//div[contains(@class,'review-card-item')]" +
+                "[.//div[contains(@class,'txtlbl') and normalize-space()='My status']]";
+
+        return !driver.findElements(By.xpath(xpath)).isEmpty();
+    }
+
+    public boolean isAllReviewsSelected() {
+        return driver.findElement(By.cssSelector("[data-test='review-filter-all-radio']")).isSelected();
+    }
+
+    public void selectReviewFilterOption(String filterOption) {
+        String xpath = "//app-review-management-filters//label[normalize-space()='"+filterOption+"']";
+
+        WebElement option = driver.findElement(By.xpath(xpath));
+
+        WaitUtils.waitForClickable(option);
+        option.click();
+    }
+
+    public List<String> getReviewFilterOptions() {
+
+        List<WebElement> options = driver.findElements(
+                By.xpath("//app-review-management-filters//label")
+        );
+
+        return options.stream()
+                .map(WebElement::getText)
+                .map(String::trim)
+                .filter(option -> !option.isEmpty())
+                .collect(Collectors.toList());
+    }
 }

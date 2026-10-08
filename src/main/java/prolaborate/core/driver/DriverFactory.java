@@ -169,7 +169,7 @@ public class DriverFactory {
         options.addArguments("--incognito");
 
         // OPTIONAL but recommended
-        options.addArguments("--disable-extensions");
+//        options.addArguments("--disable-extensions"); //For Security reason its removed
         options.addArguments("--disable-notifications");
         options.addArguments("--disable-infobars");
         options.addArguments("--start-maximized");

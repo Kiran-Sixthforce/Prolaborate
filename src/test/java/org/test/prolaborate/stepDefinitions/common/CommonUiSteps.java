@@ -225,7 +225,7 @@ public class CommonUiSteps extends BaseSteps {
         WaitUtils.waitForClickable(locator).click();
     }
 
-    @And("^User click \"([^\"]*)\" (button|icon)$")
+    @And("^User click \"([^\"]*)\" (button|icon|notification)$")
     public void userClickButton(String buttonName, String action) {
 
         int retry = 0;

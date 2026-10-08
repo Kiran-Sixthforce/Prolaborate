@@ -841,7 +841,7 @@ Feature: User Group Management Scenarios
 		Then Validate delete button should be shown for all Groups in the list "Check if delete icon shown in user group listing page or not"
 		Then Validate delete button should be in enable state for "testUserGroup" "check if delete button clickable when user group checkbox not greyed out"
 		And  User click Delete on action column of "testUserGroup" Group
-		Then Validate delete confirmation popup should be shown "Check if the delete confirmation popup comes when we Click on Individual 'Delete' button of the group"
+		Then Delete confirmation popup should be shown
 		Then Validate the confirmation popup message "Check if the Proper warning message is shown in the delete confirmation popup"
 		Then validate delete window appears with cancel & delete button "Verify delete confirmation window contain 'delete' and 'Cancel' button if try delete individually"
 		And  User click "Delete" in model window
