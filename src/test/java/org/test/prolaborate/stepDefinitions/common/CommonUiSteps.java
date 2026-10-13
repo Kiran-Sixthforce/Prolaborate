@@ -369,14 +369,31 @@ public class CommonUiSteps extends BaseSteps {
 
         waitForAppReady();
 
-        By locator = By.xpath("//label[normalize-space(.)='" + fieldName + "']//following::input[1]");
-
+//        By locator = By.xpath("//label[normalize-space(.)='" + fieldName + "']//following::input[1]");
+        By locator = By.xpath(
+                "//label[normalize-space(.)='" + fieldName + "']" +
+                        "//following::*[self::input or self::textarea][1]"
+        );
         waitUntilVisible(locator);
 
         WebElement inputField = waitForClickable(locator);
-        inputField.clear(); // Input field based on label Name
-        inputField.sendKeys(inputText); //Send Text
-        inputField.sendKeys(Keys.TAB);
+
+        inputField.clear();
+
+        System.out.println("Input text: [" + inputText + "]");
+        System.out.println("Value after clear: [" + inputField.getAttribute("value") + "]");
+
+        if (!inputText.isEmpty()) {
+            inputField.sendKeys(inputText);
+        }
+
+//        inputField.sendKeys(Keys.TAB);
+        ((JavascriptExecutor) getDriver()).executeScript(
+                "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
+                        "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));" +
+                        "arguments[0].blur();",
+                inputField
+        );
     }
 
     @And("Close Configure window")
@@ -651,6 +668,7 @@ public class CommonUiSteps extends BaseSteps {
             }
 
             String actualName = nameCells.get(0).getText().trim();
+            System.out.println(actualName);
             if (!actualName.equalsIgnoreCase(expectedName.trim())) {
                 continue;
             }

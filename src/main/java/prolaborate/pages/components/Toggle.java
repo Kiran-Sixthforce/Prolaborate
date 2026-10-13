@@ -16,6 +16,7 @@ public enum Toggle {
     MAKE_SUPER_ADMIN("Make Super Admin", "userIsAdmin"),
     USER_STATUS("User Status", "userStatus"),
     GROUP_STATUS("Group Status", "requireStatus"),
+    REPOSITORY_STATUS("Status", "activeRepository"),
 
     FULLY_QUALIFIED_NAME("Fully Qualified Name", "stereotypeFqName"),
     FULLY_QUALIFIED_NAME_LEVEL_1("Fully Qualified Name Level 1", "stereotypeFqName1"),

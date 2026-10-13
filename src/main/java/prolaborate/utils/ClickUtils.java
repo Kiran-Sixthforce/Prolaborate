@@ -1,7 +1,6 @@
 package prolaborate.utils;
 
 import org.openqa.selenium.*;
-import prolaborate.core.driver.DriverFactory;
 
 import java.util.List;
 
@@ -64,12 +63,13 @@ public final class ClickUtils {
                             " | //button[.//span[normalize-space()='" + buttonName + "']]" +
                             " | //button[contains(@class,'p-button')]//span[contains(.,'" + buttonName + "')]" +
                             " | //button[normalize-space(text())='" + buttonName + "']" +
-                            " | //a[contains(@class,'dropdown-item')]//span[normalize-space()='" + buttonName + "']" +
-                            " | //a[contains(@class,'dropdown-toggle')]//span[normalize-space()='" + buttonName + "']" +
                             " | //a[@aria-label='" + buttonName + "']" +
-                            " | //a[.//span[normalize-space()='" + buttonName + "']]" +
-                            " | //a[.//fa-icon and .//span[normalize-space()='" + buttonName + "']]" +
-                            " | //a[normalize-space(text())='" + buttonName + "']"
+//                            " | //a[contains(@class,'dropdown-item')]//span[normalize-space()='" + buttonName + "']" +
+//                            " | //a[contains(@class,'dropdown-toggle')]//span[normalize-space()='" + buttonName + "']" +
+//                            " | //a[.//span[normalize-space()='" + buttonName + "']]" +
+//                            " | //a[.//fa-icon and .//span[normalize-space()='" + buttonName + "']]" +
+//                            " | //a[normalize-space(text())='" + buttonName + "']"
+                            " | //a[normalize-space(.)='" + buttonName + "']"
             );
         } else {
             return By.xpath(

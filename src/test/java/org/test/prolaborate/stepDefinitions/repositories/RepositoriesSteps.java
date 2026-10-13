@@ -1,17 +1,19 @@
+//Author :Saravanan
 package org.test.prolaborate.stepDefinitions.repositories;
-
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
-
+import org.testng.Assert;
+import prolaborate.utils.TableUtil;
+import io.cucumber.datatable.DataTable;
 import java.time.Duration;
+import java.util.Map;
 
-import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.WaitUtils.waitForAppReady;
-import static prolaborate.utils.WaitUtils.waitForCommonLoader;
+import static prolaborate.utils.WaitUtils.*;
 
 public class RepositoriesSteps {
 
@@ -22,15 +24,113 @@ public class RepositoriesSteps {
         waitForAppReady();
         waitForCommonLoader();
 
+        String labelText = fieldName.trim() + " *";
         By errorMessageLocator = By.xpath(
-                "//label[normalize-space(text())='Repository Name *']/following-sibling::div[@class='form-error-msg']");
+                "//label[normalize-space(.)='" + labelText + "']/following-sibling::div[@class='form-error-msg']");
 
-        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
-
-        WebElement errorMessage = wait.until(ExpectedConditions.visibilityOfElementLocated(errorMessageLocator));
-
+        WebElement errorMessage = waitUntilVisible(errorMessageLocator);
         String actualMessage = errorMessage.getText().trim();
 
         assertEquals(actualMessage, expectedMessage, "Incorrect error message displayed for '" + fieldName + "'");
+    }
+
+    @Then("^Status should be displayed (Active|Inactive) in table for repository \"([^\"]*)\"$")
+    public void Status_should_be_displayed_in_table_for_user(String expectedStatus, String repositoryName) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        int statusColumnIndex = TableUtil.getColumnIndex("Status");
+        int repositoryNameColumnIndex = TableUtil.getColumnIndex("Repository Name");
+
+        String statusOfRepository = getDriver().findElement(By.xpath("//span[text()='" + repositoryName + "']//following::td[" + (statusColumnIndex - repositoryNameColumnIndex) + "]")).getText();
+
+        assertEquals(statusOfRepository,expectedStatus, "Status is not shown properly\n--->TestCase Fail<---");
+    }
+
+    @Then("Validate the entered data should be retained in the Add repository page:")
+    public void validateEnteredDataShouldBeRetainedInAddRepositoryPage(DataTable table) {
+
+        Map<String, String> expectedData = table.asMap(String.class, String.class);
+        for (Map.Entry<String, String> entry : expectedData.entrySet()) {
+
+            String fieldName = entry.getKey();
+            String expectedValue = entry.getValue();
+
+            WebElement field = getDriver().findElement(
+                    By.xpath("//label[normalize-space()='" + fieldName + " *']//following::input[1]")
+            );
+
+            String actualValue = field.getAttribute("value");
+
+            Assert.assertEquals(
+                    actualValue,
+                    expectedValue,
+                    fieldName + " was not retained after clicking Go Back"
+            );
+        }
+    }
+
+    @Then("Configuration should be configured successfully")
+    public void configurationShouldBeConfiguredSuccessfully() {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        String[] sections = {
+                "Configuring Sections",
+                "Configuring Access Permissions",
+                "Configuring Modelling Language"
+        };
+
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(30));
+        for (String section : sections) {
+
+            By greenTick = By.xpath(
+                    "//div[contains(@class,'d-table-row')" +
+                            " and contains(.,'" + section + "')]" +
+                            "//fa-icon[contains(@class,'text-success')]"
+            );
+
+            wait.until(ExpectedConditions.visibilityOfElementLocated(greenTick));
+
+            System.out.println("Verified configuration: " + section);
+        }
+
+        System.out.println("All configuration sections completed successfully.");
+    }
+    @Then("^User should (visible|hidden) the default label for the \"([^\"]+)\" Repository$")
+    public void userShouldSeeDefaultLabelForRepository(String action, String repositoryName) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By rowLocator = By.xpath(
+                "//tr[.//app-datatables-name//span[normalize-space(.)='" + repositoryName + "']]");
+
+        WebElement row = waitUntilVisible(rowLocator);
+        By badgeLocator = By.xpath(
+                ".//span[contains(concat(' ', normalize-space(@class), ' '), ' badge ')]"
+                        + "[normalize-space(.)='Default']");
+        if ("visible".equals(action)) {
+            WebElement defaultBadge = row.findElement(badgeLocator);
+            assertTrue(defaultBadge.isDisplayed());
+        }
+        if ("hidden".equals(action)){
+            boolean isVisible = row.findElements(badgeLocator).isEmpty();
+            assertTrue(isVisible,"Default label is visible");
+        }
+    }
+
+    @Then("User Should be navigate to the default repository {string}")
+    public void userShouldBeNavigateToTheDefaultRepository(String repositoryName) {
+        String actualRepositoryName = waitUntilVisible(
+                By.cssSelector(".repo-browser-header-name")
+        ).getText().trim();
+
+        Assert.assertEquals(
+                actualRepositoryName,
+                repositoryName,
+                "Expected default repository was not opened."
+        );
     }
 }
