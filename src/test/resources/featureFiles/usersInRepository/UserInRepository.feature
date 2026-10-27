@@ -474,6 +474,7 @@ Feature: Users in Repository TestCase
 
 		When User open repository
 		And  User select "Enterprise Architecture Model" from repository browser
+		And  User click "Share" button
 		And  Invite user via email
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration

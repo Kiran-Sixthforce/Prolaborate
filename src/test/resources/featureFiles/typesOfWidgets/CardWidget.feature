@@ -578,7 +578,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Cards" widget plus icon
-    And  User click "Skip to Query" button in model window
+    And  User click "Skip to Query" button
     Then Validate Create Card Widget page Query Configuration step should contain Card Title filed "TC82 Check whether Card Title input Field is displayed when switched to Query Tab"
 
   @TC83
@@ -590,7 +590,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Cards" widget plus icon
-    And  User click "Skip to Query" button in model window
+    And  User click "Skip to Query" button
     Then Validate Query input field should displayed under Query Configuration "TC83 Check whether Level 1 query is displayed under Query Configuration"
 
   @TC84
@@ -1519,8 +1519,8 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-		And  User click "Discussions" on the "Widget1" widget
-    Then Validate Discussions create page should be displayed "TC177 Check whether Discussion Tab is opened when discussion icon is clicked"
+		And  User click "Discussions" on the "Widget1" widget toolbar
+    Then Discussions create page should be displayed
 
   @TC178 @TC179
   Scenario: TC178 Check whether Card Widget is Maximized/Minimized when Clicked once/twice
@@ -1571,7 +1571,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-		And  User click "Share" on the "Widget1" widget
+		And  User click "Share" on the "Widget1" widget toolbar
     And  User click "Copy" icon
     And  Sign out the user
     And  Get copy url link
@@ -1604,7 +1604,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User open "testDashboard" from the "Dashboards" table
-		And  User click "Share" on the "Widget1" widget
+		And  User click "Share" on the "Widget1" widget toolbar
 		And  User open share link type dropdown
     And  User select from dropdown "Private"
     And  User click "Copy" icon
@@ -1660,7 +1660,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Share" button
     Then Validate Share form should be displayed "TC199 Check whether Respective Icon (Refresh, Discussion and Share) should Function working fine in View mode of card widget"
     And  User click "Discuss" button
-    Then Validate Discussions create page should be displayed "TC199 Check whether Respective Icon (Refresh, Discussion and Share) should Function working fine in View mode of card widget"
+    Then Discussions create page should be displayed
 
   @TC200 @TC204 @TC207
   Scenario: TC200 Check whether user is able to view Configure Option through Edit Dash Board Mode & TC204 Check whether Delete Option is displayed on Widget

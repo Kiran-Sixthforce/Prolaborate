@@ -38,7 +38,7 @@ Feature: Edit and Update Review
 		And  User click "Open Reviews List" in model window
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then Review start date field should be disabled
+		Then "Review start" date field should be disabled
 
 	@TC03
 	Scenario: Check if the Approve start date is not allowed to edit even when the review process alone started.
@@ -56,7 +56,7 @@ Feature: Edit and Update Review
 		And  User click "Open Reviews List" in model window
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then Approval start date field should be disabled
+		Then "Approval start" date field should be disabled
 
 	@TC04
 	Scenario: Check if the user is not allowed to update the review end date beyond the Approval end date
@@ -76,7 +76,7 @@ Feature: Edit and Update Review
 		And  User click "Edit" button
 		And  Select a To Date "5 Days From Now"
 		And  User click "Next" button
-		Then Validation message "End date should not be earlier than Review End Date" should be shown for Approval End Date
+		Then Validation message "End date should not be earlier than Review End Date" should be shown for "Approval End" Date
 
 	@TC05
 	Scenario: Check if the user is not allowed to update the Review end before the review start date
@@ -93,7 +93,7 @@ Feature: Edit and Update Review
 		And  User click "Edit" button
 		And  Select a To Date "Yesterday"
 		And  User click "Next" button
-		Then Validation message "End date should not be before Start date" should be shown for Review End Date
+		Then Validation message "End date should not be before Start date" should be shown for "Review End" Date
 
 	@TC06
 	Scenario: Check if the user is not allowed to update the Approval end date before the start date
@@ -113,7 +113,7 @@ Feature: Edit and Update Review
 		And  User click "Edit" button
 		And  Select a ApprovalEnd Date "2 Days From Now"
 		And  User click "Next" button
-		Then Validation message should be shown when Approval End Date is earlier than Approval Start Date
+		Then Validation message "End date should not be less than Approve Start date" should be shown for "Approval End" Date
 
 	@TC07
 	Scenario: Check if the user is not allowed to update the review start date when the review is closed
@@ -134,7 +134,7 @@ Feature: Edit and Update Review
 
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then Review start date field should be disabled
+		Then "Review start" date field should be disabled
 
 	@TC08
 	Scenario: Check if the user is not allowed to update the Approve start date when the review is closed
@@ -158,7 +158,7 @@ Feature: Edit and Update Review
 
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then Approval start date field should be disabled
+		Then "Approval start" date field should be disabled
 
 	@TC09
 	Scenario: Check if the user is able to update the Review start date and end date when the review is ON-Hold
@@ -330,7 +330,7 @@ Feature: Edit and Update Review
 
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then Review start date field should be disabled
+		Then "Review start" date field should be disabled
 
 	@TC15
 	Scenario: Check if the user is not allowed to update the Approval start date when the review is Archived
@@ -365,7 +365,7 @@ Feature: Edit and Update Review
 
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then Approval start date field should be disabled
+		Then "Approval start" date field should be disabled
 
 	@TC16
 	Scenario: Check if the user can update the review start date when the review is Incomplete
@@ -675,7 +675,7 @@ Feature: Edit and Update Review
 		And  User click "Open Reviews List" in model window
 
 		And  Open review "TestReview"
-		And  User click "Stats" button
+		And  User click "Stats" tab in Review Details
 		Then User "Admin User" should be added to review
 
 		And  User click top menu "Reviews"
@@ -687,7 +687,7 @@ Feature: Edit and Update Review
 		And  User click "Update Review" button
 
 		And  Open review "TestReview"
-		And  User click "Stats" button
+		And  User click "Stats" tab in Review Details
 		Then User "Admin User" should be removed from review
 
 	@TC27
@@ -735,7 +735,7 @@ Feature: Edit and Update Review
 		And  User click "Open Reviews List" in model window
 
 		And  Open review "TestReview"
-		And  User click "Stats" button
+		And  User click "Stats" tab in Review Details
 		Then User "Admin User" should be removed from review
 
 		And  User click top menu "Reviews"
@@ -747,7 +747,7 @@ Feature: Edit and Update Review
 		And  User click "Update Review" button
 
 		And  Open review "TestReview"
-		And  User click "Stats" button
+		And  User click "Stats" tab in Review Details
 		Then User "Admin User" should be added to review
 
 	@TC29
@@ -763,7 +763,7 @@ Feature: Edit and Update Review
 		And  User click "Open Reviews List" in model window
 
 		And  Open review "TestReview"
-		And  User click "Stats" button
+		And  User click "Stats" tab in Review Details
 		Then User "Admin User" should be removed from review
 
 		And  User click top menu "Reviews"
@@ -777,7 +777,7 @@ Feature: Edit and Update Review
 		And  User click "Update Review" button
 
 		And  Open review "TestReview"
-		And  User click "Stats" button
+		And  User click "Stats" tab in Review Details
 		Then User "test@prolaborate.local" should be added to review
 
 	@TC30

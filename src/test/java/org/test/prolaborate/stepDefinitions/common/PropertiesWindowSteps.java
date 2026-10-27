@@ -1,6 +1,5 @@
 package org.test.prolaborate.stepDefinitions.common;
 
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
@@ -10,6 +9,7 @@ import org.testng.Assert;
 
 import java.util.List;
 
+import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.waitForAppReady;
 import static prolaborate.utils.WaitUtils.waitForCommonLoader;
@@ -48,8 +48,20 @@ public class PropertiesWindowSteps extends BaseSteps {
             if (name.equalsIgnoreCase(attribute)) {
 
                 String actualValue = row.findElement(By.cssSelector("td:nth-child(2)")).getText().trim();
-                Assert.assertEquals(actualValue,expected);
+                assertEquals(actualValue,expected);
             }
         }
+    }
+
+    @Then("Properties panel should be open {string}")
+    public void propertiesPanelShouldBeOpen(String expectedHeader) {
+        assertTrue(artifactPropertiesPage().isPropertiesPanelOpen(expectedHeader),
+                "Properties panel should be open but is not displayed");
+    }
+
+    @Then("Properties panel should be closed {string}")
+    public void propertiesPanelShouldBeClosed(String expectedHeader) {
+        assertFalse(artifactPropertiesPage().isPropertiesPanelOpen(expectedHeader),
+                "Properties panel should be closed but is still open");
     }
 }

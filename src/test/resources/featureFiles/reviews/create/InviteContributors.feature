@@ -135,6 +135,7 @@ Feature: Invite Contributors check
 
 		And  User open "Test Repository" Repository in Repositories page
 		And  User select "Enterprise Architecture Model" from repository browser
+		And  User click "Share" button
 		And  Invite user via email
 
 		And  User click top menu "Reviews"

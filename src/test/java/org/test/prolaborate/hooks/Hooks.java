@@ -63,9 +63,6 @@ public class Hooks extends BaseSteps {
             return;
         }
 
-        System.out.println("Restoring DB to baseline...");
-        long startTime = System.currentTimeMillis();
-
         // Fetch the timestamp we stored in the @Before hook
         String timestamp = CURRENT_DB_TIMESTAMP.get();
 
@@ -80,11 +77,6 @@ public class Hooks extends BaseSteps {
 
         System.out.println("Modified Tables - " + modifiedTables);
         dbService.smartRestore(modifiedTables);
-
-        long endTime = System.currentTimeMillis();
-        long duration = (endTime - startTime) / 1000;
-
-        System.out.println("DB restored successfully in " + duration + " seconds");
     }
 
     @After(value = "@EA_DB_Update", order = 1)

@@ -308,7 +308,12 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
                 .map(String::trim)
                 .toList();
 
-        By dropdownList = By.xpath("//ng-dropdown-panel//*[@role='option']");
+        By dropdownList = By.xpath(
+                "//ng-dropdown-panel//*[@role='option']"
+                        + " | //div[contains(@class,'dropdown-menu') "
+                        + "and contains(@class,'show')]"
+                        + "//a[contains(@class,'dropdown-item')]"
+        );
 
         List<String> actual = getDriver().findElements(dropdownList)
                 .stream()
@@ -704,29 +709,6 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         System.out.println(tooltipText);
         assertEquals(tooltipText, "If enabled, properties window is opened when clicked on a Roadmap item", "TestCase Fail");//validating
 
-    }
-
-    @Then("Lifecycle road map bar should be clickable and shown property window after click {string}")
-    public void lifecycleRoadMapBarShouldBeClickableAndShownPropertyWindowAfterClick(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        WebElement elementBar = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-data-labels')]//*[text()])[1]"));
-        elementBar.click();
-        String propertyWindow = getDriver().findElement(By.xpath("//div[contains(@class,'property-window ')]")).getAttribute("class");
-        System.out.println(propertyWindow);
-        assert propertyWindow != null;
-        assertTrue(propertyWindow.contains("window-open"), "TestCase Fail");//validating
-
-    }
-
-    @Then("Lifecycle road map bar should not be clickable and not shown property window after click")
-    public void lifecycleRoadMapBarShouldNotBeClickableAndNotShownPropertyWindowAfterClick() {
-        waitForAppReady();
-        waitForCommonLoader();
-        WebElement elementBar = getDriver().findElement(By.xpath("(//*[@data-test='chart-label'])[1]"));
-        elementBar.click();
-        boolean isOpen = !getDriver().findElements(By.cssSelector("app-property-window")).isEmpty();
-        assertFalse(isOpen);
     }
 
     @Then("TimeLine toggle button should be shown {string}")

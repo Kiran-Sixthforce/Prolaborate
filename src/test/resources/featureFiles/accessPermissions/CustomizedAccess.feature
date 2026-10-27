@@ -240,6 +240,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
+		And  User click "Share" button
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
@@ -422,6 +423,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
+		And  User click "Share" button
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
@@ -611,6 +613,7 @@ Feature: This is for Access Permission
 		
 		When User open repository
 		And  User select "Enterprise Architecture Model" from repository browser
+		And  User click "Share" button
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
@@ -793,6 +796,7 @@ Feature: This is for Access Permission
 		
 		When User open repository
 		And  User select "Enterprise Architecture Model" from repository browser
+		And  User click "Share" button
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
@@ -990,6 +994,7 @@ Feature: This is for Access Permission
 
 		When User open repository
 		And  User select "Enterprise Architecture Model" from repository browser
+		And  User click "Share" button
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
