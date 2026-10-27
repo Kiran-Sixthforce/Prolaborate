@@ -252,7 +252,7 @@ Feature: Validating Selecting Review Items Step
 		Then Following review items should be list:
 			| Charts1 |
 
-	@TC14	@TC15	@TC16	@TC21
+	@TC14	@TC15	@TC16	@TC21	@TC22
 	Scenario: TC14 Check if the all levels of sub packages, elements and diagrams get selected when a parent package is chose while select all levels option enabled
 
 		When User open "Test Repository" Repository in Repositories page
@@ -273,6 +273,9 @@ Feature: Validating Selecting Review Items Step
 		Then All level artifacts should be grayout "Hyperlinks"
 		And  User Unchecked select all levels
 		Then All level artifacts should be grayout "Hyperlinks"
+		And  Unselect artifact in repository browser "Hyperlinks"
+		Then All level artifacts should be unselected for "Hyperlinks"
+	  Then Review items list should be empty
 
 	@TC17
 	Scenario: TC17 Check if the diagram gets selected when user select its parent element while select all level enabled

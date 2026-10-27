@@ -260,6 +260,7 @@ Feature: This is for Access Permission
 		And  User expand the "Enterprise Architecture Model"
 		And  User expand the "Local test package"
 		And  Select artifact in repository browser "Actork"
+		And  User click "Share" button
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
@@ -394,6 +395,7 @@ Feature: This is for Access Permission
 
 		When User open repository
 		And  Select artifact in repository browser "Enterprise Architecture Model"
+		And  User click "Share" button
 		And  Invite user via email
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
@@ -543,6 +545,7 @@ Feature: This is for Access Permission
 		And  User click "Apply" button
 		And  User click Home Button
 		And  Select artifact in repository browser "Enterprise Architecture Model"
+		And  User click "Share" button
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
@@ -688,6 +691,7 @@ Feature: This is for Access Permission
 
 		When User open repository
 		And  Select artifact in repository browser "Enterprise Architecture Model"
+		And  User click "Share" button
 		And  Invite user via email
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration

@@ -1,7 +1,6 @@
 package prolaborate.utils;
 
 import org.openqa.selenium.*;
-import prolaborate.core.driver.DriverFactory;
 
 import java.util.List;
 
@@ -14,7 +13,7 @@ public final class ClickUtils {
 
     public static void clickIfEnabled(WebElement el, String name) {
 
-        scrollToCenter(el);
+        ActionUtils.scroll(el);
 
         if (isDisabled(el)) {
             throw new RuntimeException("Attempted to click disabled control: " + name);
@@ -51,11 +50,6 @@ public final class ClickUtils {
                 || "true".equalsIgnoreCase(el.getAttribute("aria-disabled"));
     }
 
-    public static void scrollToCenter(WebElement el) {
-        ((JavascriptExecutor) getDriver())
-                .executeScript("arguments[0].scrollIntoView({block:'center'});", el);
-    }
-
     public static By buildLocator(String buttonName, String action) {
 
         if (action.contains("notification")) {
@@ -69,12 +63,8 @@ public final class ClickUtils {
                             " | //button[.//span[normalize-space()='" + buttonName + "']]" +
                             " | //button[contains(@class,'p-button')]//span[contains(.,'" + buttonName + "')]" +
                             " | //button[normalize-space(text())='" + buttonName + "']" +
-                            " | //a[contains(@class,'dropdown-item')]//span[normalize-space()='" + buttonName + "']" +
-                            " | //a[contains(@class,'dropdown-toggle')]//span[normalize-space()='" + buttonName + "']" +
                             " | //a[@aria-label='" + buttonName + "']" +
-                            " | //a[.//span[normalize-space()='" + buttonName + "']]" +
-                            " | //a[.//fa-icon and .//span[normalize-space()='" + buttonName + "']]" +
-                            " | //a[normalize-space(text())='" + buttonName + "']"
+                            " | //a[normalize-space(.)='" + buttonName + "']"
             );
         } else {
             return By.xpath(

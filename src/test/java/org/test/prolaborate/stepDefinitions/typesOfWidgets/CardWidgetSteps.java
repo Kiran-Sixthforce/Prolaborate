@@ -896,14 +896,17 @@ public class CardWidgetSteps extends BaseSteps  {
 
     }
 
-    @Then("Validate Discussions create page should be displayed {string}")
-    public void validateDiscussionsCreatePageShouldBeDisplayed(String testCase) {
+    @Then("Discussions create page should be displayed")
+    public void discussionsCreatePageShouldBeDisplayed() {
         waitForAppReady();
-        System.out.println(testCase);
-        String aClass = waitUntilVisible(By.xpath("//app-property-window/div[contains(@class,'property-window')]")).getAttribute("class");
-        assert aClass != null;
-        assertTrue(aClass.endsWith("prop-window-open"), "Discussions Window not shown\nTestCase Fail");
-        System.out.println("Discussions Window shown\n---> TestCase Pass");
+        By discussionWindow = By.xpath("//app-property-window-discussion");
+
+        boolean displayed = getDriver()
+                .findElements(discussionWindow)
+                .stream()
+                .anyMatch(WebElement::isDisplayed);
+
+        assertTrue(displayed, "Discussion Window is displayed");
     }
 
     @Then("Validate query field should be able to Expand Collapse {string}")

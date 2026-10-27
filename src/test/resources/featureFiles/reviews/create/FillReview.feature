@@ -39,7 +39,7 @@ Feature: Review Details Step 1 Filling
 
 		And  User click "Create Review" button
 		And  Select a From Date "Yesterday"
-		Then Validation message "Review start date should not be earlier than today's date" should be shown for Review Start Date
+		Then Validation message "Review start date should not be earlier than today's date" should be shown for "Review Start" Date
 
 	@TC05
 	Scenario: Check if the proper error message shown when user save the review without End date
@@ -47,14 +47,14 @@ Feature: Review Details Step 1 Filling
 		And  User click "Create Review" button
 		And  User enter "TestReview" into "Review Name *"
 		And  User click "Next" button
-		Then Validation message "End Date should not be blank" should be shown for Review End Date
+		Then Validation message "End Date should not be blank" should be shown for "Review End" Date
 
 	@TC06
 	Scenario: Check if the user is not allowed to set the End date prior to Start date
 
 		And  User click "Create Review" button
 		And  Select a To Date "Yesterday"
-		Then Validation message "End date should not be before Start date" should be shown for Review End Date
+		Then Validation message "End date should not be before Start date" should be shown for "Review End" Date
 
 	@TC07
 	Scenario: Check if the user can create the review with same start date and end date
@@ -135,7 +135,7 @@ Feature: Review Details Step 1 Filling
 		And  User enable the "Review and Approval process start on different dates" toggle
 		And  Select a ApprovalEnd Date "2 Days From Now"
 		And  User click "Next" button
-		Then Validation message "Start Date should not be blank" should be shown for Approval Start Date
+		Then Validation message "Start Date should not be blank" should be shown for "Approval Start" Date
 
 	@TC12
 	Scenario: Check if the proper error message shown when the use tries to save the review without Approval end date
@@ -147,7 +147,7 @@ Feature: Review Details Step 1 Filling
 		And  User enable the "Review and Approval process start on different dates" toggle
 		And  Select a ApprovalStart Date "2 Days From Now"
 		And  User click "Next" button
-		Then Validation message "End Date should not be blank" should be shown for Approval End Date
+		Then Validation message "End Date should not be blank" should be shown for "Approval End" Date
 
 	@TC13
 	Scenario: Check if the proper error message is shown when user tries to save review with Approval end date before Approval start date
@@ -160,7 +160,7 @@ Feature: Review Details Step 1 Filling
 		And  Select a ApprovalStart Date "2 Days From Now"
 		And  Select a ApprovalEnd Date "Tomorrow"
 		And  User click "Next" button
-		Then Validation message "End date should not be less than Approve Start date" should be shown for Approval End Date
+		Then Validation message "End date should not be less than Approve Start date" should be shown for "Approval End" Date
 
 	@TC16
 	Scenario: Check if the user can create review with description

@@ -63,55 +63,67 @@ public class CommonUiSteps extends BaseSteps {
         return RadioButton.fromDisplayName(name);
     }
 
+    private By getLegacyDropdownLocator(Dropdown type) {
+        return switch (type) {
+            case MFA, CHANGE_STATUS, SHARE, CHART_SETTINGS -> By.xpath(
+                    "//a[.//span[normalize-space()='" + type.getUiValue() + "']]");
+            case WIDGET_FILTER -> By.xpath(
+                    "(//div[text()=' View ']/following-sibling::div//ng-select//span"
+                            + "[@class='ng-arrow-wrapper'])[1]");
+            case DASHBOARD_FILTER -> By.xpath(
+                    "//div[contains(@class,'dashboard-common-filter')]"
+                            + "//span[@class='ng-arrow-wrapper']");
+            default -> {
+                String label = type.getUiValue();
+
+                yield By.xpath("//label[.//span[normalize-space()='" + label + "'] or " +
+                        "normalize-space()='" + label + "']//following::span[@class='ng-arrow-wrapper'][1]");
+            }
+        };
+    }
+
+    private void openVisibleShareLinkTypeDropdown() {
+
+        List<WebElement> dropdowns = new WebDriverWait(getDriver(), Duration.ofSeconds(10))
+                .until(driver -> driver.findElements(By.xpath("//app-share-form//ng-select")));
+
+        WebElement visibleDropdown = dropdowns.stream()
+                .filter(WebElement::isDisplayed)
+                .findFirst()
+                .orElseThrow(() -> new RuntimeException(
+                        "No visible share link type dropdown found"));
+
+        ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({block:'center'});",
+                visibleDropdown);
+
+        waitForClickable(visibleDropdown).click();
+    }
+
+    private By getDropdownLocator(Dropdown type) {
+
+        if (type.hasDataTest()) {
+            return By.cssSelector(
+                    "[data-test='" + type.getDataTest() + "'] .ng-arrow-wrapper"
+            );
+        }
+
+        return getLegacyDropdownLocator(type);
+    }
+
     @And("User open {dropdown} dropdown")
     public void userOpenDropdown(Dropdown type) {
 
         waitForAppReady();
 
-        if (type == Dropdown.MFA ||
-                type == Dropdown.CHANGE_STATUS || type == Dropdown.SHARE ||
-                type == Dropdown.CHART_SETTINGS) {
-
-            String uiLabel = type.getUiValue();
-            waitForClickable(By.xpath("//a[.//span[normalize-space()='" + uiLabel + "']]")).click();
-            return;
-        }
-
-        if (type == Dropdown.WIDGET_FILTER) {
-
-            waitForClickable(By.xpath("(//div[text()=' View ']/following-sibling::div//ng-select//span[@class='ng-arrow-wrapper'])[1]")).click();
-            return;
-        }
-
-        if (type == Dropdown.DASHBOARD_FILTER) {
-
-            waitForClickable(By.xpath("//div[contains(@class,'dashboard-common-filter')]//span[@class='ng-arrow-wrapper']")).click();
-            return;
-        }
-
         if (type == Dropdown.SHARE_LINK_TYPE) {
-
-            List<WebElement> shareTypeDropdown = new WebDriverWait(getDriver(), Duration.ofSeconds(10))
-                    .until(driver -> driver.findElements(By.xpath("//app-share-form//ng-select")));
-
-            WebElement visibleDropdown = shareTypeDropdown.stream()
-                    .filter(WebElement::isDisplayed)
-                    .findFirst()
-                    .orElseThrow(() -> new RuntimeException("No visible 'share link type dropdown' found"));
-
-            ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView({block:'center'});", visibleDropdown);
-
-            visibleDropdown.click();
+            openVisibleShareLinkTypeDropdown();
             return;
         }
 
-        String uiLabel = type.getUiValue();
-        System.out.println("Dropdown - " + uiLabel);
-        By dropdown = By.xpath("//label[.//span[normalize-space()='" + uiLabel + "'] or normalize-space()='" + uiLabel + "']" +
-                "//following::span[@class='ng-arrow-wrapper'][1]");
+        By locator = getDropdownLocator(type);
 
-        scroll(dropdown);
-        waitForClickable(dropdown).click();
+        scroll(locator);
+        waitForClickable(locator).click();
     }
 
     @And("User select {radioButton} radio button")
@@ -270,7 +282,7 @@ public class CommonUiSteps extends BaseSteps {
                                 new RuntimeException("No visible element found for: " + buttonName)
                         );
 
-                scrollToCenter(target);
+                scroll(target);
 
                 // ---------- HARD STOP: disabled ----------
                 if (isDisabled(target)) {
@@ -414,12 +426,25 @@ public class CommonUiSteps extends BaseSteps {
 
         MailUtil.deleteAllMails();
 
-        waitForClickable(By.xpath("//span[text()='Share']")).click();
-
-        waitUntilVisible(By.xpath("//label[text()='Enter Email ID(s) *']/following::input[1]"))
+        waitUntilVisible(By.xpath("//label[normalize-space()='Enter Email ID(s) *' " +
+                "or normalize-space()='Enter Email ID *']/following::input[1]"))
                 .sendKeys("test@prolaborate.local", Keys.ENTER);
 
-        getDriver().findElement(By.xpath("//span[text()='Invite']")).click();
+        getDriver().findElement(By.xpath("//button[normalize-space()='Invite' " +
+                "or normalize-space()='Invite & Add as Approver' " +
+                "or normalize-space()='Invite & Add as Reviewer']")).click();
+    }
+
+    @When("User enter invite email {string}")
+    public void userEntersInviteEmail(String email) {
+
+        By emailInput = By.xpath(
+                "//label[normalize-space()='Enter Email ID(s) *' "
+                        + "or normalize-space()='Enter Email ID *']"
+                        + "/following::input[1]"
+        );
+
+        waitUntilVisible(emailInput).sendKeys(email);
     }
 
     @And("Get the invite link from mail")
@@ -1007,7 +1032,8 @@ public class CommonUiSteps extends BaseSteps {
         // Explicit date
         DateTimeFormatter[] formatters = {
                 DateTimeFormatter.ofPattern("dd/MMM/yyyy", Locale.ENGLISH),
-                DateTimeFormatter.ofPattern("dd/MM/yyyy")
+                DateTimeFormatter.ofPattern("dd/MM/yyyy"),
+                DateTimeFormatter.ofPattern("dd-MM-yyyy")
         };
 
         for (DateTimeFormatter formatter : formatters) {
@@ -1121,6 +1147,34 @@ public class CommonUiSteps extends BaseSteps {
         boolean selected = waitUntilVisible(By.id(toggleId)).isSelected();
         assertTrue(selected,"Toggle is not Enable");
 
+    }
+
+    @And("User clear {dropdown} dropdown")
+    public void userClearDropdown(Dropdown type) {
+
+        waitForAppReady();
+
+        By locator = By.cssSelector(
+                "[data-test='" + type.getDataTest() + "'] span[title='Clear']"
+        );
+
+        scroll(locator);
+        waitForClickable(locator).click();
+    }
+
+    @Then("User should see {string} Modal dialog window")
+    public void userShouldSeeModalDialogWindow(String windowTitle) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By modal = By.xpath(
+                "//ngb-modal-window[contains(@class,'show')]" +
+                        "[.//h4[normalize-space()='"+windowTitle+"']]");
+
+        WebElement window = waitUntilVisible(modal);
+
+        assertTrue(window.isDisplayed(), "Window is not displayed: " + windowTitle);
     }
 
 }

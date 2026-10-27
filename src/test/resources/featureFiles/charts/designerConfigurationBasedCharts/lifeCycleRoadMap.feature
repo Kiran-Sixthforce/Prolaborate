@@ -1304,7 +1304,8 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Lifecycle road map bar should be clickable and shown property window after click "TC102 Check if the Property window is opened when enable the click through capability option"
+		And  User clicks "BusinessRole1" in "lifecycle road map" chart
+		Then Properties panel should be open "BusinessRole1"
 
 	@TC103
 	Scenario: TC103 Check if the Property window is not opened when disable the click through capability option
@@ -1332,7 +1333,8 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Lifecycle road map bar should not be clickable and not shown property window after click
+		And  User clicks "BusinessRole1" in "lifecycle road map" chart
+		Then Properties panel should be closed "BusinessRole1"
 
 	@TC105 @TC106
 	Scenario: TC105 Check if the TimeLine Option is available and TC106 Check if able to Enable disable the timeLine option

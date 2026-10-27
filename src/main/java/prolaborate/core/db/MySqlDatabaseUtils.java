@@ -4,6 +4,7 @@ import prolaborate.utils.ConfigReader;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.*;
 import java.util.*;
@@ -18,6 +19,12 @@ public class MySqlDatabaseUtils implements DatabaseService {
     private static final String dbPassword = ConfigReader.get("db.password");
     private static final String dbName = ConfigReader.get("db.database");
     private static final String eaDbName = ConfigReader.get("db.ea_database");
+    private static final Set<String> IGNORED_TABLES = Set.of(
+            "oidctokens",
+            "userlogons"
+    );
+
+    private static final Set<String> baselineTables = new HashSet<>();
 
     // Added rewriteBatchedStatements for 10x faster performance on RDS
     static String url = "jdbc:mysql://" + dbHost + ":" + dbPort + "/" + dbName +
@@ -41,7 +48,7 @@ public class MySqlDatabaseUtils implements DatabaseService {
             Pattern.CASE_INSENSITIVE
     );
 
-    static String sqlPath = "src/test/resources/my_prolaborate.sql";
+    static String sqlPath = "src/test/resources/my_prolaborate_safe.sql";
 
     @Override
     public String getCurrentDbTimestamp() throws Exception {
@@ -86,72 +93,122 @@ public class MySqlDatabaseUtils implements DatabaseService {
 
     @Override
     public void smartRestore(List<String> modifiedTables) throws Exception {
+        long startTime = System.nanoTime();
+        int modifiedCount = modifiedTables == null ? 0 : modifiedTables.size();
+        int restoredCount = 0;
+        int skippedCount = 0;
+        String currentTable = null;
 
-        if (modifiedTables == null || modifiedTables.isEmpty()) {
-            System.out.println("No tables modified. Skipping restore.");
+        System.out.println("\n========== DATABASE RESTORE STARTED ==========");
+        System.out.println("Modified tables: " + modifiedCount);
+
+        if (modifiedCount == 0) {
+            System.out.println("No tables modified.");
+            System.out.println("========== DATABASE RESTORE COMPLETED ==========");
+            System.out.printf("Duration: %.1f seconds%n", elapsedSeconds(startTime));
             return;
         }
 
-        Map<String, List<String>> tableInserts = loadTableInserts();
+        try {
+            Map<String, List<String>> tableInserts = loadTableInserts();
 
-        try (Connection conn = getConnectionWithRetry(url, dbUser, dbPassword);
-             Statement stmt = conn.createStatement()) {
+            try (Connection conn = getConnectionWithRetry(url, dbUser, dbPassword);
+                 Statement stmt = conn.createStatement()) {
 
-            try {
-                stmt.execute("SET FOREIGN_KEY_CHECKS=0");
+                stmt.execute("SET FOREIGN_KEY_CHECKS = 0");
 
-                for (String tableName : modifiedTables) {
+                try {
+                    for (String tableName : modifiedTables) {
+                        currentTable = tableName;
+                        String normalizedTableName = tableName.toLowerCase(Locale.ROOT);
 
-                    System.out.println("Restoring table: " + tableName);
-
-                    stmt.execute("TRUNCATE TABLE `" + tableName + "`");
-
-                    List<String> inserts = tableInserts.get(tableName);
-
-                    if (inserts == null || inserts.isEmpty()) {
-                        continue;
-                    }
-                    for (String insert : inserts) {
-                        try {
-                            stmt.executeUpdate(insert);
-                        } catch (SQLException e) {
-                            System.err.println("Error in table " + tableName + ": " + e.getMessage());
-                            e.printStackTrace();
+                        if (IGNORED_TABLES.contains(normalizedTableName)) {
+                            System.out.println("Skipping ignored table: " + tableName);
+                            skippedCount++;
+                            continue;
                         }
-                    }
-                }
 
-            } finally {
-                stmt.execute("SET FOREIGN_KEY_CHECKS=1");
+                        // Validate baseline data before deleting existing rows.
+                        if (!baselineTables.contains(normalizedTableName)) {
+                            throw new IllegalStateException(
+                                    "Table not found in baseline SQL: " + tableName);
+                        }
+
+                        List<String> inserts = tableInserts.getOrDefault(normalizedTableName, Collections.emptyList());
+
+                        System.out.print("Restoring: " + tableName + " ... ");
+
+                        stmt.execute("DELETE FROM `" + tableName + "`");
+
+                        for (String insert : inserts) {
+                            stmt.executeUpdate(insert);
+                        }
+
+                        System.out.println("SUCCESS");
+                        restoredCount++;
+                    }
+                } finally {
+                    stmt.execute("SET FOREIGN_KEY_CHECKS = 1");
+                }
             }
+
+            System.out.println("========== DATABASE RESTORE COMPLETED ==========");
+            System.out.printf("Duration: %.1f seconds%n", elapsedSeconds(startTime));
+
+        } catch (Exception e) {
+            System.err.println();
+            if (currentTable != null) {
+                System.err.println("Restoration FAILED for table: " + currentTable);
+            } else {
+                System.err.println("Database restoration FAILED.");
+            }
+            System.err.println("Reason: " + e.getMessage());
+            System.err.println("Restored before failure: " + restoredCount
+                    + ", skipped: " + skippedCount);
+            System.err.printf("Duration before failure: %.1f seconds%n", elapsedSeconds(startTime));
+            throw e;
         }
+    }
+
+    private static double elapsedSeconds(long startTime) {
+        return (System.nanoTime() - startTime) / 1_000_000_000.0;
     }
 
     private static Map<String, List<String>> loadTableInserts() throws Exception {
 
-        byte[] bytes = Files.readAllBytes(Paths.get(sqlPath));
+        Path path = Paths.get(sqlPath).toAbsolutePath();
 
-        String sqlContent = new String(bytes, StandardCharsets.UTF_8);
+        if (!Files.isRegularFile(path)) {
+            throw new IllegalStateException("Baseline SQL file not found: " + path);
+        }
 
+        String sqlContent = Files.readString(path, StandardCharsets.UTF_8);
         sqlContent = removeComments(sqlContent);
 
         List<String> statements = splitSqlStatements(sqlContent);
-
         Map<String, List<String>> tableInserts = new HashMap<>();
+        baselineTables.clear();
 
         for (String sql : statements) {
-
             String trimmed = sql.trim();
 
-            if (!trimmed.toUpperCase().startsWith("INSERT INTO")) {
-                continue;
+            Matcher createMatcher = Pattern.compile(
+                    "(?i)^CREATE\\s+TABLE\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?`?(\\w+)`?").matcher(trimmed);
+
+            if (createMatcher.find()) {
+                baselineTables.add(createMatcher.group(1).toLowerCase(Locale.ROOT));
             }
-            String table = extractTableName(trimmed);
-            if (table.isEmpty()) {
-                continue;
+
+            if (!trimmed.regionMatches(
+                    true, 0, "INSERT INTO", 0, "INSERT INTO".length())) continue;
+
+            String table = extractTableName(trimmed).toLowerCase(Locale.ROOT);
+
+            if (!table.isEmpty()) {
+                tableInserts.computeIfAbsent(table, key -> new ArrayList<>()).add(trimmed);
             }
-            tableInserts.computeIfAbsent(table, k -> new ArrayList<>()).add(trimmed);
         }
+
         return tableInserts;
     }
 
@@ -169,27 +226,55 @@ public class MySqlDatabaseUtils implements DatabaseService {
     private static List<String> splitSqlStatements(String sql) {
         List<String> statements = new ArrayList<>();
         StringBuilder current = new StringBuilder();
-        boolean inSingleQuote = false;
-        boolean inDoubleQuote = false;
 
-        for (int i = 0; i < sql.length(); i++) {
+        char quote = 0;
+        int i = 0;
+
+        while (i < sql.length()) {
             char c = sql.charAt(i);
-            if (c == '\'' && !inDoubleQuote && (i == 0 || sql.charAt(i - 1) != '\\')) {
-                inSingleQuote = !inSingleQuote;
-            } else if (c == '"' && !inSingleQuote && (i == 0 || sql.charAt(i - 1) != '\\')) {
-                inDoubleQuote = !inDoubleQuote;
-            }
 
-            if (c == ';' && !inSingleQuote && !inDoubleQuote) {
+            if (quote != 0) {
+                current.append(c);
+
+                if (c == quote) {
+                    // SQL can escape a quote by doubling it: ''
+                    if (i + 1 < sql.length()
+                            && sql.charAt(i + 1) == quote) {
+                        current.append(sql.charAt(i + 1));
+                        i += 2;
+                        continue;
+                    }
+
+                    // A quote is escaped only if preceded by
+                    // an odd number of consecutive backslashes.
+                    int backslashes = 0;
+                    for (int j = i - 1;
+                         j >= 0 && sql.charAt(j) == '\\';
+                         j--) {
+                        backslashes++;
+                    }
+
+                    if (backslashes % 2 == 0) {
+                        quote = 0;
+                    }
+                }
+            } else if (c == '\'' || c == '"') {
+                quote = c;
+                current.append(c);
+            } else if (c == ';') {
                 statements.add(current.toString());
                 current.setLength(0);
             } else {
                 current.append(c);
             }
+
+            i++;
         }
+
         if (!current.isEmpty()) {
             statements.add(current.toString());
         }
+
         return statements;
     }
 
@@ -200,7 +285,7 @@ public class MySqlDatabaseUtils implements DatabaseService {
                 return DriverManager.getConnection(url, user, password);
             } catch (SQLException e) {
                 lastException = e;
-                System.out.println("Retry " + i + " failed.");
+                System.err.println("Database connection attempt " + i + " failed: " + e.getMessage());
                 Thread.sleep(2000);
             }
         }
@@ -227,12 +312,10 @@ public class MySqlDatabaseUtils implements DatabaseService {
 
             int rows = ps.executeUpdate();
 
-            System.out.println(
-                    "Rows updated for Object_ID=" + objectId +
-                            ", Property=" + propertyName +
-                            ", Value=" + value +
-                            " : " + rows
-            );
+            if (rows > 0) {
+                System.out.println("Updated EA property '" + propertyName
+                        + "' for Object_ID=" + objectId + ".");
+            }
         }
     }
 }
