@@ -105,8 +105,8 @@ public class ReviewPage extends BasePage {
     }
 
     private By reviewCard(String reviewName) {
-        return By.cssSelector("div[data-test^='review-card']" +
-                        "[aria-label='Review Name is " + reviewName + "']");
+        return By.cssSelector("div[data-test^='review-card']"  +
+                "[aria-label='Review Name is " + reviewName + "']");
     }
 
     private By reviewState(String reviewName) {

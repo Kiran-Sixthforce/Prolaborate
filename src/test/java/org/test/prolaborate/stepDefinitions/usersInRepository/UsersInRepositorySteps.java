@@ -45,7 +45,7 @@ public class UsersInRepositorySteps extends BaseSteps {
 
     @Then("Added user should listed in Users table {string}")
     public void addedUserShouldListedInUsersTable(String expectedMail) {
-
+        waitForAppReady();
         waitForCommonLoader();
         List<String> emails = new ArrayList<>();
         List<WebElement> emailsList = getDriver().findElements(By.xpath("//td[3]//span[text()][1]"));
@@ -117,17 +117,18 @@ public class UsersInRepositorySteps extends BaseSteps {
 
     @Then("User should be see active user groups in dropdown")
     public void user_should_be_see_active_user_groups_in_dropdown() {
+        waitForAppReady();
         waitForCommonLoader();
+
         List<String> groupnamelist = new ArrayList<>();
 
         getDriver().findElement(By.xpath("//label[normalize-space(text())='User Group Membership']/following-sibling::app-select/ng-select")).click();
 
-        sleep();
         List<WebElement> dropdownList = getDriver().findElements(By.xpath("//span[contains(@class,'select-option-label')]"));
         for (WebElement groups : dropdownList) {
             groupnamelist.add(groups.getText());
         }
-        System.out.println(groupnamelist);
+        System.out.println("Actual - "+groupnamelist);
 
         sort(UserGroupSteps.groupName);
         sort(groupnamelist);
@@ -516,8 +517,8 @@ public class UsersInRepositorySteps extends BaseSteps {
 
     @Then("Validate the user limit is reached {int} then balance user is shown in next page")
     public void validate_the_user_limit_is_reached_then_balance_user_is_shown_in_next_page_rowNo(Integer numberOfUser) {
-        sleep();
-
+        waitForAppReady();
+        waitForCommonLoader();
         String[] dateParsed = getDriver().findElement(By.xpath("//p-paginator//span[1]")).getText().split(" ");
         int totalNumberOfUser = Integer.parseInt(dateParsed[5].trim());
         System.out.println("Total Number of users - " + totalNumberOfUser);

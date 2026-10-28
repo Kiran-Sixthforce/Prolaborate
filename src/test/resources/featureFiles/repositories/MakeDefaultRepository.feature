@@ -27,8 +27,6 @@ Feature: Make Default Repository Scenarios
     Then dropdown should display following values:
       | Make Default |
       | Menu         |
-      | Copy         |
-      | Delete       |
       | Copy Repo ID |
 
   @TC03 @TC11

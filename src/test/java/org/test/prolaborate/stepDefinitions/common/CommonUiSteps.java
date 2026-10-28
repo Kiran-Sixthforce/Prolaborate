@@ -67,6 +67,7 @@ public class CommonUiSteps extends BaseSteps {
     public void userOpenDropdown(Dropdown type) {
 
         waitForAppReady();
+        waitForCommonLoader();
 
         if (type == Dropdown.MFA ||
                 type == Dropdown.CHANGE_STATUS || type == Dropdown.SHARE ||
@@ -236,9 +237,9 @@ public class CommonUiSteps extends BaseSteps {
                 waitForCommonLoader();
 
                 // ---------- Special cases ----------
-                if (buttonName.equalsIgnoreCase("Copy")) {
+                if (buttonName.equalsIgnoreCase("CopyIcon")) {
                     clickFirstVisible(
-                            By.xpath("//*[@aria-label='Copy Link' or @id='copyCode']"), buttonName);
+                            By.xpath("//*[@id='copyCode']"), buttonName);
                     return;
                 }
                 if (buttonName.equalsIgnoreCase("Add New")) {
@@ -850,7 +851,7 @@ public class CommonUiSteps extends BaseSteps {
     @Then("PB Alert message {string} should be displayed")
     public void pb_alert_message_should_be_displayed(String expectedMessage) {
 
-        String alert = waitUntilVisible(By.xpath("//ngb-alert")).getText().trim();
+        String alert = waitUntilVisible(By.xpath("//ngb-alert | //div[contains(@class,'alert-success') and contains(@class,'myalert')]//p")).getText().trim();
 
         assertEquals(alert, expectedMessage, "Unexpected alert message");
     }

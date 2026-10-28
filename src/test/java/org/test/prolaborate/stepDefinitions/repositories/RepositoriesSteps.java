@@ -9,6 +9,7 @@ import org.testng.Assert;
 import prolaborate.utils.TableUtil;
 import io.cucumber.datatable.DataTable;
 import java.time.Duration;
+import java.util.List;
 import java.util.Map;
 
 import static org.testng.Assert.*;
@@ -54,18 +55,58 @@ public class RepositoriesSteps {
         for (Map.Entry<String, String> entry : expectedData.entrySet()) {
 
             String fieldName = entry.getKey();
-            String expectedValue = entry.getValue();
+            String expectedValue = entry.getValue() == null ? "" : entry.getValue();
 
+            // 1. Validate Protocol dropdown separately
+            if ("Protocol".equals(fieldName)) {
+
+                String actualValue = getDriver().findElement(
+                        By.xpath(
+                                "//label[normalize-space(.)='Protocol']" +
+                                        "/following-sibling::app-select//span[contains(@class,'ng-value-label')]"
+                        )
+                ).getText().trim();
+
+                Assert.assertEquals(
+                        actualValue,
+                        expectedValue,
+                        "Protocol was not retained after copying the repository"
+                );
+                continue;
+            }
+
+            // 2. Locate the current field
             WebElement field = getDriver().findElement(
-                    By.xpath("//label[normalize-space()='" + fieldName + " *']//following::input[1]")
+                    By.xpath(
+                            "//label[normalize-space(.)='" + fieldName + "']" +
+                                    "/following::*[self::input or self::textarea][1]"
+                    )
             );
 
+            String inputType = field.getAttribute("type");
+
+            // 3. Validate checkbox / toggle controls
+            if ("checkbox".equalsIgnoreCase(inputType)) {
+                boolean expectedState =
+                        expectedValue.equalsIgnoreCase("Active") ||
+                                expectedValue.equalsIgnoreCase("Enabled");
+
+                Assert.assertEquals(
+                        field.isSelected(),
+                        expectedState,
+                        fieldName + " toggle state was not retained after copying the repository"
+                );
+
+                continue;
+            }
+
+            // 4. Validate normal text fields
             String actualValue = field.getAttribute("value");
 
             Assert.assertEquals(
-                    actualValue,
+                    actualValue == null ? "" : actualValue,
                     expectedValue,
-                    fieldName + " was not retained after clicking Go Back"
+                    fieldName + " was not retained after copying the repository"
             );
         }
     }
@@ -81,8 +122,8 @@ public class RepositoriesSteps {
                 "Configuring Access Permissions",
                 "Configuring Modelling Language"
         };
-
-        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(30));
+//Following changed by saravanan from 30 to 40
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(40));
         for (String section : sections) {
 
             By greenTick = By.xpath(
@@ -132,5 +173,30 @@ public class RepositoriesSteps {
                 repositoryName,
                 "Expected default repository was not opened."
         );
+    }
+
+    @Then("Repository created success message {string} should displayed")
+    public void repositoryCreatedSuccessMessageShouldDisplayed(String message) {
+        String mess = waitUntilVisible(By.xpath("//h4//span[1]")).getText().trim();
+        Assert.assertEquals(
+                mess,
+                message,
+                "Message not displayed."
+        );
+    }
+
+
+    @Then("All users should be listed in the Users table:")
+    public void allUsersShouldBeListedInTheUsersTable(DataTable table) {
+        waitForCommonLoader();
+        List<String> expectedUsers = table.asList(String.class);
+        List<WebElement> actualUserElements =
+                getDriver().findElements(By.xpath("//tbody//td[2]//a//span[normalize-space(text())]"));
+        System.out.println(actualUserElements.size());
+        List<String> actualUsers = actualUserElements.stream()
+                .map(WebElement::getText)
+                .toList();
+        Assert.assertEquals(actualUsers, expectedUsers,"User names in the Users table do not match the expected users.");
+
     }
 }

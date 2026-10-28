@@ -71,10 +71,10 @@ Feature: Add Repository Scenarios
     When User click "Add Repository" button
     And  User enter "test repository" into "Repository Name *"
     Then Validate the entered data should be retained in the Add repository page:
-      | Alias Name | test-repository |
+      | Alias Name * | test-repository |
     And  User enter "test repository" into "Alias Name *"
     Then Validate the entered data should be retained in the Add repository page:
-      | Alias Name | testrepository |
+      | Alias Name * | testrepository |
 
   @TC08
   Scenario: TC08 Check if the user can add repository without description
@@ -125,7 +125,6 @@ Feature: Add Repository Scenarios
       | Model Security  | Enabled         |
       | UserID          | admin           |
       | Password        | password        |
-    And  User enable the "Status" toggle
     And  User click "Save" button
     And  Close Configure window
     Then Status should be displayed Active in table for repository "Demo Repository"
@@ -374,8 +373,8 @@ Feature: Add Repository Scenarios
     And  User click "Cancel" button
     And  User click "Go Back" in model window
     Then Validate the entered data should be retained in the Add repository page:
-      | Repository Name | Demo Repository |
-      | Model Name      | ea_db           |
+      | Repository Name * | Demo Repository |
+      | Model Name *     | ea_db           |
 
 
   @TC46
