@@ -31,7 +31,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
         waitForCommonLoader();
 
         return getDriver()
-                .findElements(By.xpath("//ng-dropdown-panel//span[text()]"))
+                .findElements(By.xpath("//ng-dropdown-panel//span[text()] | " +
+                        "//div[contains(@class,'dropdown-menu') and contains(@class,'show')]//a"))
                 .stream()
                 .map(WebElement::getText)
                 .map(String::trim)

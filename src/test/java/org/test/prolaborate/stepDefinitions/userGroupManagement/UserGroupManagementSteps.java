@@ -865,11 +865,16 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Delete button is clickable\n--->TestCase Pass<---");
     }
 
-    @Then("Delete confirmation popup should be shown")
-    public void deleteConfirmationPopupShouldBeShown() {
-        waitForAppReady();
-        WebElement confirmationDialogWindow = getDriver().findElement(By.xpath("//ngb-modal-window//app-confirmdialog"));
-        assertTrue(confirmationDialogWindow.isDisplayed(), "Delete confirmation popup is not shown\n--->TestCase Fail<---");
+    @Then("Validate delete confirmation popup should be {string}")
+    public void validateDeleteConfirmationPopupShouldBe(String expectedState) {
+         boolean isPopupDisplayed = getDriver().findElements(By.xpath("//ngb-modal-window//app-confirmdialog")).stream().anyMatch(WebElement::isDisplayed);
+         if (expectedState.equalsIgnoreCase("hidden")) {
+            assertFalse(isPopupDisplayed, "Delete confirmation popup is shown, but it should not be shown\n--->TestCase Fail<---");
+            System.out.println("Delete confirmation popup is not shown\n--->TestCase Pass<---");
+         } else {
+            assertTrue(isPopupDisplayed, "Delete confirmation popup is not shown\n--->TestCase Fail<---");
+            System.out.println("Delete confirmation popup is shown\n--->TestCase Pass<---");
+         }
     }
 
     @Then("Validate the confirmation popup message {string}")
@@ -1120,6 +1125,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("Validate assigned default dashboard should be shown {string} {string}")
     public void validateAssignedDefaultDashboardShouldBeShown(String expectedDashboardName, String TestCase) {
+        sleep();
         waitForAppReady();
         waitForCommonLoader();
         System.out.println(TestCase);
@@ -1606,7 +1612,8 @@ public class UserGroupManagementSteps extends BaseSteps {
     @Then("Validate created date and time should displayed properly in respective column of the group {string} {string}")
     public void validateCreatedDateAndTimeShouldDisplayedProperlyInRespectiveColumnOfTheGroup(String groupName, String testCase) {
         LocalDateTime now = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm a");
+        //I added locale(Locale.ENGLISH)
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm a",Locale.ENGLISH);
         groupCreatedDateTime = now.format(formatter);
         System.out.println(testCase);
         waitForCommonLoader();
@@ -1645,7 +1652,8 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void validateCreatedDateAndTimeShouldNotAffectPreviousGroups(String group1, String group2, String testCase) {
 
         LocalDateTime now = LocalDateTime.now();
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm a");
+        //I added Locale(Locale.ENGLISH)
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy hh:mm a",Locale.ENGLISH);
         UserGroupManagementSteps obj1 = new UserGroupManagementSteps();
         obj1.groupCreatedDateTime = now.format(formatter);
         waitForCommonLoader();

@@ -6,7 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 
-import static prolaborate.core.driver.DriverManager.getDriver;
+
 import static prolaborate.utils.WaitUtils.*;
 
 public class BurgerMenuSteps extends BaseSteps {
@@ -14,6 +14,8 @@ public class BurgerMenuSteps extends BaseSteps {
     @When("User click on burger menu")
     public void user_click_on_burger_menu() {
         waitForAppReady();
+        waitForCommonLoader();
+
         waitForClickable(By.xpath("//*[@id='dropdownManual']")).click();
     }
 
