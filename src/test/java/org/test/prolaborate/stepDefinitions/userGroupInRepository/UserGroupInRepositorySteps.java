@@ -32,6 +32,7 @@ public class UserGroupInRepositorySteps extends BaseSteps {
                         || pageSource.contains("Request Forbidden")
                         || pageSource.contains("Permission Denied!")
                         || pageSource.contains("not authorized")
+                        || pageSource.contains("Review Not Found!")
                         || pageSource.contains("forbidden");
 
         assertTrue(denied, "Unauthorized access was not blocked. URL: " + getDriver().getCurrentUrl());

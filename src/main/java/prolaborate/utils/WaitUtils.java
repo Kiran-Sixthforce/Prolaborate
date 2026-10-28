@@ -7,7 +7,6 @@ import org.openqa.selenium.support.ui.FluentWait;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
-import java.util.Collection;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 
@@ -46,31 +45,27 @@ public final class WaitUtils {
                     .ignoring(StaleElementReferenceException.class)
                     .until(d -> {
                         JavascriptExecutor js = (JavascriptExecutor) d;
-                        // 1. Page ready (basic)
-                        boolean pageReady = "complete".equals(
-                                js.executeScript("return document.readyState")
-                        );
+
+                        // 1. Document is loaded
+                        boolean pageReady = "complete".equals(js.executeScript("return document.readyState"));
+
+                        if (!pageReady) return false;
 
                         // 2. Body loader
                         String bodyClass = d.findElement(By.tagName("body")).getAttribute("class");
                         boolean bodyReady = bodyClass == null || !bodyClass.contains("loader");
 
-                        // 3. Loader visibility (FIXED)
-                        boolean loadersGone = d.findElements(By.xpath(
-                                "//*[contains(@class,'block-ui-wrapper')]"
-                                        + " | //div[contains(@class,'p-progress-spinner')]"
-                                        + " | //div[contains(@class,'overlay')]"
-                        )).stream().noneMatch(WebElement::isDisplayed);
+                        if (!bodyReady) return false;
 
-                        // 4. DOM stability check (IMPORTANT 🔥)
-                        Long domCount1 = (Long) js.executeScript("return document.getElementsByTagName('*').length");
-                        try { Thread.sleep(100); } catch (InterruptedException ignored) {}
-                        Long domCount2 = (Long) js.executeScript("return document.getElementsByTagName('*').length");
+                        // 3. Known loading indicators are hidden
+                        By loaders = By.xpath(
+                                "//*[contains(@class,'block-ui-wrapper')]" +
+                                        " | //div[contains(@class,'p-progress-spinner')]"
+                        );
 
-                        assert domCount1 != null;
-                        boolean domStable = domCount1.equals(domCount2);
-
-                        return bodyReady && loadersGone && pageReady && domStable;
+                        return d.findElements(loaders)
+                                .stream()
+                                .noneMatch(WebElement::isDisplayed);
                     });
 
         } finally {
@@ -80,46 +75,98 @@ public final class WaitUtils {
 
     public static void waitForCommonLoader() {
 
-        WebDriver driver =getDriver();
+        WebDriver driver = getDriver();
+
         String loaderXPath =
                 "//*[contains(@class,'block-ui-wrapper') and contains(@style,'display: block')]" +
-                        " | //*[contains(text(),'Loading Data')]" +  // Added your custom text
-                        " | //*[contains(text(),'Generating Chart')]" + // Added your custom text
+                        " | //*[contains(text(),'Loading Data')]" +
+                        " | //*[contains(text(),'Generating Chart')]" +
                         " | //div[contains(@class,'p-progress-spinner')]" +
                         " | //div[contains(@class,'p-progressbar')]" +
                         " | //i[contains(@class,'fa-spinner')]" +
                         " | //i[contains(@class,'fa-circle-notch')]" +
                         " | //div[contains(@class,'loader')]" +
                         " | //div[contains(@class,'loading')]" +
-                        " | //div[contains(@class,'overlay') and not(contains(@style,'none'))]";
+                        " | //div[contains(@class,'overlay')" +
+                        " and not(contains(@class,'text-center'))" +
+                        " and not(contains(@style,'display: none'))]";
 
-        Duration defaultImplicit = driver.manage().timeouts().getImplicitWaitTimeout();
+        Duration defaultImplicit =
+                driver.manage().timeouts().getImplicitWaitTimeout();
+
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(0));
 
         try {
-            Thread.sleep(500);
+            sleep(500);
+
             new FluentWait<>(driver)
                     .withTimeout(Duration.ofSeconds(30))
                     .pollingEvery(Duration.ofMillis(300))
                     .ignoring(NoSuchElementException.class)
                     .ignoring(StaleElementReferenceException.class)
                     .until(d -> {
-                        List<WebElement> loaders = d.findElements(By.xpath(loaderXPath));
 
-                        if (loaders.isEmpty() || loaders.stream().noneMatch(WebElement::isDisplayed)) {
-                            String state = ((JavascriptExecutor) d)
-                                    .executeScript("return document.readyState")
-                                    .toString();
-                            return state.equals("complete");
+                        List<WebElement> loaders =
+                                d.findElements(By.xpath(loaderXPath));
+
+                        List<WebElement> visibleLoaders = loaders.stream()
+                                .filter(loader -> {
+                                    try {
+                                        return loader.isDisplayed();
+                                    } catch (StaleElementReferenceException e) {
+                                        return false;
+                                    }
+                                })
+                                .toList();
+
+                        if (!visibleLoaders.isEmpty()) {
+                            return false;
                         }
-                        return false;
+
+                        return "complete".equals(
+                                ((JavascriptExecutor) d)
+                                        .executeScript("return document.readyState")
+                                        .toString()
+                        );
                     });
 
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new TimeoutException("Interrupted while waiting for common loader to disappear", e);
         } catch (TimeoutException e) {
-            throw new TimeoutException("Universal loader did not disappear within 30 seconds. XPath: " + loaderXPath, e);
+
+            System.err.println(
+                    "========== COMMON LOADER TIMEOUT =========="
+            );
+
+            try {
+                List<WebElement> loaders =
+                        driver.findElements(By.xpath(loaderXPath));
+
+                for (WebElement loader : loaders) {
+                    try {
+                        if (loader.isDisplayed()) {
+                            System.err.println(
+                                    "Visible loader | Tag: " + loader.getTagName()
+                                            + " | Class: " + loader.getAttribute("class")
+                                            + " | Text: " + loader.getText()
+                                            + " | Style: " + loader.getAttribute("style")
+                            );
+                        }
+                    } catch (StaleElementReferenceException ignored) {
+                        // Element disappeared during diagnostic inspection.
+                    }
+                }
+            } catch (Exception diagnosticError) {
+                System.err.println(
+                        "Unable to inspect loaders: "
+                                + diagnosticError.getMessage()
+                );
+            }
+
+            throw new TimeoutException(
+                    "Universal loader did not disappear within 30 seconds. XPath: "
+                            + loaderXPath,
+                    e
+            );
+
         } finally {
             driver.manage().timeouts().implicitlyWait(defaultImplicit);
         }
@@ -207,8 +254,8 @@ public final class WaitUtils {
     }
 
     public static WebElement waitForClickable(By locator) {
-        WebDriver driver = getDriver();
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(15));
         return wait.until(ExpectedConditions.elementToBeClickable(locator));
     }
 
@@ -219,8 +266,8 @@ public final class WaitUtils {
     }
 
     public static WebElement waitUntilVisible(By locator) {
-        WebDriver driver = getDriver();
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(15));
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
     }
 

@@ -44,9 +44,29 @@ public class ActionUtils {
     public static void scroll(WebElement element) {
         ((JavascriptExecutor) getDriver())
                 .executeScript(
-                        "arguments[0].scrollIntoView({block:'center', inline:'nearest'});",
+                        "arguments[0].scrollIntoView({" +
+                                "block:'center'," +
+                                "inline:'nearest'," +
+                                "behavior:'instant'" +
+                                "});",
                         element);
     }
+
+    public static void scrollWithinContainer(
+            WebElement container, WebElement target) {
+
+        ((JavascriptExecutor) getDriver()).executeScript(
+                "const container = arguments[0];" +
+                        "const target = arguments[1];" +
+                        "const c = container.getBoundingClientRect();" +
+                        "const t = target.getBoundingClientRect();" +
+                        "container.scrollTop += " +
+                        "(t.top + t.height / 2) -" +
+                        "(c.top + container.clientTop +" +
+                        "container.clientHeight / 2);",
+                container, target);
+    }
+
 
     public static void mouseHoverUsingJS(WebElement element) {
         String js = "var ev = new MouseEvent('mouseover', {bubbles: true, cancelable: true}); " +

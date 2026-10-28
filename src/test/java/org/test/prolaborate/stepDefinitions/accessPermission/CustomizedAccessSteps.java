@@ -32,8 +32,8 @@ public class CustomizedAccessSteps extends BaseSteps {
         waitForCommonLoader();
 
         List<String> expectedAccess = Arrays.stream(accessList.split(","))
-                        .map(String::trim)
-                        .toList();
+                .map(String::trim)
+                .toList();
 
         List<String> allAccessTypes = Arrays.asList("Read", "Write", "Collaborate");
 
@@ -142,8 +142,19 @@ public class CustomizedAccessSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-        WebElement browser = waitUntilVisible(By.xpath("//span[@class='p-tree-node-label']"));
-        assertEquals(browser.getText(), expected);
+        List<String> expectedAccess = Arrays.stream(expected.split(","))
+                .map(String::trim)
+                .toList();
+
+        waitUntilVisible(By.xpath("//span[@class='p-tree-node-label']"));
+
+        List<WebElement> nodes = getDriver().findElements(By.xpath("//span[@class='p-tree-node-label']"));
+        List<String> actual = nodes.stream()
+                .map(e -> e.getText().trim())
+                .sorted()
+                .toList();
+
+        assertEquals(actual, expectedAccess, "Nodes are not shown properly");
     }
 
     @Then("Validate my Diagrams shown properly")
@@ -180,14 +191,13 @@ public class CustomizedAccessSteps extends BaseSteps {
                 .findElements(By.xpath("//li[@aria-label='Local test package']//p-treenode"))
                 .size();
         System.out.println("Total Elements actual -" + actualCount);
-        assertEquals(actualCount,size);
+        assertEquals(actualCount, size);
 
     }
 
-    @Then("User should not accessible inactive usergroup access {string}")
-    public void userShouldNotAccessibleInactiveUsergroupAccessRow(String testCase) {
-        System.out.println(testCase);
-        sleep();
+    @Then("Repository browser section should shown error message")
+    public void repositoryBrowserSectionShouldShownErrorMessage() {
+        waitForAppReady();
         String repoBrowser = getDriver().findElement(By.tagName("app-repository-browser")).getText();
         assertTrue(repoBrowser.contains("Access Permissions are not configured"));
     }
@@ -197,7 +207,7 @@ public class CustomizedAccessSteps extends BaseSteps {
         waitForCommonLoader();
         sleep();
         int addElement = getDriver().findElements(By.xpath("//button[normalize-space()='Add Element']")).size();
-        assertEquals(addElement,0);
+        assertEquals(addElement, 0);
     }
 
     @Then("Add element option should be visible to the user")
@@ -205,7 +215,7 @@ public class CustomizedAccessSteps extends BaseSteps {
         waitForCommonLoader();
         sleep();
         int addElement = getDriver().findElements(By.xpath("//button[normalize-space()='Add Element']")).size();
-        assertEquals(addElement,2);
+        assertEquals(addElement, 2);
     }
 
     @And("^(Select|Unselect) artifact in repository browser \"([^\"]*)\"$")

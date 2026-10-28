@@ -10,6 +10,8 @@ import prolaborate.core.db.DatabaseService;
 import prolaborate.utils.ConfigReader;
 import prolaborate.utils.FeatureUtil;
 
+import com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter;
+
 import java.util.List;
 
 public class Hooks extends BaseSteps {
@@ -41,11 +43,16 @@ public class Hooks extends BaseSteps {
         String timestamp = dbService.getCurrentDbTimestamp();
         CURRENT_DB_TIMESTAMP.set(timestamp);
 
+        String tags = String.join(" ", scenario.getSourceTagNames());
+
         System.out.println("DB Timestamp : " + timestamp);
         System.out.println("Module Name : " + FeatureUtil.moduleName);
         System.out.println("Sub-Module Name : " + FeatureUtil.featureFile);
-        System.out.println("Tags : " + scenario.getSourceTagNames());
-        System.out.println("Scenario Name : " + scenario.getName());
+
+        // Directly update the Scenario header node in ExtentReports
+        ExtentCucumberAdapter.getCurrentScenario().getModel().setName(
+                "<b>" + tags + "</b> | " + scenario.getName()
+        );
     }
 
     @After(order = 2)
@@ -55,9 +62,6 @@ public class Hooks extends BaseSteps {
             System.out.println("DB restore disabled via config.properties");
             return;
         }
-
-        System.out.println("Restoring DB to baseline...");
-        long startTime = System.currentTimeMillis();
 
         // Fetch the timestamp we stored in the @Before hook
         String timestamp = CURRENT_DB_TIMESTAMP.get();
@@ -73,11 +77,6 @@ public class Hooks extends BaseSteps {
 
         System.out.println("Modified Tables - " + modifiedTables);
         dbService.smartRestore(modifiedTables);
-
-        long endTime = System.currentTimeMillis();
-        long duration = (endTime - startTime) / 1000;
-
-        System.out.println("DB restored successfully in " + duration + " seconds");
     }
 
     @After(value = "@EA_DB_Update", order = 1)

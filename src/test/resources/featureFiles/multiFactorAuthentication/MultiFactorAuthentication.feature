@@ -6317,6 +6317,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
     And  User select "Enterprise Architecture Model" from repository browser
+		And  User click "Share" button
     And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
@@ -6337,6 +6338,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click on the "Repositories" option under Portal Settings
     And  User open repository
 		And  User select "Enterprise Architecture Model" from repository browser
+		And  User click "Share" button
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail

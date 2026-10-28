@@ -12,6 +12,7 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 import prolaborate.utils.ConfigReader;
 
 import java.io.File;
+import java.util.Collections;
 import java.util.HashMap;
 
 public class DriverFactory {
@@ -76,6 +77,8 @@ public class DriverFactory {
         String language = ConfigReader.get("language");
 
         ChromeOptions options = new ChromeOptions();
+
+        options.setExperimentalOption("excludeSwitches", Collections.singletonList("enable-automation"));
 
         // -------- Fresh Chrome Profile (NO INCOGNITO) --------
 //        String profilePath = ConfigReader.get("chrome.profile.dir") + "/Automation_Run_" + System.currentTimeMillis();
@@ -169,7 +172,7 @@ public class DriverFactory {
         options.addArguments("--incognito");
 
         // OPTIONAL but recommended
-//        options.addArguments("--disable-extensions");
+//        options.addArguments("--disable-extensions"); //For Security reason its removed
         options.addArguments("--disable-notifications");
         options.addArguments("--disable-infobars");
         options.addArguments("--start-maximized");

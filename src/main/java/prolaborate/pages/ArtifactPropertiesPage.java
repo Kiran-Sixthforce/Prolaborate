@@ -1,8 +1,12 @@
 package prolaborate.pages;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import prolaborate.utils.WaitUtils;
+
+import java.util.List;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
 
@@ -59,6 +63,81 @@ public class ArtifactPropertiesPage extends BasePage{
         try {
             return WaitUtils.waitUntilVisible(locator).isDisplayed();
         } catch (Exception e) {
+            return false;
+        }
+    }
+
+    public boolean isPropertiesPanelOpen(String expectedHeader) {
+        By panelLocator = By.cssSelector(
+                "app-property-window .property-window"
+        );
+
+        List<WebElement> panels = getDriver().findElements(panelLocator);
+
+        if (panels.isEmpty()) {
+            return false;
+        }
+
+        WebElement panel = panels.get(0);
+
+        if (!panel.isDisplayed()
+                || !"false".equals(panel.getAttribute("aria-hidden"))
+                || !panel.getAttribute("class").contains("prop-window-open")) {
+            return false;
+        }
+
+        List<WebElement> headers =
+                panel.findElements(By.cssSelector(".property-title h4"));
+
+        return !headers.isEmpty()
+                && headers.get(0).isDisplayed()
+                && expectedHeader.equals(headers.get(0).getText().trim());
+    }
+
+    public void createDiscussion(String discussionText, String priority) {
+
+        By discussionInput = By.xpath("//app-property-window-discussion//app-input//input");
+
+        By textEditor = By.xpath("//div[@role='textbox']");
+
+        By postButton = By.xpath("//app-property-window-discussion//button[normalize-space(.)='Post']");
+
+        By priorityDropdown = By.cssSelector("[data-test='discussion-priority-dropdown']");
+
+        // Open the discussion editor
+        WaitUtils.waitUntilVisible(discussionInput);
+        WaitUtils.waitForClickable(discussionInput).click();
+
+        // Enter discussion text
+        WebElement editor = WaitUtils.waitUntilVisible(textEditor);
+        editor.click();
+        editor.sendKeys(discussionText);
+
+        //Priority set
+        WaitUtils.waitUntilVisible(priorityDropdown).click();
+        WaitUtils.waitUntilVisible(By.xpath(
+                "//ng-dropdown-panel//span[normalize-space(.)='"+priority+"']")).click();
+        // Click Post to submit the discussion
+        WaitUtils.waitForClickable(postButton).click();
+    }
+
+    public boolean isDiscussionDisplayed(String itemName, String discussionText) {
+
+        By discussionLocator = By.xpath(
+                "//app-single-discussion[" +
+                        ".//a[@data-test='discussion-card-element-link' " +
+                        "and contains(normalize-space(.), '" + itemName + "')]" +
+                        "]" +
+                        "//div[contains(@class,'discussion-content')]" +
+                        "//p[normalize-space(.)='" + discussionText + "']"
+        );
+
+        try {
+            WebElement discussion = WaitUtils.waitUntilVisible(discussionLocator);
+
+            return discussion.isDisplayed();
+
+        } catch (TimeoutException e) {
             return false;
         }
     }

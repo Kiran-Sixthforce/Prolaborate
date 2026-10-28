@@ -240,6 +240,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
+		And  User click "Share" button
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
@@ -422,6 +423,7 @@ Feature: This is for Access Permission
 		When User open repository
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
+		And  User click "Share" button
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
@@ -611,6 +613,7 @@ Feature: This is for Access Permission
 		
 		When User open repository
 		And  User select "Enterprise Architecture Model" from repository browser
+		And  User click "Share" button
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
@@ -793,6 +796,7 @@ Feature: This is for Access Permission
 		
 		When User open repository
 		And  User select "Enterprise Architecture Model" from repository browser
+		And  User click "Share" button
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
@@ -990,6 +994,7 @@ Feature: This is for Access Permission
 
 		When User open repository
 		And  User select "Enterprise Architecture Model" from repository browser
+		And  User click "Share" button
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
@@ -1161,7 +1166,7 @@ Feature: This is for Access Permission
 		And  Login as "testuser1@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
-		Then User should not accessible inactive usergroup access "TC75 Apply access to inactive user group and check whether the access is applied to that group user or not"
+		Then Repository browser section should shown error message
 
 	@TC76
 	Scenario: Apply read and write access to group level and read and collaborate to user level && check whether user can able to do read write and collaborate

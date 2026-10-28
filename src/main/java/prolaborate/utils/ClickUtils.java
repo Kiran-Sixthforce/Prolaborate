@@ -13,7 +13,7 @@ public final class ClickUtils {
 
     public static void clickIfEnabled(WebElement el, String name) {
 
-        scrollToCenter(el);
+        ActionUtils.scroll(el);
 
         if (isDisabled(el)) {
             throw new RuntimeException("Attempted to click disabled control: " + name);
@@ -50,12 +50,12 @@ public final class ClickUtils {
                 || "true".equalsIgnoreCase(el.getAttribute("aria-disabled"));
     }
 
-    public static void scrollToCenter(WebElement el) {
-        ((JavascriptExecutor) getDriver())
-                .executeScript("arguments[0].scrollIntoView({block:'center'});", el);
-    }
-
     public static By buildLocator(String buttonName, String action) {
+
+        if (action.contains("notification")) {
+            return By.xpath(
+                    "//a[@data-module='NotificationMenu' and @data-name=\"" + buttonName + "\"]");
+        }
 
         if (action.equals("button")) {
             return By.xpath(
