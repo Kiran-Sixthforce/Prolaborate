@@ -15,9 +15,9 @@ public class CreateDashboardPage extends BasePage{
         this.wait = new WebDriverWait(driver, java.time.Duration.ofSeconds(10));
     }
 
-    public void clickWidgetPlusIcon(String widget) {
+    public void chooseWidget(String widget) {
         waitForCommonLoader();
-        By widgetType = By.xpath("//h4[normalize-space()='" + widget + "']//fa-icon");
+        By widgetType = By.xpath("//div[@class='widget-name' and text()='"+widget+"']");
         WaitUtils.waitUntilVisible(widgetType);
         WaitUtils.waitForClickable(widgetType).click();
     }

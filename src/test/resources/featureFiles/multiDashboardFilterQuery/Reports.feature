@@ -16,7 +16,7 @@ Feature: Multi Dashboard Filters
 	@TC080 @TC128 @TC159
 	Scenario: Designer-based EA report honors dashboard filters
 
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Enter the Report widget Query
@@ -44,7 +44,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC083
 	Scenario: Guest "+X more" expands chips inline (does NOT open a panel)
 
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Enter the Report widget Query
@@ -132,7 +132,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC129
 	Scenario: Query-based EA report applies dashboard filters via WHERE EXISTS wrapping
 
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Enter the Report widget Query
@@ -156,7 +156,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 	@TC130 @TC134
 	Scenario: EA report respects widget-level + dashboard filter AND-merge
 
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Enter the Report widget Query
@@ -187,7 +187,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC137
 	Scenario: Editing a widget's configuration does not drop the dashboard filter
 
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Enter the Report widget Query
@@ -213,7 +213,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC139
 	Scenario: Replacing a widget's stereotype forces a mismatch empty-state when filter stereotype no longer matches
 
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Enter the Report widget Query
@@ -240,7 +240,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC-MPDF-N030
 	Scenario: Verify that when a user opens a public share URL and logs in the applied filters and filtered data are visible
 
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Enter the Report widget Query
@@ -274,7 +274,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC-MPDF-N031
 	Scenario: Verify that a private share link with OCA enabled shows the recipient the filtered view
 
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Enter the Report widget Query
@@ -310,7 +310,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC-MPDF-DV042 @TC-MPDF-DV043
 	Scenario: Verify that a report built from a configuration profile (incl. multi-stereotype) shows the expected fields and returns only the filtered stereotype's data with other stereotypes still selectable
 
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User selects "Multiple_Stereotype" from the Report selection popup
 		And  User click "Use Report" button
 		And  User click "Next" button

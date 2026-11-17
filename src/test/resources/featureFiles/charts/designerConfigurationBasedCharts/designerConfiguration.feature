@@ -16,7 +16,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		Then Designer configuration page should be displayed
 
@@ -34,7 +34,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User select "Enterprise Architecture Model" from source selection
@@ -51,7 +51,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		Then Select all levels check-box should be checked all type of charts "TC03 Check if the Select All Levels option is enabled by default"
 
@@ -66,7 +66,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -84,7 +84,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -103,7 +103,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		Then Designer configuration section should be disable state for all chart types "TC06 Check if the Designer configuration is disabled when no packages/elements chose"
 
@@ -118,7 +118,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -143,7 +143,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User Unchecked select all levels
@@ -167,7 +167,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User Unchecked select all levels
@@ -196,7 +196,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -223,7 +223,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User Unchecked select all levels
@@ -249,7 +249,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User Unchecked select all levels
@@ -288,7 +288,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User Unchecked select all levels
@@ -312,7 +312,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User Unchecked select all levels
@@ -335,7 +335,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User Unchecked select all levels
@@ -358,7 +358,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User Unchecked select all levels
@@ -382,7 +382,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User Unchecked select all levels
@@ -407,7 +407,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -426,7 +426,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -447,7 +447,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -468,7 +468,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -493,7 +493,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -510,7 +510,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -533,7 +533,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -550,7 +550,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -571,7 +571,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -592,7 +592,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -614,7 +614,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -636,7 +636,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -658,7 +658,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -679,7 +679,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -702,7 +702,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -725,7 +725,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -748,7 +748,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -774,7 +774,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -807,7 +807,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -830,7 +830,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User expand the "Enterprise Architecture Model"

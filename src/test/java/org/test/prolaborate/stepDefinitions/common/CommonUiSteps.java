@@ -16,10 +16,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.test.prolaborate.base.BaseSteps;
 import prolaborate.core.driver.DriverFactory;
 import prolaborate.pages.components.*;
-import prolaborate.utils.ConfigReader;
-import prolaborate.utils.MailUtil;
-import prolaborate.utils.TableUtil;
-import prolaborate.utils.WaitUtils;
+import prolaborate.utils.*;
 
 import java.awt.*;
 import java.awt.datatransfer.DataFlavor;
@@ -128,9 +125,21 @@ public class CommonUiSteps extends BaseSteps {
 
     @And("User select {radioButton} radio button")
     public void updateRadioButton(@NonNull RadioButton radioButton) {
+
         waitForCommonLoader();
-        waitForClickable(By.id(radioButton.getId()))
-                .click();
+
+        By locator;
+
+        if (radioButton.hasId()) {
+            locator = By.id(radioButton.getId());
+        } else if (radioButton.hasDataTest()) {
+            locator = By.cssSelector("[data-test='" + radioButton.getDataTest() + "']");
+        } else {
+            throw new IllegalArgumentException(
+                    "No ID or data-test configured for radio button: " + radioButton);
+        }
+
+        waitForClickable(locator).click();
     }
 
     @And("User click the {string} card")
@@ -139,7 +148,11 @@ public class CommonUiSteps extends BaseSteps {
         waitForClickable(By.cssSelector("[data-test='" + card.getDataTest() + "']")).click();
     }
 
-    private void selectFromNgSelect(String optionText) {
+    public static void selectFromDropdown(String optionText) {
+        selectFromNgSelect(optionText);
+    }
+
+    private static void selectFromNgSelect(String optionText) {
 
         getDriver().manage().timeouts().implicitlyWait(Duration.ZERO);
 
@@ -267,6 +280,12 @@ public class CommonUiSteps extends BaseSteps {
                     return;
                 }
 
+                if (buttonName.equalsIgnoreCase("Add Form Designer Group")&&action.equals("icon")) {
+                    clickFirstVisible(By.cssSelector(
+                            "button[data-test='mdgprofile-designer-addgroup-button']"), buttonName);
+                    return;
+                }
+
                 // ---------- Generic locator ----------
                 By locator = buildLocator(buttonName, action);
 
@@ -338,7 +357,7 @@ public class CommonUiSteps extends BaseSteps {
     public void userClickInModelWindow(String elementText) {
         waitForAppReady();
         waitForCommonLoader();
-        getDriver().findElement(By.xpath("//ngb-modal-window//span[text()='" + elementText + "']")).click();
+        getDriver().findElement(By.xpath("//ngb-modal-window//span[normalize-space()='" + elementText + "']")).click();
     }
 
     @And("User click {string} in breadcrumbs")
@@ -620,13 +639,17 @@ public class CommonUiSteps extends BaseSteps {
 
     /**
      * @param string  Dashboard/user/userGroup Name
-     * @param action1 button name in Actions column
-     * @param action2 in which table
+     * @param buttonName button name in Actions column
+     * @param row in which table
      */
-    @And("^User click (Edit|Delete|Copy|More|Remove) on action column of \"([^\"]*)\" (User|Group|ACP|Repository|MDG|Profile|ReportConfiguration|Dashboards|Survey)$")
-    public void userClickOnActionColumnOf(String action1, @NonNull String string, @NonNull String action2) {
+    @And("^User click (Edit|Delete|Copy|More|Remove|FormDesigner) on action column of \"([^\"]*)\" (User|Group|ACP|Repository|MDG|Profile|ReportConfiguration|Dashboards|Survey|StereotypeProfile|CustomProperties)$")
+    public void userClickOnActionColumnOf(String buttonName, @NonNull String string, @NonNull String row) {
         waitForAppReady();
         waitForCommonLoader();
+        if (!row.equals("MDG") && !row.equals("ACP")) {
+            buttonName = buttonName.replaceAll("(?<!^)([A-Z])", " $1");
+            row = row.replaceAll("(?<!^)([A-Z])", " $1");
+        }
 
         String text = string.equals("testuser")
                 ? ConfigReader.get("user.firstname") + " " + ConfigReader.get("user.lastname")
@@ -635,34 +658,36 @@ public class CommonUiSteps extends BaseSteps {
         int actions = TableUtil.getColumnIndex("Actions");
 
         int headerIndexForName = -1;
-        switch (action2) {
+        switch (row) {
             case "User" -> headerIndexForName = TableUtil.getColumnIndex("User Name");
             case "Group" -> headerIndexForName = TableUtil.getColumnIndex("Group Name");
             case "ACP", "Profile" -> headerIndexForName = TableUtil.getColumnIndex("Profile Name");
             case "Repository" -> headerIndexForName = TableUtil.getColumnIndex("Repository Name");
             case "MDG" -> headerIndexForName = TableUtil.getColumnIndex("Modeling Language Name");
-            case "ReportConfiguration" -> headerIndexForName = TableUtil.getColumnIndex("Name");
+            case "Report Configuration" -> headerIndexForName = TableUtil.getColumnIndex("Name");
             case "Dashboards" -> headerIndexForName = TableUtil.getColumnIndex("Dashboard Name");
             case "Survey" -> headerIndexForName = TableUtil.getColumnIndex("Survey Name");
+            case "Stereotype Profile" -> headerIndexForName = TableUtil.getColumnIndex("Stereotype Name");
+            case "Custom Properties" -> headerIndexForName = TableUtil.getColumnIndex("Property Name");
         }
         if (headerIndexForName <= 0) {
-            throw new IllegalStateException("Name column is not available for table type: " + action2);
+            throw new IllegalStateException("Name column is not available for table type: " + row);
         }
 
-        if (clickActionForMatchingRow(text, action1, headerIndexForName, actions)) {
+        if (clickActionForMatchingRow(text, buttonName, headerIndexForName, actions)) {
             return;
         }
 
         // If item is not in the first page, navigate through paginator pages and search.
         int guard = 0;
         while (goToNextTablePage() && guard++ < 100) {
-            if (clickActionForMatchingRow(text, action1, headerIndexForName, actions)) {
+            if (clickActionForMatchingRow(text, buttonName, headerIndexForName, actions)) {
                 return;
             }
         }
 
         throw new NoSuchElementException(
-                "Expected name '" + text + "' is not available in table '" + action2 + "' across paginated pages."
+                "Expected name '" + text + "' is not available in table '" + row + "' across paginated pages."
         );
     }
 
@@ -1177,4 +1202,23 @@ public class CommonUiSteps extends BaseSteps {
         assertTrue(window.isDisplayed(), "Window is not displayed: " + windowTitle);
     }
 
+    @Then("Proper text should shown on the mouse hovering {string} help icon {string}")
+    public void properTextShouldShownOnTheMouseHoveringHelpIcon(String label, String expectedTooltip) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        WebElement helpIcon = getDriver().findElement(
+                By.xpath("//*[normalize-space()='" + label + "']//following-sibling::app-helpicon"));
+
+        ActionUtils.mouseHover(helpIcon);
+        sleep();
+
+        WebElement tooltip = getDriver().findElement(
+                By.xpath("//ngb-tooltip-window//div[@class='tooltip-inner']")
+        );
+
+        String actualTooltip = tooltip.getText().trim();
+
+        assertEquals(actualTooltip, expectedTooltip, "Tooltip text mismatch for " + label + " help icon");
+    }
 }

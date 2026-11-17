@@ -3,9 +3,12 @@ package org.test.prolaborate.stepDefinitions.common;
 import io.cucumber.java.en.And;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.Color;
 import org.test.prolaborate.base.BaseSteps;
+import prolaborate.utils.ActionUtils;
+import prolaborate.utils.WaitUtils;
 
 import java.util.List;
 
@@ -31,38 +34,80 @@ public class ModelingLanguageSteps extends BaseSteps {
         }
     }
 
-    @And("User hides specific property {string} in form designer")
-    public void userHidesSpecificPropertyInFormDesigner(String propertyName) {
-        waitUntilVisible(
-                By.xpath("//input[contains(@data-test,'mdgprofile-prop-visibility-toggle') " +
-                        "and @data-test-id='"+propertyName+"']/ancestor::app-switch-with-text")).click();
+    @And("User remove {string} Form Designer group")
+    public void userRemoveFormDesignerGroup(String groupName) {
+        WaitUtils.waitForAppReady();
+
+        List<WebElement> groupRows = getDriver().findElements(
+                By.xpath("//tr[.//input[starts-with(@data-test,'mdgprofile-group-name-input-')]]")
+        );
+        WebElement groupRow = groupRows.stream()
+                .filter(row -> groupName.equals(
+                        row.findElement(By.cssSelector(
+                                "input[data-test^='mdgprofile-group-name-input-']"
+                        )).getDomProperty("value")
+                ))
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Form Designer group not found: " + groupName
+                ));
+
+        WebElement deleteButton = groupRow.findElement(
+                By.cssSelector("button[data-test^='mdgprofile-group-delete-button-']"));
+
+        WebElement container = getDriver().findElement(By.cssSelector("div.group-container"));
+
+        ActionUtils.scrollWithinContainer(container, deleteButton);
+        deleteButton.click();
+
     }
 
-    @And("User unhides specific property {string} in form designer")
-    public void userUnhidesSpecificPropertyInFormDesigner(String propertyName) {
-        waitUntilVisible(
-                By.xpath("//input[contains(@data-test,'mdgprofile-prop-visibility-toggle') " +
-                        "and @data-test-id='"+propertyName+"']/ancestor::app-switch-with-text")).click();
+    @And("^User (hides|shows) specific property \"([^\"]*)\" in form designer$")
+    public void userHidesSpecificPropertyInFormDesigner(String action, String propertyName) {
+        By toggleInputLocator = By.xpath(
+                "//input[@data-test-id='" + propertyName + "' and contains(@data-test,'mdgprofile-prop-visibility-toggle')]"
+        );
+        By toggleLabelLocator = By.xpath(
+                "//input[@data-test-id='" + propertyName + "' and contains(@data-test,'mdgprofile-prop-visibility-toggle')]/following-sibling::label"
+        );
+
+        WebElement toggleLabel = waitUntilVisible(toggleLabelLocator);
+        WebElement visibilityToggle = getDriver().findElement(toggleInputLocator);
+
+        boolean shouldShowProperty = action.equalsIgnoreCase("shows");
+        boolean isPropertyVisible = visibilityToggle.isSelected();
+
+        if (shouldShowProperty != isPropertyVisible) {
+            toggleLabel.click();
+        }
     }
 
-    @And("User gives write access to specific property {string} in form designer")
-    public void userGivesWriteAccessToSpecificPropertyInFormDesigner(String propertyName) {
-        waitUntilVisible(
-                By.xpath("//input[contains(@data-test,'mdgprofile-prop-readwrite-toggle') " +
-                        "and @data-test-id='"+propertyName+"']/ancestor::app-switch-with-text")).click();
-    }
+    @And("^User (removes|give) write access from specific property \"([^\"]*)\" in form designer$")
+    public void userWriteAccessFromSpecificPropertyInFormDesigner(String action, String propertyName) {
+        By toggleInputLocator = By.xpath(
+                "//input[@data-test-id='" + propertyName + "' and contains(@data-test,'mdgprofile-prop-readwrite-toggle')]"
+        );
+        By toggleLabelLocator = By.xpath(
+                "//input[@data-test-id='" + propertyName + "' and contains(@data-test,'mdgprofile-prop-readwrite-toggle')]/following-sibling::label"
+        );
 
-    @And("User removes write access from specific property {string} in form designer")
-    public void userRemovesWriteAccessFromSpecificPropertyInFormDesigner(String propertyName) {
-        waitUntilVisible(
-                By.xpath("//input[contains(@data-test,'mdgprofile-prop-readwrite-toggle') " +
-                        "and @data-test-id='"+propertyName+"']/ancestor::app-switch-with-text")).click();
+        // Wait for the visible <label> so we know the component has rendered
+        WebElement toggleLabel = waitUntilVisible(toggleLabelLocator);
+        WebElement writeAccessToggle = getDriver().findElement(toggleInputLocator);
+
+        boolean shouldEnableWriteAccess = action.equalsIgnoreCase("give");
+        boolean isWriteAccessEnabled = writeAccessToggle.isSelected();
+
+        if (shouldEnableWriteAccess != isWriteAccessEnabled) {
+            toggleLabel.click();
+        }
     }
 
     @And("User remove {string} from Form designer")
     public void userRemoveFromFormDesigner(String propertyName) {
         sleep();
-        WebElement elementRemove = getDriver().findElement(By.xpath("//div[text()[normalize-space()='" + propertyName + "']]/..//following-sibling::td[4]"));
+        WebElement elementRemove = getDriver().findElement(By.xpath(
+                "//div[text()[normalize-space()='" + propertyName + "']]/..//following-sibling::td[4]"));
         ((JavascriptExecutor) getDriver()).executeScript("arguments[0].scrollIntoView(true);", elementRemove);
         elementRemove.click();
     }

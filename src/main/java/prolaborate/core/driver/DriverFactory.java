@@ -77,51 +77,42 @@ public class DriverFactory {
         String language = ConfigReader.get("language");
 
         ChromeOptions options = new ChromeOptions();
+        options.setAcceptInsecureCerts(true);
 
+        /*Hides the "Chrome is being controlled by automated test software" banner*/
         options.setExperimentalOption("excludeSwitches", Collections.singletonList("enable-automation"));
 
         // -------- Fresh Chrome Profile (NO INCOGNITO) --------
-//        String profilePath = ConfigReader.get("chrome.profile.dir") + "/Automation_Run_" + System.currentTimeMillis();
         String profilePath = ConfigReader.get("chrome.profile.dir") + "/Automation_Run_" + java.util.UUID.randomUUID();
         options.addArguments("user-data-dir=" + profilePath);
 
         // -------- Download & Browser Preferences --------
         HashMap<String, Object> prefs = new HashMap<>();
-        prefs.put("profile.default_content_settings.popups", 0);
+
         prefs.put("download.default_directory", new File(downloadPath).getAbsolutePath());
         prefs.put("download.prompt_for_download", false);
-        prefs.put("download.directory_upgrade", true);
         prefs.put("plugins.always_open_pdf_externally", true);
 
         // -------- Disable password manager & autofill --------
         prefs.put("credentials_enable_service", false);
         prefs.put("profile.password_manager_enabled", false);
         prefs.put("profile.password_manager_leak_detection", false);
+
+        /*Stops address/card autofill dropdowns from covering form fields while Selenium types.*/
         prefs.put("autofill.profile_enabled", false);
         prefs.put("autofill.password_enabled", false);
         prefs.put("autofill.credit_card_enabled", false);
 
-        // Disable breach detection backend
-        prefs.put("safebrowsing.enabled", false);
-        prefs.put("safebrowsing.disable_download_protection", true);
-
         options.setExperimentalOption("prefs", prefs);
 
-        // -------- Disable Chrome password UI --------
-        options.addArguments("--disable-save-password-bubble");
-        options.addArguments("--disable-password-generation");
-        options.addArguments("--disable-features=PasswordLeakDetection");
-        options.addArguments("--disable-features=PasswordManagerEnabled");
-        options.addArguments("--disable-features=PasswordManagerOnboarding");
-        options.addArguments("--disable-features=SafeBrowsing");
-        options.addArguments("--disable-features=SafeBrowsingEnhancedProtection");
+        // Stability & UI consistency
+        options.addArguments("--disable-features=PasswordLeakDetection," +
+                        "PasswordManagerEnabled,PasswordManagerOnboarding,InsecureDownloadWarnings");
 
-        // -------- Enterprise / Server hardening (CRITICAL) --------
+        /*Reduces background CPU/network noise during test execution on fresh profiles.*/
         options.addArguments("--disable-sync");
-        options.addArguments("--disable-cloud-policy");
         options.addArguments("--disable-component-update");
         options.addArguments("--disable-background-networking");
-        options.addArguments("--disable-infobars");
 
         // -------- General --------
         options.addArguments("--lang=" + language);
@@ -133,8 +124,6 @@ public class DriverFactory {
         if (headless) {
             options.addArguments("--headless=new");
             options.addArguments("--window-size=1920,1080");
-            options.addArguments("--start-maximized");
-            options.addArguments("--disable-gpu");
             options.addArguments("--disable-dev-shm-usage");
             options.addArguments("--no-sandbox");
             options.addArguments("user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36");
@@ -144,7 +133,14 @@ public class DriverFactory {
     }
 
     private static FirefoxOptions getFirefoxOptions() {
-        return new FirefoxOptions();
+        FirefoxOptions options = new FirefoxOptions();
+        options.setAcceptInsecureCerts(true);
+        options.addPreference("browser.download.folderList", 2);
+        options.addPreference("browser.download.dir", new File(ConfigReader.get("downloadPath")).getAbsolutePath());
+        options.addPreference("browser.download.useDownloadDir", true);
+        options.addPreference("browser.helperApps.neverAsk.saveToDisk", "application/xml,text/xml");
+        options.addPreference("pdfjs.disabled", true);
+        return options;
     }
 
     private static EdgeOptions getEdgeOptions() {

@@ -8,12 +8,19 @@ public interface DatabaseService {
     String getCurrentDbTimestamp() throws Exception;
 
     // 2. Find which tables changed during the test
-    List<String> getModifiedTables(String startTime) throws Exception;
+    List<String> getProlaborateModifiedTables(String startTime) throws Exception;
 
     // 3. Wipe and restore those specific tables
-    void smartRestore(List<String> modifiedTables) throws Exception;
+    void prolaborateSmartRestore(List<String> modifiedTables) throws Exception;
 
     // 4 & 5. Update specific demo values required for your test setup
     void updateObjectProperty(String objectId, String propertyName, String value) throws Exception;
+
+    // EA Database Smart Restore
+    String getEaBinlogPosition() throws Exception;
+
+    List<String> getEaModifiedTables(String startPosition, String endPosition) throws Exception;
+
+    void eaSmartRestore(List<String> modifiedTables) throws Exception;
 
 }

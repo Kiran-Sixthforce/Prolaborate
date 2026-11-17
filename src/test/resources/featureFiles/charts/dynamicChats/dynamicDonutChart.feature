@@ -12,7 +12,7 @@ Feature: Dynamic charts - Donut
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Donut" chart type
 
@@ -152,7 +152,7 @@ Feature: Dynamic charts - Donut
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Donut" chart type
 		And  User config single level "Donut" chart
@@ -284,7 +284,7 @@ Feature: Dynamic charts - Donut
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User config single level "Pie" chart
@@ -360,7 +360,7 @@ Feature: Dynamic charts - Donut
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Donut" chart type
 		And  User config single level "Donut" chart
@@ -413,7 +413,7 @@ Feature: Dynamic charts - Donut
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Donut" chart type
 		And  User config single level "Donut" chart
@@ -653,7 +653,7 @@ Feature: Dynamic charts - Donut
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Donut" chart type
 		And  User config single level "Donut" chart
@@ -1479,7 +1479,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Donut" chart type
 		And  User config single level "Donut" chart

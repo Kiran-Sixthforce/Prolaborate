@@ -5590,7 +5590,7 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Verify" button
     And  User click "Generate new codes" button
     And  User click "Download" button
-    Then It shown download file "Prolaborate_MFA_Recovery_Codes.txt"
+    Then Downloaded file "Prolaborate_MFA_Recovery_Codes.txt" should be available within 5 seconds
 
   @TC545
   Scenario: Check if the Recovery codes are copied when click copy option

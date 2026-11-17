@@ -1,0 +1,1093 @@
+package org.test.prolaborate.stepDefinitions.modelingLanuage;
+
+import io.cucumber.datatable.DataTable;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
+import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebElement;
+import prolaborate.utils.*;
+
+import java.util.*;
+
+import static org.testng.Assert.*;
+import static prolaborate.core.driver.DriverManager.getDriver;
+import static prolaborate.utils.WaitUtils.*;
+
+public class ModelingLanguageSteps {
+
+    @And("User uploads the modeling language file {string}")
+    public void userUploadsModelingLanguageFile(String fileName) {
+
+        String filePath = ConfigReader.get("testResourcesPath") + fileName;
+
+        FileUtil.chooseFile(By.cssSelector("[data-test='modlang-file-input']"), filePath);
+    }
+
+    @Then("MDG added success modal should be displayed for {string}")
+    public void verifyModelingLanguageSuccessModal(String modelingLanguageName) {
+
+        WebElement modal = WaitUtils.waitUntilVisible(By.cssSelector("ngb-modal-window[role='dialog']"));
+
+        assertTrue(modal.isDisplayed(), "Success modal is not displayed");
+
+        assertEquals(modal.findElement(By.cssSelector("span.text-success")).getText().trim(),
+                "Modeling Language added successfully!",
+                "Success message does not match");
+
+        assertEquals(modal.findElement(By.cssSelector("span.font-collaborate")).getText().trim(),
+                modelingLanguageName, "Modeling language name does not match");
+
+        assertTrue(modal.findElement(By.cssSelector("[data-test='modlang-configure-stereotype-button']")).isDisplayed(),
+                "Configure Stereotypes button is not displayed");
+    }
+
+    @Then("MDG {string} should be listed in the MDG table")
+    public void verifyMDGIsListedInTable(String modelingLanguageName) {
+
+        WebElement mdgRow = WaitUtils.waitUntilVisible(
+                By.xpath("//table//tr[.//a[normalize-space()='" + modelingLanguageName + "']]"));
+
+        assertTrue(mdgRow.isDisplayed(),
+                "MDG '" + modelingLanguageName + "' is not listed in the MDG table");
+    }
+
+    @Then("MDG {string} should not be listed in the MDG table")
+    public void verifyMDGIsNotListedInTable(String modelingLanguageName) {
+
+        By mdgLocator = By.xpath(
+                "//table//tr[.//a[normalize-space()='" + modelingLanguageName + "']]"
+        );
+
+        List<WebElement> mdgRows = getDriver().findElements(mdgLocator);
+
+        assertTrue(
+                mdgRows.isEmpty(),
+                "MDG '" + modelingLanguageName + "' is still listed in the MDG table"
+        );
+    }
+
+    @Then("Form Designer group {string} should be hidden")
+    public void verifyFormDesignerGroupIsHidden(String groupName) {
+        waitForAppReady();
+
+        List<WebElement> groupNameInputs = getDriver().findElements(
+                By.cssSelector("input[data-test^='mdgprofile-group-name-input-']")
+        );
+
+        WebElement matchingGroup = groupNameInputs.stream()
+                .filter(element -> groupName.equals(
+                        Objects.requireNonNull(element.getDomProperty("value")).trim()))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError(
+                        "Form Designer group not found: " + groupName
+                ));
+
+        String groupTestId = matchingGroup.getAttribute("data-test-id");
+
+        WebElement visibilityToggle = getDriver().findElement(
+                By.cssSelector(
+                        "input[data-test^='mdgprofile-group-visibility-toggle-']" +
+                                "[data-test-id='" + groupTestId + "']"
+                )
+        );
+
+        assertFalse(
+                visibilityToggle.isSelected(),
+                "Expected group '" + groupName + "' to be hidden, but its Show switch is enabled"
+        );
+    }
+
+    @Then("all Default Profile Settings toggles should be enabled by default")
+    public void verifyDefaultProfileSettingsTogglesAreEnabled() {
+        waitForAppReady();
+
+        Map<String, String> toggles = Map.of(
+                "Technology Properties Group", "modlang-techprops-toggle",
+                "Properties of Base Stereotype", "modlang-basestereotype-toggle",
+                "Inherited Properties Group", "modlang-inherited-toggle"
+        );
+
+        for (Map.Entry<String, String> toggle : toggles.entrySet()) {
+            WebElement checkbox = WaitUtils.waitUntilVisible(
+                    By.cssSelector("input[data-test='" + toggle.getValue() + "']")
+            );
+
+            assertTrue(
+                    checkbox.isSelected(),
+                    toggle.getKey() + " toggle should be enabled by default"
+            );
+        }
+    }
+
+    @Then("Existing MDG radio button should be selected and status should be active by default")
+    public void verifyDefaultMDGSettings() {
+        waitForAppReady();
+
+        WebElement existingMDGRadio = WaitUtils.waitUntilVisible(
+                By.cssSelector("input[data-test='modlang-existing-radio']")
+        );
+
+        WebElement statusToggle = WaitUtils.waitUntilVisible(
+                By.cssSelector("input[data-test='modlang-status-toggle']")
+        );
+
+        assertTrue(
+                existingMDGRadio.isSelected(),
+                "Choose Existing MDGs radio button should be selected by default"
+        );
+
+        assertTrue(
+                statusToggle.isSelected(),
+                "MDG Status should be Active by default"
+        );
+    }
+
+    @Then("User should be redirected to the Stereotypes page")
+    public void verifyStereotypesPage() {
+        WebElement pageHeading = WaitUtils.waitUntilVisible(
+                By.xpath("//span[@role='heading' and normalize-space()='Default Profile - Profiles']")
+        );
+
+        assertTrue(
+                pageHeading.isDisplayed(),
+                "Navigation to the Default Profile - Profiles page failed"
+        );
+
+        WebElement stereotypeTableHeader = WaitUtils.waitUntilVisible(
+                By.xpath("//table//th[.//span[normalize-space()='Stereotype Name']]")
+        );
+
+        assertTrue(
+                stereotypeTableHeader.isDisplayed(),
+                "Stereotypes table should be displayed after navigation"
+        );
+    }
+
+    @Then("MDG import error message should be displayed")
+    public void verifyMDGImportErrorMessage() {
+
+        WebElement errorMessage = WaitUtils.waitUntilVisible(By.xpath(
+                "//h4[contains(normalize-space(.), 'The import of') and " +
+                        "contains(normalize-space(.), 'has failed due to missing base stereotypes in Prolaborate.')]"));
+
+        assertTrue(errorMessage.isDisplayed(), "MDG import error message is not displayed");
+
+        assertTrue(errorMessage.getText().contains(
+                        "The import of Inherit MDG has failed due to missing base stereotypes in Prolaborate."),
+                "MDG import error message text does not match");
+
+        WebElement missingBaseLanguage = WaitUtils.waitUntilVisible(
+                By.xpath("//h4[contains(normalize-space(.), 'The import of')]" +
+                        "/ancestor::div[contains(@class,'flex-grow-1')]//ol/li"));
+
+        assertEquals(missingBaseLanguage.getText().trim(), "ArchiMate3",
+                "Missing base modeling language does not match");
+    }
+
+    @Then("^Status should be displayed (Active|Inactive) in table for MDG \"([^\"]*)\"$")
+    public void StatusShouldBeDisplayedInTableForMDG(String expectedStatus, String mdgName) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        int statusColumnIndex = TableUtil.getColumnIndex("Status");
+
+        WebElement mdgRow = getDriver().findElement(
+                By.xpath("//tr[.//span[normalize-space()='" + mdgName + "']]"));
+
+        WebElement statusCell = mdgRow.findElement(By.xpath("./td[" + statusColumnIndex + "]"));
+
+        WebElement statusLabel = statusCell.findElement(By.cssSelector("app-datatables-status-label label"));
+
+        String actualStatus = statusLabel.getText().trim();
+
+        assertEquals(actualStatus, expectedStatus, "Status is not shown properly\n--->TestCase Fail<---");
+
+    }
+
+    @Then("The {string} group should not be displayed in the form")
+    public void verifyGroupIsNotDisplayed(String groupName) {
+        List<WebElement> groups = getDriver().findElements(
+                By.cssSelector("input[data-test^='mdgprofile-group-name-input-']")
+        );
+
+        WebElement group = groups.stream()
+                .filter(element -> groupName.equals(
+                        element.getDomProperty("value")))
+                .findFirst()
+                .orElse(null);
+
+        if (group != null) {
+            WebElement groupContainer = group.findElement(
+                    By.xpath("./ancestor::div[contains(@class,'border') " +
+                            "and contains(@class,'mb-2')][1]")
+            );
+
+            assertFalse(groupContainer.isDisplayed(), "The group should not be displayed: " + groupName);
+        }
+    }
+
+    @Then("Delete confirmation popup should contain title {string}")
+    public void deleteConfirmationPopupShouldContainTitle(String expectedTitle) {
+        waitForAppReady();
+
+        WebElement dialog = getDriver().findElement(
+                By.xpath("//ngb-modal-window//app-confirmdialog")
+        );
+
+        WebElement title = dialog.findElement(
+                By.xpath(".//*[self::h1 or self::h2 or self::h3 or self::h4]")
+        );
+
+        assertEquals(
+                expectedTitle,
+                title.getText().trim(),
+                "Delete confirmation dialog title does not match"
+        );
+    }
+
+    @Then("Delete confirmation popup should contain text {string}")
+    public void deleteConfirmationPopupShouldContainText(String expectedText) {
+        waitForAppReady();
+
+        WebElement dialog = getDriver().findElement(
+                By.xpath("//ngb-modal-window//app-confirmdialog")
+        );
+
+        assertTrue(
+                dialog.getText().contains(expectedText),
+                "Expected text not found in delete confirmation popup: " + expectedText
+        );
+    }
+
+    @Then("Attributes page should contain only")
+    public void verifyAttributesPageContainsOnly(DataTable dataTable) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<String> expectedGroups = dataTable.asList(String.class);
+
+        List<String> actualGroups = getDriver()
+                .findElements(By.xpath("//app-element-view-page//h4"))
+                .stream()
+                .filter(WebElement::isDisplayed)
+                .map(element -> element.getText().trim())
+                .toList();
+
+        assertEquals(actualGroups.size(), expectedGroups.size(),
+                "Unexpected number of attribute groups. Actual: " + actualGroups);
+
+        assertEqualsNoOrder(expectedGroups, actualGroups, "Attribute groups do not match the expected groups");
+    }
+
+    @Then("Attribute {string} should be listed under {string} in Element Overview Page")
+    public void verifyAttributeIsListedInElementOverviewPage(String attributeName, String attributeGroupName) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<String> attributes = getDriver()
+                .findElements(By.xpath(
+                        "//h4[normalize-space()='" + attributeGroupName + "']/following-sibling::table//label"))
+                .stream()
+                .filter(WebElement::isDisplayed)
+                .map(element -> element.getText().trim())
+                .toList();
+
+        assertTrue(attributes.contains(attributeName),
+                "Attribute '" + attributeName + "' is not listed in the Attribute window");
+    }
+
+    @Then("Attribute {string} should not be listed in Element Overview Page")
+    public void verifyAttributeIsNotListedInElementOverviewPage(String attributeName) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<String> attributes = getDriver()
+                .findElements(By.xpath(
+                        "//table//label"))
+                .stream()
+                .filter(WebElement::isDisplayed)
+                .map(element -> element.getText().trim())
+                .toList();
+
+        assertFalse(attributes.contains(attributeName),
+                "Attribute '" + attributeName + "' is still listed in the Attribute window");
+    }
+
+    @Then("Only Basic Attributes group should have its delete button disabled")
+    public void verifyAttributeGroupDeleteButtons() {
+        waitForAppReady();
+
+        List<WebElement> groupNameInputs = getDriver().findElements(
+                By.xpath("//tr[.//input[contains(@data-test,'mdgprofile-group-name-input')]]"));
+
+        assertFalse(groupNameInputs.isEmpty(), "No attribute groups found");
+
+        boolean basicAttributesFound = false;
+
+        for (WebElement groupNameInput : groupNameInputs) {
+            String groupName = Objects.requireNonNull(groupNameInput.findElement(
+                            By.cssSelector("input[data-test^='mdgprofile-group-name-input-']"))
+                    .getDomProperty("value")).trim();
+
+            WebElement deleteButton = groupNameInput.findElement(By.xpath(
+                    "./td[.//button[contains(@data-test,'mdgprofile-group-delete-button')]]"));
+
+            WebElement container = getDriver().findElement(By.cssSelector("div.group-container"));
+
+            WebElement appButton = deleteButton.findElement(By.cssSelector("app-button"));
+
+            String buttonClass = appButton.getAttribute("class");
+
+            boolean isDisabled = buttonClass != null && buttonClass.contains("disable-wrap");
+
+            if (isDisabled) {
+                System.out.println("Disabled group: " + groupName);
+
+                assertEquals(groupName, "Basic Attributes",
+                        "Delete button is disabled for unexpected group: " + groupName);
+
+                basicAttributesFound = true;
+            } else {
+                assertNotEquals(groupName, "Basic Attributes",
+                        "Basic Attributes delete button should be disabled");
+
+                System.out.println("Enabled group found: " + groupName);
+
+                ActionUtils.scrollWithinContainer(container, deleteButton);
+                deleteButton.click();
+                waitForCommonLoader();
+            }
+        }
+
+        assertTrue(basicAttributesFound, "Basic Attributes group delete button was not disabled");
+    }
+
+    @Then("only Basic Attributes group should remain")
+    public void verifyOnlyBasicAttributesGroupRemains() {
+        waitForAppReady();
+
+        List<WebElement> groupNameInputs = getDriver().findElements(
+                By.cssSelector("input[data-test^='mdgprofile-group-name-input-']")
+        );
+
+        List<String> actualGroups = groupNameInputs.stream()
+                .map(element -> Objects.requireNonNull(element.getDomProperty("value")).trim())
+                .toList();
+
+        assertEquals(
+                List.of("Basic Attributes"),
+                actualGroups,
+                "Only Basic Attributes group should remain after deleting all removable groups. Actual groups: "
+                        + actualGroups
+        );
+    }
+
+    @And("User update the Attributes group name label text of {string} to {string}")
+    public void userUpdateTheAttributesGroupNameLabelTextOfTo(String currentText, String needToChange) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<WebElement> groupNameLabels = getDriver().findElements(
+                By.cssSelector("input[data-test^='mdgprofile-group-name-input-']")
+        );
+        WebElement groupName = groupNameLabels.stream()
+                .filter(row -> currentText.equals(
+                        row.getAttribute("value")))
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Form Designer group not found: " + currentText
+                ));
+        groupName.clear();
+        groupName.sendKeys(needToChange);
+    }
+
+    @And("User update the Attributes group name help text of {string} to {string}")
+    public void userUpdateTheAttributesGroupNameHelpTextOfTo(String currentText, String needToChange) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<WebElement> groupHelpText = getDriver().findElements(
+                By.cssSelector("input[data-test^='mdgprofile-group-help-input-']")
+        );
+        WebElement helpText = groupHelpText.stream()
+                .filter(row -> currentText.equals(
+                        row.getAttribute("value")))
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Form Designer group not found: " + currentText
+                ));
+        helpText.clear();
+        helpText.sendKeys(needToChange);
+    }
+
+    @And("User update the Attribute name label text of {string} to {string}")
+    public void userUpdateTheAttributeNameLabelTextOfTo(String currentText, String needToChange) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<WebElement> nameLabels = getDriver().findElements(
+                By.cssSelector("input[data-test^='mdgprofile-prop-label-input-']")
+        );
+        WebElement name = nameLabels.stream()
+                .filter(row -> currentText.equals(
+                        row.getAttribute("value")))
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Form Designer Attribute Name not found: " + currentText
+                ));
+        name.clear();
+        name.sendKeys(needToChange);
+    }
+
+    @And("User update the Attribute name help text of {string} to {string}")
+    public void userUpdateTheAttributeNameHelpTextOfTo(String currentText, String needToChange) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<WebElement> nameHelpText = getDriver().findElements(
+                By.cssSelector("input[data-test^='mdgprofile-prop-help-input-']")
+        );
+        WebElement helpText = nameHelpText.stream()
+                .filter(row -> currentText.equals(
+                        row.getAttribute("value")))
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Form Designer group not found: " + currentText
+                ));
+        helpText.clear();
+        helpText.sendKeys(needToChange);
+    }
+
+    @Then("Modeling Languages table should list only:")
+    public void modelingLanguagesTableShouldListOnly(DataTable table) {
+        List<String> expected = table.asList();
+
+        waitForCommonLoader();
+
+        List<String> actual = new ArrayList<>();
+        List<WebElement> mdgNames = getDriver().findElements(By.xpath("//td[1]//a//span[text()]"));
+        for (WebElement mdgName : mdgNames) {
+            actual.add(mdgName.getText());
+        }
+
+        for (String name : expected) {
+            assertTrue(actual.contains(name),
+                    "MDG '" + name + "' is not listed. Listed: " + actual);
+        }
+    }
+
+    @And("User enter MDG description {string}")
+    public void userEnterMDGDescription(String description) {
+        WaitUtils.waitUntilVisible(By.cssSelector("textarea[data-test='modlang-description-textarea']")).clear();
+        getDriver().findElement(
+                By.cssSelector("textarea[data-test='modlang-description-textarea']")).sendKeys(description);
+    }
+
+    @When("User clicks {string} column value for Modeling Language {string}")
+    public void userClicksColumnValueForModelingLanguage(String columnName, String modelingLanguageName) {
+        // Find the row matching the Modeling Language Name
+        By rowLocator = By.xpath(
+                "//table[.//th[normalize-space()='Modeling Language Name']]" +
+                        "//tr[td[1]//a[normalize-space()='" + modelingLanguageName + "']]");
+
+        WebElement row = waitUntilVisible(rowLocator);
+
+        if (columnName.equalsIgnoreCase("Modeling Language Name")) {
+
+            WebElement target = row.findElement(
+                    By.xpath("./td[1]//a"));
+
+            ActionUtils.scroll(rowLocator);
+            waitForClickable(target).click();
+            return;
+        }
+
+        // Find the column position using its header text
+        By headerLocator = By.xpath(
+                "//table[.//th[normalize-space()='Modeling Language Name']]" +
+                        "//thead//th[.//*[normalize-space()='" + columnName + "']" +
+                        " or normalize-space()='" + columnName + "']");
+
+        WebElement header = getDriver().findElement(headerLocator);
+
+        int columnIndex = getDriver().findElements(
+                        By.xpath("//table[.//th[normalize-space()='Modeling Language Name']]//thead//th"))
+                .indexOf(header) + 1;
+
+        // Click the link in the matching row and column
+        By valueLocator = By.xpath(
+                "./td[" + columnIndex + "]//a");
+
+        WebElement value = row.findElement(valueLocator);
+
+        ActionUtils.scroll(rowLocator);
+        waitForClickable(value).click();
+    }
+
+    @Then("User should be redirected to the MDG Profiles page {string}")
+    public void verifyProfilesPage(String mdgName) {
+        WebElement pageHeading = WaitUtils.waitUntilVisible(
+                By.xpath("//span[@role='heading' and normalize-space()='" + mdgName + " - Profiles']")
+        );
+
+        assertTrue(pageHeading.isDisplayed(), "Navigation to the - Profiles page failed");
+
+        WebElement profileTableHeader = WaitUtils.waitUntilVisible(
+                By.xpath("//table//th[.//span[normalize-space()='Profile Name']]")
+        );
+
+        assertTrue(profileTableHeader.isDisplayed(),
+                "Profiles table should be displayed after navigation");
+    }
+
+    @Then("User validates the {string} table")
+    public void validateTable(String tableName, List<Map<String, String>> expectedRows) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        assertFalse(expectedRows == null || expectedRows.isEmpty(),
+                "Expected rows cannot be empty for table: " + tableName);
+
+        List<String> expectedHeaders = new ArrayList<>(expectedRows.get(0).keySet());
+
+        // Identify table
+        By tableLocator;
+
+        if (tableName.equalsIgnoreCase("Custom Properties")) {
+            tableLocator = By.xpath("//p-table[@data-tablename='mdgCustomPropertyTable']//table");
+        } else {
+            tableLocator = By.xpath("//table[.//th[normalize-space()='" + expectedHeaders.get(0) + "']]");
+        }
+
+        WebElement table = getDriver().findElement(tableLocator);
+
+        // Identify table container and paginator
+        WebElement pTable = table.findElement(By.xpath("./ancestor::p-table[1]"));
+
+        By paginatorLocator = By.cssSelector("p-paginator");
+
+        // Get actual headers
+        List<String> actualHeaders = table.findElements(By.xpath(".//thead//th"))
+                .stream()
+                .map(e -> e.getText().trim())
+                .toList();
+
+        // Validate expected headers
+        for (String header : expectedHeaders) {
+            assertTrue(actualHeaders.contains(header),
+                    "Missing column: " + header + " in " + tableName);
+        }
+
+        // Track expected rows already validated
+        Set<Integer> matchedRows = new HashSet<>();
+
+        // Validate current page first
+        validateCurrentPage(
+                table, expectedRows, expectedHeaders, actualHeaders, matchedRows);
+
+        // If all rows are found, stop immediately
+        if (matchedRows.size() == expectedRows.size()) {
+            System.out.println(
+                    "Successfully validated " + matchedRows.size() + " expected rows in " + tableName + " Table");
+            return;
+        }
+
+        // Change page size to 50 if required
+        List<WebElement> paginators = pTable.findElements(paginatorLocator);
+
+        if (!paginators.isEmpty()) {
+            selectPageSize(pTable, 50);
+
+            // Validate again after changing page size
+            table = getDriver().findElement(tableLocator);
+
+            validateCurrentPage(
+                    table, expectedRows, expectedHeaders, actualHeaders, matchedRows);
+
+            // Navigate through remaining pages
+            while (matchedRows.size() < expectedRows.size()) {
+
+                WebElement paginator = pTable.findElement(paginatorLocator);
+
+                WebElement nextButton = paginator.findElement(
+                        By.cssSelector("button[aria-label='Next Page']"));
+
+                // Last page reached
+                if (!nextButton.isEnabled()
+                        || nextButton.getAttribute("class").contains("p-disabled")) {
+                    break;
+                }
+
+                String currentPage = paginator.findElement(
+                                By.cssSelector("button[aria-current='page']"))
+                        .getAttribute("aria-label");
+
+                nextButton.click();
+
+                // Wait until page changes
+                waitUntil(() -> {
+                    List<WebElement> currentPages =
+                            pTable.findElements(By.cssSelector(
+                                    "p-paginator button[aria-current='page']"));
+
+                    return !currentPages.isEmpty()
+                            && !currentPages.get(0).getAttribute("aria-label")
+                            .equals(currentPage);
+                });
+
+                // Refresh table reference after pagination
+                table = getDriver().findElement(tableLocator);
+
+                validateCurrentPage(
+                        table, expectedRows, expectedHeaders,
+                        actualHeaders, matchedRows);
+            }
+        }
+
+        // Final validation
+        if (matchedRows.size() != expectedRows.size()) {
+
+            List<Map<String, String>> missingRows = new ArrayList<>();
+
+            for (int i = 0; i < expectedRows.size(); i++) {
+                if (!matchedRows.contains(i)) {
+                    missingRows.add(expectedRows.get(i));
+                }
+            }
+
+            throw new AssertionError(
+                    "Expected rows not found in " + tableName
+                            + " after checking all available pages."
+                            + "\nMissing rows: " + missingRows
+                            + "\nValidated rows: " + matchedRows.size()
+                            + "/" + expectedRows.size());
+        }
+        System.out.println(
+                "Successfully validated " + matchedRows.size() + " expected rows in " + tableName + " Table");
+    }
+
+
+    private void validateCurrentPage(WebElement table, List<Map<String, String>> expectedRows,
+                                     List<String> expectedHeaders,
+                                     List<String> actualHeaders,
+                                     Set<Integer> matchedRows) {
+
+        List<WebElement> actualRows = table.findElements(By.xpath(".//tbody/tr[td]"));
+
+        for (int i = 0; i < expectedRows.size(); i++) {
+
+            // Skip rows already validated on previous pages
+            if (matchedRows.contains(i)) continue;
+
+            Map<String, String> expected = expectedRows.get(i);
+
+            for (WebElement actualRow : actualRows) {
+
+                List<WebElement> cells = actualRow.findElements(By.xpath("./td"));
+
+                boolean rowMatched = true;
+
+                for (String columnName : expectedHeaders) {
+
+                    int columnIndex = actualHeaders.indexOf(columnName);
+
+                    if (columnIndex >= cells.size()) {
+                        rowMatched = false;
+                        break;
+                    }
+
+                    String expectedValue = Objects.toString(
+                            expected.get(columnName), "").trim();
+
+                    String actualValue = cells.get(columnIndex)
+                            .getText().trim()
+                            .replaceAll("\\.{3}$", "")
+                            .trim();
+
+                    if (!actualValue.equals(expectedValue)) {
+                        rowMatched = false;
+                        break;
+                    }
+                }
+
+                if (rowMatched) {
+                    matchedRows.add(i);
+                    break;
+                }
+            }
+        }
+    }
+
+
+    private void selectPageSize(WebElement pTable, int pageSize) {
+
+        By pageSizeLocator = By.cssSelector("p-paginator span[role='combobox'][aria-label='Rows per page']");
+
+        WebElement pageSizeDropdown = pTable.findElement(pageSizeLocator);
+
+        // No need to change if already set to 50
+        if (pageSizeDropdown.getText().trim().equals(String.valueOf(pageSize))) return;
+
+        pageSizeDropdown.click();
+
+        // Select 50 from PrimeNG overlay
+        By optionLocator = By.xpath("//*[@role='option' and normalize-space(.)='" + pageSize + "']");
+
+        WebElement option = waitForClickable(optionLocator);
+
+        option.click();
+
+        // Wait until page size is updated
+        waitUntil(() -> pTable.findElement(pageSizeLocator).getText().trim().equals(String.valueOf(pageSize)));
+    }
+
+    @Then("The {string} should be listed under the {string} section in the Available Properties Panel")
+    public void verifyCustomPropertyDisplayed(String propertyName, String sectionName) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By customPropertiesLocator = By.xpath(
+                "//app-collapse[.//span[normalize-space(text())='" + sectionName + "']]");
+
+        WebElement customProperties =
+                getDriver().findElement(customPropertiesLocator);
+
+        By propertyLocator = By.xpath(
+                ".//span[normalize-space(text())='" + propertyName + "']");
+        boolean property = customProperties.findElements(propertyLocator)
+                .stream()
+                .anyMatch(WebElement::isDisplayed);
+        assertTrue(property,
+                "Custom Property '" + propertyName + "' is not displayed under Custom Properties");
+    }
+
+    @Then("The {string} should not be listed under the {string} section in the Available Properties Panel")
+    public void verifyCustomPropertyShouldNotDisplayed(String propertyName, String sectionName) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By customPropertiesLocator = By.xpath(
+                "//app-collapse[.//span[normalize-space(text())='" + sectionName + "']]");
+
+        WebElement customProperties =
+                getDriver().findElement(customPropertiesLocator);
+
+        By propertyLocator = By.xpath(
+                ".//span[normalize-space(text())='" + propertyName + "']");
+        boolean property = customProperties.findElements(propertyLocator)
+                .stream()
+                .anyMatch(WebElement::isDisplayed);
+        assertFalse(property,
+                "Custom Property '" + propertyName + "' is displayed under Custom Properties");
+    }
+
+    @And("User drag and drop the custom property {string} into {string}")
+    public void dragAndDropCustomProperty(String propertyName, String groupName) {
+        waitForAppReady();
+        waitForCommonLoader();
+        sleep();
+
+        By sourceLocator = By.xpath(
+                "//app-collapse[.//span[normalize-space(.)='Custom Properties']]" +
+                        "//div[@draggable='true'][.//span[normalize-space(.)='"
+                        + propertyName + "']]");
+
+        List<WebElement> groupInputs = getDriver().findElements(By.xpath("//input[@placeholder='Group Name']"));
+
+        WebElement groupInput = groupInputs.stream()
+                .filter(input -> groupName.equals(
+                        Objects.requireNonNull(input.getDomProperty("value")).trim()))
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Group not found: " + groupName));
+
+        // Get the unique identifier of the matching group
+        String groupTestId = groupInput.getAttribute("data-test-id");
+
+        // Build the target as a By locator
+        By targetLocator = By.xpath(
+                "//div[@draggable='true' and " +
+                        ".//input[@data-test-id='" + groupTestId + "']]" +
+                        "//div[contains(@class,'group-body')]"
+        );
+
+        // Pass the By locator to your common drag-and-drop method
+
+        System.out.println("========== DRAG AND DROP DEBUG ==========");
+
+        System.out.println("Property Name: " + propertyName);
+        System.out.println("Group Name: " + groupName);
+        System.out.println("Group Test ID: " + groupTestId);
+
+        System.out.println("Source Count: "
+                + getDriver().findElements(sourceLocator).size());
+
+        System.out.println("Target Count: "
+                + getDriver().findElements(targetLocator).size());
+
+        System.out.println("=========================================");
+        ActionUtils.dragAndDrop(sourceLocator, targetLocator, true);
+    }
+
+    @Then("The property {string} should be displayed under the {string} group in Form Designer Configuration Panel")
+    public void verifyPropertyIsDisplayedUnderGroup(String propertyName, String groupName) {
+        verifyPropertyVisibilityUnderGroup(propertyName, groupName, true);
+    }
+
+    @Then("The property {string} should not be displayed under the {string} group in Form Designer Configuration Panel")
+    public void verifyPropertyIsNotDisplayedUnderGroup(String propertyName, String groupName) {
+        verifyPropertyVisibilityUnderGroup(propertyName, groupName, false);
+    }
+
+    private void verifyPropertyVisibilityUnderGroup(String propertyName, String groupName, boolean shouldBeDisplayed) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        // Find all group name inputs
+        By groupInputLocator = By.xpath("//input[@placeholder='Group Name']");
+
+        List<WebElement> groupInputs = getDriver().findElements(groupInputLocator);
+
+        // Find the requested group using its live input value
+        WebElement groupInput = groupInputs.stream()
+                .filter(input -> {
+                    String value = input.getDomProperty("value");
+                    return value != null && groupName.equals(value.trim());
+                })
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Group not found: " + groupName
+                ));
+
+        // Get the unique ID of the matching group input
+        String groupTestId = groupInput.getAttribute("data-test-id");
+
+        // Locate the property only inside the selected group
+        By propertyLocator = By.xpath(
+                "//div[./table//input[@data-test-id='" + groupTestId + "']]" +
+                        "/following-sibling::div[contains(@class,'group-body')]" +
+                        "//div[normalize-space(text())='" + propertyName + "']"
+        );
+
+        // Find matching property elements
+        List<WebElement> properties = getDriver().findElements(propertyLocator);
+
+        boolean isDisplayed = properties.stream()
+                .anyMatch(WebElement::isDisplayed);
+
+        // Validate expected visibility
+        assertEquals(isDisplayed, shouldBeDisplayed,
+                "Property '" + propertyName + "' " +
+                        (shouldBeDisplayed ? "is not displayed" : "is still displayed") +
+                        " under group '" + groupName + "'");
+    }
+
+    @And("User clicks the add button for {string} integration property")
+    public void userClicksTheAddButtonForIntegrationProperty(String propertyName) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By plusIcon = By.xpath(
+                "//app-property-window//div[./label[normalize-space()='" + propertyName + "']]" +
+                        "/following-sibling::div//button[@aria-label='Add New']");
+        ActionUtils.scroll(plusIcon);
+        waitForClickable(plusIcon).click();
+
+    }
+
+    @And("User clicks the delete button for {string} integration property")
+    public void userClicksTheDeleteButtonForIntegrationProperty(String propertyName) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By plusIcon = By.xpath(
+                "//app-property-window//div[./label[normalize-space()='" + propertyName + "']]" +
+                        "/following-sibling::div//button[@aria-label='Remove All']");
+        ActionUtils.scroll(plusIcon);
+        waitForClickable(plusIcon).click();
+
+    }
+
+    @Then("Jira project items popup should be displayed for:")
+    public void jiraProjectItemsPopupShouldBeDisplayedFor(DataTable table) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        Map<String, String> data = table.asMaps(String.class, String.class).get(0);
+
+        String attributeName = data.get("Attribute Name");
+        String integrationProperty = data.get("Integration Property");
+        String application = data.get("Application");
+
+        String expectedHeader = attributeName + " - "
+                + integrationProperty + " - Add Links - " + application;
+
+        By header = By.xpath("//ngb-modal-window//h4");
+
+        String actualHeader = waitUntilVisible(header).getText().trim();
+
+        assertEquals(actualHeader, expectedHeader, "Jira project items popup header mismatch.");
+    }
+
+    @When("^User (selects|unselects) the following Jira items:$")
+    public void userSelectsTheFollowingJiraItems(String action, DataTable table) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<String> items = table.asList(String.class);
+
+        for (String itemName : items) {
+
+            By rowLocator = By.xpath(
+                    "//ngb-modal-window//tr[./td[normalize-space()='" + itemName + "']]");
+
+            WebElement row = waitUntilVisible(rowLocator);
+
+            WebElement checkBox = row.findElement(
+                    By.xpath(".//td//input[@data-test='prolIntegrationList-row-checkbox']"));
+
+            boolean shouldSelect = action.equalsIgnoreCase("selects");
+
+            if (checkBox.isSelected() != shouldSelect) checkBox.click();
+        }
+    }
+
+    @Then("Jira project items should be displayed under Integration property {string}")
+    public void jiraProjectItemsShouldBeDisplayedUnderIntegrationProperty(String propertyName, DataTable table) {
+        waitForAppReady();
+        waitForCommonLoader();
+        sleep();
+        List<String> expectedItems = table.asList(String.class);
+
+        By propertySection = By.xpath(
+                "//app-property-window//div[./label[normalize-space()='" + propertyName + "']]");
+
+        WebElement property = waitUntilVisible(propertySection);
+
+        List<WebElement> actualItems = property.findElements(
+                By.xpath("./following-sibling::div//td/a"));
+
+        List<String> actualItemNames = actualItems.stream()
+                .map(item -> item.getText().trim())
+                .toList();
+
+        assertTrue(actualItemNames.containsAll(expectedItems),
+                "Expected Jira items " + expectedItems
+                        + " were not found under Integration property " + propertyName
+                        + ". Actual items: " + actualItemNames);
+    }
+
+    @Then("Jira project items should be empty under Integration property {string}")
+    public void jiraProjectItemsShouldBeEmptyUnderIntegrationProperty(String propertyName) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By propertySection = By.xpath(
+                "//app-property-window//div[./label[normalize-space()='" + propertyName + "']]");
+
+        WebElement property = waitUntilVisible(propertySection);
+
+        List<WebElement> actualItems = property.findElements(
+                By.xpath("./following-sibling::div//td/a"));
+
+        List<String> actualItemNames = actualItems.stream()
+                .map(item -> item.getText().trim())
+                .filter(item -> !item.isEmpty())
+                .toList();
+
+        assertTrue(actualItemNames.isEmpty(),
+                "Expected no Jira items under Integration property " + propertyName
+                        + ", but found: " + actualItemNames);
+    }
+
+    @Then("Add button should not be displayed for integration property {string}")
+    public void addButtonShouldNotBeDisplayedForIntegrationProperty(String propertyName) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By plusIcon = By.xpath(
+                "//app-property-window//div[./label[normalize-space()='" + propertyName + "']]" +
+                        "/following-sibling::div//button[@aria-label='Add New']"
+        );
+
+        List<WebElement> addButtons = getDriver().findElements(plusIcon);
+
+        assertTrue(addButtons.isEmpty() || addButtons.stream().noneMatch(WebElement::isDisplayed),
+                "Add button is displayed for integration property: " + propertyName
+        );
+    }
+
+    @Then("Attribute {string} should be displayed under {string} in Properties window")
+    public void attributeShouldBeDisplayedUnderInPropertiesWindow(String propertyName, String attributeGroupName) {
+        verifyPropertyVisibilityUnderGroupInPropertyWindow(propertyName, attributeGroupName, true);
+    }
+
+    @Then("Attribute {string} should not be displayed under {string} in Properties window")
+    public void attributeShouldNotBeDisplayedUnderInPropertiesWindow(String propertyName, String attributeGroupName) {
+        verifyPropertyVisibilityUnderGroupInPropertyWindow(propertyName, attributeGroupName, false);
+    }
+
+    private void verifyPropertyVisibilityUnderGroupInPropertyWindow(
+            String propertyName, String groupName, boolean expectedVisibility) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<String> attributes = getDriver()
+                .findElements(By.xpath(
+                        "//app-property-window//h4[normalize-space()='" + groupName + "']" +
+                                "//following-sibling::div[1]//div[./label]"))
+                .stream()
+                .filter(WebElement::isDisplayed)
+                .map(element -> element.getText().trim())
+                .toList();
+
+        assertEquals(
+                attributes.contains(propertyName),
+                expectedVisibility,
+                "Attribute '" + propertyName + "' visibility validation failed under group '"
+                        + groupName + "'. Expected visibility: " + expectedVisibility
+        );
+    }
+
+
+    @Then("Dropdown {string} in property window should displayed {string} value")
+    public void dropdownInPropertyWindowShouldDisplayedValue(String propertyName, String value) {
+        waitForAppReady();
+        By dropdownLocator = By.xpath(
+                "//app-property-window//div[contains(@class,'mb-1') " +
+                        "and .//label[.//span[normalize-space()='" + propertyName + "'] " +
+                        "or normalize-space()='" + propertyName + "']]");
+        WebElement dropdown = waitUntilVisible(dropdownLocator);
+        WebElement actualValue = dropdown.findElement(By.xpath(
+                "./child::div[.//div[contains(@class,'ng-value')]]//span[text()]"));
+        assertEquals(actualValue.getText(), value);
+    }
+
+    @Then("Property {string} value should be shown {string} in property window read only mode")
+    public void propertyValueShouldBeShownInPropertyWindow(String propertyName, String expectedValue) {
+        waitForAppReady();
+        By value = By.xpath(
+                "//app-property-window//div[.//span[normalize-space()='" + propertyName + "'] " +
+                        "or normalize-space()='" + propertyName + "']//following-sibling::div/p[text()]");
+        String text = waitUntilVisible(value).getText();
+        assertEquals(text, expectedValue);
+    }
+
+    @And("Upload the exported properties file {string}")
+    public void uploadTheExportedPropertiesFile(String fileName) {
+
+        String filePath = ConfigReader.get("testResourcesPath") + fileName;
+
+        FileUtil.chooseFile(By.cssSelector("input[type='file']"), filePath);
+
+    }
+}

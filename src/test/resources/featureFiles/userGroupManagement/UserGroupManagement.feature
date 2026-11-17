@@ -83,10 +83,11 @@ Feature: User Group Management Scenarios
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click "Create User Group" button
 		And  User click "Save" button
-		Then User Group name input field should displayed error message "Group name is required"
+		Then "Name *" input field should display error message "Group name is required"
 		And  User enter "Default" into "Name *"
 		And  User click "Save" button
-		Then User Group name input field should displayed error message "Unable to save the changes as the Group Name already exists!"
+		Then "Name *" input field should display error message "Unable to save the changes as the Group Name already exists!"
+
 
 	@TC13
 	Scenario: Check that there Proper breadcrumbs shown on the Create User Group page
@@ -285,7 +286,7 @@ Feature: User Group Management Scenarios
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User config single level "Pie" chart
@@ -314,7 +315,7 @@ Feature: User Group Management Scenarios
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User config single level "Pie" chart
@@ -1651,7 +1652,7 @@ Feature: User Group Management Scenarios
 		And  User click "Create User Group" button
 		And  User enter " testUserGroup" into "Name *"
 		And  User click "Save" button
-		Then User Group name input field should displayed error message "Unable to save the changes as the Group Name already exists!"
+		Then "Name *" input field should display error message "Unable to save the changes as the Group Name already exists!"
 
 	@TC160
 	Scenario: Verify that the table headers with filter options are displayed correctly in the User Groups page.

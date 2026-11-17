@@ -17,7 +17,7 @@ Feature: Add EA Report widget TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User selects "Single_Stereotype" from the Report selection popup
 
 		And  User click "Use Report" button
@@ -39,7 +39,7 @@ Feature: Add EA Report widget TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User config level 0 Report with:
 			| RootPackage             | Enterprise Architecture Model > Local test package |
@@ -69,7 +69,7 @@ Feature: Add EA Report widget TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
@@ -93,7 +93,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
@@ -117,7 +117,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Disable MDG Based Report
@@ -153,7 +153,7 @@ select name, author as hide_Owner, object_type, stereotype as series , ea_guid a
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User config level 0 Report with:
 			| RootPackage             | Enterprise Architecture Model > Charts2 > Application Domain > Application Repository |
@@ -183,7 +183,7 @@ select name, author as hide_Owner, object_type, stereotype as series , ea_guid a
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
@@ -209,7 +209,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
@@ -235,7 +235,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Disable MDG Based Report
@@ -262,7 +262,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Disable MDG Based Report
@@ -288,7 +288,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User config level 0 Report with:
 			| RootPackage             | Enterprise Architecture Model |
@@ -318,7 +318,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		And  User click "Skip to Query" button
 		And  Disable MDG Based Report

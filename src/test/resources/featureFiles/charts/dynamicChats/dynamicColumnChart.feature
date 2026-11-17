@@ -16,7 +16,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -49,7 +49,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Column" chart type
     And User expand the "Enterprise Architecture Model"
@@ -91,7 +91,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -123,7 +123,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -144,7 +144,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -176,7 +176,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -216,7 +216,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -261,7 +261,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -282,7 +282,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -318,7 +318,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -339,7 +339,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget2"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -381,7 +381,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -402,7 +402,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -434,7 +434,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -476,7 +476,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -497,7 +497,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -531,7 +531,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -570,7 +570,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -629,7 +629,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -671,7 +671,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -714,7 +714,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -747,7 +747,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -793,7 +793,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -814,7 +814,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget2"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -847,7 +847,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -884,7 +884,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -917,7 +917,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -952,7 +952,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -995,7 +995,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1030,7 +1030,7 @@ Feature: Dynamic charts - Column
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User click "Skip to Query" button
@@ -1056,7 +1056,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User click "Skip to Query" button
@@ -1082,7 +1082,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1123,7 +1123,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1166,7 +1166,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1214,7 +1214,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1252,7 +1252,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1290,7 +1290,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1327,7 +1327,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1364,7 +1364,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1405,7 +1405,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1457,7 +1457,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1498,7 +1498,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1551,7 +1551,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1596,7 +1596,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Bar" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1640,7 +1640,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1676,7 +1676,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1715,7 +1715,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1758,7 +1758,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1779,7 +1779,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1808,7 +1808,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1829,7 +1829,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Bar" chart type
     And  User click "Skip to Query" button
@@ -1854,7 +1854,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -1897,7 +1897,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
     And  User expand the "Enterprise Architecture Model"

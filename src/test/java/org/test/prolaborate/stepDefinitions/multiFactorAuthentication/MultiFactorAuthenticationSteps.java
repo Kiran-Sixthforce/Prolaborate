@@ -1038,15 +1038,6 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
         assertTrue(tipMessage, "Help message is missing.");
     }
 
-    @Then("It shown download file {string}")
-    public void itShownDownloadFile(String fileName) {
-        
-        sleep();
-        boolean fileDownloaded = FileUtil.isFileDownloaded(fileName, 60);
-        assertTrue(fileDownloaded, "File is not downloaded\n--->TestCase Fail<---");
-        System.out.println("File is downloaded Successfully\n---> TestCase Pass<---");
-    }
-
     @Then("Proper message should be shown for copied confirmation")
     public void properMessageShouldBeShownForCopiedConfirmation() {
         

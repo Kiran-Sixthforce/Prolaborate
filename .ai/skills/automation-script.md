@@ -569,7 +569,7 @@ Add widget:
 - `And  Enter the widget title "{string}"`
 
 Choose chart:
-- `And  User click on "Charts" widget plus icon`
+- `And  User click on "Charts" widget`
 - `And  User close the choose report window`
 - `And  User choose {string} chart type`
 

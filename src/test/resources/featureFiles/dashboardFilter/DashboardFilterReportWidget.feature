@@ -13,7 +13,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 
 	@TC115
 	Scenario: After applied the basic property, check if the report is render based on basic property

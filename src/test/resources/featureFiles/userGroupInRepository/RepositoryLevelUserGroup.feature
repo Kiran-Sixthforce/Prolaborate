@@ -154,7 +154,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add User Group" button
 		And  User click "Add New User Group" button
 		And  User click "Save" button
-		Then User Group name input field should displayed error message "Group name is required"
+		Then "Name *" input field should display error message "Group name is required"
 
 	@TC12
 	Scenario: Verify All Access Menus Are Available to Group Users if 'Administrative Access' Is Selected
@@ -344,7 +344,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User config single level "Pie" chart
@@ -1008,7 +1008,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User config single level "Pie" chart
@@ -1058,7 +1058,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User config single level "Pie" chart
@@ -1085,7 +1085,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User config single level "Pie" chart
@@ -1142,7 +1142,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User config single level "Pie" chart
@@ -1192,7 +1192,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User config single level "Pie" chart
@@ -1249,7 +1249,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User config single level "Pie" chart
@@ -1277,7 +1277,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User config single level "Pie" chart

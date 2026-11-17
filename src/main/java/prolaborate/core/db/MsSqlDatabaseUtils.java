@@ -9,8 +9,6 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.sql.*;
 import java.util.*;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class MsSqlDatabaseUtils implements DatabaseService {
 
@@ -18,7 +16,7 @@ public class MsSqlDatabaseUtils implements DatabaseService {
     private static final String dbPort = ConfigReader.get("db.port");
     private static final String dbUser = ConfigReader.get("db.username");
     private static final String dbPassword = ConfigReader.get("db.password");
-    private static final String dbName = ConfigReader.get("db.database");
+    private static final String dbName = ConfigReader.get("db.prolaborate_database");
     private static final String eaDbName = ConfigReader.get("db.ea_database");
 
     // 1. MSSQL specific JDBC URL
@@ -53,7 +51,7 @@ public class MsSqlDatabaseUtils implements DatabaseService {
     }
 
     @Override
-    public List<String> getModifiedTables(String startTime) throws Exception {
+    public List<String> getProlaborateModifiedTables(String startTime) throws Exception {
         // LinkedHashSet permanently prevents duplicate table names in MSSQL
         Set<String> uniqueTables = new LinkedHashSet<>();
 
@@ -76,7 +74,7 @@ public class MsSqlDatabaseUtils implements DatabaseService {
     }
 
     @Override
-    public void smartRestore(List<String> modifiedTables) throws Exception {
+    public void prolaborateSmartRestore(List<String> modifiedTables) throws Exception {
 
         if (modifiedTables == null || modifiedTables.isEmpty()) {
             System.out.println("No tables modified. Skipping restore.");
@@ -179,68 +177,6 @@ public class MsSqlDatabaseUtils implements DatabaseService {
         // Comment stripping was hiding valid INSERT statements in your file.
         return sqlContent;
     }
-
-//    public synchronized Map<String, List<String>> getOrLoadTableInserts() throws Exception {
-//        if (cachedTableInserts != null) return cachedTableInserts;
-//
-//        String sqlContent = loadAndCleanSqlFile(sqlPath);
-//        Map<String, List<String>> tableInserts = new HashMap<>();
-//
-//        long startTime = System.currentTimeMillis();
-//
-//        // The ONE AND ONLY pass through the data
-//        try (BufferedReader reader = new BufferedReader(new StringReader(sqlContent))) {
-//            String line;
-//
-//            while ((line = reader.readLine()) != null) {
-//                String trimmedLine = line.trim();
-//
-//                // FAST PATH: Skip any line that doesn't start with INSERT
-//                if (!trimmedLine.toUpperCase().startsWith("INSERT")) {
-//                    continue;
-//                }
-//
-//                // EXTRACT TABLE NAME MANUALLY (Fastest way, no regex)
-//                // Example line: INSERT [dbo].[Users] ...
-//                int bracketStart = trimmedLine.indexOf('[');
-//                if (bracketStart == -1) continue;
-//
-//                int bracketEnd = trimmedLine.indexOf(']', bracketStart);
-//                if (bracketEnd == -1) continue;
-//
-//                String possibleTable = trimmedLine.substring(bracketStart + 1, bracketEnd);
-//
-//                // Handle the [dbo].[TableName] scenario
-//                if (possibleTable.equalsIgnoreCase("dbo")) {
-//                    int secondBracketStart = trimmedLine.indexOf('[', bracketEnd + 1);
-//                    if (secondBracketStart != -1) {
-//                        int secondBracketEnd = trimmedLine.indexOf(']', secondBracketStart);
-//                        if (secondBracketEnd != -1) {
-//                            possibleTable = trimmedLine.substring(secondBracketStart + 1, secondBracketEnd);
-//                        }
-//                    }
-//                }
-//
-//                String tableName = possibleTable.trim().toLowerCase();
-//
-//                // Add the line to our map
-//                tableInserts.computeIfAbsent(tableName, k -> new ArrayList<>()).add(trimmedLine);
-//            }
-//        }
-//
-//        long endTime = System.currentTimeMillis();
-//        System.out.println("DEBUG: High-Speed Parsing took " + (endTime - startTime) + "ms");
-//        System.out.println("DEBUG: Found tables: " + tableInserts.size());
-//
-//        if (tableInserts.containsKey("users")) {
-//            System.out.println("DEBUG: SUCCESS! 'users' key exists with " + tableInserts.get("users").size() + " entries.");
-//        } else {
-//            System.out.println("DEBUG: FAILURE! 'users' key is still missing.");
-//        }
-//
-//        cachedTableInserts = tableInserts;
-//        return cachedTableInserts;
-//    }
 
     public synchronized Map<String, List<String>> getOrLoadTableInserts() throws Exception {
         if (cachedTableInserts != null) return cachedTableInserts;
@@ -377,5 +313,20 @@ public class MsSqlDatabaseUtils implements DatabaseService {
                             " : " + rows
             );
         }
+    }
+
+    @Override
+    public String getEaBinlogPosition() throws Exception {
+        return "";
+    }
+
+    @Override
+    public List<String> getEaModifiedTables(String startPosition, String endPosition) throws Exception {
+        return List.of();
+    }
+
+    @Override
+    public void eaSmartRestore(List<String> modifiedTables) throws Exception {
+
     }
 }

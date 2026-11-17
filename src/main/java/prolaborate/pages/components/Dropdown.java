@@ -1,6 +1,10 @@
 package prolaborate.pages.components;
 
 public enum Dropdown {
+    APPLICATION("Application *", null),
+    PROJECT("Project *", null),
+    ITEM_TYPE("Item Type *", null),
+    CUSTOM_PROPERTY_TYPE("Type *", null),
     SYMBOL("Symbol", null),
     PREFIX_SUFFIX("Prefix/Suffix", null),
     DEFAULT_DASHBOARD("Default Dashboard", null),
@@ -30,7 +34,8 @@ public enum Dropdown {
     REVIEW_DIAGRAMS_AUTHOR("Review Diagrams Author", "review-diagrams-author-multiselect"),
     REVIEW_DIAGRAMS_TYPES("Review Diagrams Types", "review-diagrams-type-multiselect"),
     REVIEW_ITEMS_STATUS("Review Items Status", "review-items-status-dropdown"),
-    REVIEW_ITEMS_STEREOTYPE("Review Items Stereotype", "review-items-stereotype-multiselect");
+    REVIEW_ITEMS_STEREOTYPE("Review Items Stereotype", "review-items-stereotype-multiselect"),
+    CHOOSE_FROM_EXISTING_MDG("Choose from existing MDG", "modlang-existing-dropdown");
 
 
     private final String uiValue;
