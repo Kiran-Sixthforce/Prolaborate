@@ -4,18 +4,26 @@ import lombok.Getter;
 
 public enum RadioButton {
 
-    CUSTOMIZED_ACCESS("Customized Access","Customized"),
-    SINGLE_ACCESS("Single Access","Single"),
-    SUM("Sum","sum"),
-    COUNT("Count","count");
+    CUSTOMIZED_ACCESS("Customized Access", "Customized", null),
+    SINGLE_ACCESS("Single Access", "Single", null),
+    SUM("Sum", "sum", null),
+    COUNT("Count", "count", null),
+    UPLOAD_MDG("Upload MDG", null, "modlang-file-radio"),
+    SHOW_ALL_STEREOTYPES("Show all Stereotypes", null, "modlang-taggedvalues-all-radio"),
+    SHOW_UNRECOGNIZED_STEREOTYPES("Show only for unrecognized Stereotypes", null, "modlang-taggedvalues-unrecognized-radio");
 
     private final String displayName;
+
     @Getter
     private final String id;
 
-    RadioButton(String displayName, String id) {
+    @Getter
+    private final String dataTest;
+
+    RadioButton(String displayName, String id, String dataTest) {
         this.displayName = displayName;
         this.id = id;
+        this.dataTest = dataTest;
     }
 
     public static RadioButton fromDisplayName(String name) {
@@ -25,5 +33,13 @@ public enum RadioButton {
             }
         }
         throw new IllegalArgumentException("Invalid radioButton name: " + name);
+    }
+
+    public boolean hasId() {
+        return id != null && !id.isBlank();
+    }
+
+    public boolean hasDataTest() {
+        return dataTest != null && !dataTest.isBlank();
     }
 }

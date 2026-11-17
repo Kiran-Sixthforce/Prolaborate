@@ -16,7 +16,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-N008
 	Scenario: Filters button disabled for every non-filterable widget type in the expanded list
 
-		And  User click on "Text" widget plus icon
+		And  User click on "Text" widget
 		And  User enter "Testing" in Text widget
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -26,7 +26,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-N008
 	Scenario: Filters button disabled for every non-filterable widget type in the expanded list
 
-		And  User click on "Images" widget plus icon
+		And  User click on "Images" widget
 		And  User uploads image "test.png" in Image Widget
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -36,7 +36,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-N008
 	Scenario: Filters button disabled for every non-filterable widget type in the expanded list
 
-		And  User click on "Rich Text" widget plus icon
+		And  User click on "Rich Text" widget
 		And  User enter "Testing" in Text widget
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -46,7 +46,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-N008
 	Scenario: Filters button disabled for every non-filterable widget type in the expanded list
 
-		And  User click on "Hyperlinks" widget plus icon
+		And  User click on "Hyperlinks" widget
 		And  User select "Enterprise Architecture Model" from repository browser
 		And  User click "Select" in model window
 		And  User click "Save" button
@@ -56,7 +56,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-N008
 	Scenario: Filters button disabled for every non-filterable widget type in the expanded list
 
-		And  User click on "Diagrams" widget plus icon
+		And  User click on "Diagrams" widget
 		And  User expand the "Enterprise Architecture Model"
 		And  User expand the "Charts1"
 		And  User select "Package1" from repository browser
@@ -68,7 +68,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-N008
 	Scenario: Filters button disabled for every non-filterable widget type in the expanded list
 
-		And  User click on "Cards" widget plus icon
+		And  User click on "Cards" widget
 		And  User enter "Test" into "Card Title"
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "Charts1" from source selection
@@ -82,7 +82,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-N005
 	Scenario: Verify that the property dropdown lists every supported data type and offers only the conditions valid for each type
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -117,7 +117,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC022
 	Scenario: Basic property "Name" supports only Includes/Excludes with free-text
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -142,7 +142,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC023
 	  Scenario: "Is Empty" condition hides the value field and shows helper text
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -166,7 +166,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC027 @TC028 @TC-MPDF-N050
 	Scenario: Maximum 15 filters with stereotype counting as 1
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -259,7 +259,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC029
 	Scenario: Accordion — only one row expanded at a time
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -294,7 +294,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC030 @TC032
 	Scenario: Collapsed row summary shows Property, Condition and Value
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -323,7 +323,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC031 @TC-MPDF-N037
 	Scenario: Long collapsed-row value truncates with ellipsis and shows tooltip on hover
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -351,7 +351,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC033
 	Scenario: X button removes a row immediately without confirmation
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -379,7 +379,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC034
 	Scenario: Apply is enabled only when stereotype is selected AND every row is valid
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -408,7 +408,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC036
 	Scenario: Date Between condition renders two date pickers and serializes as two values
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -432,7 +432,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC037
 	Scenario: Integer Range condition renders Min and Max inputs and serializes as rangeMin/rangeMax
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 	And  User click "Skip to Query" button
@@ -458,7 +458,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC061 @TC066
 	Scenario: Clear All shows confirmation modal with Valid Message
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -496,7 +496,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC083
 	Scenario: Guest "+X more" expands chips inline (does NOT open a panel)
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -586,7 +586,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC-MPDF-N039
 	Scenario: Range where Min greater than Max is rejected or disables Apply
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -610,19 +610,19 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC-MPDF-N057
 	Scenario: Filters button is disabled on dashboards containing only non-filterable widgets
 
-		And  User click on "Text" widget plus icon
+		And  User click on "Text" widget
 		And  User enter "Testing" in Text widget
 		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Images" widget plus icon
+		And  User click on "Images" widget
 		And  User uploads image "test.png" in Image Widget
 		And  User click "Save" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Rich Text" widget plus icon
+		And  User click on "Rich Text" widget
 		And  User enter "Testing" in Text widget
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -632,7 +632,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC126 @TC127
 	Scenario: Applying filters updates every supported chart type
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -645,7 +645,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User click "Skip to Query" button
@@ -658,7 +658,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget3"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Stacked Bar" chart type
 		And  User click "Skip to Query" button
@@ -671,7 +671,7 @@ select name, author as Owner, object_type, name as series, name as groupname,  s
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget4"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Stacked Column" chart type
 		And  User click "Skip to Query" button
@@ -684,7 +684,7 @@ select name, author as Owner, object_type, name as series, name as groupname,  s
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget5"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User click "Skip to Query" button
@@ -697,7 +697,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget6"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Donut" chart type
 		And  User click "Skip to Query" button
@@ -732,7 +732,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC-MPDF-N001 @TC-MPDF-N002 @TC-MPDF-N008
 	Scenario: Verify that a dashboard owner can apply a Status filter on a multi-widget dashboard and see every widget refresh to show only the filtered data
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -745,7 +745,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User click "Skip to Query" button
@@ -758,7 +758,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget3"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Stacked Bar" chart type
 		And  User click "Skip to Query" button
@@ -771,7 +771,7 @@ select name, author as Owner, object_type, name as series, name as groupname,  s
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget4"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Stacked Column" chart type
 		And  User click "Skip to Query" button
@@ -784,7 +784,7 @@ select name, author as Owner, object_type, name as series, name as groupname,  s
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget5"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User click "Skip to Query" button
@@ -797,7 +797,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget6"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Donut" chart type
 		And  User click "Skip to Query" button
@@ -838,7 +838,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC-MPDF-N009
 	Scenario: Verify that each widget shows a clean No matching records empty state when a filter matches zero records
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -851,7 +851,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User click "Skip to Query" button
@@ -864,7 +864,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget3"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Stacked Bar" chart type
 		And  User click "Skip to Query" button
@@ -877,7 +877,7 @@ select name, author as Owner, object_type, name as series, name as groupname,  s
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget4"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Stacked Column" chart type
 		And  User click "Skip to Query" button
@@ -890,7 +890,7 @@ select name, author as Owner, object_type, name as series, name as groupname,  s
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget5"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User click "Skip to Query" button
@@ -903,7 +903,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget6"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Donut" chart type
 		And  User click "Skip to Query" button
@@ -932,7 +932,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC-MPDF-N010  @TC-MPDF-N011
 	Scenario: Verify that using the Is Empty condition on a text property renders the matching records without freezing the page
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -945,7 +945,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Column" chart type
 		And  User click "Skip to Query" button
@@ -958,7 +958,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget3"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Stacked Bar" chart type
 		And  User click "Skip to Query" button
@@ -971,7 +971,7 @@ select name, author as Owner, object_type, name as series, name as groupname,  s
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget4"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Stacked Column" chart type
 		And  User click "Skip to Query" button
@@ -984,7 +984,7 @@ select name, author as Owner, object_type, name as series, name as groupname,  s
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget5"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User click "Skip to Query" button
@@ -997,7 +997,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget6"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Donut" chart type
 		And  User click "Skip to Query" button
@@ -1033,7 +1033,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC-MPDF-N049
 	Scenario: Check if a property already used in one filter row is disabled in other rows and re-enables when the first row is removed
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -1061,7 +1061,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC-MPDF-N048
 	Scenario: Verify that when filter rows exist and the user changes the stereotype a confirmation appears and choosing Cancel restores the previous stereotype and keeps the rows
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -1092,7 +1092,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 	@TC-MPDF-DV044 @TC-MPDF-DV045 @TC-MPDF-DV046
 	Scenario: Verify that filters applied on the parent dashboard flow into the embedded inner dashboard's filterable widgets
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -1121,7 +1121,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Dashboards" widget plus icon
+		And  User click on "Dashboards" widget
 		And  User selects "testDashboard" from the Dashboard selection popup
 		And  User click "Next" button
 		And  User click "Next" button

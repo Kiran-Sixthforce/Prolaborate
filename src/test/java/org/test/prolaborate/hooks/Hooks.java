@@ -20,6 +20,8 @@ public class Hooks extends BaseSteps {
     // Thread-safe timestamp storage
     private static final ThreadLocal<String> CURRENT_DB_TIMESTAMP = new ThreadLocal<>();
 
+    private static final ThreadLocal<String> EA_START_BINLOG_POSITION = new ThreadLocal<>();
+
     public static Scenario getScenario() {
         Scenario scenario = SCENARIO.get();
         if (scenario == null) {
@@ -42,6 +44,11 @@ public class Hooks extends BaseSteps {
         // 2. Fetch the timestamp and save it securely for this thread
         String timestamp = dbService.getCurrentDbTimestamp();
         CURRENT_DB_TIMESTAMP.set(timestamp);
+
+        String eaStartPosition = dbService.getEaBinlogPosition();
+        EA_START_BINLOG_POSITION.set(eaStartPosition);
+
+        System.out.println("EA DB Start Position : " + eaStartPosition);
 
         String tags = String.join(" ", scenario.getSourceTagNames());
 
@@ -73,24 +80,42 @@ public class Hooks extends BaseSteps {
 
         // Get the Database Service from the Factory
         DatabaseService dbService = DatabaseFactory.getDatabaseService();
-        List<String> modifiedTables = dbService.getModifiedTables(timestamp);
+        List<String> modifiedTables = dbService.getProlaborateModifiedTables(timestamp);
+
+        String eaEndPosition = dbService.getEaBinlogPosition();
+
+        System.out.println("EA DB End Position : " + eaEndPosition);
+
+        String eaStartPosition = EA_START_BINLOG_POSITION.get();
+
+        if (eaStartPosition != null && !eaStartPosition.equals(eaEndPosition)) {
+
+            List<String> eaModifiedTables =
+                    dbService.getEaModifiedTables(eaStartPosition, eaEndPosition);
+
+            System.out.println("EA Modified Tables - " + eaModifiedTables);
+            dbService.eaSmartRestore(eaModifiedTables);
+
+        } else {
+            System.out.println("No EA database changes detected.");
+        }
 
         System.out.println("Modified Tables - " + modifiedTables);
-        dbService.smartRestore(modifiedTables);
+        dbService.prolaborateSmartRestore(modifiedTables);
     }
 
-    @After(value = "@EA_DB_Update", order = 1)
-    public void eaDataBaseUpdate() throws Exception {
-        // Get the Database Service from the Factory
-        DatabaseService dbService = DatabaseFactory.getDatabaseService();
-        dbService.updateObjectProperty("14036", "demo", "2");
-        dbService.updateObjectProperty("13775", "demo", "4");
-        dbService.updateObjectProperty("12159", "demo", "2");
-        dbService.updateObjectProperty("12159", "adHoc", "false");
-        dbService.updateObjectProperty("12159", "script", "Ready");
-        dbService.updateObjectProperty("12159", "integer", "5");
-        dbService.updateObjectProperty("12159", "Date", "25-06-2026");
-    }
+//    @After(value = "@EA_DB_Update", order = 3)
+//    public void eaDataBaseUpdate() throws Exception {
+//        // Get the Database Service from the Factory
+//        DatabaseService dbService = DatabaseFactory.getDatabaseService();
+//        dbService.updateObjectProperty("14036", "demo", "2");
+//        dbService.updateObjectProperty("13775", "demo", "4");
+//        dbService.updateObjectProperty("12159", "demo", "2");
+//        dbService.updateObjectProperty("12159", "adHoc", "false");
+//        dbService.updateObjectProperty("12159", "script", "Ready");
+//        dbService.updateObjectProperty("12159", "integer", "5");
+//        dbService.updateObjectProperty("12159", "Date", "25-06-2026");
+//    }
 
     @After(order = 0)
     public void closeBrowser() {

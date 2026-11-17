@@ -16,7 +16,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     Then Source selection panel should be appeared in window "TC01 Check if the Source Selection panel enables when the Chart is choosed"
@@ -31,7 +31,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     Then select all level check box should be checked
@@ -47,7 +47,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     Then Package in source section is based on sections "TC03 Check if the Packages under the Choose packages are from the Sections"
@@ -63,7 +63,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -81,7 +81,7 @@ Feature: Nested Pie chart widget TestCases
 		And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -102,7 +102,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
 		And  User Unchecked select all levels
@@ -120,7 +120,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -137,7 +137,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -154,7 +154,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     Then Validate MDG based report toggle button should be ON state "TC10 Check if the MDG Based Report toggle is ON by default"
@@ -169,7 +169,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -185,7 +185,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     Then Validate user should not able to do next without chose package "TC12 Check if the user is not able to process to the next step without choosing any package"
@@ -200,7 +200,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -217,7 +217,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -239,7 +239,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -256,7 +256,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -274,7 +274,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -295,7 +295,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -315,7 +315,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -332,7 +332,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -357,7 +357,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -376,7 +376,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -404,7 +404,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -432,7 +432,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -460,7 +460,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -488,7 +488,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -505,7 +505,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -526,7 +526,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -543,7 +543,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -560,7 +560,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -578,7 +578,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -599,7 +599,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -624,7 +624,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"
@@ -644,7 +644,7 @@ Feature: Nested Pie chart widget TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User expand the "Enterprise Architecture Model"

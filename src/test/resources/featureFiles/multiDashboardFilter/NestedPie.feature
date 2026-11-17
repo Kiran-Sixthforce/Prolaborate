@@ -16,7 +16,7 @@ Feature: Multi Dashboard Filters
   @TC001 @TC002 @TC003 @TC004 @TC005 @TC-MPDF-N059
   Scenario: Dashboard Filter button
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -51,7 +51,7 @@ Feature: Multi Dashboard Filters
   @TC006
   Scenario: Applied filters keep the button in active state after panel is closed
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -88,7 +88,7 @@ Feature: Multi Dashboard Filters
   @TC009 @TC-MPDF-N023
   Scenario: Filters button is enabled when at least one filterable widget exists among non-filterable ones
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -115,7 +115,7 @@ Feature: Multi Dashboard Filters
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget2"
-    And  User click on "Text" widget plus icon
+    And  User click on "Text" widget
     And  User enter "Testing" in Text widget
     And  User click "Save" in model window
     And  User click "Save" button
@@ -132,7 +132,7 @@ Feature: Multi Dashboard Filters
   @TC-014 @TC-MPDF-N051 @TC-MPDF-DV036
   Scenario: Single shared stereotype is auto-selected
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -179,7 +179,7 @@ Feature: Multi Dashboard Filters
   @TC013
   Scenario: Multi-level chart contributes stereotypes from all its levels
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -224,7 +224,7 @@ Feature: Multi Dashboard Filters
   @TC015 @TC016 @TC017 @TC020 @TC-MPDF-N018
   Scenario: Changing the stereotype with existing filter rows opens confirmation modal
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -297,7 +297,7 @@ Feature: Multi Dashboard Filters
   @TC018
   Scenario: A saved stereotype no longer present in any widget is omitted from the dropdown
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -322,7 +322,7 @@ Feature: Multi Dashboard Filters
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget2"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -360,7 +360,7 @@ Feature: Multi Dashboard Filters
   @TC039
   Scenario: Integer Range accepts Min equal to Max as single-point match
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -427,7 +427,7 @@ Feature: Multi Dashboard Filters
   @TC049
   Scenario: "Choose a Layer" dropdown is hidden when dashboard has only query-based or report widgets
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User click "Skip to Query" button
@@ -484,7 +484,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
   @TC086
   Scenario: Filter on L1 stereotype targets only the L1 level of a Landscape chart
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -537,7 +537,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
   @TC087
   Scenario: Filter on L2 targets Level 2 only; L1 parents and matching L3 children rendered
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -603,7 +603,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
   @TC088
   Scenario: Filter on L3 leaves L1 and L2 unfiltered and shows only matching L3
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -680,7 +680,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
   @TC139
   Scenario: Replacing a widget's stereotype forces a mismatch empty-state when filter stereotype no longer matches
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -738,7 +738,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
   @TC-MPDF-N030
   Scenario: Verify that when a user opens a public share URL and logs in the applied filters and filtered data are visible
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -803,7 +803,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
   @TC-MPDF-N031
   Scenario: Verify that a private share link with OCA enabled shows the recipient the filtered view
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -870,7 +870,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
   @TC-MPDF-DV035
   Scenario: Verify that for a Nested Pie with different stereotypes per level, the filter applies on the matching-stereotype level and the rings render correctly
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -950,7 +950,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
   Scenario: After applying the 'Author' property in Filter 1  blocks, verify that the chart is rendered using the 'Author' property
   After Edit the Filters , check if the Charts  is Render with Edited Datas
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -1026,7 +1026,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
   Scenario: After applying the 'Enum' property in Filter 1  blocks, verify that the chart is rendered using the 'Enum' property
   After Edit the Filters , check if the Charts  is Render with Edited Datas
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -1102,7 +1102,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
   Scenario: After applying the 'Boolean' property in Filter 1  blocks, verify that the chart is rendered using the 'Boolean' property
   After Edit the Filters , check if the Charts  is Render with Edited Datas
 
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:
@@ -1190,7 +1190,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
   @TC372 @TC373
   Scenario: After applying the 'Date' property in Filter 1  blocks, verify that the chart is rendered using the 'Date' property
   After Edit the Filters , check if the Charts  is Render with Edited Datas
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Nested Pie" chart type
     And  User configures Level 1 filter with:

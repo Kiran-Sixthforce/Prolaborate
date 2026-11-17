@@ -13,7 +13,7 @@ Feature: Dynamic charts - Bar
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 
@@ -128,7 +128,7 @@ Feature: Dynamic charts - Bar
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User config single level "Bar" chart
@@ -286,7 +286,7 @@ Feature: Dynamic charts - Bar
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User config single level "Bar" chart
@@ -388,7 +388,7 @@ Feature: Dynamic charts - Bar
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User config single level "Bar" chart
@@ -669,7 +669,7 @@ Feature: Dynamic charts - Bar
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User config single level "Bar" chart
@@ -1524,7 +1524,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
@@ -1602,7 +1602,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Bar" chart type
 		And  User config single level "Bar" chart

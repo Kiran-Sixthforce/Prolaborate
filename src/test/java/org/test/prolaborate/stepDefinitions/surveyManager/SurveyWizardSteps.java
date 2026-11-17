@@ -7,10 +7,7 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
-import prolaborate.utils.ActionUtils;
-import prolaborate.utils.FileUtil;
-import prolaborate.utils.TableUtil;
-import prolaborate.utils.WaitUtils;
+import prolaborate.utils.*;
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -308,13 +305,13 @@ public class SurveyWizardSteps extends BaseSteps {
                 "Could not remove the previously downloaded '" + fileName + "'");
     }
 
-    @Then("Downloaded survey file {string} should be available within {int} seconds")
-    public void downloadedSurveyFileShouldBeAvailableWithinSeconds(String fileName, int seconds) {
-        long elapsed = FileUtil.millisUntilDownloaded(fileName, seconds);
-        assertTrue(elapsed >= 0,
-                "'" + fileName + "' was not downloaded within " + seconds + " seconds");
-        assertTrue(elapsed <= seconds * 1000L,
-                "Export took " + elapsed + "ms, expected within " + (seconds * 1000L) + "ms");
+    @Then("Downloaded file {string} should be available within {int} seconds")
+    public void downloadedFileShouldBeAvailableWithinSeconds(String fileName, Integer seconds) {
+
+        int timeout = seconds == null ? 60 : seconds;
+
+        assertTrue(FileUtil.isFileDownloaded(fileName, timeout),
+                "'" + fileName + "' was not downloaded within " + timeout + " seconds");
     }
 
     // --- Negative alert assertion (N069, N070) ---

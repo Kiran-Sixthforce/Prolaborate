@@ -42,7 +42,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     Then Validate setup pages of Create Card Widget should displayed in appropriate sequence "TC06 Check whether Configuration Tab contains Designer, Query & Customized Card levels"
 
   @TC07
@@ -53,7 +53,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     Then Validate Create Card Widget page Designer Configuration step should contain Card Title filed "TC07 Check whether Card Title input Field is displayed under Configuration Tab"
 
   @TC08
@@ -64,7 +64,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     Then Validate Card Title field should accept the following values "TC08 Check whether Card Title Input Field accepts Text, Numbers & Special Characters in Input Field"
       | Input Type         | Value                  |
       | Text               | CardTitleTest          |
@@ -81,7 +81,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     Then Validate Designer Configuration displayed under Card title "TC16 Check whether Designer Configuration text is displayed under Card Title"
 
   @TC17
@@ -98,7 +98,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     Then Repository Browser should contain the following packages "Integration map"
 
   @TC20
@@ -109,7 +109,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     Then Validate the child elements and packages should be selected "LifeCycleRoadMap" "TC20 Check whether Select All levels option can be Checked under specification"
@@ -122,7 +122,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User click "Next" button
     Then Validation message should be shown in modal window footer "TC21 Check whether proper validation is shown when no packages is selected & saved"
 
@@ -134,7 +134,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     And  User select "Charts1" from source selection
@@ -148,7 +148,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     And  User select "Charts1" from source selection
@@ -165,7 +165,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     And  User select "Charts1" from source selection
@@ -180,7 +180,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
 		And  User Unchecked select all levels
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -195,7 +195,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User expand the "Charts2"
     And  User expand the "Application Domain"
@@ -215,7 +215,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     #Designer Configuration
@@ -234,7 +234,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User expand the "Charts2"
     And  User expand the "Application Domain"
@@ -257,7 +257,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     #Designer Configuration
@@ -277,7 +277,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     #Designer Configuration
@@ -296,7 +296,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     #Designer Configuration
@@ -313,7 +313,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
@@ -349,7 +349,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     Then Validate tooltip should be displayed on "Filter by Property" info icon
@@ -362,7 +362,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     And  User open "Filter by Property" dropdown 1 in designer configuration level 0
@@ -380,7 +380,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
@@ -399,7 +399,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     Then Validate Filter by Property search, condition, filter value fields should display proper tooltip message when disable state "TC47 Check whether proper validation is shown when hovered on grey out Search dropdown, Condition & Filter values"
@@ -412,7 +412,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     Then Display Result Based On dropdown filed should be shown "TC48 Check whether Display Results Based On text  is displayed"
@@ -425,7 +425,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     Then Validate tooltip should be displayed on "Display Result Based On" info icon
@@ -438,7 +438,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     Then Validate count option should be displayed under Displayed Result Based On "TC50 Check whether Count option is displayed under Display Results Based On"
@@ -455,7 +455,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     And  User click "Next" button
@@ -473,7 +473,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User open "Type" dropdown 1 in designer configuration level 0
@@ -497,7 +497,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     Then Validate sum option should be displayed under Displayed Result Based On "TC56 Check whether Sum option is displayed under Display Results Based On"
@@ -520,7 +520,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
@@ -552,7 +552,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
 		And  User select Sum radio button
@@ -577,7 +577,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User click "Skip to Query" button
     Then Validate Create Card Widget page Query Configuration step should contain Card Title filed "TC82 Check whether Card Title input Field is displayed when switched to Query Tab"
 
@@ -589,7 +589,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User click "Skip to Query" button
     Then Validate Query input field should displayed under Query Configuration "TC83 Check whether Level 1 query is displayed under Query Configuration"
 
@@ -601,7 +601,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -615,7 +615,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -629,7 +629,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -646,7 +646,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
@@ -663,7 +663,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     And  User click "Next" button
@@ -677,7 +677,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     And  User click "Next" button
@@ -692,7 +692,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     And  User click "Next" button
@@ -707,7 +707,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
 		And  User select "Charts1" from source selection
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
@@ -727,7 +727,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
@@ -745,7 +745,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User open "Type" dropdown 1 in designer configuration level 0
@@ -766,7 +766,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User open "Type" dropdown 1 in designer configuration level 0
@@ -783,7 +783,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
@@ -802,7 +802,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
@@ -822,7 +822,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User click "Skip to Query" button
     And  Enter the query level "1"
 		"""
@@ -842,7 +842,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -857,7 +857,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -873,7 +873,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -893,7 +893,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -910,7 +910,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -926,7 +926,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -942,7 +942,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -961,7 +961,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -987,7 +987,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -1004,7 +1004,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -1019,7 +1019,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -1041,7 +1041,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -1058,7 +1058,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -1075,7 +1075,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1096,7 +1096,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1116,7 +1116,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1133,7 +1133,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1153,7 +1153,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1174,7 +1174,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1194,7 +1194,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1211,7 +1211,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1231,7 +1231,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1253,7 +1253,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1274,7 +1274,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1291,7 +1291,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1312,7 +1312,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1329,7 +1329,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1347,7 +1347,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
@@ -1371,7 +1371,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1394,7 +1394,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1417,7 +1417,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1441,7 +1441,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1463,7 +1463,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1483,7 +1483,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1509,7 +1509,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1531,7 +1531,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1561,7 +1561,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1586,7 +1586,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1622,7 +1622,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1644,7 +1644,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1671,7 +1671,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1694,7 +1694,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1717,7 +1717,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1741,7 +1741,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User click "Skip to Query" button
 		And  Enter the query level "1"
 		"""
@@ -1764,7 +1764,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1797,7 +1797,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User enter "Test" into "Card Title"
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
@@ -1817,7 +1817,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User click on "Cancel" 2
     And  User click on add "Widgets" +icon 3
     And  User click on type widget " Text "
@@ -1874,7 +1874,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Cards" widget plus icon
+    And  User click on "Cards" widget
     And  User click "Cancel" in model window
     Then Validate proper validation message should shown in widget content when not configured "TC213 Check whether proper validation is shown in Cards when Card is Added & NOT Configured"
 

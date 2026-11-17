@@ -5,8 +5,13 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
+import static prolaborate.utils.WaitUtils.sleep;
 
 public class ActionUtils {
 
@@ -52,8 +57,7 @@ public class ActionUtils {
                         element);
     }
 
-    public static void scrollWithinContainer(
-            WebElement container, WebElement target) {
+    public static void scrollWithinContainer(WebElement container, WebElement target) {
 
         ((JavascriptExecutor) getDriver()).executeScript(
                 "const container = arguments[0];" +
@@ -74,4 +78,36 @@ public class ActionUtils {
         ((JavascriptExecutor) getDriver()).executeScript(js, element);
     }
 
+    public static void dragAndDrop(By sourceLocator, By targetLocator, boolean waitForPlaceholder) {
+
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+
+        WebElement source = wait.until(ExpectedConditions.visibilityOfElementLocated(sourceLocator));
+
+        WebElement target = wait.until(ExpectedConditions.visibilityOfElementLocated(targetLocator));
+
+        Actions action = new Actions(getDriver());
+
+        action.clickAndHold(source)
+                .moveToElement(target)
+                .pause(Duration.ofMillis(700))
+                .perform();
+
+        // Wait until the dynamic drop placeholder is created
+        if (waitForPlaceholder) {
+            wait.until(driver ->
+                    driver.findElements(
+                            By.xpath(
+                                    targetLocator.toString().replace(
+                                            "By.xpath: ", ""
+                                    ) + "/div[contains(@class,'dnd-placeholder-ref')]"
+                            )
+                    ).stream().anyMatch(WebElement::isDisplayed)
+            );
+        }
+
+        new Actions(getDriver()).release().perform();
+
+        sleep(2000);
+    }
 }

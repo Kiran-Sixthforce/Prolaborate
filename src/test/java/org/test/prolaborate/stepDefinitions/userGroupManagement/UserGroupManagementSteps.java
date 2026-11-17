@@ -183,13 +183,19 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("User Group is not Available in Table\n--->TestCase Pass<---");
     }
 
-    @Then("User Group name input field should displayed error message {string}")
-    public void userGroupNameInputFieldShouldDisplayedErrorMessage(String expectedError) {
+    @Then("{string} input field should display error message {string}")
+    public void inputFieldShouldDisplayErrorMessage(String fieldName, String expectedError) {
+
         waitForCommonLoader();
-        String fieldValidationMessage = getDriver().findElement(By.xpath("//label[text()='Name *']//following::app-validation")).getText();
-        System.out.println("Validation message : " + fieldValidationMessage);
-        assertEquals(fieldValidationMessage, expectedError, "Input field validation message is not shown\n--->TestCase Fail<---");
-        System.out.println("Input field validation message is shown properly \n--->TestCase Pass<---");
+
+        String fieldValidationMessage = getDriver().findElement(By.xpath(
+                "//label[normalize-space()='" + fieldName + "']//following::app-validation[1]"))
+                .getText().trim();
+
+        System.out.println("Validation message: " + fieldValidationMessage);
+
+        assertEquals(fieldValidationMessage, expectedError,
+                "Validation message for '" + fieldName + "' field does not match");
     }
 
     @Then("Validate added users should be selected {string}")
