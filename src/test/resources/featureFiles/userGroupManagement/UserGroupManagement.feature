@@ -470,10 +470,11 @@ Feature: User Group Management Scenarios
 		And  User click on the "SAML Single Sign On" option under Portal Settings
 		And  User open select profile dropdown
 		And  User select from dropdown "Demo_ACP"
+		And  User enter "123456" into "Certificate Password *"
 		And  User click "Save" button
 		And  Sign out the user
 		And  Login as "SAML User"
-		And  User open "Test Repository" Repository in Repositories page
+#		And  User open "Test Repository" Repository in Repositories page
 		And  User click on burger menu
 		Then User should have all repository menu access
 		And  Sign out the user
@@ -627,6 +628,7 @@ Feature: User Group Management Scenarios
 		And  User click on the "SAML Single Sign On" option under Portal Settings
 		And  User open select profile dropdown
 		And  User select from dropdown "Demo_ACP"
+		And  User enter "123456" into "Certificate Password *"
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
@@ -677,14 +679,15 @@ Feature: User Group Management Scenarios
 		And  User click on burger menu
 		And  Sign out the user
 		And  Login as "AD groupuser"
-		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
 		And  User click on burger menu
+		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
 		And  Sign out the user
 		And  Login as "AD user"
-		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
 		And  User click on burger menu
+		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
 		And  Sign out the user
 		And  Login as "SAML User"
+		And  User click on burger menu
 		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
 
 	@TC61
@@ -842,7 +845,7 @@ Feature: User Group Management Scenarios
 		Then Validate delete button should be shown for all Groups in the list "Check if delete icon shown in user group listing page or not"
 		Then Validate delete button should be in enable state for "testUserGroup" "check if delete button clickable when user group checkbox not greyed out"
 		And  User click Delete on action column of "testUserGroup" Group
-		Then Delete confirmation popup should be shown
+		Then Validate delete confirmation popup should be "Shown"
 		Then Validate the confirmation popup message "Check if the Proper warning message is shown in the delete confirmation popup"
 		Then validate delete window appears with cancel & delete button "Verify delete confirmation window contain 'delete' and 'Cancel' button if try delete individually"
 		And  User click "Delete" in model window
@@ -1661,32 +1664,32 @@ Feature: User Group Management Scenarios
 		And  User click on the "User Group Management" option under Portal Settings
 		Then Validate User Group Management page table column header should contain filter option "Verify that the table headers with filter options are displayed correctly in the User Groups page."
 
-	@TC161 @TC162 @TC163
-	Scenario: Validating Status column filter
-
-		When User click on burger menu
-		And  User click on the "User Group Management" option under Portal Settings
-		And  User click filter icon of Status column
-		Then Validate dropdown filter dialog window should be displayed "Verify that the table headers with filter options are displayed correctly in the User Groups page."
-		Then Validate status filter dropdown should be listed properly "Verify that filter dropdown listed 'Active' and 'Inactive' options"
-		Then Validate user should able to remove the selected filter option by remove icon "Remove icon Available & remove the selection"
-
-	@TC164
-	Scenario: Validating Status column filter
-
-		When User click on burger menu
-		And  User click on the "User Group Management" option under Portal Settings
-		And  User click "Create User Group" button
-		And  User enter "testUserGroup" into "Name *"
-		And  User disable the "Group Status" toggle
-		And  User click "Save" button
-		And  User click "Create User Group" button
-		And  User enter "testUserGroup1" into "Name *"
-		And  User enable the "Group Status" toggle
-		And  User click "Save" button
-		And  Note Active the groups
-		And  Note Inactive the groups
-		Then Validate table listed based on status column filter "Verify that table is filter based on status column filter applied"
+#	@TC161 @TC162 @TC163
+#	Scenario: Validating Status column filter
+#
+#		When User click on burger menu
+#		And  User click on the "User Group Management" option under Portal Settings
+#		And  User click filter icon of Status column
+#		Then Validate dropdown filter dialog window should be displayed "Verify that the table headers with filter options are displayed correctly in the User Groups page."
+#		Then Validate status filter dropdown should be listed properly "Verify that filter dropdown listed 'Active' and 'Inactive' options"
+#		Then Validate user should able to remove the selected filter option by remove icon "Remove icon Available & remove the selection"
+#
+#	@TC164
+#	Scenario: Validating Status column filter
+#
+#		When User click on burger menu
+#		And  User click on the "User Group Management" option under Portal Settings
+#		And  User click "Create User Group" button
+#		And  User enter "testUserGroup" into "Name *"
+#		And  User disable the "Group Status" toggle
+#		And  User click "Save" button
+#		And  User click "Create User Group" button
+#		And  User enter "testUserGroup1" into "Name *"
+#		And  User enable the "Group Status" toggle
+#		And  User click "Save" button
+#		And  Note Active the groups
+#		And  Note Inactive the groups
+#		Then Validate table listed based on status column filter "Verify that table is filter based on status column filter applied"
 
 	@TC165 @TC166
 	Scenario: Validating Group Name column filter

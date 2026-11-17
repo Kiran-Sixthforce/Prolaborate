@@ -1,5 +1,5 @@
 #Author: kirankumar
-@Add_ADusers_to_Repository
+
 Feature: Users in Repository TestCase
 
 	Background:
@@ -203,7 +203,6 @@ Feature: Users in Repository TestCase
 		And  User click column header "Type"
 		Then Validate list should be descending order in Type column in Add Existing Users page
 
-
 	@TC13 @TC14 @TC15 @TC16 @TC17
 	Scenario: Checking another repository users shown in add existing user list page
 
@@ -338,6 +337,7 @@ Feature: Users in Repository TestCase
 		And  User click on the "SAML Single Sign On" option under Portal Settings
 		And  User open select profile dropdown
 		And  User select from dropdown "Demo_ACP"
+		And  User enter "123456" into "Certificate Password *"
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
@@ -625,7 +625,7 @@ Feature: Users in Repository TestCase
 		And  User open Default Dashboard dropdown
 		Then User should be see all dashboards in dashboard list dropdown
 
-	@TC15
+	@TC15 @AddUser
 	Scenario: TC15 Check if the inactive user group is listed in the Default Group dropdown
 
 		When User open repository
@@ -651,7 +651,7 @@ Feature: Users in Repository TestCase
 		And  User click "Add User" button
 		Then User should be see active user groups in dropdown
 
-	@TC16
+	@TC16 @AddUser
 	Scenario: TC16 Check if the added user is visible in the create Review -Add Contributors tab
 
 		When User open repository
@@ -844,45 +844,18 @@ Feature: Users in Repository TestCase
 # Get Users Details
 # -----------------------------------------------
 
-	@TC01
+	@TC01 @GetUserDetails
 	Scenario: TC01 Check if the dashboard chose while adding the user is visible under Default Dashboard label dashboard
 
 		When User open repository
 		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Pie" chart type
-		And  User config single level "Pie" chart
-			| RootPackage                 | Enterprise Architecture Model |
-			| Source Name                 | Charts1                       |
-			| Specify Type                |                               |
-			| Specify Stereotype          | ProlTask                      |
-			| Fully Qualified Name        |                               |
-			| Filter by Property Type     |                               |
-			| Property Search             |                               |
-			| Condition                   |                               |
-			| Filter Value(s)             |                               |
-			| Build Chart based on        | Basic Properties              |
-			| Build Chart based on Search | Name                          |
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click "Save" in model window
-		And  User enter "testDashboard" into "Name *"
-		And  User click "Save" button
-		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
 		And  User click "Add User" button
 		And  User enter the user credentials
-		And  Select Default Dashboard "testDashboard"
+		And  Select Default Dashboard "Testing"
 		And  User click "Save" button
 		And  User click Edit on action column of "test user" User
-		Then Chosen dashboard should be show under default dashboard "testDashboard"
+		Then Chosen dashboard should be show under default dashboard "Testing"
 
 	@TC02
 	Scenario: TC02 Check if the Prolaborate Start here dashboard is shown under Default Dashboard label when the user added without any default dashboard

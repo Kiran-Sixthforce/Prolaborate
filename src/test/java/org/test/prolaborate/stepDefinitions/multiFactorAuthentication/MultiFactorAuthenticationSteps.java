@@ -663,7 +663,7 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
     public void userShouldBeNavigateToThePage(String expectedPage) {
         waitForAppReady();
         waitForCommonLoader();
-
+        sleep();
         assertEquals(getTitle(), expectedPage, "Link is not properly redirecting\n--->TestCase Fail<---");
         System.out.println("Link is properly redirecting \n--->TestCase Pass<---");
     }
@@ -1040,8 +1040,8 @@ public class MultiFactorAuthenticationSteps extends BaseSteps {
 
     @Then("Proper message should be shown for copied confirmation")
     public void properMessageShouldBeShownForCopiedConfirmation() {
-        
-        String tooltipMessage = getDriver().findElement(By.xpath("//div[@role='tooltip']")).getText();
+
+        String tooltipMessage = waitUntilVisible(By.xpath("//div[@role='tooltip']")).getText();
         System.out.println(tooltipMessage);
         assertEquals(tooltipMessage, "Copied to clipboard", "Confirmation for copy is not shown\n--->TestCase Fail<---");
         System.out.println("Confirmation message is appeared\n---> TestCase Pass<---");

@@ -646,7 +646,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Login as "testuser@mail.com"
     And  Set password to the user
     And  User click "Set up Now" link
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
     Then Proper message should be shown for copied confirmation
     Then Manual entry code a copy must have been taken
 
@@ -763,7 +763,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Set password to the user
     And  User click "Set up Now" link
     And  User click "Verify" link
-    Then Help icon tooltip text of "Enter 6 digit code  *" field should be shown properly
+    Then Help icon tooltip text of "Enter 6 digit code *" field should be shown properly
 
   @TC072
   Scenario: Check if the Verify & Back button available in Verify your device page
@@ -1432,7 +1432,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  Sign out the user
     And  Login as "testuser1@mail.com"
     Then OTP Authenticator set up now window should be shown
-		And  User navigate get "https://localhost/Account/Login?"
+    And  User navigate to incognito browser and get "https://localhost/Account/Login?"
+    And  Switch to incognito window
     And  Login as "testuser2@mail.com"
     Then OTP Authenticator set up now window should be shown
 
@@ -2110,7 +2111,8 @@ Feature: Multi-Factor Authentication Scenarios
     And  Sign out the user
     And  Login as "testuser1@mail.com"
     Then OTP Authenticator set up now window should be shown
-		And  User navigate get "https://localhost/Account/Login?"
+    And  User navigate to incognito browser and get "https://localhost/Account/Login?"
+    And  Switch to incognito window
     And  Login as "testuser2@mail.com"
     Then OTP Authenticator set up now window should be shown
 
@@ -2613,7 +2615,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Login as "testuser@mail.com"
     And  Set password to the user
     And  User click "Set up Now" link
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
     Then Manual entry code a copy must have been taken
 
   @TC169
@@ -3788,7 +3790,6 @@ Feature: Multi-Factor Authentication Scenarios
     And  Login as "inviteUser"
     Then SetUp now button should be shown in OTP Authenticator window
     Then Set up now button should be clickable
-		And  User click "Set up Now" link
     Then User should be navigated to set up otp authenticator window
 
   @TC390 @TC391
@@ -3828,7 +3829,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
     And  User click "Set up Now" link
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
     Then Manual entry code a copy must have been taken
 
   @TC393
@@ -3919,7 +3920,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Login as "inviteUser"
     And  User click "Set up Now" link
     And  User click "Verify" link
-    Then Help icon tooltip text of "Enter 6 digit code  *" field should be shown properly
+    Then Help icon tooltip text of "Enter 6 digit code *" field should be shown properly
 
   @TC400 @TC401
   Scenario: Check if the Verify & Back button available in Verify your device page
@@ -4677,7 +4678,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Click here to Login" link
     And  Login as "inviteUser"
     And  User click "Set up Now" link
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
     Then Manual entry code a copy must have been taken
 
   @TC458
@@ -4768,7 +4769,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Login as "inviteUser"
     And  User click "Set up Now" link
     And  User click "Verify" link
-    Then Help icon tooltip text of "Enter 6 digit code  *" field should be shown properly
+    Then Help icon tooltip text of "Enter 6 digit code *" field should be shown properly
 
   @TC465 @TC466
   Scenario: Check if the Verify & Back button available in Verify your device page
@@ -5429,7 +5430,6 @@ Feature: Multi-Factor Authentication Scenarios
     Then Verify button must be available in security page "TC521 Check if the Verify Button is available in Verify It's you window"
     And  User enter "Welcome@1234" into "Prolaborate account password *"
 		And  User click "Verify" button
-		And  User click "Continue" button
     Then User should be navigate to the "ChangePassword | Prolaborate" page
 
   @TC523
@@ -5438,7 +5438,7 @@ Feature: Multi-Factor Authentication Scenarios
 		When User click on Header Profile icon
 		And  User click "My Profile" button
     And  User click "Security" link
-		And  User enter "Welcome@1234" into "Prolaborate account password *"
+		And  User enter "Welcome@12345" into "Prolaborate account password *"
     And  User click "Verify" button
     Then Validation message should be shown for invalid password "Invalid Login Attempt. 2 attempts remaining."
 
@@ -6077,7 +6077,6 @@ Feature: Multi-Factor Authentication Scenarios
     And  User click "Security" link
     And  User enter "Welcome@1234" into "Prolaborate account password *"
 		And  User click "Verify" button
-		And  User click "Continue" button
     Then Change password section must be available in change password page "TC583 Check if the Change Password field is available in security page"
     Then Change password section should contains new password and confirm new password fields "TC584 Check if the New Password and Confirm New Password Field available in Security page"
     Then Note text must be available for password change "TC588 Check if the New Password Note are available under Change password field"
@@ -6195,7 +6194,7 @@ Feature: Multi-Factor Authentication Scenarios
 		Then PB Alert message "MFA Configuration Removed!" should be displayed
     And  Sign out the user
     And  Login as "registereduser@mail.com"
-    Then User should be navigate to the "Dashboard - Prolaborate - Start Here | Prolaborate" page
+    Then User should be navigate to the "Dashboard - test | Prolaborate" page
 
   @TC622
   Scenario: Check if the MFA Enforced column & Mfa Enforced toggle status is  NO when the User Login with MFA configuration For himself
@@ -6387,7 +6386,7 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
     And  Login as "AD user"
-    Then User should be navigate to the "Repositories | Prolaborate" page
+    Then User should be navigate to the "Dashboard - Prolaborate - Start Here | Prolaborate" page
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     Then Security link should not be available
@@ -6416,7 +6415,7 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click "Save" button
     And  Sign out the user
     And  Login as "AD groupuser"
-    Then User should be navigate to the "Repositories | Prolaborate" page
+    Then User should be navigate to the "Dashboard - Prolaborate - Start Here | Prolaborate" page
     And  User click on Header Profile icon
 		And  User click "My Profile" button
     Then Security link should not be available

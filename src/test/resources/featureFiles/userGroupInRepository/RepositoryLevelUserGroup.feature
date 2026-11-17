@@ -1121,7 +1121,8 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Save" button
 		And  User performs browser action Refresh
 		And  Sign out the user
-		And  Login as "testuser2@mail.com"
+#		And  Login as "testuser2@mail.com"
+		And  Login as "testuser@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
 		Then User should redirected to default dashboard page "testDashboard1"

@@ -111,6 +111,7 @@ public class CommonUiSteps extends BaseSteps {
     public void userOpenDropdown(Dropdown type) {
 
         waitForAppReady();
+        waitForCommonLoader();
 
         if (type == Dropdown.SHARE_LINK_TYPE) {
             openVisibleShareLinkTypeDropdown();
@@ -261,9 +262,9 @@ public class CommonUiSteps extends BaseSteps {
                 waitForCommonLoader();
 
                 // ---------- Special cases ----------
-                if (buttonName.equalsIgnoreCase("Copy")) {
+                if (buttonName.equalsIgnoreCase("CopyIcon")) {
                     clickFirstVisible(
-                            By.xpath("//*[@aria-label='Copy Link' or @id='copyCode']"), buttonName);
+                            By.xpath("//*[@id='copyCode']"), buttonName);
                     return;
                 }
                 if (buttonName.equalsIgnoreCase("Add New")) {
@@ -400,14 +401,31 @@ public class CommonUiSteps extends BaseSteps {
 
         waitForAppReady();
 
-        By locator = By.xpath("//label[normalize-space(.)='" + fieldName + "']//following::input[1]");
-
+//        By locator = By.xpath("//label[normalize-space(.)='" + fieldName + "']//following::input[1]");
+        By locator = By.xpath(
+                "//label[normalize-space(.)='" + fieldName + "']" +
+                        "//following::*[self::input or self::textarea][1]"
+        );
         waitUntilVisible(locator);
 
         WebElement inputField = waitForClickable(locator);
-        inputField.clear(); // Input field based on label Name
-        inputField.sendKeys(inputText); //Send Text
-        inputField.sendKeys(Keys.TAB);
+
+        inputField.clear();
+
+        System.out.println("Input text: [" + inputText + "]");
+        System.out.println("Value after clear: [" + inputField.getAttribute("value") + "]");
+
+        if (!inputText.isEmpty()) {
+            inputField.sendKeys(inputText);
+        }
+
+//        inputField.sendKeys(Keys.TAB);
+        ((JavascriptExecutor) getDriver()).executeScript(
+                "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
+                        "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));" +
+                        "arguments[0].blur();",
+                inputField
+        );
     }
 
     @And("Close Configure window")
@@ -701,6 +719,7 @@ public class CommonUiSteps extends BaseSteps {
             }
 
             String actualName = nameCells.get(0).getText().trim();
+            System.out.println(actualName);
             if (!actualName.equalsIgnoreCase(expectedName.trim())) {
                 continue;
             }
@@ -882,7 +901,7 @@ public class CommonUiSteps extends BaseSteps {
     @Then("PB Alert message {string} should be displayed")
     public void pb_alert_message_should_be_displayed(String expectedMessage) {
 
-        String alert = waitUntilVisible(By.xpath("//ngb-alert")).getText().trim();
+        String alert = waitUntilVisible(By.xpath("//ngb-alert | //div[contains(@class,'alert-success') and contains(@class,'myalert')]//p")).getText().trim();
 
         assertEquals(alert, expectedMessage, "Unexpected alert message");
     }
