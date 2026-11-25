@@ -89,6 +89,7 @@ public final class WaitUtils {
                         " | //div[contains(@class,'loading')]" +
                         " | //div[contains(@class,'overlay')" +
                         " and not(contains(@class,'text-center'))" +
+                        " and not(contains(@class,'ck-dialog-overlay'))" +  // Added by Saravanan
                         " and not(contains(@style,'display: none'))]";
 
         Duration defaultImplicit =

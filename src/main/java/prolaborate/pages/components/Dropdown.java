@@ -17,11 +17,15 @@ public enum Dropdown {
     SHARE_LINK_TYPE("Share Link Type", null),
     DASHBOARD_FILTER("Dashboard Filter", null),
     WIDGET_FILTER("Widget Filter", null),
+    //Following line is added by saravanan
+    TYPE("Type", null),
     CHART_SETTINGS("Chart Settings", null),
     SHARE("Share", null),
     CHANGE_STATUS("Change Status", null),
     MFA("MFA", null),
     STEREOTYPE("Stereotype*", null),
+//    Following line is added by the Saravanan
+    STEREOTYPE_DIAGRAM("Stereotype", null),
     PROPERTY("PROPERTY", null),
     CONDITION("CONDITION", null),
     VALUE("VALUE", null),

@@ -738,7 +738,7 @@ Feature: Users in Repository TestCase
 		And  Open review "demo"
 		Then User "test user" should be removed from review
 
-	@TC07
+	@TC07 @DeleteUsers
 	Scenario: TC07 Check if the user removed from a repository wont have access to that repository
 
 		When User open repository
@@ -959,7 +959,7 @@ Feature: Users in Repository TestCase
 		And  User click on the "Users" option under Repository Configuration
 		Then Validate user is listed with name "Autotest groupuser", email "autotestgroupuser@mail.com", type "Active Directory Group User" and status "Active"
 
-	@TC07
+	@TC07 @UsersTable
 	Scenario: TC07 Check if the Type shows Identity User if the SSO user is added
 
 		When User open repository
@@ -1187,7 +1187,7 @@ Feature: Users in Repository TestCase
 		And  User click Edit on action column of "Autotest user" User
 		Then User should not able to edit the name and email
 
-	@TC16
+	@TC16 @UpdateUsers
 	Scenario: TC16 Check if we are not allowed to edit the Name and Email for the SAML users
 
 		When User open repository
@@ -1248,7 +1248,7 @@ Feature: Users in Repository TestCase
 		And  Login as "AD user"
 		Then Validate assigned default dashboard should be shown "testDashboard" "Verify updated default dashboard is shown"
 
-	@TC18
+	@TC18 @UpdateUsers
 	Scenario: TC18 Check if the Default Dashboard updated for the SAML user is visible in their account
 
 		When User open repository

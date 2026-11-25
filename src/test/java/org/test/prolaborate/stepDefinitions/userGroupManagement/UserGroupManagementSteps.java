@@ -189,7 +189,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitForCommonLoader();
 
         String fieldValidationMessage = getDriver().findElement(By.xpath(
-                "//label[normalize-space()='" + fieldName + "']//following::app-validation[1]"))
+                        "//label[normalize-space()='" + fieldName + "']//following::app-validation[1]"))
                 .getText().trim();
 
         System.out.println("Validation message: " + fieldValidationMessage);
@@ -667,6 +667,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("Validate user should have all repository menu access except {string} {string}")
     public void validateUserShouldHaveAllRepositoryMenuAccessExcept(String removedAccess, String testCase) {
+        waitForAppReady();
         waitForCommonLoader();
         System.out.println("Removed Access is " + removedAccess);
         System.out.println(testCase);
@@ -674,7 +675,6 @@ public class UserGroupManagementSteps extends BaseSteps {
         List<String> expectedRepositoryAccesses = repositorySettingsMenu();
         List<String> expected = expectedRepositoryAccesses.stream().filter(value -> !value.equals(removedAccess)).toList();
         System.out.println(expected);
-        getDriver().findElement(By.id("dropdownManual")).click();
         List<WebElement> repositoryAccesses = getDriver().findElements(By.xpath("//h4[text()='Repository Configuration']/..//following-sibling::div//a/div[1]"));
         for (WebElement repositoryAccess : repositoryAccesses) {
             System.out.println(repositoryAccess.getText());
@@ -1398,6 +1398,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("Validate if uncheck the repository then selected dashboard should be removed automatically {string} {string}")
     public void validateIfUncheckTheRepositoryThenSelectedDashboardShouldBeRemovedAutomatically(String selectedRepositories, String TestCase) {
+        waitForAppReady();
         waitForCommonLoader();
         System.out.println(TestCase);
         String[] expectedRepositories = selectedRepositories.split(",");
@@ -1591,16 +1592,20 @@ public class UserGroupManagementSteps extends BaseSteps {
     public void validateThePageLimitIsReachedThenBalanceIsShownInNextPage(int numberOfUser, String testCase) {
         waitForCommonLoader();
         System.out.println(testCase);
-        getDriver().findElement(By.xpath("//p-select")).click();
+
+        getDriver().findElement(By.xpath("//p-select")).click(); // pagination dropdown
         getDriver().findElement(By.xpath("//span[text()=" + numberOfUser + "]")).click();
+
         sleep(5000);
         String[] dateParsed = getDriver().findElement(By.xpath("(//p-paginator//span)[1]")).getText().split(" ");
         int totalNumberOfUser = Integer.parseInt(dateParsed[5].trim());
         System.out.println("Total Number of users - " + totalNumberOfUser);
+
         int size = getDriver().findElements(By.xpath("//td[2]")).size();
         System.out.println("Number of user shown in page one - " + size);
-        assertTrue(size == numberOfUser && totalNumberOfUser != size, "List is shown properly\n--->TestCase Fail<---");
-        System.out.println("List is not shown properly\n--->TestCase Pass<---");
+
+        assertTrue(size == numberOfUser && totalNumberOfUser != size, "List is not shown properly\n--->TestCase Fail<---");
+        System.out.println("List is shown properly\n--->TestCase Pass<---");
     }
 
     @Then("Validate portal create user group url should not opened in registered user page {string}")
