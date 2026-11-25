@@ -1,5 +1,8 @@
 package prolaborate.pages.components;
 
+import java.util.Arrays;
+import java.util.List;
+
 public enum Toggle {
     CHART_LEGEND("Chart Legend", "chartLegend"),
     CHART_INFO_ON_HOVER("Chart Info On Hover", "chartInfoOnHover"),
@@ -52,7 +55,14 @@ public enum Toggle {
     ARCHIVE_REVIEWS("Archive Reviews when Closed","ReviewArchive"),
     INVITE_USERS("Allow Review participants to invite others","InviteUsers"),
     EMAIL_NOTIFICATIONS("Enable Email Notifications","NotifEmail"),
-    REVIEW_WORKFLOW("Approval process starts separately","ReviewWorkflow");
+    REVIEW_WORKFLOW("Approval process starts separately","ReviewWorkflow"),
+
+    // MDG toggles
+    MDG_STATUS("MDG Status","addMDGActive"),
+    MDG_TECHNOLOGY_PROPERTIES_GROUP("Technology Properties Group","MDGTechnology"),
+    INHERITED_PROPERTIES_GROUP("Inherited Properties Group","MDGInherited"),
+    PROPERTIES_OF_BASE_STEREOTYPE("Properties of Base Stereotype","MDGStereotype");
+
 
     private final String displayName;
     private final String id;
@@ -67,11 +77,25 @@ public enum Toggle {
     }
 
     public static Toggle fromDisplayName(String name) {
+        String value = name.trim();
+
+        // First, match the enum constant name.
         for (Toggle toggle : values()) {
-            if (toggle.displayName.equalsIgnoreCase(name)) {
-                return toggle;
-            }
+            if (toggle.name().equalsIgnoreCase(value)) return toggle;
         }
-        throw new IllegalArgumentException("Invalid toggle name: " + name);
+
+        // Otherwise, match the display name if it is unique.
+        List<Toggle> matches = Arrays.stream(values())
+                .filter(toggle -> toggle.displayName.equalsIgnoreCase(value))
+                .toList();
+
+        if (matches.size() == 1) return matches.get(0);
+
+        if (matches.size() > 1) {
+            throw new IllegalArgumentException("Ambiguous toggle name: " + value
+                    + ". Use the enum constant name instead.");
+        }
+
+        throw new IllegalArgumentException("Invalid toggle name: " + value);
     }
 }

@@ -70,25 +70,25 @@ Feature: This is for Access Permission
 		And  User click "Create New" button
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		Then Repository browser section should shown "Enterprise Architecture Model"
 		And  User click "Cancel" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
-		And  User click on "Reports" widget plus icon
+		And  User click on "Reports" widget
 		And  User close the choose report window
 		Then Repository browser section should shown "Enterprise Architecture Model"
 		And  User click "Cancel" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
-		And  User click on "Hyperlinks" widget plus icon
+		And  User click on "Hyperlinks" widget
 		Then Repository browser section should shown "Enterprise Architecture Model"
 		And  User click "Cancel" in model window
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
-		And  User click on "Diagrams" widget plus icon
+		And  User click on "Diagrams" widget
 		Then Repository browser section should shown "Enterprise Architecture Model"
 
 	@TC15

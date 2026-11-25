@@ -16,7 +16,7 @@ Feature: Multi Dashboard Filters
 	@TC001 @TC002 @TC003 @TC004 @TC005 @TC-MPDF-N059
 	Scenario: Dashboard Filter button
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -55,7 +55,7 @@ Feature: Multi Dashboard Filters
 	@TC006
 	Scenario: Applied filters keep the button in active state after panel is closed
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -93,7 +93,7 @@ Feature: Multi Dashboard Filters
 	@TC009 @TC-MPDF-N023
 	Scenario: Filters button is enabled when at least one filterable widget exists among non-filterable ones
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -123,7 +123,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Text" widget plus icon
+		And  User click on "Text" widget
 		And  User enter "Testing" in Text widget
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -140,7 +140,7 @@ Feature: Multi Dashboard Filters
 	@TC-014 @TC-MPDF-N051
 	Scenario: Single shared stereotype is auto-selected
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -175,7 +175,7 @@ Feature: Multi Dashboard Filters
 	@TC015 @TC016 @TC017 @TC020 @TC-MPDF-N018
 	Scenario: Changing the stereotype with existing filter rows opens confirmation modal
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -221,7 +221,7 @@ Feature: Multi Dashboard Filters
 	@TC018
 	Scenario: A saved stereotype no longer present in any widget is omitted from the dropdown
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -249,7 +249,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -290,7 +290,7 @@ Feature: Multi Dashboard Filters
 	@TC039
 	Scenario: Integer Range accepts Min equal to Max as single-point match
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -328,7 +328,7 @@ Feature: Multi Dashboard Filters
 	@TC041 @TC-MPDF-N055
 	Scenario: Property dropdown groups separate Tagged Values from Basic Properties
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -363,7 +363,7 @@ Feature: Multi Dashboard Filters
 	@TC042
 	Scenario: Property dropdown refreshes when stereotype changes
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -405,7 +405,7 @@ Feature: Multi Dashboard Filters
 	@TC043 @TC044 @TC046
 	Scenario: Apply closes the panel, shows spinners, refreshes widgets and shows success toast
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -455,7 +455,7 @@ Feature: Multi Dashboard Filters
 	@TC047
 	Scenario: Dashboard filters AND-merge with pre-existing widget-level propertyfilters
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -494,7 +494,7 @@ Feature: Multi Dashboard Filters
 	@TC053 @TC059 @TC062 @TC-MPDF-N046
 	Scenario: Chips bar contains icon, stereotype chip and filter chips
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -543,7 +543,7 @@ Feature: Multi Dashboard Filters
 	@TC063
 	Scenario: Cancel on Clear All modal leaves state unchanged
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -593,7 +593,7 @@ Feature: Multi Dashboard Filters
 	@TC064
 	Scenario: Clear All is available in the widget detail view
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -640,7 +640,7 @@ Feature: Multi Dashboard Filters
 	@TC065 @TC-MPDF-N052
 	Scenario: Cancel closes the panel and silently discards unapplied edits
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -693,7 +693,7 @@ Feature: Multi Dashboard Filters
 	@TC068
 	Scenario: Saved filters auto-apply on dashboard revisit
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -744,7 +744,7 @@ Feature: Multi Dashboard Filters
 	@TC069
 	Scenario: Filters are strictly per-user
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -815,7 +815,7 @@ Feature: Multi Dashboard Filters
 	@TC070
 	Scenario: Non-admin user with dashboard access can save filters
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -866,7 +866,7 @@ Feature: Multi Dashboard Filters
 	@TC073
 	Scenario: Clear All is implemented as Save with null Filters
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -913,7 +913,7 @@ Feature: Multi Dashboard Filters
 	@TC077 @TC-MPDF-DV019
 	Scenario: Navigating to widget detail view inherits the applied filters
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -966,7 +966,7 @@ Feature: Multi Dashboard Filters
 	@TC078
 	Scenario: Inherited info banner is dismissible
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1016,7 +1016,7 @@ Feature: Multi Dashboard Filters
 	@TC082
 	Scenario: Guest opens a shared URL and sees a read-only chips bar
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1065,7 +1065,7 @@ Feature: Multi Dashboard Filters
 	@TC091 @TC092 @TC093
 	Scenario: Mixed-stereotype dashboard — only matching widgets filter; others show empty state
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1093,7 +1093,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1139,7 +1139,7 @@ Feature: Multi Dashboard Filters
 	@TC134
 	Scenario: Generating a share URL includes the current filter state
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1184,7 +1184,7 @@ Feature: Multi Dashboard Filters
 	@TC137
 	Scenario: Editing a widget's configuration does drop the dashboard filter
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1229,7 +1229,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-N016
 	Scenario: Verify that the chips bar re-renders correctly after a repository toggle while 6+ filters are applied
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1331,7 +1331,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-N019 @TC-MPDF-N020
 	Scenario: Verify that when a Class and a Component share the same element name filtering by one stereotype shows only that stereotype's element
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1369,7 +1369,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-N022
 	Scenario: Verify that adding a new widget on the same stereotype does wipe the dashboard's saved filters
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1408,7 +1408,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget2"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1439,7 +1439,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-N054
 	Scenario: Verify that the Excludes (Enum/Boolean) and Not Equals (String) conditions return records that do NOT match the value, including for query-based/MDG charts
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1484,7 +1484,7 @@ Feature: Multi Dashboard Filters
 	@TC049
 	Scenario: "Choose a Layer" dropdown is hidden when dashboard has only query-based or report widgets
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User click "Skip to Query" button
@@ -1497,7 +1497,7 @@ Feature: Multi Dashboard Filters
 	@TC139
 	Scenario: Replacing a widget's stereotype forces a mismatch empty-state when filter stereotype no longer matches
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1543,7 +1543,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-N030
 	Scenario: Verify that when a user opens a public share URL and logs in the applied filters and filtered data are visible
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1594,7 +1594,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-N031
 	Scenario: Verify that a private share link with OCA enabled shows the recipient the filtered view
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User config single level "Road Map" chart
@@ -1646,7 +1646,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-DV020
 	Scenario: Verify that a Query-based Roadmap Detailed View inherits filters, renders the timeline cleanly, and data reconciles to the underlying query
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Road Map" chart type
 		And  User click "Skip to Query" button
@@ -1681,7 +1681,7 @@ Feature: Multi Dashboard Filters
 	@TC-MPDF-DV021
 	Scenario: Verify that a profile-based Roadmap Detailed View inherits filters, renders cleanly, honours profile constraints, and data matches
 
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User selects "RoadMap_Query_MY" from the Report selection popup
 		And  User click "Use Report" button
 		And  User choose "Road Map" chart type

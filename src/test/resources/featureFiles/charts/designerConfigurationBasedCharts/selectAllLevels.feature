@@ -17,7 +17,7 @@ Feature: Select all level feature TestCases
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And  User Unchecked select all levels
@@ -35,7 +35,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And  User Unchecked select all levels
@@ -53,7 +53,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And  User Unchecked select all levels
@@ -74,7 +74,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And  User Unchecked select all levels
@@ -92,7 +92,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And  User Unchecked select all levels
@@ -110,7 +110,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And User expand the "Enterprise Architecture Model"
@@ -127,7 +127,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And User expand the "Enterprise Architecture Model"
@@ -144,7 +144,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And User expand the "Enterprise Architecture Model"
@@ -162,7 +162,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And User expand the "Enterprise Architecture Model"
@@ -182,7 +182,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And User expand the "Enterprise Architecture Model"
@@ -205,7 +205,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And  User Unchecked select all levels
@@ -223,7 +223,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And User expand the "Enterprise Architecture Model"
@@ -241,7 +241,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And User expand the "Enterprise Architecture Model"
@@ -258,7 +258,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And  User Unchecked select all levels
@@ -278,7 +278,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And User expand the "Enterprise Architecture Model"
@@ -296,7 +296,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And  User Unchecked select all levels
@@ -315,7 +315,7 @@ Feature: Select all level feature TestCases
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Road Map" chart type
     And  User Unchecked select all levels

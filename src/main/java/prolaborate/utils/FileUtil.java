@@ -3,78 +3,80 @@ package prolaborate.utils;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.text.PDFTextStripper;
 import org.apache.poi.ss.usermodel.*;
-import prolaborate.utils.ConfigReader;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 
 import java.io.*;
-import java.net.URL;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
+import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.sleep;
 
 public class FileUtil {
 
     public static boolean isFileDownloaded(String fileName, int timeoutSeconds) {
-        String path = ConfigReader.get("downloadPath");
-        File dir = new File(path);
-        long endTime = System.currentTimeMillis() + timeoutSeconds * 1000;
+
+        File downloadDir = new File(ConfigReader.get("downloadPath"));
+        File downloadedFile = new File(downloadDir, fileName);
+
+        long endTime = System.currentTimeMillis() + timeoutSeconds * 1000L;
 
         while (System.currentTimeMillis() < endTime) {
 
-            File[] files = dir.listFiles();
-            if (files != null) {
-                for (File file : files) {
+            File[] files = downloadDir.listFiles();
 
-                    if (file.getName().equals(fileName)) {
-                        return true;
-                    }
+            boolean downloadInProgress = files != null &&
+                    Arrays.stream(files)
+                            .anyMatch(file -> file.getName().equals(fileName + ".crdownload"));
 
-                    if (file.getName().endsWith(".crdownload")) {
-                        break;
-                    }
-                }
+            if (downloadedFile.exists() && downloadedFile.isFile() && !downloadInProgress) {
+                return true;
             }
+
             sleep();
         }
+
         return false;
     }
 
     /**
-     * Removes a previously downloaded file so a re-export starts from a known state.
-     * Required before timing a download (see {@link #millisUntilDownloaded(String, int)}) —
-     * otherwise a stale file makes the measurement meaningless.
+     * Deletes an existing downloaded file before starting a new download.
+     * Prevents false-positive validation caused by previously downloaded files.
      */
     public static boolean deleteDownloadedFile(String fileName) {
+
         File file = new File(ConfigReader.get("downloadPath"), fileName);
+
         return !file.exists() || file.delete();
     }
 
     /**
-     * Milliseconds elapsed until the named file appears in the download folder, or -1 if it did
-     * not arrive within the timeout. Callers must delete any prior copy first.
+     * Reads and prints the content of a PDF file.
      */
-    public static long millisUntilDownloaded(String fileName, int timeoutSeconds) {
-        long start = System.currentTimeMillis();
-        if (isFileDownloaded(fileName, timeoutSeconds)) {
-            return System.currentTimeMillis() - start;
-        }
-        return -1;
-    }
-
     public static void validatePdf(String fileName) throws IOException {
 
-        URL url = new URL("file:///D:/eclipse/Prolaborate_Git/Prolaborate31-08-2023/Prolaborate31-08-2023/TestData/" + fileName + ".pdf");
-        InputStream openStream = url.openStream();
-        sleep();
-        BufferedInputStream bis = new BufferedInputStream(openStream);
-        PDDocument doc = PDDocument.load(bis);
-        sleep();
-        String pdfContent = new PDFTextStripper().getText(doc);
-        sleep();
-        System.out.println(pdfContent);
-        sleep();
-        doc.close();
-        sleep();
+        File file = new File(ConfigReader.get("downloadPath"), fileName + ".pdf");
+
+        if (!file.exists()) {
+            throw new FileNotFoundException("PDF file not found: " + file.getAbsolutePath());
+        }
+
+        try (PDDocument document = PDDocument.load(file)) {
+
+            if (document.getNumberOfPages() == 0) {
+                throw new IllegalStateException("PDF contains no pages: " + fileName);
+            }
+
+            String pdfContent = new PDFTextStripper().getText(document);
+
+            if (pdfContent.isBlank()) {
+                throw new AssertionError("PDF contains no extractable text: " + fileName);
+            }
+
+            System.out.println(pdfContent);
+        }
     }
 
     // --- XLSX validation (dependency-free: JDK zip + XML text scan) ---
@@ -113,7 +115,7 @@ public class FileUtil {
         return readXlsxStrings(fileName).containsAll(columns);
     }
 
-    /** True when the workbook declares a sheet with the given name. */
+    /** Checks whether the workbook contains a worksheet with the given name. */
     public static boolean xlsxHasSheet(String fileName, String sheetName) throws IOException {
         File file = new File(ConfigReader.get("downloadPath"), fileName);
         try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(file)) {
@@ -135,5 +137,18 @@ public class FileUtil {
             }
             return new String(bos.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
         }
+    }
+
+    public static void chooseFile(By locator, String filePath) {
+
+        File file = new File(filePath);
+
+        if (!file.exists() || !file.isFile()) {
+            throw new IllegalArgumentException("File does not exist: " + file.getAbsolutePath());
+        }
+
+        WebElement fileInput = getDriver().findElement(locator);
+
+        fileInput.sendKeys(file.getAbsolutePath());
     }
 }

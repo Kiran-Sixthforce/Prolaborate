@@ -45,16 +45,10 @@ public class WidgetConfigurationSteps extends BaseSteps {
 
     }
 
-    @And("User click on {string} widget plus icon")
-    public void userClickOnWidgetPlusIcon(String widget) {
-        waitForCommonLoader();
-        createDashboardPage().clickWidgetPlusIcon(widget);
-    }
-
     @And("User click on {string} widget")
     public void userClickOnWidget(String widget) {
-        sleep();
-        getDriver().findElement(By.xpath("//h4[text()=' " + widget + " ']")).click();
+        waitForCommonLoader();
+        createDashboardPage().chooseWidget(widget);
     }
 
     @And("Enter the widget title {string}")

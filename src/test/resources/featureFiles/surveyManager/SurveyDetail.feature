@@ -220,7 +220,7 @@ Feature: Survey Detail page - overview, responses and export
 		And  User open "TestSurvey" from the "Manage Surveys" table
 		And  User clears the downloaded file "TestSurvey.xlsx"
 		When User click "Export" button
-		Then Downloaded survey file "TestSurvey.xlsx" should be available within 5 seconds
+		Then Downloaded file "TestSurvey.xlsx" should be available within 5 seconds
 
 	@TC-SURV-N071
 	Scenario: A participant cannot read another participant's individual responses
@@ -703,7 +703,8 @@ Feature: Survey Detail page - overview, responses and export
 		And  User expand the "Enterprise Architecture Model"
 		And  User expand the "Local test package"
 		And  Select artifact in repository browser "Actork"
-		Then In element overview page attribute value of "demo" should be "3"
+		Then In element overview page attribute value of "demo" should be
+			| 3 |
 
 	@TC-SURV-N276 @TC-SURV-N277 @EA_DB_Update
 	Scenario: Apply to Model is withdrawn when the mapped tagged value leaves the MDG profile
@@ -849,7 +850,7 @@ Feature: Survey Detail page - overview, responses and export
 		And  User open "Manage Surveys" from the Survey sidebar
 		And  User open "TestSurvey" from the "Manage Surveys" table
 		And  User select "Responses" tab
-		And User applies recommended value to model for source "Actork" attribute "demo"
+		And  User applies recommended value to model for source "Actork" attribute "demo"
 		Then PB Alert message "Your account lacks write permissions. Please contact Prolaborate administrator." should be displayed
 
 	@TC-SURV-N268 @TC-SURV-N274 @EA_DB_Update
@@ -911,8 +912,10 @@ Feature: Survey Detail page - overview, responses and export
 		And  User expand the "Enterprise Architecture Model"
 		And  User expand the "Local test package"
 		And  Select artifact in repository browser "Actork"
-		Then In element overview page attribute value of "script" should be "Ongoing"
-		Then In element overview page attribute value of "Date" should be "2026-06-26"
+		Then In element overview page attribute value of "script" should be
+			| Ongoing |
+		Then In element overview page attribute value of "Date" should be
+			| 2026-06-26 |
 
 	@TC-SURV-N146 @TC-SURV-N299 @TC-SURV-N302 @EA_DB_Update
 	Scenario: A chart bound to the tagged value reflects the Apply to Model change
@@ -924,7 +927,7 @@ Feature: Survey Detail page - overview, responses and export
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Pie" chart type
 		And  User config single level "Pie" chart

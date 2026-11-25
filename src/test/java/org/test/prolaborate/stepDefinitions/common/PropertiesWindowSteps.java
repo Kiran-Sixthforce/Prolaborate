@@ -1,18 +1,18 @@
 package org.test.prolaborate.stepDefinitions.common;
 
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
-import org.testng.Assert;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.WaitUtils.waitForAppReady;
-import static prolaborate.utils.WaitUtils.waitForCommonLoader;
+import static prolaborate.utils.WaitUtils.*;
 
 public class PropertiesWindowSteps extends BaseSteps {
 
@@ -30,27 +30,48 @@ public class PropertiesWindowSteps extends BaseSteps {
         getDriver().findElement(By.xpath("//ng-dropdown-panel//span[text()='" + selectingValue + "']")).click();
     }
 
-    @Then("In element overview page attribute value of {string} should be {string}")
-    public void inElementOverviewPageAttributeValueOfShouldBe(String attribute, String expected) {
+    @Then("In element overview page attribute value of {string} should be")
+    public void inElementOverviewPageAttributeValueOfShouldBe(String attribute, DataTable table) {
 
         waitForAppReady();
         waitForCommonLoader();
 
-        List<WebElement> rows = getDriver().findElements(By.cssSelector(".element-prop-table tbody tr"));
+        List<String> expectedItems = table.asList(String.class);
+
+        List<WebElement> rows = getDriver().findElements(By.cssSelector(".element-prop-table tr"));
+
+        boolean attributeFound = false;
 
         for (WebElement row : rows) {
 
-            String name = row
-                    .findElement(By.cssSelector("td:first-child label"))
-                    .getText()
-                    .trim();
+            String name = row.findElement(By.cssSelector("td:first-child label")).getText().trim();
 
             if (name.equalsIgnoreCase(attribute)) {
 
                 String actualValue = row.findElement(By.cssSelector("td:nth-child(2)")).getText().trim();
-                assertEquals(actualValue,expected);
+
+                List<String> actualItems = Arrays.stream(actualValue.split("\\R"))
+                        .map(String::trim)
+                        .filter(item -> !item.isEmpty())
+                        .toList();
+
+                List<String> sortedActual = actualItems.stream()
+                        .sorted(String.CASE_INSENSITIVE_ORDER)
+                        .toList();
+
+                List<String> sortedExpected = expectedItems.stream()
+                        .map(String::trim)
+                        .sorted(String.CASE_INSENSITIVE_ORDER)
+                        .toList();
+
+                assertEquals(sortedActual, sortedExpected, "Attribute value mismatch for: " + attribute);
+
+                attributeFound = true;
+                break;
             }
         }
+
+        assertTrue(attributeFound, "Attribute not found in element overview page: " + attribute);
     }
 
     @Then("Properties panel should be open {string}")
@@ -63,5 +84,16 @@ public class PropertiesWindowSteps extends BaseSteps {
     public void propertiesPanelShouldBeClosed(String expectedHeader) {
         assertFalse(artifactPropertiesPage().isPropertiesPanelOpen(expectedHeader),
                 "Properties panel should be closed but is still open");
+    }
+
+    @And("User select {string} from {string} dropdown in property window")
+    public void userSelectFromDropdownInPropertyWindow(String value, String propertyName) {
+        waitForAppReady();
+        By dropdown = By.xpath(
+                "//app-property-window//label[.//span[normalize-space()='"+propertyName+"'] " +
+                "or normalize-space()='"+propertyName+"']//following::span[@class='ng-arrow-wrapper'][1]");
+        waitUntilVisible(dropdown);
+        waitForClickable(dropdown).click();
+        CommonUiSteps.selectFromDropdown(value);
     }
 }

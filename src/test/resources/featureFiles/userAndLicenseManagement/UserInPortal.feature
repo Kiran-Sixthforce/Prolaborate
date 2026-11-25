@@ -6,7 +6,7 @@ Feature: Users in UserManagement TestCases
 	Background:
 		Given Login as "Admin"
 
-	@TC01
+	@TC01 @AddUser
 	Scenario: TC01 Add system user and check whether the user is added properly or not
 
 		And  User click on burger menu

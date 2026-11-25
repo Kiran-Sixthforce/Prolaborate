@@ -18,7 +18,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
 		And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
 		And  User Unchecked select all levels
@@ -42,7 +42,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Column" chart type
 		And  User Unchecked select all levels
@@ -64,7 +64,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Bar" chart type
     And User expand the "Enterprise Architecture Model"
@@ -100,7 +100,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And  User click "Add Widget" icon
     And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Bar" chart type
     And User expand the "Enterprise Architecture Model"
@@ -138,7 +138,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
     And  User click "Add Widget" icon
      And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-    And User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And User close the choose report window
     And User choose "Bar" chart type
     And User expand the "Enterprise Architecture Model"
@@ -176,7 +176,7 @@ Feature: Designer Configuration Filter By Property Field Of Chart Widget TestCas
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Bar" chart type
     And  User expand the "Enterprise Architecture Model"

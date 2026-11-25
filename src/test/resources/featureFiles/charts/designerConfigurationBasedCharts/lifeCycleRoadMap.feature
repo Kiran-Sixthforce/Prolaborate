@@ -16,7 +16,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		Then User should see lifecycle roadmap in under the chart type "TC001 Check if the LifeCycle RoadMap chart type is available"
 
@@ -31,7 +31,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		Then Lifecycle road map should be in selected state "TC002 Check if the  LifeCycle RoadMap chart type is  Clickable"
@@ -48,7 +48,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		Then Report configuration choose a report dropDown should be shown
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
@@ -65,7 +65,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		Then Repository browser should be shown under source selection "TC005 Check if the Repository Browser shown Under Source Selection when the user click  LifeCycle RoadMap"
@@ -81,7 +81,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User Unchecked select all levels
@@ -103,7 +103,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -121,7 +121,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -139,7 +139,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		Then Designer Configuration field should be in disabled state "TC009 Check if the Designer configuration field in disable state when repository browser is not choosed"
@@ -155,7 +155,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -173,7 +173,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -191,7 +191,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -218,7 +218,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -244,7 +244,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -265,7 +265,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -288,7 +288,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -325,7 +325,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -404,7 +404,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -451,7 +451,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -504,7 +504,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -527,7 +527,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -547,7 +547,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -575,7 +575,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -605,7 +605,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -631,7 +631,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -662,7 +662,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -693,7 +693,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -724,7 +724,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -750,7 +750,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -776,7 +776,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -797,7 +797,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -824,7 +824,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -851,7 +851,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -878,7 +878,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -905,7 +905,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -932,7 +932,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -954,7 +954,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -981,7 +981,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1009,7 +1009,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1037,7 +1037,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1060,7 +1060,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1089,7 +1089,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1112,7 +1112,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1140,7 +1140,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1163,7 +1163,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1191,7 +1191,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1215,7 +1215,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1243,7 +1243,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1267,7 +1267,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1291,7 +1291,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1318,7 +1318,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1347,7 +1347,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1371,7 +1371,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1397,7 +1397,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1425,7 +1425,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1450,7 +1450,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1479,7 +1479,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1503,7 +1503,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1532,7 +1532,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1557,7 +1557,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1581,7 +1581,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1607,7 +1607,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1635,7 +1635,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1659,7 +1659,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1682,7 +1682,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1710,7 +1710,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1733,7 +1733,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1756,7 +1756,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1784,7 +1784,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1830,7 +1830,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1872,7 +1872,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1894,7 +1894,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1917,7 +1917,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1939,7 +1939,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -1965,7 +1965,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User config single level "Lifecycle Road Map" chart
@@ -1999,7 +1999,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2031,7 +2031,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2059,7 +2059,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2093,7 +2093,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User config single level "Lifecycle Road Map" chart
@@ -2130,7 +2130,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2153,7 +2153,10 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Download as PDF" from burger menu in chart window
 		And  User click burger icon in chart
 		And  User click "Download as SVG" from burger menu in chart window
-		Then Validate downloaded files should be shown in local "TC172 Check if able to download the charts as Png,Jpeg,Pdf,Svg vector format"
+		Then Downloaded file "chart.png" should be available within 5 seconds
+		Then Downloaded file "chart.jpeg" should be available within 5 seconds
+		Then Downloaded file "chart.pdf" should be available within 5 seconds
+		Then Downloaded file "chart.svg" should be available within 5 seconds
 
 	@TC173
 	Scenario: TC173 Check if the show more options hidden when the user hide the show more option
@@ -2166,7 +2169,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2197,7 +2200,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2223,7 +2226,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2249,7 +2252,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2271,7 +2274,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2297,7 +2300,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2323,7 +2326,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2355,7 +2358,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2373,7 +2376,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2398,7 +2401,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2421,7 +2424,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2449,7 +2452,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2477,7 +2480,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2501,7 +2504,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2526,7 +2529,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2551,7 +2554,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2578,7 +2581,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2603,7 +2606,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2628,7 +2631,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2660,7 +2663,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2694,7 +2697,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2728,7 +2731,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2764,7 +2767,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2787,7 +2790,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2809,7 +2812,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2831,7 +2834,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2853,7 +2856,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2876,7 +2879,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2899,7 +2902,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2923,7 +2926,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2946,7 +2949,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2969,7 +2972,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -2992,7 +2995,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3015,7 +3018,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3038,7 +3041,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3061,7 +3064,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3084,7 +3087,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3107,7 +3110,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3130,7 +3133,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3153,7 +3156,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3176,7 +3179,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3199,7 +3202,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3223,7 +3226,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3247,7 +3250,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3272,7 +3275,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3295,7 +3298,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3319,7 +3322,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
@@ -3343,7 +3346,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add Widget" icon
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget plus icon
+		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"

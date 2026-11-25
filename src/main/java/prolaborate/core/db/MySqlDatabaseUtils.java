@@ -2,57 +2,114 @@ package prolaborate.core.db;
 
 import prolaborate.utils.ConfigReader;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.*;
 import java.util.*;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class MySqlDatabaseUtils implements DatabaseService {
+
+    // =====================================================
+    // 1. DATABASE CONFIGURATION
+    // =====================================================
 
     private static final String dbHost = ConfigReader.get("db.host");
     private static final String dbPort = ConfigReader.get("db.port");
     private static final String dbUser = ConfigReader.get("db.username");
     private static final String dbPassword = ConfigReader.get("db.password");
-    private static final String dbName = ConfigReader.get("db.database");
-    private static final String eaDbName = ConfigReader.get("db.ea_database");
-    private static final Set<String> IGNORED_TABLES = Set.of(
+
+    private static final String prolaborateDB = ConfigReader.get("db.prolaborate_database");
+    private static final String EA_DB = ConfigReader.get("db.ea_database");
+
+    private static final long MYSQL_BINLOG_TIMEOUT_SECONDS = 120;
+
+    private static final boolean VALIDATE_BASELINE = Boolean.parseBoolean(ConfigReader.get("validate.baseline"));
+
+
+    // =====================================================
+    // 2. DATABASE CONNECTION URLS
+    // =====================================================
+
+    // Added rewriteBatchedStatements for 10x faster performance on RDS
+    static String prolaborate_url = "jdbc:mysql://" + dbHost + ":" + dbPort + "/" + prolaborateDB +
+            "?allowMultiQueries=true" +
+            "&rewriteBatchedStatements=true" +
+            "&autoReconnect=true" +
+            "&connectTimeout=30000" +
+            "&socketTimeout=600000" +
+            "&tcpKeepAlive=true";
+
+    static String ea_url = "jdbc:mysql://" + dbHost + ":" + dbPort + "/" + EA_DB +
+            "?allowMultiQueries=true" +
+            "&rewriteBatchedStatements=true" +
+            "&autoReconnect=true" +
+            "&connectTimeout=30000" +
+            "&socketTimeout=600000" +
+            "&tcpKeepAlive=true";
+
+
+    // =====================================================
+    // 3. MYSQL BINLOG CONFIGURATION
+    // =====================================================
+
+    private static final String MYSQL_BINLOG =
+            "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysqlbinlog.exe";
+
+
+    // =====================================================
+    // 4. BASELINE CONFIGURATION
+    // =====================================================
+
+    static String prolaborateBaselineSQL = ConfigReader.get("db.prolaborate_baseline.sql");
+
+    private static final Set<String> prolaborateIgnoredTables = Set.of(
             "oidctokens",
             "userlogons"
     );
 
-    private static final Set<String> baselineTables = new HashSet<>();
+    private static final Set<String> prolaborateBaselineTables = new HashSet<>();
 
-    // Added rewriteBatchedStatements for 10x faster performance on RDS
-    static String url = "jdbc:mysql://" + dbHost + ":" + dbPort + "/" + dbName +
-            "?allowMultiQueries=true" +
-            "&rewriteBatchedStatements=true" +
-            "&autoReconnect=true" +
-            "&connectTimeout=30000" +
-            "&socketTimeout=600000" +
-            "&tcpKeepAlive=true";
+    // =====================================================
+    // 5. SQL / BINLOG PARSING PATTERNS
+    // =====================================================
 
-    static String ea_url = "jdbc:mysql://" + dbHost + ":" + dbPort + "/" + eaDbName +
-            "?allowMultiQueries=true" +
-            "&rewriteBatchedStatements=true" +
-            "&autoReconnect=true" +
-            "&connectTimeout=30000" +
-            "&socketTimeout=600000" +
-            "&tcpKeepAlive=true";
-
-    private static final Pattern INSERT_PATTERN = Pattern.compile(
-            "INSERT\\s+INTO\\s+`?(\\w+)`?",
+    private static final Pattern prolaborateInsertPattern = Pattern.compile(
+            "INSERT\\s+INTO\\s+(?:`?\\w+`?\\.)?`?(\\w+)`?",
             Pattern.CASE_INSENSITIVE
     );
 
-    static String sqlPath = "src/test/resources/my_prolaborate_userinrepo.sql";
+    private static final Pattern EA_ROW_CHANGE_PATTERN = Pattern.compile(
+            "###\\s+(?:INSERT INTO|UPDATE|DELETE FROM)\\s+`?ea_db`?\\.`?(\\w+)`?",
+            Pattern.CASE_INSENSITIVE);
+
+    private static final Pattern CREATE_TABLE_PATTERN = Pattern.compile(
+            "(?i)^CREATE\\s+TABLE\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?"
+                    + "(?:`?\\w+`?\\.)?`?(\\w+)`?"
+    );
+
+
+    // =====================================================
+    // 6. EA BINLOG TRACKING
+    // =====================================================
+
+    private final ThreadLocal<List<EaRowChange>> detectedEaRowChanges = ThreadLocal.withInitial(ArrayList::new);
+
+    // =====================================================
+    // PROLABORATE DATABASE RESTORE
+    // =====================================================
 
     @Override
     public String getCurrentDbTimestamp() throws Exception {
-        try (Connection conn = getConnectionWithRetry(url, dbUser, dbPassword);
+        try (Connection conn = getConnectionWithRetry(prolaborate_url, dbUser, dbPassword);
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery("SELECT NOW()")) {
 
@@ -61,7 +118,7 @@ public class MySqlDatabaseUtils implements DatabaseService {
     }
 
     @Override
-    public List<String> getModifiedTables(String startTime) throws Exception {
+    public List<String> getProlaborateModifiedTables(String startTime) throws Exception {
 
         List<String> modifiedTables = new ArrayList<>();
 
@@ -72,14 +129,14 @@ public class MySqlDatabaseUtils implements DatabaseService {
                         "AND TABLE_TYPE = 'BASE TABLE' " +
                         "AND UPDATE_TIME >= ?";
 
-        try (Connection conn = getConnectionWithRetry(url, dbUser, dbPassword);
+        try (Connection conn = getConnectionWithRetry(prolaborate_url, dbUser, dbPassword);
              PreparedStatement ps = conn.prepareStatement(query)) {
 
             try (Statement stmt = conn.createStatement()) {
                 stmt.execute("SET @@information_schema_stats_expiry = 0");
             }
 
-            ps.setString(1, dbName);
+            ps.setString(1, prolaborateDB);
             ps.setString(2, startTime);
 
             try (ResultSet rs = ps.executeQuery()) {
@@ -92,7 +149,7 @@ public class MySqlDatabaseUtils implements DatabaseService {
     }
 
     @Override
-    public void smartRestore(List<String> modifiedTables) throws Exception {
+    public void prolaborateSmartRestore(List<String> modifiedTables) throws Exception {
         long startTime = System.nanoTime();
         int modifiedCount = modifiedTables == null ? 0 : modifiedTables.size();
         int restoredCount = 0;
@@ -110,31 +167,34 @@ public class MySqlDatabaseUtils implements DatabaseService {
         }
 
         try {
-            Map<String, List<String>> tableInserts = loadTableInserts();
+            Map<String, List<String>> tableInserts = loadProlaborateTableInserts();
 
-            try (Connection conn = getConnectionWithRetry(url, dbUser, dbPassword);
+            try (Connection conn = getConnectionWithRetry(prolaborate_url, dbUser, dbPassword);
                  Statement stmt = conn.createStatement()) {
 
+
                 stmt.execute("SET FOREIGN_KEY_CHECKS = 0");
+                conn.setAutoCommit(false);
 
                 try {
                     for (String tableName : modifiedTables) {
                         currentTable = tableName;
                         String normalizedTableName = tableName.toLowerCase(Locale.ROOT);
 
-                        if (IGNORED_TABLES.contains(normalizedTableName)) {
+                        if (prolaborateIgnoredTables.contains(normalizedTableName)) {
                             System.out.println("Skipping ignored table: " + tableName);
                             skippedCount++;
                             continue;
                         }
 
                         // Validate baseline data before deleting existing rows.
-                        if (!baselineTables.contains(normalizedTableName)) {
+                        if (!prolaborateBaselineTables.contains(normalizedTableName)) {
                             throw new IllegalStateException(
                                     "Table not found in baseline SQL: " + tableName);
                         }
 
-                        List<String> inserts = tableInserts.getOrDefault(normalizedTableName, Collections.emptyList());
+                        List<String> inserts = tableInserts.getOrDefault(
+                                normalizedTableName, Collections.emptyList());
 
                         System.out.print("Restoring: " + tableName + " ... ");
 
@@ -147,8 +207,26 @@ public class MySqlDatabaseUtils implements DatabaseService {
                         System.out.println("SUCCESS");
                         restoredCount++;
                     }
+
+                    conn.commit();
+
+                } catch (Exception e) {
+                    try {
+                        conn.rollback();
+                    } catch (SQLException rollbackException) {
+                        e.addSuppressed(rollbackException);
+                    }
+
+                    throw e;
+
                 } finally {
-                    stmt.execute("SET FOREIGN_KEY_CHECKS = 1");
+                    try {
+                        stmt.execute("SET FOREIGN_KEY_CHECKS = 1");
+                    } catch (SQLException fkException) {
+                        System.err.println(
+                                "WARNING: Failed to reset FOREIGN_KEY_CHECKS: "
+                                        + fkException.getMessage());
+                    }
                 }
             }
 
@@ -170,13 +248,64 @@ public class MySqlDatabaseUtils implements DatabaseService {
         }
     }
 
+    // =====================================================
+    // SHARED RESTORE HELPER
+    // =====================================================
+
     private static double elapsedSeconds(long startTime) {
         return (System.nanoTime() - startTime) / 1_000_000_000.0;
     }
 
-    private static Map<String, List<String>> loadTableInserts() throws Exception {
+    // =====================================================
+    // PROLABORATE BASELINE SQL LOADING
+    // =====================================================
 
-        Path path = Paths.get(sqlPath).toAbsolutePath();
+
+
+    private static void validateProlaborateBaseline(
+            Map<String, List<String>> tableInserts) throws Exception {
+
+        Set<String> tablesWithoutInserts = new TreeSet<>(
+                prolaborateBaselineTables);
+
+        tablesWithoutInserts.removeAll(tableInserts.keySet());
+
+        System.out.println("\n========== PROLABORATE BASELINE VALIDATION ==========");
+
+        System.out.println(
+                "Total baseline tables: " + prolaborateBaselineTables.size());
+
+        System.out.println(
+                "Tables containing INSERT statements: " + tableInserts.size());
+
+        System.out.println(
+                "Tables without INSERT statements: " + tablesWithoutInserts.size());
+
+        if (!tablesWithoutInserts.isEmpty()) {
+
+            try (Connection conn = getConnectionWithRetry(
+                    prolaborate_url, dbUser, dbPassword)) {
+
+                System.out.println("\nTables without INSERT statements:");
+
+                for (String table : tablesWithoutInserts) {
+
+                    long recordCount = getTableRecordCount(conn, table);
+
+                    System.out.println(
+                            " - " + table + " | Current DB records: " + recordCount);
+                }
+            }
+        }
+
+        System.out.println("=====================================================");
+    }
+
+
+
+    private static Map<String, List<String>> loadProlaborateTableInserts() throws Exception {
+
+        Path path = Paths.get(prolaborateBaselineSQL).toAbsolutePath();
 
         if (!Files.isRegularFile(path)) {
             throw new IllegalStateException("Baseline SQL file not found: " + path);
@@ -187,39 +316,146 @@ public class MySqlDatabaseUtils implements DatabaseService {
 
         List<String> statements = splitSqlStatements(sqlContent);
         Map<String, List<String>> tableInserts = new HashMap<>();
-        baselineTables.clear();
+        prolaborateBaselineTables.clear();
 
         for (String sql : statements) {
             String trimmed = sql.trim();
 
-            Matcher createMatcher = Pattern.compile(
-                    "(?i)^CREATE\\s+TABLE\\s+(?:IF\\s+NOT\\s+EXISTS\\s+)?`?(\\w+)`?").matcher(trimmed);
+            Matcher createMatcher = CREATE_TABLE_PATTERN.matcher(trimmed);
 
             if (createMatcher.find()) {
-                baselineTables.add(createMatcher.group(1).toLowerCase(Locale.ROOT));
+                prolaborateBaselineTables.add(
+                        createMatcher.group(1).toLowerCase(Locale.ROOT));
             }
 
             if (!trimmed.regionMatches(
                     true, 0, "INSERT INTO", 0, "INSERT INTO".length())) continue;
 
-            String table = extractTableName(trimmed).toLowerCase(Locale.ROOT);
+            String table = extractTableName(trimmed);
 
-            if (!table.isEmpty()) {
-                tableInserts.computeIfAbsent(table, key -> new ArrayList<>()).add(trimmed);
+            if (table.isEmpty()) {
+                throw new IllegalStateException(
+                        "Unable to extract table name from baseline INSERT: " + trimmed);
             }
+
+            table = table.toLowerCase(Locale.ROOT);
+
+            tableInserts.computeIfAbsent(table, key -> new ArrayList<>()).add(trimmed);
         }
 
+        if (VALIDATE_BASELINE) {
+            validateProlaborateBaseline(tableInserts);
+        }
         return tableInserts;
     }
 
-    private static String removeComments(String sql) {
-        sql = sql.replaceAll("(?m)^\\s*--.*$", "");
-        sql = sql.replaceAll("(?s)/\\*.*?\\*/", "");
-        return sql;
+    private static long getTableRecordCount(Connection conn, String tableName)
+            throws SQLException {
+
+        // Table names cannot be passed as PreparedStatement parameters.
+        // Validate the identifier before constructing the query.
+        if (!tableName.matches("[a-zA-Z0-9_]+")) {
+            throw new IllegalArgumentException("Invalid table name: " + tableName);
+        }
+
+        String query = "SELECT COUNT(*) FROM `" + tableName + "`";
+
+        try (Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+
+            return rs.next() ? rs.getLong(1) : 0;
+        }
     }
 
+    // =====================================================
+    // SHARED SQL DUMP PARSING HELPERS
+    // =====================================================
+
+
+    private static String removeComments(String sql) {
+
+        StringBuilder result = new StringBuilder();
+
+        boolean singleQuote = false;
+        boolean doubleQuote = false;
+        boolean backtick = false;
+        boolean lineComment = false;
+        boolean blockComment = false;
+
+        for (int i = 0; i < sql.length(); i++) {
+
+            char current = sql.charAt(i);
+            char next = (i + 1 < sql.length()) ? sql.charAt(i + 1) : '\0';
+
+            if (lineComment) {
+                if (current == '\n' || current == '\r') {
+                    lineComment = false;
+                    result.append(current);
+                }
+                continue;
+            }
+
+            if (blockComment) {
+                if (current == '*' && next == '/') {
+                    blockComment = false;
+                    i++;
+                }
+                continue;
+            }
+
+            if (!singleQuote && !doubleQuote && !backtick) {
+
+                if (current == '-' && next == '-' &&
+                        (i + 2 >= sql.length() ||
+                                Character.isWhitespace(sql.charAt(i + 2)) ||
+                                sql.charAt(i + 2) == '\0')) {
+                    lineComment = true;
+                    i++;
+                    continue;
+                }
+
+                if (current == '/' && next == '*') {
+                    blockComment = true;
+                    i++;
+                    continue;
+                }
+            }
+
+            result.append(current);
+
+            if (current == '\\' && !backtick &&
+                    (singleQuote || doubleQuote) && i + 1 < sql.length()) {
+                result.append(sql.charAt(++i));
+                continue;
+            }
+
+            if (current == '\'' && !doubleQuote && !backtick) {
+                if (singleQuote && next == '\'') {
+                    result.append(sql.charAt(++i));
+                } else {
+                    singleQuote = !singleQuote;
+                }
+            } else if (current == '"' && !singleQuote && !backtick) {
+                if (doubleQuote && next == '"') {
+                    result.append(sql.charAt(++i));
+                } else {
+                    doubleQuote = !doubleQuote;
+                }
+            } else if (current == '`' && !singleQuote && !doubleQuote) {
+                if (backtick && next == '`') {
+                    result.append(sql.charAt(++i));
+                } else {
+                    backtick = !backtick;
+                }
+            }
+        }
+
+        return result.toString();
+    }
+
+
     private static String extractTableName(String sql) {
-        Matcher matcher = INSERT_PATTERN.matcher(sql);
+        Matcher matcher = prolaborateInsertPattern.matcher(sql);
         return matcher.find() ? matcher.group(1) : "";
     }
 
@@ -262,7 +498,11 @@ public class MySqlDatabaseUtils implements DatabaseService {
                 quote = c;
                 current.append(c);
             } else if (c == ';') {
-                statements.add(current.toString());
+                String statement = current.toString().trim();
+
+                if (!statement.isEmpty()) {
+                    statements.add(statement);
+                }
                 current.setLength(0);
             } else {
                 current.append(c);
@@ -272,25 +512,56 @@ public class MySqlDatabaseUtils implements DatabaseService {
         }
 
         if (!current.isEmpty()) {
-            statements.add(current.toString());
+            String remaining = current.toString().trim();
+
+            if (!remaining.isEmpty()) {
+                statements.add(remaining);
+            }
         }
 
         return statements;
     }
 
-    private static Connection getConnectionWithRetry(String url, String user, String password) throws InterruptedException {
+    // =====================================================
+    // SHARED DATABASE CONNECTION HELPER
+    // =====================================================
+
+    private static Connection getConnectionWithRetry(String url, String user, String password)
+            throws InterruptedException {
+
         SQLException lastException = null;
+
         for (int i = 1; i <= 3; i++) {
             try {
                 return DriverManager.getConnection(url, user, password);
+
             } catch (SQLException e) {
+
                 lastException = e;
-                System.err.println("Database connection attempt " + i + " failed: " + e.getMessage());
-                Thread.sleep(2000);
+
+                System.err.println(
+                        "Database connection attempt " + i
+                                + " failed: " + e.getMessage());
+
+                if (i < 3) {
+                    try {
+                        Thread.sleep(2000);
+                    } catch (InterruptedException interruptedException) {
+                        Thread.currentThread().interrupt();
+                        throw interruptedException;
+                    }
+                }
             }
         }
-        throw new RuntimeException("Unable to connect", lastException);
+
+        throw new RuntimeException(
+                "Unable to connect after 3 attempts.", lastException);
     }
+
+
+    // =====================================================
+    // EA DATABASE PROPERTY UPDATE UTILITY
+    // =====================================================
 
     @Override
     public void updateObjectProperty(String objectId, String propertyName, String value) throws Exception {
@@ -315,6 +586,628 @@ public class MySqlDatabaseUtils implements DatabaseService {
             if (rows > 0) {
                 System.out.println("Updated EA property '" + propertyName
                         + "' for Object_ID=" + objectId + ".");
+            }
+        }
+    }
+
+    @Override
+    public String getEaBinlogPosition() throws Exception {
+
+        String query = "SHOW MASTER STATUS";
+
+        try (Connection conn = getConnectionWithRetry(ea_url, dbUser, dbPassword);
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+
+            if (rs.next()) {
+                String file = rs.getString("File");
+                long position = rs.getLong("Position");
+
+                return file + ":" + position;
+            }
+
+            throw new IllegalStateException(
+                    "Unable to retrieve MySQL binary log position.");
+        }
+    }
+
+    private List<String> getAvailableBinlogFiles() throws Exception {
+
+        List<String> binlogFiles = new ArrayList<>();
+
+        try (Connection conn = getConnectionWithRetry(
+                ea_url, dbUser, dbPassword);
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery("SHOW BINARY LOGS")) {
+
+            while (rs.next()) {
+                binlogFiles.add(rs.getString("Log_name"));
+            }
+        }
+
+        return binlogFiles;
+    }
+
+    @Override
+    public List<String> getEaModifiedTables(
+            String startPosition,
+            String endPosition) throws Exception {
+
+        detectedEaRowChanges.get().clear();
+
+        String[] start = parseBinlogPosition(startPosition);
+        String[] end = parseBinlogPosition(endPosition);
+
+        String startFile = start[0];
+        long startPos = Long.parseLong(start[1]);
+
+        String endFile = end[0];
+        long endPos = Long.parseLong(end[1]);
+
+        if (startFile.equals(endFile) && startPos >= endPos) {
+            throw new IllegalArgumentException(
+                    "End position must be greater than start position.");
+        }
+
+        List<String> availableBinlogs = getAvailableBinlogFiles();
+
+        if (!availableBinlogs.contains(startFile)) {
+            throw new IllegalStateException(
+                    "Starting binary log file is not available: " + startFile);
+        }
+
+        if (!availableBinlogs.contains(endFile)) {
+            throw new IllegalStateException(
+                    "Ending binary log file is not available: " + endFile);
+        }
+
+        int startIndex = availableBinlogs.indexOf(startFile);
+        int endIndex = availableBinlogs.indexOf(endFile);
+
+        if (startIndex > endIndex) {
+            throw new IllegalArgumentException(
+                    "End binary log file occurs before start binary log file.");
+        }
+
+        Set<String> modifiedTables = new LinkedHashSet<>();
+
+        for (int i = startIndex; i <= endIndex; i++) {
+
+            String currentFile = availableBinlogs.get(i);
+
+            long currentStartPosition =
+                    (i == startIndex) ? startPos : 4;
+
+            Long currentStopPosition =
+                    (i == endIndex) ? endPos : null;
+
+            String output = executeMysqlBinlog(
+                    currentFile,
+                    currentStartPosition,
+                    currentStopPosition
+            );
+            List<EaRowChange> rowChanges = parseEaRowChanges(output);
+
+            detectedEaRowChanges.get().addAll(rowChanges);
+
+            Matcher matcher = EA_ROW_CHANGE_PATTERN.matcher(output);
+
+            while (matcher.find()) {
+                modifiedTables.add(matcher.group(1));
+            }
+        }
+
+        return new ArrayList<>(modifiedTables);
+    }
+
+    // =====================================================
+    // EA DATABASE SMART RESTORE
+    // =====================================================
+
+    @Override
+    public void eaSmartRestore(List<String> modifiedTables) throws Exception {
+
+        if (detectedEaRowChanges.get().isEmpty()) {
+            System.out.println("No EA row changes detected. Restore skipped.");
+            detectedEaRowChanges.remove();
+            return;
+        }
+
+        try {
+            if (modifiedTables == null || modifiedTables.isEmpty()) {
+                throw new IllegalStateException(
+                        "EA row changes detected, but modified tables list is empty.");
+            }
+
+            System.out.println("\n========== EA SMART RESTORE STARTED ==========");
+
+            try (Connection conn = getConnectionWithRetry(
+                    ea_url, dbUser, dbPassword)) {
+
+                conn.setAutoCommit(false);
+
+                try {
+                    Set<String> removedPrimaryKeys = new HashSet<>();
+                    for (EaRowChange change : detectedEaRowChanges.get()) {
+
+                        String primaryKey = change.getPrimaryKey();
+                        String operation = change.getOperation();
+
+                        System.out.println(
+                                "Restoring " + change.getTableName()
+                                        + " | " + operation
+                                        + " | PrimaryKey: " + primaryKey
+                        );
+
+                        if (!"t_objectproperties".equalsIgnoreCase(change.getTableName())) {
+                            throw new IllegalStateException(
+                                    "Unsupported EA table: " + change.getTableName());
+                        }
+
+                        // Skip UPDATE if this primary key was already removed.
+                        if ("UPDATE".equalsIgnoreCase(operation)
+                                && removedPrimaryKeys.contains(primaryKey)) {
+
+                            System.out.println(
+                                    "SKIPPED: Property was already removed during this restore. "
+                                            + "PropertyID: " + primaryKey);
+
+                            continue;
+                        }
+
+                        Map<String, Object> baselineRecord =
+                                getEaBaselineRecord(conn, change.getTableName(), primaryKey);
+
+                        if ("UPDATE".equalsIgnoreCase(operation)) {
+
+                            if (baselineRecord.isEmpty()) {
+                                throw new IllegalStateException(
+                                        "Updated record not found in EA baseline. PropertyID: "
+                                                + primaryKey);
+                            }
+
+                            restoreEaObjectProperty(conn, baselineRecord);
+
+                            System.out.println(
+                                    "SUCCESS: Restored updated PropertyID " + primaryKey);
+
+                        } else if ("INSERT".equalsIgnoreCase(operation)) {
+
+                            if (baselineRecord.isEmpty()) {
+
+                                deleteEaInsertedObjectProperty(conn, primaryKey);
+
+                                // Track only after successful deletion.
+                                removedPrimaryKeys.add(primaryKey);
+
+                                System.out.println(
+                                        "SUCCESS: Removed newly inserted PropertyID " + primaryKey);
+
+                            } else {
+                                System.out.println(
+                                        "Skipping INSERT because record exists in baseline: "
+                                                + primaryKey);
+                            }
+
+                        } else if ("DELETE".equalsIgnoreCase(operation)) {
+
+                            if (baselineRecord.isEmpty()) {
+                                throw new IllegalStateException(
+                                        "Deleted record not found in EA baseline. PropertyID: "
+                                                + primaryKey);
+                            }
+
+                            restoreDeletedEaObjectProperty(conn, baselineRecord);
+
+                            System.out.println(
+                                    "SUCCESS: Restored deleted PropertyID " + primaryKey);
+
+                        } else {
+
+                            throw new UnsupportedOperationException(
+                                    "Operation not implemented yet: " + operation);
+                        }
+                    }
+
+                    conn.commit();
+
+                } catch (Exception e) {
+                    try {
+                        conn.rollback();
+                    } catch (SQLException rollbackException) {
+                        e.addSuppressed(rollbackException);
+                    }
+
+                    throw e;
+                }
+            }
+
+            System.out.println("========== EA SMART RESTORE COMPLETED ==========");
+        } finally {
+            detectedEaRowChanges.remove();
+        }
+    }
+
+    // =====================================================
+    // EA BINLOG EXECUTION AND POSITION PARSING
+    // =====================================================
+
+
+    private String executeMysqlBinlog(String binlogFile, long startPosition, Long stopPosition)
+            throws Exception {
+
+        List<String> command = new ArrayList<>();
+
+        command.add(MYSQL_BINLOG);
+        command.add("--login-path=ea_restore");
+        command.add("--read-from-remote-server");
+        command.add("--host=" + dbHost);
+        command.add("--port=" + dbPort);
+        command.add("--start-position=" + startPosition);
+
+        if (stopPosition != null) {
+            command.add("--stop-position=" + stopPosition);
+        }
+
+        command.add("--base64-output=DECODE-ROWS");
+        command.add("-vv");
+        command.add(binlogFile);
+
+        ProcessBuilder processBuilder = new ProcessBuilder(command);
+        processBuilder.redirectErrorStream(true);
+
+        Process process = processBuilder.start();
+
+        ByteArrayOutputStream outputBuffer = new ByteArrayOutputStream();
+
+        Thread outputReader = new Thread(() -> {
+            try (InputStream input = process.getInputStream()) {
+                input.transferTo(outputBuffer);
+            } catch (IOException e) {
+                System.err.println("Error reading mysqlbinlog output: " + e.getMessage());
+            }
+        });
+
+        outputReader.setDaemon(true);
+        outputReader.start();
+
+        boolean completed;
+
+        try {
+            completed = process.waitFor(
+                    MYSQL_BINLOG_TIMEOUT_SECONDS,
+                    TimeUnit.SECONDS
+            );
+        } catch (InterruptedException e) {
+            process.destroyForcibly();
+            Thread.currentThread().interrupt();
+            throw e;
+        }
+
+        if (!completed) {
+            process.destroyForcibly();
+            process.getInputStream().close();
+            outputReader.join(2000);
+
+            throw new RuntimeException(
+                    "mysqlbinlog execution timed out after "
+                            + MYSQL_BINLOG_TIMEOUT_SECONDS + " seconds. "
+                            + "Binlog file: " + binlogFile
+            );
+        }
+
+        outputReader.join(5000);
+
+        if (outputReader.isAlive()) {
+            process.getInputStream().close();
+            outputReader.join(2000);
+        }
+
+        String output = outputBuffer.toString(StandardCharsets.UTF_8);
+
+        int exitCode = process.exitValue();
+
+        if (exitCode != 0) {
+            throw new RuntimeException(
+                    "mysqlbinlog execution failed: " + output
+            );
+        }
+
+        return output;
+    }
+
+
+    private String[] parseBinlogPosition(String position) {
+
+        if (position == null || !position.contains(":")) {
+            throw new IllegalArgumentException(
+                    "Invalid binary log position: " + position);
+        }
+
+        String[] parts = position.split(":", 2);
+
+        if (!parts[0].matches("binlog\\.\\d+")
+                || !parts[1].matches("\\d+")) {
+            throw new IllegalArgumentException(
+                    "Invalid binary log position: " + position);
+        }
+
+        return parts;
+    }
+
+    // =====================================================
+    // EA BINLOG ROW-CHANGE MODEL
+    // =====================================================
+
+    private static class EaRowChange {
+
+        private final String tableName;
+        private final String operation;
+        private final String primaryKey;
+
+        public EaRowChange(
+                String tableName,
+                String operation,
+                String primaryKey) {
+
+            this.tableName = tableName;
+            this.operation = operation;
+            this.primaryKey = primaryKey;
+        }
+
+        public String getTableName() {
+            return tableName;
+        }
+
+        public String getOperation() {
+            return operation;
+        }
+
+        public String getPrimaryKey() {
+            return primaryKey;
+        }
+    }
+
+    // =====================================================
+    // EA BINLOG ROW-CHANGE PARSING
+    // =====================================================
+
+    private List<EaRowChange> parseEaRowChanges(String output) {
+
+        List<EaRowChange> changes = new ArrayList<>();
+
+        String currentOperation = null;
+        boolean capturePrimaryKey = false;
+
+        // Detect row events for ALL tables, not just the EA property table.
+        Pattern rowEventPattern = Pattern.compile(
+                "###\\s+(UPDATE|INSERT INTO|DELETE FROM)\\s+`([^`]+)`\\.`([^`]+)`",
+                Pattern.CASE_INSENSITIVE
+        );
+
+        Pattern primaryKeyPattern = Pattern.compile(
+                "###\\s+@1=(\\d+)"
+        );
+
+        for (String line : output.split("\\R")) {
+
+            Matcher eventMatcher = rowEventPattern.matcher(line);
+
+            if (eventMatcher.find()) {
+
+                // Reset previous event state whenever a new table event starts.
+                currentOperation = null;
+                capturePrimaryKey = false;
+
+                String databaseName = eventMatcher.group(2);
+                String tableName = eventMatcher.group(3);
+
+                // Process only the required EA table.
+                if (!"ea_db".equalsIgnoreCase(databaseName)
+                        || !"t_objectproperties".equalsIgnoreCase(tableName)) {
+                    continue;
+                }
+
+                currentOperation = eventMatcher.group(1)
+                        .toUpperCase(Locale.ROOT);
+
+                if (currentOperation.equals("INSERT INTO")) {
+                    currentOperation = "INSERT";
+                } else if (currentOperation.equals("DELETE FROM")) {
+                    currentOperation = "DELETE";
+                }
+
+                continue;
+            }
+
+            if (currentOperation == null) {
+                continue;
+            }
+
+            if (line.trim().equalsIgnoreCase("### WHERE")) {
+                capturePrimaryKey = !currentOperation.equals("INSERT");
+                continue;
+            }
+
+            if (line.trim().equalsIgnoreCase("### SET")) {
+                capturePrimaryKey = currentOperation.equals("INSERT");
+                continue;
+            }
+
+            if (!capturePrimaryKey) {
+                continue;
+            }
+
+            Matcher keyMatcher = primaryKeyPattern.matcher(line);
+
+            if (keyMatcher.find()) {
+
+                changes.add(new EaRowChange(
+                        "t_objectproperties",
+                        currentOperation,
+                        keyMatcher.group(1)
+                ));
+
+                capturePrimaryKey = false;
+            }
+        }
+
+        return changes;
+    }
+
+    // =====================================================
+    // EA BASELINE RECORD RESTORE OPERATIONS
+    // =====================================================
+
+    private Map<String, Object> getEaBaselineRecord(
+            Connection conn,
+            String tableName,
+            String primaryKey) throws Exception {
+
+        String query = """
+                SELECT *
+                FROM ea_db_baseline.`%s`
+                WHERE PropertyID = ?
+                """.formatted(tableName);
+
+        Map<String, Object> record = new LinkedHashMap<>();
+
+        try (PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setLong(1, Long.parseLong(primaryKey));
+
+            try (ResultSet rs = ps.executeQuery()) {
+
+                if (rs.next()) {
+
+                    ResultSetMetaData metadata = rs.getMetaData();
+
+                    for (int i = 1; i <= metadata.getColumnCount(); i++) {
+
+                        record.put(
+                                metadata.getColumnName(i),
+                                rs.getObject(i)
+                        );
+                    }
+                }
+            }
+        }
+
+        return record;
+    }
+
+    private void restoreEaObjectProperty(
+            Connection conn,
+            Map<String, Object> record) throws Exception {
+
+        String query = """
+                UPDATE ea_db.t_objectproperties
+                SET
+                    Object_ID = ?,
+                    Property = ?,
+                    Value = ?,
+                    Notes = ?,
+                    ea_guid = ?
+                WHERE PropertyID = ?
+                """;
+
+        try (PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setObject(1, record.get("Object_ID"));
+            ps.setObject(2, record.get("Property"));
+            ps.setObject(3, record.get("Value"));
+            ps.setObject(4, record.get("Notes"));
+            ps.setObject(5, record.get("ea_guid"));
+            ps.setObject(6, record.get("PropertyID"));
+
+            int affectedRows = ps.executeUpdate();
+
+            if (affectedRows == 0) {
+
+                String checkQuery = """
+                        SELECT COUNT(*)
+                        FROM ea_db.t_objectproperties
+                        WHERE PropertyID = ?
+                        """;
+
+                try (PreparedStatement checkPs = conn.prepareStatement(checkQuery)) {
+
+                    checkPs.setObject(1, record.get("PropertyID"));
+
+                    try (ResultSet rs = checkPs.executeQuery()) {
+
+                        if (rs.next() && rs.getInt(1) == 0) {
+                            throw new IllegalStateException(
+                                    "EA record not found for PropertyID: "
+                                            + record.get("PropertyID"));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+    private void restoreDeletedEaObjectProperty(
+            Connection conn,
+            Map<String, Object> record) throws Exception {
+
+        if (record == null || record.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Cannot restore EA property. Baseline record is empty.");
+        }
+
+        String columns = record.keySet().stream()
+                .map(column -> "`" + column + "`")
+                .collect(Collectors.joining(", "));
+
+        String placeholders = record.keySet().stream()
+                .map(column -> "?")
+                .collect(Collectors.joining(", "));
+
+        String query = """
+                INSERT INTO ea_db.t_objectproperties (%s)
+                VALUES (%s)
+                """.formatted(columns, placeholders);
+
+        try (PreparedStatement ps = conn.prepareStatement(query)) {
+
+            int index = 1;
+
+            for (Object value : record.values()) {
+                ps.setObject(index++, value);
+            }
+
+            int affectedRows = ps.executeUpdate();
+
+            if (affectedRows != 1) {
+                throw new IllegalStateException(
+                        "Failed to restore deleted EA property. PropertyID: "
+                                + record.get("PropertyID"));
+            }
+        }
+    }
+
+
+    private void deleteEaInsertedObjectProperty(
+            Connection conn,
+            String primaryKey) throws Exception {
+
+        String query = """
+                DELETE FROM ea_db.t_objectproperties
+                WHERE PropertyID = ?
+                """;
+
+        try (PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setLong(1, Long.parseLong(primaryKey));
+
+            int affectedRows = ps.executeUpdate();
+
+            if (affectedRows == 0) {
+                throw new IllegalStateException(
+                        "Inserted EA property not found. PropertyID: "
+                                + primaryKey);
             }
         }
     }
