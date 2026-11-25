@@ -12,8 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.WaitUtils.sleep;
-import static prolaborate.utils.WaitUtils.waitForCommonLoader;
+import static prolaborate.utils.WaitUtils.*;
 
 public class MFASteps extends BaseSteps {
 
@@ -30,6 +29,7 @@ public class MFASteps extends BaseSteps {
 
     @And("User enter the OTP verification code {string}")
     public void userEnterTheOTPVerificationCode(String variableName) {
+        waitForAppReady();
         String MFASecret = MFAUtil.readSecretFromJson(variableName);
         System.out.println("MFA Entry Secret Key : " + MFASecret);
         Totp totp = new Totp(MFASecret); // 2FA secret key

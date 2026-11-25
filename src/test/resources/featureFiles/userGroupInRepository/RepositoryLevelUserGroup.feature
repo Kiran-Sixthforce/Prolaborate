@@ -154,7 +154,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Add User Group" button
 		And  User click "Add New User Group" button
 		And  User click "Save" button
-		Then User Group name input field should displayed error message "Group name is required"
+		Then "Name *" input field should display error message "Group name is required"
 
 	@TC12
 	Scenario: Verify All Access Menus Are Available to Group Users if 'Administrative Access' Is Selected
@@ -1121,7 +1121,6 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Save" button
 		And  User performs browser action Refresh
 		And  Sign out the user
-#		And  Login as "testuser2@mail.com"
 		And  Login as "testuser@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link

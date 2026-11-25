@@ -37,6 +37,24 @@ public class ActionUtils {
                 .perform();
     }
 
+    //following selectAll and copy methods added by saravanan
+
+    public static void copy() {
+        Actions actions = new Actions(getDriver());
+        actions.keyDown(Keys.CONTROL)
+                .sendKeys("c")
+                .keyUp(Keys.CONTROL)
+                .perform();
+    }
+
+    public static void selectAll() {
+        Actions actions = new Actions(getDriver());
+        actions.keyDown(Keys.CONTROL)
+                .sendKeys("a")
+                .keyUp(Keys.CONTROL)
+                .perform();
+    }
+
     public static void scroll(By locator) {
         scroll(getDriver().findElement(locator));
     }

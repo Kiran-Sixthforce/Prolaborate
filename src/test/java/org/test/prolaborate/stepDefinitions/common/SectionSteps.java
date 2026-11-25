@@ -20,7 +20,7 @@ public class SectionSteps extends BaseSteps {
         sleep();
         getDriver().findElement(By.xpath("(//*[@aria-label='Enterprise Architecture Model']//button)[2]")).click();//extend the packages under the sections
         sleep();
-        List<WebElement> packages = getDriver().findElements(By.xpath("//div//td//span//span//span"));
+        List<WebElement> packages = getDriver().findElements(By.xpath("//app-drag-drop-section//p-treenode//span[contains(@class,'p-tree-node-label')]"));//Saravanan changed the xpath
         artifacts = new ArrayList<>();
         for (WebElement webElement : packages) {
             artifacts.add(webElement.getText());

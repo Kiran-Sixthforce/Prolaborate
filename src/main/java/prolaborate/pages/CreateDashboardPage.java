@@ -17,7 +17,7 @@ public class CreateDashboardPage extends BasePage{
 
     public void clickWidgetPlusIcon(String widget) {
         waitForCommonLoader();
-        By widgetType = By.xpath("//h4[normalize-space()='" + widget + "']//fa-icon");
+        By widgetType = By.xpath("//div[@class='widget-name' and normalize-space()='"+widget+"']");
         WaitUtils.waitUntilVisible(widgetType);
         WaitUtils.waitForClickable(widgetType).click();
     }

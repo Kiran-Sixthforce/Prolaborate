@@ -236,7 +236,8 @@ public class UserGroupSteps extends BaseSteps {
         for (int i = 0; i < numberOfUserGroup; i++) {
             getDriver().findElement(By.xpath("//span[contains(text(),'Create User Group')]")).click();
             sleep();
-            WebElement inputField = getDriver().findElement(By.xpath("//label[text()='Name *']//following::input[1]"));
+            WebElement inputField = waitUntilVisible(By.xpath("//label[text()='Name *']//following::input[1]"));
+//            WebElement inputField = getDriver().findElement(By.xpath("//label[text()='Name *']//following::input[1]"));
             inputField.sendKeys("testUserGroup" + i, Keys.TAB);
 
             getDriver().findElement(By.xpath("//span[contains(text(),'Save')]")).click();
