@@ -1,0 +1,135 @@
+<?xml  version='1.0' encoding='windows-1252' ?>
+<MDG.Technology version="1.0">
+	<Documentation id="TestTeam" name="TestTeam" version="1.0" notes="TestTeam"/>
+	<UMLProfiles>
+		<UMLProfile profiletype="uml2">
+			<Documentation id="F0E8FFD37A" name="TestTeam" version="1.0" notes="TestTeam"/>
+			<Content>
+				<Stereotypes>
+					<Stereotype name="TestComponent1" notes="" cx="0" cy="0" bgcolor="-1" fontcolor="-1" bordercolor="-1" borderwidth="-1" hideicon="0">
+						<AppliesTo>
+							<Apply type="Component">
+								<Property name="isIndirectlyInstantiated" value="true"/>
+							</Apply>
+						</AppliesTo>
+						<TaggedValues>
+							<Tag name="Boolean" type="" description="" unit="" values="" default=""/>
+							<Tag name="Date" type="" description="" unit="" values="" default="2026-10-07"/>
+							<Tag name="Date_Component" type="Component Data type1" description="" unit="" values="" default=""/>
+							<Tag name="Enum" type="" description="" unit="" values="" default="Val1"/>
+						</TaggedValues>
+					</Stereotype>
+					<Stereotype name="TestComponent2" notes="" cx="0" cy="0" bgcolor="-1" fontcolor="-1" bordercolor="-1" borderwidth="-1" hideicon="0" generalizes="BPMN2.0::Activity" baseStereotypes="BPMN2.0::Activity TestComponent1">
+						<AppliesTo>
+							<Apply type="Component">
+								<Property name="isIndirectlyInstantiated" value="true"/>
+							</Apply>
+						</AppliesTo>
+						<TaggedValues>
+							<Tag name="Date1" type="" description="" unit="" values="" default=""/>
+							<Tag name="date2" type="" description="" unit="" values="" default=""/>
+							<Tag name="date3" type="" description="" unit="" values="" default=""/>
+							<Tag name="Date4" type="" description="" unit="" values="" default=""/>
+						</TaggedValues>
+					</Stereotype>
+					<Stereotype name="TestComponent3" notes="" cx="0" cy="0" bgcolor="-1" fontcolor="-1" bordercolor="-1" borderwidth="-1" hideicon="0" generalizes="TestComponent2" baseStereotypes="TestComponent2">
+						<AppliesTo>
+							<Apply type="Component">
+								<Property name="isIndirectlyInstantiated" value="true"/>
+							</Apply>
+						</AppliesTo>
+					</Stereotype>
+				</Stereotypes>
+				<TaggedValueTypes>
+					<TaggedValueType property="Component Data type1" description="" notes="Type=Date;"/>
+				</TaggedValueTypes>
+				<ViewDefinitions>
+					<View name="ViewSpecification1" notes="">
+						<appliesto>
+							<diagrams constraint="TestTeam::diagram"/>
+						</appliesto>
+						<view>
+							<group name="" constraint="TestTeam::TestComponent1;TestTeam::TestComponent2;TestTeam::TestComponent3"/>
+						</view>
+					</View>
+				</ViewDefinitions>
+				<Metamodel/>
+			</Content>
+		</UMLProfile>
+	</UMLProfiles>
+	<TaggedValueTypes>
+		<RefData version="1.0" exporter="EA.25">
+			<DataSet name="Property Types" table="t_propertytypes" filter="Property='#Property#'">
+				<DataRow>
+					<Column name="Property" value="Enum"/>
+					<Column name="Notes" value="Type=Enum;&#xA;&#xA;Values=Val1,Val2,Val3;&#xA;&#xA;Default=Val2;"/>
+				</DataRow>
+				<DataRow>
+					<Column name="Property" value="Date"/>
+					<Column name="Notes" value="Type=Date;"/>
+				</DataRow>
+				<DataRow>
+					<Column name="Property" value="Boolean"/>
+					<Column name="Notes" value="Type=Boolean;&#xA;&#xA;Default=True;"/>
+				</DataRow>
+				<DataRow>
+					<Column name="Property" value="Date1"/>
+					<Column name="Notes" value="Type=Date;"/>
+				</DataRow>
+				<DataRow>
+					<Column name="Property" value="date2"/>
+					<Column name="Notes" value="Type=Date;"/>
+				</DataRow>
+				<DataRow>
+					<Column name="Property" value="date3"/>
+					<Column name="Notes" value="Type=Date;"/>
+				</DataRow>
+				<DataRow>
+					<Column name="Property" value="Date4"/>
+					<Column name="Notes" value="Type=Date;"/>
+				</DataRow>
+			</DataSet>
+		</RefData>
+	</TaggedValueTypes>
+	<DiagramProfile>
+		<UMLProfile profiletype="uml2">
+			<Documentation id="BF8B1C6AEA" name="TestTeam" version="1.0" notes="TestTeam"/>
+			<Content>
+				<Stereotypes>
+					<Stereotype name="diagram" notes="" cx="0" cy="0" bgcolor="-1" fontcolor="-1" bordercolor="-1" borderwidth="-1" hideicon="0">
+						<AppliesTo>
+							<Apply type="Diagram_Activity">
+								<Property name="toolbox" value="TestTeam"/>
+							</Apply>
+						</AppliesTo>
+					</Stereotype>
+				</Stereotypes>
+				<TaggedValueTypes/>
+				<ViewDefinitions/>
+				<Metamodel/>
+			</Content>
+		</UMLProfile>
+	</DiagramProfile>
+	<UIToolboxes>
+		<UMLProfile profiletype="uml2">
+			<Documentation id="F29A7E29EA" name="TestTeam" version="1.0" notes="TestTeam"/>
+			<Content>
+				<Stereotypes>
+					<Stereotype name="toolboxpage" notes="" cx="0" cy="0" bgcolor="-1" fontcolor="-1" bordercolor="-1" borderwidth="-1" hideicon="0">
+						<AppliesTo>
+							<Apply type="ToolboxPage"/>
+						</AppliesTo>
+						<TaggedValues>
+							<Tag name="TestTeam::TestComponent1(UML::Component)" type="" description="" unit="" values="" default="test component 1"/>
+							<Tag name="TestTeam::TestComponent2(UML::Component)" type="" description="" unit="" values="" default="test component 2"/>
+							<Tag name="TestTeam::TestComponent3(UML::Component)" type="" description="" unit="" values="" default="test component 3"/>
+						</TaggedValues>
+					</Stereotype>
+				</Stereotypes>
+				<TaggedValueTypes/>
+				<ViewDefinitions/>
+				<Metamodel/>
+			</Content>
+		</UMLProfile>
+	</UIToolboxes>
+</MDG.Technology>
