@@ -1,18 +1,13 @@
 package org.test.prolaborate.stepDefinitions.typesOfWidgets;
 
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
-import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import prolaborate.utils.ActionUtils;
 import prolaborate.utils.QueryReader;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.List;
-import java.util.stream.Collectors;
+import java.util.*;
 
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
@@ -20,7 +15,6 @@ import static prolaborate.utils.WaitUtils.*;
 
 public class ReportWidgetSteps {
 
-    //tag1
     @And("^User selects \"([^\"]*)\" from the (Report|Dashboard) selection popup")
     public void userSelectsFromTheSelectionPopup(String entityName, String entityType) {
         waitForAppReady();
@@ -46,138 +40,39 @@ public class ReportWidgetSteps {
 
     }
 
-    //tag4
-    @Then("User should see element icon on report based on query {string} {string}")
-    public void userShouldSeeElementIconOnReportBasedOnQuery(String elementName, String testCase) throws InterruptedException {
-        sleep();
-        System.out.println(testCase);
-        WebElement iconLocation = getDriver().findElement(By.xpath("//app-dashboard-widget-view//table//tbody//td[1]//i"));
-        String aClass = iconLocation.getAttribute("class");
-        assert aClass != null;
-        assertTrue(aClass.contains("pbicon-UML_Component"), "Testcase Fail\n Appropriate icon not shown");
-        System.out.println("TestCase pass\n Appropriate icon shown");
-    }
-
-
-    //tag6
-    @Then("Validate pagination should work properly in report widget {string}")
-    public void validatePaginationShouldWorkProperlyInReportWidgetRow(String testCase) {
-        waitForAppReady();
-        waitForCommonLoader();
-
-        System.out.println(testCase);
-
-        //pagination field
-        String defaultPaginationValue = waitUntilVisible(By.xpath("//span[@aria-label='Rows per page']")).getText();
-        int defaultPaginationNumber = Integer.parseInt(defaultPaginationValue);
-        System.out.println("Default Pagination number: " + defaultPaginationNumber);
-
-        //table
-        int defaultNumberOfRowsInTable = getDriver().findElements(By.xpath("//app-mdg-table-view//table//tr//td[1]")).size();
-        System.out.println("Default NumberOfRowsInTable: " + defaultNumberOfRowsInTable);
-
-        assertEquals(defaultPaginationNumber, defaultNumberOfRowsInTable, "Not shown Default state Properly\n Testcase Fail");
-
-        waitUntilVisible(By.xpath("//span[@aria-label='Rows per page']")).click(); //pagination dropdown trigger
-        waitUntilVisible(By.xpath("//span[text()='20']")).click(); //pagination value select
-
-        waitForAppReady();
-
-        String chosenPaginationValue = waitUntilVisible(By.xpath("//span[@aria-label='Rows per page']")).getText();
-        int chosenPaginationNumber = Integer.parseInt(chosenPaginationValue);
-        System.out.println("chosen Pagination number: " + chosenPaginationNumber);
-
-        //table
-        int shownNumberOfRowsInTable = getDriver().findElements(By.xpath("//app-mdg-table-view//table//tr//td[1]")).size();
-        System.out.println("shownNumberOfRowsInTable: " + shownNumberOfRowsInTable);
-
-        assertEquals(chosenPaginationNumber, shownNumberOfRowsInTable, "Not shown Updated state Properly\n Testcase Fail");
-        System.out.println("Pagination Working properly\n Testcase Pass");
-
-    }
-
-    //tag7
-    @And("^User (open|close) edit columns dropdown in report widget$")
-    public void userOpenEditColumnsDropdownInReportWidget(String action) {
-        waitForAppReady();
-        System.out.println("Dropdown - " + action);
-        waitForClickable(By.xpath("//p-multiselect[@placeholder='Choose Columns']")).click();
-    }
+     @Then("User should see element icon on report based on query")
+          public void userShouldSeeElementIconOnReportBasedOnQuery() {
+          waitForCommonLoader();
+          WebElement iconLocation = getDriver().findElement(By.xpath("//app-dashboard-widget-view//table//tbody//td[1]//i"));
+          String aClass = iconLocation.getAttribute("class");
+          assertTrue(aClass != null && aClass.contains("pbicon-UML_Component"), "Testcase Fail\n Appropriate icon not shown");
+          System.out.println("TestCase pass\n Appropriate icon shown");
+     }
 
     @And("User enter column name in search field {string}")
     public void userEnterColumnNameInSearchField(String columnName) {
-       waitUntilVisible(By.xpath("//input[@role='searchbox']")).sendKeys(columnName);
+       waitUntilVisible(By.xpath("//input[@role='searchbox' and @placeholder='Search']")).sendKeys(columnName);
     }
 
-    @Then("Searched column only shown in dropdown {string} {string}")
-    public void searchedColumnOnlyShownInDropdownRow(String columnName, String testCase) {
-        System.out.println(testCase);
-        List<WebElement> columnDropdownList = getDriver().findElements(By.xpath("//p-multiselectitem//li"));
-        for (WebElement columnDropdown : columnDropdownList) {
-            String column_Name = columnDropdown.getText();
-            assertEquals(column_Name, columnName, "Column search Not working Properly\n Testcase Fail");
-            System.out.println("Column search working Properly\n Testcase Pass");
-        }
-
-    }
-
-    //tag8
     @And("User enter chart name {string}")
     public void userEnterChartName(String chartName) {
         getDriver().findElement(By.xpath("//input[@placeholder='Enter Chart Name']")).sendKeys(chartName);
     }
 
-
-    @Then("Detailed Reports of report widget should be shown report name {string} {string}")
-    public void detailedReportsOfReportWidgetShouldBeShownReportName(String chartName, String testCase) throws InterruptedException {
-        sleep();
-        System.out.println(testCase);
-        String reportName = getDriver().findElement(By.xpath("//h3")).getText();
-        assertEquals("Detailed Reports - " + chartName, reportName, "Report Name not Shown Properly\n Testcase Fail");
-        System.out.println("Report Name Shown Properly\n Testcase Pass");
-    }
-
-    //tag10
-    @Then("Validate user should not able to hide all column {string}")
-    public void validateUserShouldNotAbleToHideAllColumn(String testCase) {
-        System.out.println(testCase);
-        waitUntilVisible(By.xpath("//p-multiselectitem"));
-        List<WebElement> checkBox = getDriver().findElements(By.xpath("//p-multiselectitem//li"));
-        for (int i = 0; i < checkBox.size() - 1; i++) {
-            checkBox.get(i).click();
-        }
-        String attribute = checkBox.get(checkBox.size() - 1).getAttribute("class");
-        assert attribute != null;
-        boolean checkBoxState = attribute.contains("p-disabled");
-        System.out.println(checkBoxState);
-        if (checkBoxState) {
-            System.out.println("--TestCase pass--");
-        } else {
-            System.out.println("--TestCase fail--");
-        }
-    }
-
-    //tag11
-    @Then("Validate user should can view maximum entries {string}")
-    public void validateUserShouldCanViewMaximumEntries(String testCase) {
+    @Then("Validate user should can view maximum entries")
+    public void validateUserShouldCanViewMaximumEntries() {
         waitForAppReady();
         waitForCommonLoader();
-        System.out.println(testCase);
         waitUntilVisible(By.xpath("//span[@aria-label='Rows per page']")).click(); //pagination dropdown trigger
         getDriver().findElement(By.xpath("//span[text()='50']")).click(); //pagination value select
         sleep();
         int shownNumberOfRowsInTable = getDriver().findElements(By.xpath("//app-mdg-table-view//table//tr//td[1]")).size();
-        System.out.println("shownNumberOfRowsInTable: " + shownNumberOfRowsInTable);
-
-        assertEquals(shownNumberOfRowsInTable, 50, "Not shown Updated state Properly\n Testcase Fail");
+        assertEquals(shownNumberOfRowsInTable, 50, "Maximum Entries not Listed properly\n Testcase Fail");
         System.out.println("Maximum Entries Listed\n Testcase Pass");
-
     }
 
-    //tag12
     @And("User enter subreport query in respective field {string}")
-    public void userEnterSubreportQueryInRespectiveField(String keyName) throws IOException {
-        //choose file field
+    public void userEnterSubreportQueryInRespectiveField(String keyName){
         String query = QueryReader.getQuery(keyName);
         System.out.println(query);
         assert query != null;
@@ -185,25 +80,22 @@ public class ReportWidgetSteps {
     }
 
     @And("User click on view in subreport column")
-    public void userClickOnViewInSubreportColumn() throws InterruptedException {
-        sleep();
+    public void userClickOnViewInSubreportColumn(){
+        waitForCommonLoader();
         getDriver().findElement(By.xpath("(//table//a//span[text()=' View '])[1]")).click();//supreport view link
     }
 
-    @Then("Detailed reports page should shown main and subreport in same page {string}")
-    public void detailedReportsPageShouldShownMainAndSubreportInSamePage(String testCase) {
+    @Then("Detailed reports page should shown main and subreport in same page")
+    public void detailedReportsPageShouldShownMainAndSubreportInSamePage() {
         waitForAppReady();
 
-        System.out.println(testCase);
-
-        String header = waitUntilVisible(By.xpath("//h3")).getText().trim();
+        String header = waitUntilVisible(By.xpath("//app-title//h3")).getText().trim();
         assertEquals(header,"Detailed Reports - test");
 
-        String subHeader = waitUntilVisible(By.xpath("//h4")).getText().trim();
+        String subHeader = waitUntilVisible(By.xpath("//app-subreport-table-view//h4")).getText().trim();
         assertEquals(subHeader,"Detailed Reports - test :: Subreport");
 
         System.out.println("Detailed Report with Sub Report shown Properly\nTestCase Pass");
-
 
     }
 
@@ -237,51 +129,279 @@ public class ReportWidgetSteps {
 
     }
 
-
     @Then("Validate table should be contain {string} columns")
     public void validateTableShouldBeContainColumns(String expectedHeaders) {
 
-        waitForAppReady();
         waitForCommonLoader();
-
         List<String> expected = Arrays.stream(expectedHeaders.split(","))
                 .map(String::trim)
                 .map(String::toLowerCase)
+                .sorted()
                 .toList();
 
         List<String> actual = getDriver()
                 .findElements(By.xpath("//app-dashboard-widget-view//table//th"))
                 .stream()
+                .map(header -> header.getText().trim().toLowerCase())
+                .sorted()
+                .toList();
+
+        assertEquals(actual, expected,
+                "Columns are not properly shown\nTestcase Fail");
+
+    }
+
+    @And("User click the artifact {string} in the report widget")
+    public void userClickTheArtifactInTheReportWidget(String artifact) {
+        waitForCommonLoader();
+        getDriver().findElement(By.xpath("//app-datatables-name//a//span[text()='"+artifact+"']")).click();
+    }
+
+    @Then("Validate {string} properties tab appears")
+    public void validatePropertiesTabAppears(String artifactTitle) {
+        waitForCommonLoader();
+        WebElement propertyTitle = getDriver().findElement(By.xpath("//app-property-window//div[contains(@class,'property-title')]//h4"));
+        assertTrue(propertyTitle.isDisplayed(), "Property title is not displayed");
+        assertEquals(propertyTitle.getText(),artifactTitle,"Property title is not matched");
+
+
+        WebElement propertyName = getDriver().findElement(By.xpath("//label[normalize-space()='Name']/parent::div/following-sibling::div//input"));
+        assertTrue(propertyName.isDisplayed(), "Property Name is not displayed");
+        assertEquals(propertyName.getAttribute("value"),artifactTitle,"Property Name is not matched");
+
+    }
+
+    @Then("Detailed Reports of report widget should be shown report name {string}")
+    public void detailedReportsOfReportWidgetShouldBeShownReportName(String name) {
+        waitForCommonLoader();
+        String reportName = getDriver().findElement(By.xpath("//h3//span[text()='Detailed Reports - "+name+"']")).getText();
+        assertEquals(reportName, "Detailed Reports - "+name , "Detail report page not shown");
+        System.out.println("Report Name Shown Properly\n Testcase Pass");
+    }
+
+    @Then("Validate next and previous button redirect to respective page in the report widget")
+    public void validateNextAndPreviousButtonRedirectToRespectivePageInTheReportWidget() {
+        sleep();
+
+        getDriver().findElement(By.xpath("//p-paginator//button[contains(@class,'next')]")).click();
+        waitForCommonLoader();
+        List<String> secondPageList = new ArrayList<>();
+        List<WebElement> secondPage = getDriver().findElements(By.xpath("//td[1]"));
+        for (WebElement webElement : secondPage) {
+            secondPageList.add(webElement.getText());
+        }
+
+        getDriver().findElement(By.xpath("//p-paginator//button[contains(@class,'prev')]")).click();
+        waitForCommonLoader();
+        List<String> firstPageList = new ArrayList<>();
+        List<WebElement> firstPage = getDriver().findElements(By.xpath("//td[1]"));
+        for (WebElement webElement : firstPage) {
+            firstPageList.add(webElement.getText());
+        }
+        assertTrue(
+                Collections.disjoint(
+                        firstPageList.subList(1, firstPageList.size()),
+                        secondPageList.subList(1, secondPageList.size())
+                ),
+                "Common records found between first and second pages"
+        );
+        System.out.println("Next previous page is properly redirected\ntestCase Pass");
+    }
+
+
+    @Then("Validate FirstPage FinalPage directs respective page when clicked in the report widget")
+    public void validateFirstPageFinalPageDirectsRespectivePageWhenClickedInTheReportWidget() {
+        sleep();
+
+        getDriver().findElement(By.xpath("//p-paginator//button[contains(@class,'last')]")).click();
+        sleep();
+        List<String> lastPageList = new ArrayList<>();
+        List<WebElement> lastPage = getDriver().findElements(By.xpath("//h3//span[text()='Widget1']//following::tbody//td[1]"));
+        for (WebElement element : lastPage) {
+            lastPageList.add(element.getText());
+        }
+        String entriesShown = getDriver().findElement(By.xpath("//p-paginator//span[contains(@class,'p-paginator-current')]")).getText().trim();
+        assertEquals(entriesShown, "Showing 21 to 38 of 38 entries");
+        sleep();
+        String aClass = getDriver().findElement(By.xpath("//span[contains(@class,'p-paginator-pages')]/button[@aria-label='2']")).getAttribute("class");
+        assert aClass != null;
+        boolean selectedPage = aClass.contains("selected");
+        assertTrue(selectedPage);
+
+        getDriver().findElement(By.xpath("//p-paginator//button[contains(@class,'first')]")).click();
+        sleep();
+        List<String> firstPageList = new ArrayList<>();
+        List<WebElement> firstPage = getDriver().findElements(By.xpath("//h3//span[text()='Widget1']//following::tbody//td[1]"));
+        for (WebElement webElement : firstPage) {
+            firstPageList.add(webElement.getText());
+        }
+        entriesShown = getDriver().findElement(By.xpath("//p-paginator//span[contains(@class,'p-paginator-current')]")).getText().trim();
+        assertEquals(entriesShown, "Showing 1 to 20 of 38 entries");
+        sleep();
+        aClass = getDriver().findElement(By.xpath("//span[contains(@class,'p-paginator-pages')]/button[@aria-label='1']")).getAttribute("class");
+        assert aClass != null;
+        boolean selectPage = aClass.contains("selected");
+        assertTrue(selectPage);
+
+        assertTrue(Collections.disjoint(firstPageList, lastPageList),"Last and First page is not properly redirected\nTestCase Fail");
+        System.out.println("Last and First page is properly redirected\nTestCase Pass");
+
+    }
+
+    @Then("Validate the choose report window list should shown")
+    public void validateTheChooseReportWindowListShouldShown(DataTable dataTable) {
+        waitForCommonLoader();
+        List<String> expected = dataTable.asList().stream().sorted().toList();
+
+        List<String> actual = getDriver()
+                .findElements(By.xpath("//app-datatables-name"))
+                .stream()
+                .map(e -> e.getText().trim())
+                .sorted()
+                .toList();
+
+        assertEquals(actual, expected, "Choose Report window list values are incorrect");
+    }
+
+    @And("^User (open|close) datatable layout dropdown in report widget$")
+    public void userOpenDatatableLayoutDropdownInReportWidget(String action) {
+        waitForClickable(By.xpath("//p-multiselect[@data-test='datatable-layout-dropdown']")).click();
+    }
+
+    @Then("Searched column only shown in dropdown {string}")
+    public void searchedColumnOnlyShownInDropdown(String column) {
+        String columnName = getDriver().findElement(By.xpath("//p-multiselect-item/li")).getText();
+        assertEquals(columnName,column,"Searched column does not show");
+    }
+
+    @Then("Validate user should not able to hide all column in the report widget")
+    public void validateUserShouldNotAbleToHideAllColumnInTheReportWidget() {
+
+        getDriver().findElement(
+                By.xpath("(//p-multiselect-item//p-checkbox)[2]")
+        ).click();
+
+        List<WebElement> checkboxes =
+                getDriver().findElements(By.xpath("//p-multiselect-item//p-checkbox"));
+
+        int checkedCount = 0;
+        int disabledCount = 0;
+
+        for (WebElement checkbox : checkboxes) {
+
+            ActionUtils.scroll(checkbox);
+
+            String checkedValue = checkbox.getAttribute("data-p-checked");
+            String classValue = checkbox.findElement(By.xpath("./ancestor::li[1]"))
+                    .getAttribute("class");
+
+            System.out.println("Checked value: " + checkedValue);
+            System.out.println("Class value: " + classValue);
+
+            if ("true".equals(checkedValue)) {
+                checkedCount++;
+            }
+
+            if (classValue != null && classValue.contains("p-disabled")) {
+                disabledCount++;
+            }
+        }
+
+        assertEquals(checkedCount, 1,
+                "Only one checkbox should remain checked");
+
+        assertEquals(disabledCount, 1,
+                "Only one option should be disabled");
+
+        System.out.println("All checkbox states validated successfully.");
+    }
+
+    @Then("Validate user can navigate to all the slides and view the report")
+    public void validateUserCanNavigateToAllTheSlidesAndViewTheReport(DataTable dataTable) {
+        waitForAppReady();
+        waitForCommonLoader();
+        Map<String, List<String>> expectedPages = new LinkedHashMap<>();
+
+        for (Map<String, String> row : dataTable.asMaps()) {
+            expectedPages.computeIfAbsent(row.get("Page"), k -> new ArrayList<>())
+                    .add(row.get("Expected Entry"));
+        }
+        System.out.println(expectedPages);
+        List<String> pages = new ArrayList<>(expectedPages.keySet());
+
+        for (int i = 0; i < pages.size(); i++) {
+
+            String pageNumber = pages.get(i);
+            List<String> expected = expectedPages.get(pageNumber);
+
+            List<String> actual = getDriver()
+                    .findElements(By.xpath("//app-datatables-name"))
+                    .stream()
+                    .map(WebElement::getText)
+                    .map(String::trim)
+                    .toList();
+
+            assertEquals(actual, expected,
+                    "Entries mismatch on Page " + pageNumber);
+
+            if (i < pages.size() - 1) {
+                getDriver().findElement(By.xpath("//button[@aria-label='Next Page']")).click();
+                waitForCommonLoader();
+            }
+        }
+    }
+
+    @And("User select rows per page {string}")
+    public void userSelectRowsPerPage(String rowsPerPage) {
+        waitUntilVisible(By.xpath("//span[@aria-label='Rows per page']")).click(); //pagination dropdown trigger
+        waitUntilVisible(By.xpath("//span[text()='"+rowsPerPage+"']")).click();
+    }
+
+
+    @Then("Validate the values in the column {string} {string} sort in {string} order")
+    public void validateColumnSorting(String columnPosition, String columnName, String sortOrder) {
+        waitForCommonLoader();
+
+        String headerXPath = "//p-table//thead/tr/th[" + columnPosition + "]";
+
+        String columnValuesXPath = "//p-table//tbody/tr/td[" + columnPosition + "]";
+
+        String actualHeader = getDriver()
+                .findElement(By.xpath(headerXPath))
+                .getText().trim();
+
+        assertEquals(actualHeader, columnName, "Column header mismatch!");
+
+        List<String> actualValues = getDriver()
+                .findElements(By.xpath(columnValuesXPath))
+                .stream()
                 .map(WebElement::getText)
                 .map(String::trim)
-                .map(String::toLowerCase)
                 .toList();
 
-        System.out.println("Expected Headers: " + expected);
-        System.out.println("Actual Headers  : " + actual);
+        List<String> expectedValues = new ArrayList<>(actualValues);
 
-        List<String> missingHeaders = expected.stream()
-                .filter(header -> !actual.contains(header))
-                .toList();
+        if (sortOrder.equalsIgnoreCase("Ascending")) {
 
-        assertTrue(missingHeaders.isEmpty(), "Missing table columns: " + missingHeaders
-                + "\nExpected: " + expected
-                        + "\nActual: " + actual);
+            expectedValues.sort(String.CASE_INSENSITIVE_ORDER);
 
-        System.out.println("All expected columns are properly shown\nTestcase Pass");
+        } else if (sortOrder.equalsIgnoreCase("Descending")) {
+
+            expectedValues.sort(String.CASE_INSENSITIVE_ORDER.reversed());
+
+        } else {
+
+            throw new IllegalArgumentException("Invalid sort order: " + sortOrder);
+        }
+
+        assertEquals(actualValues, expectedValues,
+                "Column values are not in " + sortOrder + " order!");
     }
 
-
-    @And("User click Edit of dashboard in dashboard overview page")
-    public void userClickEditOfDashboardInDashboardOverviewPage() throws InterruptedException {
-        sleep();
-        getDriver().findElement(By.xpath("//app-dashboard-view-page//app-button//span[text()='Edit']")).click();
-
-    }
-
-    @And("User click in display columns dropdown in report table {string}")
-    public void userClickInDisplayColumnsDropdownInReportTable(String columnName) throws InterruptedException {
-        sleep();
-        getDriver().findElement(By.xpath("//li[@aria-label='" + columnName + "']")).click();
+    @Then("Validate warning message {string} show in widget")
+    public void validateWarningMessageShowInWidget(String warningMessage) {
+        WebElement message = getDriver().findElement(By.xpath("//app-nodata"));
+        assertTrue(message.isDisplayed(),"Warning message is not displayed");
+        assertEquals(message.getText(), warningMessage, "Warning message mismatch!");
     }
 }

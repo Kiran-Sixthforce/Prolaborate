@@ -4,6 +4,7 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 import org.test.prolaborate.stepDefinitions.common.SectionSteps;
@@ -54,6 +55,84 @@ public class DesignerConfigurationSteps extends BaseSteps  {
                 .map(String::trim)
                 .sorted()
                 .toList();
+    }
+
+// following ADDED BY SARAVANAN
+
+    private List<String> getAllDropdownValuesWithScroll() {
+
+        waitForCommonLoader();
+
+        By scrollLocator = By.xpath(
+                "//ng-dropdown-panel//div[@role='listbox' and contains(@class,'scroll-host')]"
+        );
+
+        By optionLocator = By.xpath(
+                "//ng-dropdown-panel//div[@role='option']//span[contains(@class,'select-option-label')]"
+        );
+
+        WebElement scrollHost = getDriver().findElement(scrollLocator);
+
+        JavascriptExecutor js = (JavascriptExecutor) getDriver();
+
+        Set<String> values = new TreeSet<>();
+
+        try {
+            for (int i = 0; i < 100; i++) {
+
+                getDriver().findElements(optionLocator)
+                        .stream()
+                        .map(WebElement::getText)
+                        .map(String::trim)
+                        .filter(text -> !text.isEmpty())
+                        .forEach(values::add);
+
+                Number scrollTop = (Number) js.executeScript(
+                        "return arguments[0].scrollTop;", scrollHost);
+
+                Number clientHeight = (Number) js.executeScript(
+                        "return arguments[0].clientHeight;", scrollHost);
+
+                Number scrollHeight = (Number) js.executeScript(
+                        "return arguments[0].scrollHeight;", scrollHost);
+
+                if (scrollTop.doubleValue() + clientHeight.doubleValue()
+                        >= scrollHeight.doubleValue() - 1) {
+                    break;
+                }
+
+                js.executeScript(
+                        "arguments[0].scrollTop += arguments[0].clientHeight * 0.8;",
+                        scrollHost
+                );
+
+                Thread.sleep(250);
+            }
+
+            getDriver().findElements(optionLocator)
+                    .stream()
+                    .map(WebElement::getText)
+                    .map(String::trim)
+                    .filter(text -> !text.isEmpty())
+                    .forEach(values::add);
+
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException("Dropdown scrolling interrupted", e);
+        }
+
+        return values.stream().toList();
+    }
+
+    @Then("stereotype scroll dropdown should display following values:")
+    public void stereotypeScrollDropdownShouldDisplayFollowingValues(DataTable table) {
+
+        List<String> expected = table.asList().stream().sorted().toList();
+
+        List<String> actual = getAllDropdownValuesWithScroll();
+
+        assertEquals(actual, expected,
+                "Virtual scroll dropdown values mismatch");
     }
 
     @Then("dropdown should display following values:")

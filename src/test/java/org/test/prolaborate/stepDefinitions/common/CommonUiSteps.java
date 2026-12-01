@@ -38,7 +38,6 @@ import static prolaborate.base.BaseClass.getUrl;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.scroll;
 import static prolaborate.utils.ClickUtils.*;
-import static prolaborate.utils.ClickUtils.isDisabled;
 import static prolaborate.utils.WaitUtils.*;
 
 public class CommonUiSteps extends BaseSteps {
@@ -207,7 +206,7 @@ public class CommonUiSteps extends BaseSteps {
         WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(5));
 
         WebElement option = wait.until(ExpectedConditions.elementToBeClickable(
-                        By.xpath("//div[contains(@class,'dropdown-menu') and contains(@class,'show')]//*[text()[normalize-space()='" + optionText + "']]")));
+                By.xpath("//div[contains(@class,'dropdown-menu') and contains(@class,'show')]//*[text()[normalize-space()='" + optionText + "']]")));
 
         option.click();
     }
@@ -224,10 +223,49 @@ public class CommonUiSteps extends BaseSteps {
         ).isEmpty();
     }
 
+    private void selectFromPrimeMultiSelect(String optionText) {
+
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+
+        By panelLocator = By.cssSelector(
+                ".customized-multiselect-panel.p-multiselect-overlay"
+        );
+
+        WebElement panel = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(panelLocator)
+        );
+
+        List<WebElement> options = panel.findElements(
+                By.cssSelector("li.p-multiselect-option[role='option']")
+        );
+
+        WebElement targetOption = options.stream()
+                .filter(option -> optionText.equals(
+                        option.getAttribute("aria-label")
+                ))
+                .findFirst()
+                .orElseThrow(() -> new NoSuchElementException(
+                        "Dropdown option not found: " + optionText
+                ));
+
+        wait.until(ExpectedConditions.visibilityOf(targetOption));
+
+            wait.until(ExpectedConditions.elementToBeClickable(targetOption));
+            targetOption.click();
+    }
+
+    private boolean isPrimeMultiSelectPresent() {
+
+        return getDriver().findElements(
+                By.cssSelector(".customized-multiselect-panel.p-multiselect-overlay")
+
+        ).stream().anyMatch(WebElement::isDisplayed);
+    }
+
     @And("User (select|unselect) from dropdown \"([^\"]*)\"$")
     public void userSelectFromDropdown(String action, String optionText) {
 
-        System.out.println("User is : "+action);
+        System.out.println("User is : " + action);
         System.out.println("START dropdown: " + optionText);
 
         if (isNgSelectDropdownPresent()) {
@@ -240,6 +278,8 @@ public class CommonUiSteps extends BaseSteps {
 
             selectFromBootstrapDropdown(optionText);
 
+        } else if (isPrimeMultiSelectPresent()) {
+            selectFromPrimeMultiSelect(optionText);
         } else {
             throw new IllegalStateException("No supported dropdown is open");
         }
@@ -275,10 +315,10 @@ public class CommonUiSteps extends BaseSteps {
                             buttonName);
                     return;
                 }
-                if (buttonName.equalsIgnoreCase("Add Widget")&&action.equals("icon")) {
+                if (buttonName.equalsIgnoreCase("Add Widget") && action.equals("icon")) {
                     clickFirstVisible(By.xpath(
-                                    "//app-button-theme-circle-floating-more" +
-                                            "//a[@aria-label='Dropdown menu']"), buttonName);
+                            "//app-button-theme-circle-floating-more" +
+                                    "//a[@aria-label='Dropdown menu']"), buttonName);
                     return;
                 }
 
@@ -995,12 +1035,12 @@ public class CommonUiSteps extends BaseSteps {
     public void userOpensRecordFromTable(String recordName, String tableName) {
         waitForAppReady();
         waitForCommonLoader();
-        waitForClickable(By.xpath("//table//tbody//a[.//span[normalize-space()='"+recordName+"']]")).click();
+        waitForClickable(By.xpath("//table//tbody//a[.//span[normalize-space()='" + recordName + "']]")).click();
     }
 
     @When("User select {string} tab")
     public void userSelectTab(String tabName) {
-        waitForClickable(By.xpath("//a[@role='tab' and normalize-space()='"+tabName+"']")).click();
+        waitForClickable(By.xpath("//a[@role='tab' and normalize-space()='" + tabName + "']")).click();
     }
 
     @Then("{string} should not exist in table {string} column {int}")
@@ -1025,7 +1065,7 @@ public class CommonUiSteps extends BaseSteps {
         waitForCommonLoader();
 
         List<WebElement> buttons = getDriver().findElements(By.xpath(
-                        "//button[normalize-space()='" + buttonName + "']"));
+                "//button[normalize-space()='" + buttonName + "']"));
 
         boolean isVisible = buttons.stream().anyMatch(WebElement::isDisplayed);
 
@@ -1039,7 +1079,7 @@ public class CommonUiSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='"+buttonName+"']"));
+        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='" + buttonName + "']"));
         assertTrue(addFilterDropdown.isDisplayed(), "DropDown is Not Displayed \n ---> TestCase Fail");
     }
 
@@ -1265,7 +1305,7 @@ public class CommonUiSteps extends BaseSteps {
         waitForAppReady();
         String toggleId = Toggle.fromDisplayName(toggleName).getId();
         boolean selected = waitUntilVisible(By.id(toggleId)).isSelected();
-        assertFalse(selected,"Toggle is not disabled");
+        assertFalse(selected, "Toggle is not disabled");
 
     }
 
@@ -1274,7 +1314,7 @@ public class CommonUiSteps extends BaseSteps {
         waitForAppReady();
         String toggleId = Toggle.fromDisplayName(toggleName).getId();
         boolean selected = waitUntilVisible(By.id(toggleId)).isSelected();
-        assertTrue(selected,"Toggle is not Enable");
+        assertTrue(selected, "Toggle is not Enable");
 
     }
 
@@ -1299,7 +1339,7 @@ public class CommonUiSteps extends BaseSteps {
 
         By modal = By.xpath(
                 "//ngb-modal-window[contains(@class,'show')]" +
-                        "[.//h4[normalize-space()='"+windowTitle+"']]");
+                        "[.//h4[normalize-space()='" + windowTitle + "']]");
 
         WebElement window = waitUntilVisible(modal);
 
