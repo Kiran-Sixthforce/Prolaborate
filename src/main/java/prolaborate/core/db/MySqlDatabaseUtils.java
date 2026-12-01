@@ -96,6 +96,13 @@ public class MySqlDatabaseUtils implements DatabaseService {
                     + "(?:`?\\w+`?\\.)?`?(\\w+)`?"
     );
 
+    private static final Map<String, String> EA_PRIMARY_KEYS = Map.of(
+            "t_objectproperties", "PropertyID",
+            "t_connector", "Connector_ID",
+            "t_xref", "XrefID",
+            "t_connectortag", "PropertyID"
+    );
+
 
     // =====================================================
     // 6. EA BINLOG TRACKING
@@ -261,7 +268,6 @@ public class MySqlDatabaseUtils implements DatabaseService {
     // =====================================================
 
 
-
     private static void validateProlaborateBaseline(
             Map<String, List<String>> tableInserts) throws Exception {
 
@@ -300,7 +306,6 @@ public class MySqlDatabaseUtils implements DatabaseService {
 
         System.out.println("=====================================================");
     }
-
 
 
     private static Map<String, List<String>> loadProlaborateTableInserts() throws Exception {
@@ -686,6 +691,9 @@ public class MySqlDatabaseUtils implements DatabaseService {
                     currentStartPosition,
                     currentStopPosition
             );
+//            System.out.println("========== T_XREF BINLOG OUTPUT ==========");
+//            System.out.println(output);
+//            System.out.println("==========================================");
             List<EaRowChange> rowChanges = parseEaRowChanges(output);
 
             detectedEaRowChanges.get().addAll(rowChanges);
@@ -727,87 +735,110 @@ public class MySqlDatabaseUtils implements DatabaseService {
                 conn.setAutoCommit(false);
 
                 try {
-                    Set<String> removedPrimaryKeys = new HashSet<>();
+
+                    Map<String, EaRowChange> uniqueRecords = new LinkedHashMap<>();
+
+// Group changes by table and primary key.
                     for (EaRowChange change : detectedEaRowChanges.get()) {
 
+                        String recordKey = change.getTableName().toLowerCase(Locale.ROOT)
+                                + ":" + change.getPrimaryKey();
+
+                        uniqueRecords.put(recordKey, change);
+                    }
+
+// Restore each affected record only once.
+                    for (EaRowChange change : uniqueRecords.values()) {
+
+                        String tableName = change.getTableName();
                         String primaryKey = change.getPrimaryKey();
-                        String operation = change.getOperation();
+
+                        String primaryKeyColumn =
+                                EA_PRIMARY_KEYS.get(tableName.toLowerCase(Locale.ROOT));
+
+                        if (primaryKeyColumn == null) {
+                            throw new IllegalStateException(
+                                    "Unsupported EA table: " + tableName);
+                        }
 
                         System.out.println(
-                                "Restoring " + change.getTableName()
-                                        + " | " + operation
+                                "Restoring " + tableName
                                         + " | PrimaryKey: " + primaryKey
                         );
 
-                        if (!"t_objectproperties".equalsIgnoreCase(change.getTableName())) {
-                            throw new IllegalStateException(
-                                    "Unsupported EA table: " + change.getTableName());
-                        }
-
-                        // Skip UPDATE if this primary key was already removed.
-                        if ("UPDATE".equalsIgnoreCase(operation)
-                                && removedPrimaryKeys.contains(primaryKey)) {
-
-                            System.out.println(
-                                    "SKIPPED: Property was already removed during this restore. "
-                                            + "PropertyID: " + primaryKey);
-
-                            continue;
-                        }
-
                         Map<String, Object> baselineRecord =
-                                getEaBaselineRecord(conn, change.getTableName(), primaryKey);
+                                getEaBaselineRecord(
+                                        conn,
+                                        tableName,
+                                        primaryKey,
+                                        primaryKeyColumn
+                                );
 
-                        if ("UPDATE".equalsIgnoreCase(operation)) {
+                        boolean currentRecordExists =
+                                doesEaRecordExist(
+                                        conn,
+                                        tableName,
+                                        primaryKeyColumn,
+                                        primaryKey
+                                );
 
-                            if (baselineRecord.isEmpty()) {
-                                throw new IllegalStateException(
-                                        "Updated record not found in EA baseline. PropertyID: "
-                                                + primaryKey);
-                            }
+                        if (baselineRecord.isEmpty()) {
 
-                            restoreEaObjectProperty(conn, baselineRecord);
+                            if (currentRecordExists) {
 
-                            System.out.println(
-                                    "SUCCESS: Restored updated PropertyID " + primaryKey);
-
-                        } else if ("INSERT".equalsIgnoreCase(operation)) {
-
-                            if (baselineRecord.isEmpty()) {
-
-                                deleteEaInsertedObjectProperty(conn, primaryKey);
-
-                                // Track only after successful deletion.
-                                removedPrimaryKeys.add(primaryKey);
+                                deleteEaInsertedRecord(
+                                        conn,
+                                        tableName,
+                                        primaryKeyColumn,
+                                        primaryKey
+                                );
 
                                 System.out.println(
-                                        "SUCCESS: Removed newly inserted PropertyID " + primaryKey);
+                                        "SUCCESS: Removed newly inserted record from "
+                                                + tableName + " | PrimaryKey: " + primaryKey
+                                );
 
                             } else {
                                 System.out.println(
-                                        "Skipping INSERT because record exists in baseline: "
-                                                + primaryKey);
+                                        "SKIPPED: Record absent in both baseline and current DB. "
+                                                + "Table: " + tableName
+                                                + " | PrimaryKey: " + primaryKey
+                                );
                             }
-
-                        } else if ("DELETE".equalsIgnoreCase(operation)) {
-
-                            if (baselineRecord.isEmpty()) {
-                                throw new IllegalStateException(
-                                        "Deleted record not found in EA baseline. PropertyID: "
-                                                + primaryKey);
-                            }
-
-                            restoreDeletedEaObjectProperty(conn, baselineRecord);
-
-                            System.out.println(
-                                    "SUCCESS: Restored deleted PropertyID " + primaryKey);
 
                         } else {
 
-                            throw new UnsupportedOperationException(
-                                    "Operation not implemented yet: " + operation);
+                            if (currentRecordExists) {
+
+                                restoreEaRecord(
+                                        conn,
+                                        tableName,
+                                        primaryKeyColumn,
+                                        baselineRecord
+                                );
+
+                                System.out.println(
+                                        "SUCCESS: Restored original record in "
+                                                + tableName + " | PrimaryKey: " + primaryKey
+                                );
+
+                            } else {
+
+                                restoreDeletedEaRecord(
+                                        conn,
+                                        tableName,
+                                        primaryKeyColumn,
+                                        baselineRecord
+                                );
+
+                                System.out.println(
+                                        "SUCCESS: Reinserted deleted record into "
+                                                + tableName + " | PrimaryKey: " + primaryKey
+                                );
+                            }
                         }
                     }
+
 
                     conn.commit();
 
@@ -926,7 +957,7 @@ public class MySqlDatabaseUtils implements DatabaseService {
 
         String[] parts = position.split(":", 2);
 
-        if (!parts[0].matches("binlog\\.\\d+")
+        if (!parts[0].matches("[a-zA-Z0-9_-]+\\.\\d+")
                 || !parts[1].matches("\\d+")) {
             throw new IllegalArgumentException(
                     "Invalid binary log position: " + position);
@@ -972,21 +1003,22 @@ public class MySqlDatabaseUtils implements DatabaseService {
     // EA BINLOG ROW-CHANGE PARSING
     // =====================================================
 
+
     private List<EaRowChange> parseEaRowChanges(String output) {
 
         List<EaRowChange> changes = new ArrayList<>();
 
         String currentOperation = null;
+        String currentTableName = null;
         boolean capturePrimaryKey = false;
 
-        // Detect row events for ALL tables, not just the EA property table.
         Pattern rowEventPattern = Pattern.compile(
                 "###\\s+(UPDATE|INSERT INTO|DELETE FROM)\\s+`([^`]+)`\\.`([^`]+)`",
                 Pattern.CASE_INSENSITIVE
         );
 
         Pattern primaryKeyPattern = Pattern.compile(
-                "###\\s+@1=(\\d+)"
+                "###\\s+@1=(?:'((?:\\\\.|''|[^'])*)'|([^\\s]+))"
         );
 
         for (String line : output.split("\\R")) {
@@ -995,18 +1027,24 @@ public class MySqlDatabaseUtils implements DatabaseService {
 
             if (eventMatcher.find()) {
 
-                // Reset previous event state whenever a new table event starts.
                 currentOperation = null;
+                currentTableName = null;
                 capturePrimaryKey = false;
 
                 String databaseName = eventMatcher.group(2);
                 String tableName = eventMatcher.group(3);
 
-                // Process only the required EA table.
-                if (!"ea_db".equalsIgnoreCase(databaseName)
-                        || !"t_objectproperties".equalsIgnoreCase(tableName)) {
+                if (!"ea_db".equalsIgnoreCase(databaseName)) {
                     continue;
                 }
+
+                String normalizedTable = tableName.toLowerCase(Locale.ROOT);
+
+                if (!EA_PRIMARY_KEYS.containsKey(normalizedTable)) {
+                    continue;
+                }
+
+                currentTableName = normalizedTable;
 
                 currentOperation = eventMatcher.group(1)
                         .toUpperCase(Locale.ROOT);
@@ -1042,10 +1080,18 @@ public class MySqlDatabaseUtils implements DatabaseService {
 
             if (keyMatcher.find()) {
 
+                String primaryKey = keyMatcher.group(1) != null
+                        ? keyMatcher.group(1)
+                        : keyMatcher.group(2);
+
+                primaryKey = primaryKey
+                        .replace("\\'", "'")
+                        .replace("''", "'");
+
                 changes.add(new EaRowChange(
-                        "t_objectproperties",
+                        currentTableName,
                         currentOperation,
-                        keyMatcher.group(1)
+                        primaryKey
                 ));
 
                 capturePrimaryKey = false;
@@ -1055,26 +1101,37 @@ public class MySqlDatabaseUtils implements DatabaseService {
         return changes;
     }
 
+
     // =====================================================
     // EA BASELINE RECORD RESTORE OPERATIONS
     // =====================================================
 
+
     private Map<String, Object> getEaBaselineRecord(
             Connection conn,
             String tableName,
-            String primaryKey) throws Exception {
+            String primaryKey,
+            String primaryKeyColumn) throws Exception {
+
+        if (!EA_PRIMARY_KEYS.containsKey(tableName.toLowerCase(Locale.ROOT))
+                || !EA_PRIMARY_KEYS.get(tableName.toLowerCase(Locale.ROOT))
+                .equalsIgnoreCase(primaryKeyColumn)) {
+            throw new IllegalArgumentException(
+                    "Unsupported EA table or primary key: "
+                            + tableName + " | " + primaryKeyColumn);
+        }
 
         String query = """
                 SELECT *
                 FROM ea_db_baseline.`%s`
-                WHERE PropertyID = ?
-                """.formatted(tableName);
+                WHERE `%s` = ?
+                """.formatted(tableName, primaryKeyColumn);
 
         Map<String, Object> record = new LinkedHashMap<>();
 
         try (PreparedStatement ps = conn.prepareStatement(query)) {
 
-            ps.setLong(1, Long.parseLong(primaryKey));
+            ps.setObject(1, primaryKey);
 
             try (ResultSet rs = ps.executeQuery()) {
 
@@ -1083,7 +1140,6 @@ public class MySqlDatabaseUtils implements DatabaseService {
                     ResultSetMetaData metadata = rs.getMetaData();
 
                     for (int i = 1; i <= metadata.getColumnCount(); i++) {
-
                         record.put(
                                 metadata.getColumnName(i),
                                 rs.getObject(i)
@@ -1096,29 +1152,69 @@ public class MySqlDatabaseUtils implements DatabaseService {
         return record;
     }
 
-    private void restoreEaObjectProperty(
+
+    private void restoreEaRecord(
             Connection conn,
+            String tableName,
+            String primaryKeyColumn,
             Map<String, Object> record) throws Exception {
 
+        if (record == null || record.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Cannot restore EA record. Baseline record is empty.");
+        }
+
+        String normalizedTable = tableName.toLowerCase(Locale.ROOT);
+
+        if (!EA_PRIMARY_KEYS.containsKey(normalizedTable)
+                || !EA_PRIMARY_KEYS.get(normalizedTable)
+                .equalsIgnoreCase(primaryKeyColumn)) {
+            throw new IllegalArgumentException(
+                    "Invalid EA table or primary key: "
+                            + tableName + " | " + primaryKeyColumn);
+        }
+
+        String actualPrimaryKeyColumn = record.keySet().stream()
+                .filter(column -> column.equalsIgnoreCase(primaryKeyColumn))
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(
+                        "Primary key column missing from baseline record: "
+                                + primaryKeyColumn));
+
+        Object primaryKeyValue = record.get(actualPrimaryKeyColumn);
+
+        List<String> columnsToUpdate = record.keySet().stream()
+                .filter(column -> !column.equalsIgnoreCase(primaryKeyColumn))
+                .toList();
+
+        if (columnsToUpdate.isEmpty()) {
+            throw new IllegalStateException(
+                    "No columns available to update in table: " + tableName);
+        }
+
+        String setClause = columnsToUpdate.stream()
+                .map(column -> "`" + column.replace("`", "``") + "` = ?")
+                .collect(Collectors.joining(", "));
+
         String query = """
-                UPDATE ea_db.t_objectproperties
-                SET
-                    Object_ID = ?,
-                    Property = ?,
-                    Value = ?,
-                    Notes = ?,
-                    ea_guid = ?
-                WHERE PropertyID = ?
-                """;
+                UPDATE ea_db.`%s`
+                SET %s
+                WHERE `%s` = ?
+                """.formatted(
+                normalizedTable,
+                setClause,
+                actualPrimaryKeyColumn.replace("`", "``")
+        );
 
         try (PreparedStatement ps = conn.prepareStatement(query)) {
 
-            ps.setObject(1, record.get("Object_ID"));
-            ps.setObject(2, record.get("Property"));
-            ps.setObject(3, record.get("Value"));
-            ps.setObject(4, record.get("Notes"));
-            ps.setObject(5, record.get("ea_guid"));
-            ps.setObject(6, record.get("PropertyID"));
+            int index = 1;
+
+            for (String column : columnsToUpdate) {
+                ps.setObject(index++, record.get(column));
+            }
+
+            ps.setObject(index, primaryKeyValue);
 
             int affectedRows = ps.executeUpdate();
 
@@ -1126,20 +1222,24 @@ public class MySqlDatabaseUtils implements DatabaseService {
 
                 String checkQuery = """
                         SELECT COUNT(*)
-                        FROM ea_db.t_objectproperties
-                        WHERE PropertyID = ?
-                        """;
+                        FROM ea_db.`%s`
+                        WHERE `%s` = ?
+                        """.formatted(
+                        normalizedTable,
+                        actualPrimaryKeyColumn.replace("`", "``")
+                );
 
-                try (PreparedStatement checkPs = conn.prepareStatement(checkQuery)) {
+                try (PreparedStatement checkPs =
+                             conn.prepareStatement(checkQuery)) {
 
-                    checkPs.setObject(1, record.get("PropertyID"));
+                    checkPs.setObject(1, primaryKeyValue);
 
                     try (ResultSet rs = checkPs.executeQuery()) {
 
                         if (rs.next() && rs.getInt(1) == 0) {
                             throw new IllegalStateException(
-                                    "EA record not found for PropertyID: "
-                                            + record.get("PropertyID"));
+                                    "EA record not found. Table: " + tableName
+                                            + " | PrimaryKey: " + primaryKeyValue);
                         }
                     }
                 }
@@ -1148,13 +1248,33 @@ public class MySqlDatabaseUtils implements DatabaseService {
     }
 
 
-    private void restoreDeletedEaObjectProperty(
+    private void restoreDeletedEaRecord(
             Connection conn,
+            String tableName,
+            String primaryKeyColumn,
             Map<String, Object> record) throws Exception {
 
         if (record == null || record.isEmpty()) {
             throw new IllegalArgumentException(
-                    "Cannot restore EA property. Baseline record is empty.");
+                    "Cannot restore EA record. Baseline record is empty.");
+        }
+
+        String normalizedTable = tableName.toLowerCase(Locale.ROOT);
+
+        if (!EA_PRIMARY_KEYS.containsKey(normalizedTable)
+                || !EA_PRIMARY_KEYS.get(normalizedTable)
+                .equalsIgnoreCase(primaryKeyColumn)) {
+            throw new IllegalArgumentException(
+                    "Invalid EA table or primary key: "
+                            + tableName + " | " + primaryKeyColumn);
+        }
+
+        // Validate column identifiers before constructing SQL.
+        for (String column : record.keySet()) {
+            if (!column.matches("[a-zA-Z0-9_]+")) {
+                throw new IllegalArgumentException(
+                        "Invalid EA column name: " + column);
+            }
         }
 
         String columns = record.keySet().stream()
@@ -1166,9 +1286,13 @@ public class MySqlDatabaseUtils implements DatabaseService {
                 .collect(Collectors.joining(", "));
 
         String query = """
-                INSERT INTO ea_db.t_objectproperties (%s)
+                INSERT INTO ea_db.`%s` (%s)
                 VALUES (%s)
-                """.formatted(columns, placeholders);
+                """.formatted(
+                normalizedTable,
+                columns,
+                placeholders
+        );
 
         try (PreparedStatement ps = conn.prepareStatement(query)) {
 
@@ -1182,33 +1306,81 @@ public class MySqlDatabaseUtils implements DatabaseService {
 
             if (affectedRows != 1) {
                 throw new IllegalStateException(
-                        "Failed to restore deleted EA property. PropertyID: "
-                                + record.get("PropertyID"));
+                        "Failed to restore deleted EA record. Table: "
+                                + tableName);
             }
         }
     }
 
 
-    private void deleteEaInsertedObjectProperty(
+    private void deleteEaInsertedRecord(
             Connection conn,
+            String tableName,
+            String primaryKeyColumn,
             String primaryKey) throws Exception {
 
+        String normalizedTable = tableName.toLowerCase(Locale.ROOT);
+
+        if (!EA_PRIMARY_KEYS.containsKey(normalizedTable)
+                || !EA_PRIMARY_KEYS.get(normalizedTable)
+                .equalsIgnoreCase(primaryKeyColumn)) {
+            throw new IllegalArgumentException(
+                    "Invalid EA table or primary key: "
+                            + tableName + " | " + primaryKeyColumn);
+        }
+
         String query = """
-                DELETE FROM ea_db.t_objectproperties
-                WHERE PropertyID = ?
-                """;
+                DELETE FROM ea_db.`%s`
+                WHERE `%s` = ?
+                """.formatted(normalizedTable, primaryKeyColumn);
 
         try (PreparedStatement ps = conn.prepareStatement(query)) {
 
-            ps.setLong(1, Long.parseLong(primaryKey));
+            ps.setObject(1, primaryKey);
 
             int affectedRows = ps.executeUpdate();
 
-            if (affectedRows == 0) {
+            if (affectedRows != 1) {
                 throw new IllegalStateException(
-                        "Inserted EA property not found. PropertyID: "
-                                + primaryKey);
+                        "Expected to delete one inserted EA record, but deleted "
+                                + affectedRows + ". Table: " + tableName
+                                + ", PrimaryKey: " + primaryKey);
             }
         }
     }
+
+
+    private boolean doesEaRecordExist(
+            Connection conn,
+            String tableName,
+            String primaryKeyColumn,
+            String primaryKey) throws Exception {
+
+        String normalizedTable = tableName.toLowerCase(Locale.ROOT);
+
+        if (!EA_PRIMARY_KEYS.containsKey(normalizedTable)
+                || !EA_PRIMARY_KEYS.get(normalizedTable)
+                .equalsIgnoreCase(primaryKeyColumn)) {
+            throw new IllegalArgumentException(
+                    "Invalid EA table or primary key: "
+                            + tableName + " | " + primaryKeyColumn);
+        }
+
+        String query = """
+                SELECT COUNT(*)
+                FROM ea_db.`%s`
+                WHERE `%s` = ?
+                """.formatted(normalizedTable, primaryKeyColumn);
+
+        try (PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setObject(1, primaryKey);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() && rs.getLong(1) > 0;
+            }
+        }
+    }
+
+
 }
