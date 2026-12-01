@@ -491,7 +491,7 @@ Feature: RoadMap chart widget TestCases
     And  User open "Type" dropdown 1 in designer configuration level 0
     And User select from dropdown "Component"
     And  User click "Next" button
-    Then RoadMap chart date field validation message should be shown when click next without specify "TC16 Check if the proper message is shown when we do not use Starttime and Endtime in the field"
+		Then Mandatory field validation message should be displayed in model window footer
 
   @tag14
   Scenario: TC17 Check if the items Invalid start date value is not shown in chart

@@ -4,6 +4,8 @@ import lombok.Getter;
 
 public enum RadioButton {
 
+    INCOMING("Incoming", "sourcetotarget", null),
+    OUTGOING("Outgoing", "targettosource", null),
     CUSTOMIZED_ACCESS("Customized Access", "Customized", null),
     SINGLE_ACCESS("Single Access", "Single", null),
     SUM("Sum", "sum", null),

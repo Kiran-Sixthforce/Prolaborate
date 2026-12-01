@@ -7,9 +7,14 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Stream;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.sleep;
@@ -150,5 +155,34 @@ public class FileUtil {
         WebElement fileInput = getDriver().findElement(locator);
 
         fileInput.sendKeys(file.getAbsolutePath());
+    }
+
+    public static void clearDownloadedFiles() {
+
+        Path downloadDir = Paths.get(ConfigReader.get("downloadPath"));
+
+        if (!Files.exists(downloadDir)) {
+            return;
+        }
+
+        try (Stream<Path> paths = Files.walk(downloadDir)) {
+
+            paths.filter(path -> !path.equals(downloadDir))
+                    .sorted(Comparator.reverseOrder())
+                    .forEach(path -> {
+                        try {
+                            Files.deleteIfExists(path);
+                        } catch (IOException e) {
+                            System.err.println(
+                                    "Unable to delete downloaded file: " + path
+                            );
+                        }
+                    });
+
+            System.out.println("Downloaded files cleared successfully.");
+
+        } catch (IOException e) {
+            System.err.println("Download cleanup failed: " + e.getMessage());
+        }
     }
 }

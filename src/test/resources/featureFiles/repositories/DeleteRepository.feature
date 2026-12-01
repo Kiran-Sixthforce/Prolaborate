@@ -31,9 +31,9 @@ Feature: Delete Repository Scenarios
 
     When User click More on action column of "Test Repository" Repository
     And  User click "Delete" link
-    Then Validate delete confirmation popup should be "Shown"
+    Then Confirmation popup should be shown
     And  User click "Cancel" button
-    Then Validate delete confirmation popup should be "hidden"
+    Then Confirmation popup should be hidden
     And  User performs browser action Refresh
     When User click More on action column of "Test Repository" Repository
     And  User click "Delete" link

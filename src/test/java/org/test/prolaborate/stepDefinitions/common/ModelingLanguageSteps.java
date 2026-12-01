@@ -1,10 +1,8 @@
 package org.test.prolaborate.stepDefinitions.common;
 
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.WebElement;
+import org.openqa.selenium.*;
 import org.openqa.selenium.support.Color;
 import org.test.prolaborate.base.BaseSteps;
 import prolaborate.utils.ActionUtils;
@@ -13,8 +11,7 @@ import prolaborate.utils.WaitUtils;
 import java.util.List;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.WaitUtils.sleep;
-import static prolaborate.utils.WaitUtils.waitUntilVisible;
+import static prolaborate.utils.WaitUtils.*;
 
 public class ModelingLanguageSteps extends BaseSteps {
 
@@ -167,5 +164,24 @@ public class ModelingLanguageSteps extends BaseSteps {
         sleep();
         getDriver().findElement(By.xpath("//ngb-modal-window//button//span[text()='Save']")).click();// save button
         isPaletteConfigured = true;
+    }
+
+    @And("User clear query variable value for placeholder {string}")
+    public void userClearQueryVariableValueForPlaceholder(String placeholderName) {
+        waitForAppReady();
+
+        getDriver().findElement(By.id("Identified Placeholders-toggle")).click();
+        sleep();
+        WebElement input = getDriver().findElement(By.xpath("//div[contains(@class,'table-body-item')]" +
+                "[.//span[normalize-space()='<#" + placeholderName + "#>']]//input"));
+        input.click();
+        input.sendKeys(Keys.CONTROL, "a");
+        input.sendKeys(Keys.BACK_SPACE);
+        System.out.println("Value before save: " + input.getAttribute("value"));
+
+        getDriver().findElement(
+                By.xpath("//span[normalize-space()='Save']")
+        ).click();
+
     }
 }

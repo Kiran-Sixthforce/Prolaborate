@@ -15,6 +15,7 @@ import java.util.List;
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.mouseHover;
+import static prolaborate.utils.ActionUtils.scroll;
 import static prolaborate.utils.WaitUtils.*;
 
 public class CustomizedAccessSteps extends BaseSteps {
@@ -223,6 +224,22 @@ public class CustomizedAccessSteps extends BaseSteps {
 
         waitForAppReady();
         waitForCommonLoader();
+        sleep();
+        // Check whether a visible modal is available
+        List<WebElement> modals = getDriver().findElements(By.xpath("//ngb-modal-window"));
+        boolean isModalDisplayed = modals.stream().anyMatch(WebElement::isDisplayed);
+        if (isModalDisplayed) {
+
+            // Search only inside the visible modal
+            WebElement  treeContainer = modals.stream()
+                    .filter(WebElement::isDisplayed)
+                    .reduce((first, second) -> second)
+                    .orElseThrow()
+                    .findElement(By.xpath(".//li[@role='treeitem' and @aria-label='" + artifactName + "']"));
+            scroll(treeContainer);
+            treeContainer.click();
+            return;
+        }
 
         WebElement artifact = getDriver().findElement(
                 By.xpath("//li[@role='treeitem' and @aria-label='" + artifactName + "']"));

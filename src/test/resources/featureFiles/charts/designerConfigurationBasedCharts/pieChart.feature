@@ -317,7 +317,7 @@ Feature: Pie chart widget TestCases
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
-    Then Pie chart should be displayed based on edited query of designer configuration (row 200) "TC09 Check if we can create the chart using the edited query of designer configuration"
+		Then Chart should render based on following "Module1"
 
   @tag10
   Scenario: TC10 Check if the legends are render based on the tagged value we chose in Build Chart Based On
@@ -474,7 +474,7 @@ Feature: Pie chart widget TestCases
     And  User open "Type" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Component"
     And  User click "Next" button
-    Then Chart Build Chart Based On field validation message should be shown when click next without specify "TC14 Check if the chart can't be created without specifying the value in Build Chart Based On"
+		Then Mandatory field validation message should be displayed in model window footer
 
 
 

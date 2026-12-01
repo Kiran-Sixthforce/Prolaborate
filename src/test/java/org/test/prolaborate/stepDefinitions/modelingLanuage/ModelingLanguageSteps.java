@@ -9,6 +9,8 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import prolaborate.utils.*;
 
+import java.io.IOException;
+import java.nio.file.*;
 import java.util.*;
 
 import static org.testng.Assert.*;
@@ -226,39 +228,6 @@ public class ModelingLanguageSteps {
 
             assertFalse(groupContainer.isDisplayed(), "The group should not be displayed: " + groupName);
         }
-    }
-
-    @Then("Delete confirmation popup should contain title {string}")
-    public void deleteConfirmationPopupShouldContainTitle(String expectedTitle) {
-        waitForAppReady();
-
-        WebElement dialog = getDriver().findElement(
-                By.xpath("//ngb-modal-window//app-confirmdialog")
-        );
-
-        WebElement title = dialog.findElement(
-                By.xpath(".//*[self::h1 or self::h2 or self::h3 or self::h4]")
-        );
-
-        assertEquals(
-                expectedTitle,
-                title.getText().trim(),
-                "Delete confirmation dialog title does not match"
-        );
-    }
-
-    @Then("Delete confirmation popup should contain text {string}")
-    public void deleteConfirmationPopupShouldContainText(String expectedText) {
-        waitForAppReady();
-
-        WebElement dialog = getDriver().findElement(
-                By.xpath("//ngb-modal-window//app-confirmdialog")
-        );
-
-        assertTrue(
-                dialog.getText().contains(expectedText),
-                "Expected text not found in delete confirmation popup: " + expectedText
-        );
     }
 
     @Then("Attributes page should contain only")
@@ -542,207 +511,6 @@ public class ModelingLanguageSteps {
                 "Profiles table should be displayed after navigation");
     }
 
-    @Then("User validates the {string} table")
-    public void validateTable(String tableName, List<Map<String, String>> expectedRows) {
-        waitForAppReady();
-        waitForCommonLoader();
-
-        assertFalse(expectedRows == null || expectedRows.isEmpty(),
-                "Expected rows cannot be empty for table: " + tableName);
-
-        List<String> expectedHeaders = new ArrayList<>(expectedRows.get(0).keySet());
-
-        // Identify table
-        By tableLocator;
-
-        if (tableName.equalsIgnoreCase("Custom Properties")) {
-            tableLocator = By.xpath("//p-table[@data-tablename='mdgCustomPropertyTable']//table");
-        } else {
-            tableLocator = By.xpath("//table[.//th[normalize-space()='" + expectedHeaders.get(0) + "']]");
-        }
-
-        WebElement table = getDriver().findElement(tableLocator);
-
-        // Identify table container and paginator
-        WebElement pTable = table.findElement(By.xpath("./ancestor::p-table[1]"));
-
-        By paginatorLocator = By.cssSelector("p-paginator");
-
-        // Get actual headers
-        List<String> actualHeaders = table.findElements(By.xpath(".//thead//th"))
-                .stream()
-                .map(e -> e.getText().trim())
-                .toList();
-
-        // Validate expected headers
-        for (String header : expectedHeaders) {
-            assertTrue(actualHeaders.contains(header),
-                    "Missing column: " + header + " in " + tableName);
-        }
-
-        // Track expected rows already validated
-        Set<Integer> matchedRows = new HashSet<>();
-
-        // Validate current page first
-        validateCurrentPage(
-                table, expectedRows, expectedHeaders, actualHeaders, matchedRows);
-
-        // If all rows are found, stop immediately
-        if (matchedRows.size() == expectedRows.size()) {
-            System.out.println(
-                    "Successfully validated " + matchedRows.size() + " expected rows in " + tableName + " Table");
-            return;
-        }
-
-        // Change page size to 50 if required
-        List<WebElement> paginators = pTable.findElements(paginatorLocator);
-
-        if (!paginators.isEmpty()) {
-            selectPageSize(pTable, 50);
-
-            // Validate again after changing page size
-            table = getDriver().findElement(tableLocator);
-
-            validateCurrentPage(
-                    table, expectedRows, expectedHeaders, actualHeaders, matchedRows);
-
-            // Navigate through remaining pages
-            while (matchedRows.size() < expectedRows.size()) {
-
-                WebElement paginator = pTable.findElement(paginatorLocator);
-
-                WebElement nextButton = paginator.findElement(
-                        By.cssSelector("button[aria-label='Next Page']"));
-
-                // Last page reached
-                if (!nextButton.isEnabled()
-                        || nextButton.getAttribute("class").contains("p-disabled")) {
-                    break;
-                }
-
-                String currentPage = paginator.findElement(
-                                By.cssSelector("button[aria-current='page']"))
-                        .getAttribute("aria-label");
-
-                nextButton.click();
-
-                // Wait until page changes
-                waitUntil(() -> {
-                    List<WebElement> currentPages =
-                            pTable.findElements(By.cssSelector(
-                                    "p-paginator button[aria-current='page']"));
-
-                    return !currentPages.isEmpty()
-                            && !currentPages.get(0).getAttribute("aria-label")
-                            .equals(currentPage);
-                });
-
-                // Refresh table reference after pagination
-                table = getDriver().findElement(tableLocator);
-
-                validateCurrentPage(
-                        table, expectedRows, expectedHeaders,
-                        actualHeaders, matchedRows);
-            }
-        }
-
-        // Final validation
-        if (matchedRows.size() != expectedRows.size()) {
-
-            List<Map<String, String>> missingRows = new ArrayList<>();
-
-            for (int i = 0; i < expectedRows.size(); i++) {
-                if (!matchedRows.contains(i)) {
-                    missingRows.add(expectedRows.get(i));
-                }
-            }
-
-            throw new AssertionError(
-                    "Expected rows not found in " + tableName
-                            + " after checking all available pages."
-                            + "\nMissing rows: " + missingRows
-                            + "\nValidated rows: " + matchedRows.size()
-                            + "/" + expectedRows.size());
-        }
-        System.out.println(
-                "Successfully validated " + matchedRows.size() + " expected rows in " + tableName + " Table");
-    }
-
-
-    private void validateCurrentPage(WebElement table, List<Map<String, String>> expectedRows,
-                                     List<String> expectedHeaders,
-                                     List<String> actualHeaders,
-                                     Set<Integer> matchedRows) {
-
-        List<WebElement> actualRows = table.findElements(By.xpath(".//tbody/tr[td]"));
-
-        for (int i = 0; i < expectedRows.size(); i++) {
-
-            // Skip rows already validated on previous pages
-            if (matchedRows.contains(i)) continue;
-
-            Map<String, String> expected = expectedRows.get(i);
-
-            for (WebElement actualRow : actualRows) {
-
-                List<WebElement> cells = actualRow.findElements(By.xpath("./td"));
-
-                boolean rowMatched = true;
-
-                for (String columnName : expectedHeaders) {
-
-                    int columnIndex = actualHeaders.indexOf(columnName);
-
-                    if (columnIndex >= cells.size()) {
-                        rowMatched = false;
-                        break;
-                    }
-
-                    String expectedValue = Objects.toString(
-                            expected.get(columnName), "").trim();
-
-                    String actualValue = cells.get(columnIndex)
-                            .getText().trim()
-                            .replaceAll("\\.{3}$", "")
-                            .trim();
-
-                    if (!actualValue.equals(expectedValue)) {
-                        rowMatched = false;
-                        break;
-                    }
-                }
-
-                if (rowMatched) {
-                    matchedRows.add(i);
-                    break;
-                }
-            }
-        }
-    }
-
-
-    private void selectPageSize(WebElement pTable, int pageSize) {
-
-        By pageSizeLocator = By.cssSelector("p-paginator span[role='combobox'][aria-label='Rows per page']");
-
-        WebElement pageSizeDropdown = pTable.findElement(pageSizeLocator);
-
-        // No need to change if already set to 50
-        if (pageSizeDropdown.getText().trim().equals(String.valueOf(pageSize))) return;
-
-        pageSizeDropdown.click();
-
-        // Select 50 from PrimeNG overlay
-        By optionLocator = By.xpath("//*[@role='option' and normalize-space(.)='" + pageSize + "']");
-
-        WebElement option = waitForClickable(optionLocator);
-
-        option.click();
-
-        // Wait until page size is updated
-        waitUntil(() -> pTable.findElement(pageSizeLocator).getText().trim().equals(String.valueOf(pageSize)));
-    }
-
     @Then("The {string} should be listed under the {string} section in the Available Properties Panel")
     public void verifyCustomPropertyDisplayed(String propertyName, String sectionName) {
 
@@ -887,8 +655,8 @@ public class ModelingLanguageSteps {
                         " under group '" + groupName + "'");
     }
 
-    @And("User clicks the add button for {string} integration property")
-    public void userClicksTheAddButtonForIntegrationProperty(String propertyName) {
+    @And("User clicks the add button for {string} property in property window")
+    public void userClicksTheAddButtonForProperty(String propertyName) {
         waitForAppReady();
         waitForCommonLoader();
 
@@ -1007,7 +775,7 @@ public class ModelingLanguageSteps {
                         + ", but found: " + actualItemNames);
     }
 
-    @Then("Add button should not be displayed for integration property {string}")
+    @Then("Add button should not be displayed for property in property window {string}")
     public void addButtonShouldNotBeDisplayedForIntegrationProperty(String propertyName) {
 
         waitForAppReady();
@@ -1090,4 +858,555 @@ public class ModelingLanguageSteps {
         FileUtil.chooseFile(By.cssSelector("input[type='file']"), filePath);
 
     }
+
+    @And("Upload the downloaded properties file {string}")
+    public void uploadTheDownloadedPropertiesFile(String fileName) {
+
+        String filePath = ConfigReader.get("downloadPath") + fileName;
+
+        FileUtil.chooseFile(By.cssSelector("input[type='file']"), filePath);
+
+    }
+
+    @And("User rename the downloaded file {string} to {string}")
+    public void userRenameTheDownloadedFile(String oldFileName, String newFileName) throws IOException {
+
+        String downloadPath = ConfigReader.get("downloadPath");
+
+        Path sourcePath = Paths.get(downloadPath, oldFileName);
+        Path targetPath = Paths.get(downloadPath, newFileName);
+
+        if (!Files.exists(sourcePath)) {
+            throw new NoSuchFileException("Downloaded file not found: " + sourcePath);
+        }
+
+        Files.move(sourcePath, targetPath, StandardCopyOption.REPLACE_EXISTING);
+    }
+
+    @Then("^User should see the following fields in Connector Attributes page$")
+    public void userShouldSeeConnectorAttributesFields(DataTable dataTable) {
+
+        for (String fieldName : dataTable.asList()) {
+
+            By field = By.xpath(
+                    "//*[self::label or self::h3 or self::span]" +
+                            "[normalize-space()='" + fieldName + "']"
+            );
+
+            assertTrue(getDriver().findElement(field).isDisplayed(), "Field is not displayed: " + fieldName);
+        }
+    }
+
+    @Then("User searches {string} in {string} dropdown and verifies matching suggestions")
+    public void userSearchesAndVerifiesMatchingSuggestions(String keyword, String fieldName) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By searchField = By.xpath("//label[normalize-space()='" + fieldName + "']" +
+                "/following::app-select[1]//input[@type='text']");
+
+        WebElement element = waitUntilVisible(searchField);
+        element.click();
+        element.clear();
+        element.sendKeys(keyword);
+
+        By suggestionsLocator = By.xpath("//ng-dropdown-panel//div[contains(@class,'ng-option') and @role='option']");
+
+        waitUntilVisible(suggestionsLocator);
+
+        List<WebElement> suggestions = getDriver().findElements(suggestionsLocator);
+
+        assertFalse(suggestions.isEmpty(), "No matching suggestions displayed for: " + keyword);
+
+        for (WebElement suggestion : suggestions) {
+            String actualText = suggestion.getText().trim();
+
+            assertTrue(actualText.toLowerCase().contains(keyword.toLowerCase()),
+                    "Unexpected suggestion: " + actualText);
+        }
+    }
+
+    @Then("User validates the following traceability relationships")
+    public void validateTraceabilityRelationships(DataTable dataTable) {
+        waitForAppReady();
+        waitForCommonLoader();
+        sleep(5000);
+        List<Map<String, String>> relationships =
+                dataTable.asMaps(String.class, String.class);
+
+        // Validate current artifact name from Basic Attributes
+        By sourceLocator = By.xpath(
+                "//h4[normalize-space()='Basic Attributes']" +
+                        "/following-sibling::table//tr[td/label[normalize-space()='Name']]/td[2]"
+        );
+
+        String actualElement = getDriver().findElement(sourceLocator).getText().trim();
+
+        // Locate Traceability table
+        By traceabilityRows = By.xpath(
+                "//h4[normalize-space()='Traceability']" +
+                        "/following-sibling::app-show-more//table" +
+                        "//tr/td[contains(@class,'w-100')]"
+        );
+
+        List<WebElement> rows = getDriver().findElements(traceabilityRows);
+
+        assertFalse(rows.isEmpty(), "No traceability relationships found");
+
+        for (Map<String, String> relationship : relationships) {
+
+            String source = relationship.get("Source");
+            String target = relationship.get("Target");
+            String connectorProperty = relationship.get("Connector Property");
+            String direction = relationship.get("Direction");
+
+            // Determine which element should be displayed on the current page
+            String expectedCurrentElement =
+                    direction.equalsIgnoreCase("from") ? target : source;
+
+            assertEquals(actualElement, expectedCurrentElement,
+                    "Current artifact element mismatch");
+
+            // Determine which element should be present in the traceability row
+            String expectedRelatedElement =
+                    direction.equalsIgnoreCase("from") ? source : target;
+
+            boolean relationshipFound = rows.stream().anyMatch(row -> {
+
+                List<WebElement> connector = row.findElements(
+                        By.xpath(".//a[normalize-space()='" + connectorProperty + "']")
+                );
+
+                List<WebElement> relatedElements = row.findElements(
+                        By.xpath(".//a[normalize-space()='" + expectedRelatedElement + "']")
+                );
+
+                List<WebElement> directions = row.findElements(
+                        By.xpath(".//span[normalize-space()='" + direction + "']")
+                );
+
+                return !connector.isEmpty()
+                        && !relatedElements.isEmpty()
+                        && !directions.isEmpty();
+            });
+
+            assertTrue(relationshipFound,
+                    "Traceability relationship not found: Source = " + source
+                            + ", Connector Property = " + connectorProperty
+                            + ", Target = " + target
+                            + ", Direction = " + direction);
+        }
+    }
+
+    @And("User clicks the remove button for {string} connector property in property window")
+    public void userClicksTheRemoveButtonForConnectorProperty(String propertyName) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By removeIcon = By.xpath("//app-mdg-connector-list" +
+                "//tr[.//a[contains(text(),'" + propertyName + "')]]//app-button-clear//button");
+        ActionUtils.scroll(removeIcon);
+        waitForClickable(removeIcon).click();
+
+    }
+
+    @Then("Connected items should be displayed under Connector property {string}")
+    public void connectedItemsItemsShouldBeDisplayedUnderConnectorProperty(String propertyName, DataTable table) {
+        waitForAppReady();
+        waitForCommonLoader();
+        sleep();
+        List<String> expectedItems = table.asList(String.class);
+
+        By propertySection = By.xpath(
+                "//app-property-window//div[./label[normalize-space()='" + propertyName + "']]");
+
+        WebElement property = waitUntilVisible(propertySection);
+
+        List<WebElement> actualItems = property.findElements(
+                By.xpath("./following-sibling::div//td/a"));
+
+        List<String> actualItemNames = actualItems.stream()
+                .map(item -> item.getText().trim())
+                .toList();
+
+        assertTrue(actualItemNames.containsAll(expectedItems),
+                "Expected Jira items " + expectedItems
+                        + " were not found under Integration property " + propertyName
+                        + ". Actual items: " + actualItemNames);
+    }
+
+    @Then("Connected items should be empty under Connector property {string}")
+    public void connectedItemsShouldBeEmptyUnderConnectorProperty(String propertyName) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By propertySection = By.xpath(
+                "//app-property-window//div[./label[normalize-space()='" + propertyName + "']]");
+
+        WebElement property = waitUntilVisible(propertySection);
+
+        List<WebElement> actualItems = property.findElements(
+                By.xpath("./following-sibling::div//td/a"));
+
+        List<String> actualItemNames = actualItems.stream()
+                .map(item -> item.getText().trim())
+                .filter(item -> !item.isEmpty())
+                .toList();
+
+        assertTrue(actualItemNames.isEmpty(),
+                "Expected no Jira items under Integration property " + propertyName
+                        + ", but found: " + actualItemNames);
+    }
+
+    @Then("^User validates the following relationships in Traceability panel$")
+    public void validateTraceabilityPanelRelationships(DataTable dataTable) {
+
+        List<Map<String, String>> relationships =
+                dataTable.asMaps(String.class, String.class);
+
+        WebElement traceabilityPanel =
+                getDriver().findElement(By.cssSelector("app-property-traceability-section"));
+
+        assertTrue(traceabilityPanel.isDisplayed(),
+                "Traceability panel is not displayed");
+
+        assertEquals(
+                traceabilityPanel.findElement(By.cssSelector("h4"))
+                        .getText().trim(),
+                "Traceability",
+                "Traceability heading mismatch"
+        );
+
+        List<WebElement> rows =
+                traceabilityPanel.findElements(
+                        By.cssSelector(".traceability table tr")
+                );
+
+        assertFalse(rows.isEmpty(),
+                "No traceability relationships found in panel");
+
+        for (Map<String, String> relationship : relationships) {
+
+            String connectorProperty = relationship.get("Connector Property");
+            String direction = relationship.get("Direction");
+            String relatedElement = relationship.get("Related Element");
+
+            boolean relationshipFound = rows.stream().anyMatch(row -> {
+
+                String rowText = row.getText();
+
+                List<WebElement> connector = row.findElements(
+                        By.xpath(".//a[normalize-space()='" +
+                                connectorProperty + "']")
+                );
+
+                List<WebElement> relatedElements = row.findElements(
+                        By.xpath(".//a[normalize-space()='" +
+                                relatedElement + "']")
+                );
+
+                List<WebElement> directions = row.findElements(
+                        By.xpath(".//span[contains(normalize-space(),'" +
+                                direction + "')]")
+                );
+
+                return !connector.isEmpty()
+                        && !relatedElements.isEmpty()
+                        && !directions.isEmpty();
+            });
+
+            assertTrue(relationshipFound,
+                    "Traceability relationship not found: Connector Property = "
+                            + connectorProperty
+                            + ", Direction = " + direction
+                            + ", Related Element = " + relatedElement);
+        }
+    }
+
+    @Then("^User should see \"([^\"]*)\" message in Traceability panel$")
+    public void validateNoTraceabilityMessage(String expectedMessage) {
+
+        WebElement traceabilityPanel =
+                getDriver().findElement(By.cssSelector("app-property-traceability-section"));
+
+        assertTrue(traceabilityPanel.isDisplayed(),
+                "Traceability panel is not displayed");
+
+        WebElement message = traceabilityPanel.findElement(
+                By.xpath(".//*[normalize-space()='" + expectedMessage + "']")
+        );
+
+        assertTrue(message.isDisplayed(),
+                "Expected message is not displayed: " + expectedMessage);
+
+        List<WebElement> rows = traceabilityPanel.findElements(
+                By.cssSelector(".traceability table tr")
+        );
+
+        assertTrue(rows.isEmpty(),
+                "Traceability relationships are still displayed");
+    }
+
+    @Then("User validates element icons in search results")
+    public void validateElementIconsInSearchResults(DataTable dataTable) {
+
+        List<Map<String, String>> elements = dataTable.asMaps(String.class, String.class);
+
+        for (Map<String, String> element : elements) {
+
+            String elementName = element.get("ElementName");
+            String baseType = element.get("BaseType");
+            boolean expectedIcon = Boolean.parseBoolean(element.get("ExpectedIcon"));
+
+            By rowLocator = By.xpath(
+                    "//p-table[@data-tablename='repositorySearchResultTable']" +
+                            "//tr[.//app-datatables-name//span[normalize-space()='" + elementName + "']]"
+            );
+
+            WebElement row = waitUntilVisible(rowLocator);
+
+            List<WebElement> icons = row.findElements(
+                    By.cssSelector("app-datatables-name i.pbicon")
+            );
+
+            if (expectedIcon) {
+
+                assertFalse(icons.isEmpty(),
+                        "Icon is missing for element: " + elementName);
+
+                WebElement icon = icons.get(0);
+
+                assertTrue(icon.isDisplayed(),
+                        "Icon is not displayed for element: " + elementName);
+
+                String expectedIconClass = "pbicon-UML_" + baseType;
+                String actualIconClass = icon.getAttribute("class");
+
+                assert actualIconClass != null;
+                assertTrue(actualIconClass.contains(expectedIconClass),
+                        "Incorrect icon for element: " + elementName
+                                + ". Expected: " + expectedIconClass
+                                + ", Actual: " + actualIconClass);
+
+            } else {
+
+                assertTrue(icons.isEmpty(),
+                        "Icon should not be displayed for element: " + elementName);
+            }
+        }
+    }
+
+    @Then("All artifacts inside descendant packages {string} should be enabled and all diagrams should be disabled")
+    public void validateDescendantArtifactsAndDiagrams(String packageName) {
+
+        System.out.println("\n========== DESCENDANT TREE VALIDATION ==========");
+
+        WebElement modal = getDriver().findElement(By.xpath("//ngb-modal-window"));
+        WebElement selectedPackage = modal.findElement(
+                By.xpath(".//li[@role='treeitem' and @aria-label='" + packageName + "']")
+        );
+
+        // 1. Validate selected package descendants
+        validateTreeNode(selectedPackage);
+
+        System.out.println("========== VALIDATION COMPLETED ==========\n");
+    }
+
+    private void validateTreeNode(WebElement parentNode) {
+
+        List<WebElement> childNodes = parentNode.findElements(
+                By.xpath("./ul[@role='group']/p-treenode/li[@role='treeitem']")
+        );
+
+        for (WebElement child : childNodes) {
+
+            List<WebElement> icons = child.findElements(
+                    By.cssSelector(".p-tree-node-icon")
+            );
+
+            if (icons.isEmpty()) {
+                continue;
+            }
+
+            String iconClass = icons.get(0).getAttribute("class");
+            String nodeName = child.getAttribute("aria-label");
+
+            WebElement checkbox = child.findElement(
+                    By.cssSelector("p-checkbox input[type='checkbox']")
+            );
+
+            boolean isEnabled = checkbox.isEnabled();
+
+            if (iconClass.contains("Diagram")) {
+
+                System.out.println(
+                        "[DISABLED] Diagram  : " + nodeName
+                );
+
+                assertFalse(
+                        isEnabled,
+                        "Diagram should be disabled: " + nodeName
+                );
+
+            } else if (iconClass.contains("Package")) {
+
+                System.out.println(
+                        "[" + (isEnabled ? "ENABLED" : "DISABLED")
+                                + "] Package  : " + nodeName
+                );
+
+                assertTrue(
+                        isEnabled,
+                        "Descendant package should be enabled: " + nodeName
+                );
+
+                expandPackageIfCollapsed(child);
+
+                validateTreeNode(child);
+
+            } else {
+
+                System.out.println(
+                        "[" + (isEnabled ? "ENABLED" : "DISABLED")
+                                + "] Artifact : " + nodeName
+                );
+
+                assertTrue(
+                        isEnabled,
+                        "Artifact should be enabled: " + nodeName
+                );
+            }
+        }
+    }
+
+    private void expandPackageIfCollapsed(WebElement packageNode) {
+
+        String expanded = packageNode.getAttribute("aria-expanded");
+
+        if ("false".equalsIgnoreCase(expanded)) {
+
+            WebElement expandButton = packageNode.findElement(
+                    By.cssSelector("button[data-pc-section='toggler']")
+            );
+
+            expandButton.click();
+            waitUntil(() -> "true".equalsIgnoreCase(packageNode.getAttribute("aria-expanded")));
+        }
+    }
+
+    @Then("User validates the following tree nodes state")
+    public void user_validates_the_following_tree_nodes_state(DataTable dataTable) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+        sleep();
+
+        WebElement modals = getDriver().findElement(By.xpath("//ngb-modal-window"));
+        List<Map<String, String>> nodes = dataTable.asMaps();
+
+        System.out.println("\n========== TREE NODE STATE VALIDATION ==========");
+
+        for (Map<String, String> nodeData : nodes) {
+
+            String nodeName = nodeData.get("Node Name");
+            String expectedState = nodeData.get("Expected State");
+
+            WebElement treeNode = modals.findElement(
+                    By.xpath(".//li[@role='treeitem' and @aria-label='" + nodeName + "']"));
+
+            WebElement checkbox = treeNode.findElement(
+                    By.cssSelector("p-checkbox input[type='checkbox']")
+            );
+
+            boolean actualEnabled = checkbox.isEnabled();
+
+            boolean expectedEnabled;
+
+            if ("Enabled".equalsIgnoreCase(expectedState)) {
+                expectedEnabled = true;
+            } else if ("Disabled".equalsIgnoreCase(expectedState)) {
+                expectedEnabled = false;
+            } else {
+                throw new IllegalArgumentException(
+                        "Invalid expected state: " + expectedState
+                );
+            }
+
+            System.out.println(
+                    "[" + (actualEnabled ? "ENABLED" : "DISABLED")
+                            + "] " + nodeName
+                            + " | Expected: " + expectedState
+            );
+
+            assertEquals(
+                    actualEnabled,
+                    expectedEnabled,
+                    "Incorrect checkbox state for node: " + nodeName
+            );
+        }
+
+        System.out.println("========== TREE NODE STATE VALIDATION COMPLETED ==========\n");
+    }
+
+    @Then("User validates the following child nodes state")
+    public void user_validates_the_following_child_nodes_state(DataTable dataTable) {
+
+        List<Map<String, String>> nodes = dataTable.asMaps();
+
+        WebElement modal = getDriver().findElement(By.xpath("//ngb-modal-window"));
+        System.out.println("\n========== DIRECT CHILD NODE VALIDATION ==========");
+
+        for (Map<String, String> nodeData : nodes) {
+
+            String parentName = nodeData.get("Parent Node");
+            String expectedState = nodeData.get("Expected State");
+
+            WebElement parentNode = modal.findElement(
+                    By.xpath(".//li[@role='treeitem' and @aria-label='"
+                            + parentName + "']")
+            );
+
+            System.out.println("\nParent: " + parentName);
+
+            // Validate only immediate children
+            List<WebElement> childNodes = parentNode.findElements(
+                    By.xpath("./ul[@role='group']/p-treenode/li[@role='treeitem']")
+            );
+
+            for (WebElement child : childNodes) {
+
+                String childName = child.getAttribute("aria-label");
+
+                WebElement checkbox = child.findElement(
+                        By.cssSelector("p-checkbox input[type='checkbox']")
+                );
+
+                boolean actualEnabled = checkbox.isEnabled();
+
+                boolean expectedEnabled =
+                        "Enabled".equalsIgnoreCase(expectedState);
+
+                if (!expectedEnabled && !"Disabled".equalsIgnoreCase(expectedState)) {
+                    throw new IllegalArgumentException(
+                            "Invalid expected state: " + expectedState
+                    );
+                }
+
+                System.out.println(
+                        "[" + (actualEnabled ? "ENABLED" : "DISABLED") + "] "
+                                + childName + " | Expected: " + expectedState
+                );
+
+                assertEquals(
+                        actualEnabled,
+                        expectedEnabled,
+                        "Incorrect checkbox state: " + childName
+                );
+            }
+        }
+
+        System.out.println("\n========== DIRECT CHILD VALIDATION COMPLETED ==========\n");
+    }
+
 }

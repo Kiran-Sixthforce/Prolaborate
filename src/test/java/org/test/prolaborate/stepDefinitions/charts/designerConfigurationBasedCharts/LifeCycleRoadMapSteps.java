@@ -368,16 +368,6 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
                         : "Fields are Enabled\nTestcase Fail");
     }
 
-    @Then("Validation message should be shown in modal window footer {string}")
-    public void validationMessageShouldBeShownInModalWindowFooter(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        String ValidationMessage = getDriver().findElement(By.xpath("//div[contains(@class,'modal-footer')]")).getText();
-        int queryConfiguration = getDriver().findElements(By.xpath("//h3[text()='Query Configuration']")).size();
-        boolean msg = ValidationMessage.contains("Please choose the required information or fill mandatory fields highlighted in red and then click ");
-        assertTrue(msg, "Error message is not shown");
-        assertEquals(queryConfiguration, 0, "Query page redirected");
-    }
 
     @Then("Validation message should be shown in stereotype dropdown field {string}")
     public void validationMessageShouldBeShownInStereotypeDropdownField(String testCase) {
@@ -625,7 +615,6 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         }
     }
 
-    //tag45
     @Then("Height field should be shown in Lifecycle Rod Map Settings {string}")
     public void heightFieldShouldBeShownInLifecycleRodMapSettings(String testCase) {
         sleep();

@@ -67,6 +67,22 @@ public class WidgetConfigurationSteps extends BaseSteps {
     public void user_expand_the(String packageName) {
         waitForAppReady();
         waitForCommonLoader();
+        sleep();
+        // Check whether a visible modal is available
+        List<WebElement> modals = getDriver().findElements(By.xpath("//ngb-modal-window"));
+        boolean isModalDisplayed = modals.stream().anyMatch(WebElement::isDisplayed);
+        if (isModalDisplayed) {
+
+            // Search only inside the visible modal
+            WebElement  treeContainer = modals.stream()
+                    .filter(WebElement::isDisplayed)
+                    .reduce((first, second) -> second)
+                    .orElseThrow()
+                    .findElement(By.xpath(".//*[@aria-label='" + packageName + "']//button[1]"));
+            scroll(treeContainer);
+            treeContainer.click();
+            return;
+        }
 
         if (getTitle().equals("Dashboard - Prolaborate - Start Here | Prolaborate") || getTitle().equals("My Diagrams | Prolaborate")) {
             String repositoryBrowserContainer = getDriver().findElement(By.xpath("//div[contains(@class,'browser-container')]")).getAttribute("class");
@@ -201,7 +217,9 @@ public class WidgetConfigurationSteps extends BaseSteps {
     @And("User remove artifact from selected source {string}")
     public void userRemoveArtifactFromSelectedSource(String artifact) {
         sleep();
-        getDriver().findElement(By.xpath("//p[text()='" + artifact + "']/following-sibling::app-button-clear//fa-icon")).click();
+        getDriver().findElement(By.xpath(
+                "//*[contains(@class,'badge-tag')][.//*[normalize-space()='"+artifact+"']]" +
+                        "//fa-icon[.//*[@data-icon='xmark']]")).click();
     }
 
     @And("^User (ON|OFF) edit auto-generated query$")
@@ -352,7 +370,9 @@ public class WidgetConfigurationSteps extends BaseSteps {
     @And("User find artifact from selected source {string}")
     public void userFindArtifactFromSelectedSource(String artifactName) {
         waitForCommonLoader();
-        getDriver().findElement(By.xpath("//p[text()='" + artifactName + "']/following-sibling::fa-icon | //fa-icon[@data-test-name='"+artifactName+"']")).click();//find icon
+        getDriver().findElement(By.xpath(
+                "//*[contains(@class,'badge-tag')][.//*[normalize-space()='"+artifactName+"']]" +
+                        "//fa-icon[.//*[@data-icon='eye']]")).click();//find icon
     }
 
     @And("User config level {int} Report with:")

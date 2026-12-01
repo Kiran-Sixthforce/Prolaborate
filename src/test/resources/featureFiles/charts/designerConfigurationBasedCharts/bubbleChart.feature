@@ -426,7 +426,7 @@ Feature: Bubble chart widget TestCases
 		And  User open "Type" dropdown 1 in designer configuration level 0
 		And User select from dropdown "Activity"
 		And User click "Next" button
-		Then X-Axis and Y-Axis field validation message should be shown when click next without specify
+		Then Mandatory field validation message should be displayed in model window footer
 
 	@TC17
 	Scenario: Check if the count is shown on hovering the bubble

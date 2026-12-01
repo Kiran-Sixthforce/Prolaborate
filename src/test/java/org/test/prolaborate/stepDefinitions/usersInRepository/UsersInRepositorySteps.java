@@ -17,6 +17,8 @@ import prolaborate.utils.TableUtil;
 import prolaborate.utils.WaitUtils;
 
 import java.util.*;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import static java.util.Collections.sort;
 import static org.testng.Assert.*;
@@ -503,29 +505,45 @@ public class UsersInRepositorySteps extends BaseSteps {
         waitForCommonLoader();
 
         getDriver().findElement(By.xpath("//p-select")).click();
-
         getDriver().findElement(By.xpath("//span[text()=" + paginationValue + "]")).click();
 
         String displayedValue = getDriver().findElement(By.xpath("//p-select/span")).getText();
 
         assertEquals(displayedValue, String.valueOf(paginationValue));
 
-        getDriver().navigate().refresh();
-
         System.out.println("User can change the pagination value\nTestCase Pass");
     }
 
     @Then("Validate the user limit is reached {int} then balance user is shown in next page")
-    public void validate_the_user_limit_is_reached_then_balance_user_is_shown_in_next_page_rowNo(Integer numberOfUser) {
+    public void validate_the_user_limit_is_reached_then_balance_user_is_shown_in_next_page(Integer numberOfEntries) {
+
         waitForAppReady();
         waitForCommonLoader();
-        String[] dateParsed = getDriver().findElement(By.xpath("//p-paginator//span[1]")).getText().split(" ");
-        int totalNumberOfUser = Integer.parseInt(dateParsed[5].trim());
-        System.out.println("Total Number of users - " + totalNumberOfUser);
-        int size = getDriver().findElements(By.xpath("//td[2]")).size();
-        System.out.println("Number of user shown in page one - " + size);
-//        getDriver().navigate().refresh(); //Refresh page is comment by saravanan
-        assertTrue(size == numberOfUser && totalNumberOfUser != size);
+
+        By paginatorCurrent = By.cssSelector("span.p-paginator-current");
+
+        waitUntilVisible(paginatorCurrent);
+
+        ActionUtils.scroll(paginatorCurrent);
+
+        String paginatorText = getDriver().findElement(paginatorCurrent).getText();
+        System.out.println("paginatorText - " + paginatorText);
+        // Example: Showing 1 to 20 of 72 entries
+        int totalNumberOfEntries = Integer.parseInt(
+                paginatorText.replaceAll(".*of\\s+(\\d+)\\s+entries.*", "$1")
+        );
+
+        System.out.println("Total Number of Entries - " + totalNumberOfEntries);
+
+        int size = getDriver().findElements(By.xpath("//p-table//td[2]")).size();
+
+        System.out.println("Number of Entries shown in page one - " + size);
+
+        assertTrue(size == numberOfEntries && totalNumberOfEntries > size,
+                "User limit validation failed. Expected page size: " + numberOfEntries
+                        + ", Actual page size: " + size
+                        + ", Total users: " + totalNumberOfEntries);
+
         System.out.println("Entries Count is shown properly\nTestCase Pass");
     }
 
@@ -576,45 +594,79 @@ public class UsersInRepositorySteps extends BaseSteps {
         System.out.println("first and last button is shown\nTestCase Pass");
     }
 
-    @Then("Validate FirstPage FinalPage directs respective page when clicked {string}")
-    public void validate_First_Page_Final_Page_directs_respective_page_when_clicked(String testCase) {
-        sleep();
-        System.out.println(testCase);
+    @Then("Validate FirstPage FinalPage directs respective page when clicked")
+    public void validate_First_Page_Final_Page_directs_respective_page_when_clicked() {
 
-        getDriver().findElement(By.xpath("//p-paginator//button[contains(@class,'last')]")).click();
-        sleep();
-        List<String> lastPageList = new ArrayList<>();
-        List<WebElement> lastPage = getDriver().findElements(By.xpath("//h3//span[text()='Add Existing Users']//following::tbody//td[2]"));
-        for (WebElement element : lastPage) {
-            lastPageList.add(element.getText());
-        }
-        String entriesShown = getDriver().findElement(By.xpath("//p-paginator//span[contains(@class,'p-paginator-current')]")).getText().trim();
-        assertEquals(entriesShown, "Showing 21 to 30 of 30 entries");
-        sleep();
-        String aClass = getDriver().findElement(By.xpath("//span[contains(@class,'p-paginator-pages')]/button[@aria-label='3']")).getAttribute("class");
-        assert aClass != null;
-        boolean selectedPage = aClass.contains("selected");
-        assertTrue(selectedPage);
+        waitForAppReady();
+        waitForCommonLoader();
 
-        getDriver().findElement(By.xpath("//p-paginator//button[contains(@class,'first')]")).click();
-        sleep();
-        List<String> firstPageList = new ArrayList<>();
-        List<WebElement> firstPage = getDriver().findElements(By.xpath("//h3//span[text()='Add Existing Users']//following::tbody//td[2]"));
-        for (WebElement webElement : firstPage) {
-            firstPageList.add(webElement.getText());
-        }
-        entriesShown = getDriver().findElement(By.xpath("//p-paginator//span[contains(@class,'p-paginator-current')]")).getText().trim();
-        assertEquals(entriesShown, "Showing 1 to 10 of 30 entries");
-        sleep();
-        aClass = getDriver().findElement(By.xpath("//span[contains(@class,'p-paginator-pages')]/button[@aria-label='1']")).getAttribute("class");
-        assert aClass != null;
-        selectedPage = aClass.contains("selected");
-        assertTrue(selectedPage);
+        By paginatorCurrent = By.cssSelector("p-paginator span.p-paginator-current");
+        By lastPageButton = By.cssSelector("p-paginator button.p-paginator-last");
+        By firstPageButton = By.cssSelector("p-paginator button.p-paginator-first");
+        By selectedPage = By.cssSelector("p-paginator .p-paginator-pages button[aria-current='page']");
 
-        assertNotEquals(firstPageList, lastPageList);
-        System.out.println("Last and First page is properly redirected\nTestCase Pass");
+        // Capture initial paginator text
+        String initialText = getDriver().findElement(paginatorCurrent).getText().trim();
 
+        // Click Last Page
+        getDriver().findElement(lastPageButton).click();
+
+        waitUntil(() -> !getDriver().findElement(paginatorCurrent)
+                        .getText().trim().equals(initialText));
+
+        String lastPageText = getDriver().findElement(paginatorCurrent).getText().trim();
+
+        Matcher matcher = Pattern.compile(
+                "Showing\\s+(\\d+)\\s+to\\s+(\\d+)\\s+of\\s+(\\d+)\\s+entries"
+        ).matcher(initialText);
+
+        assertTrue(matcher.matches(), "Invalid initial paginator text: " + initialText);
+
+        int pageSize = Integer.parseInt(matcher.group(2))
+                - Integer.parseInt(matcher.group(1)) + 1;
+
+        int totalRecords = Integer.parseInt(matcher.group(3));
+
+        int expectedLastPageStart = ((totalRecords - 1) / pageSize) * pageSize + 1;
+        int expectedLastPage = (int) Math.ceil((double) totalRecords / pageSize);
+
+        assertEquals(
+                lastPageText,
+                "Showing " + expectedLastPageStart + " to " + totalRecords
+                        + " of " + totalRecords + " entries"
+        );
+
+        String lastSelectedPage = getDriver()
+                .findElement(selectedPage).getAttribute("aria-label");
+
+        assertEquals(Integer.parseInt(lastSelectedPage), expectedLastPage,
+                "Last page is not selected");
+
+        // Click First Page
+        getDriver().findElement(firstPageButton).click();
+
+        waitUntil(() ->
+                getDriver().findElement(paginatorCurrent)
+                        .getText().trim()
+                        .equals("Showing 1 to " + pageSize + " of " + totalRecords + " entries")
+        );
+
+        String firstPageText = getDriver().findElement(paginatorCurrent).getText().trim();
+
+        assertEquals(
+                firstPageText,
+                "Showing 1 to " + pageSize + " of " + totalRecords + " entries"
+        );
+
+        String firstSelectedPage = getDriver()
+                .findElement(selectedPage).getAttribute("aria-label");
+
+        assertEquals(Integer.parseInt(firstSelectedPage), 1,
+                "First page is not selected");
+
+        System.out.println("First and Last page navigation validated successfully\nTestCase Pass");
     }
+
 
     @When("User click column header {string}")
     public void UserClickColumnHeader(String columnHeader) {

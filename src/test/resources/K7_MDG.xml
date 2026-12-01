@@ -1,0 +1,202 @@
+<?xml  version='1.0' encoding='windows-1252' ?>
+<MDG.Technology version="1.0"><Documentation id="Re-metamodel" name="k7 bro mdg" version="0.4" notes="k7 bro mdg"/><UMLProfiles><UMLProfile profiletype="uml2">
+	<Documentation id="9C98A63D-C" name="Re-metamodel" version="1.0" notes="Re-metamodel"/>
+	<Content>
+		<Stereotypes>
+			<Stereotype name="Aggresation" notes="" cx="0" cy="0" bgcolor="-1" fontcolor="-1" bordercolor="-1" borderwidth="-1" hideicon="0">
+				<AppliesTo>
+					<Apply type="Aggregation">
+						<Property name="direction" value="Source -&gt; Destination"/>
+					</Apply>
+				</AppliesTo>
+			</Stereotype>
+			<Stereotype name="Application Component" notes="" cx="0" cy="0" bgcolor="16776895" fontcolor="-1" bordercolor="-1" borderwidth="1" hideicon="0" generalizes="Archimate2::ArchiMate_ApplicationComponent" baseStereotypes="Archimate2::ArchiMate_ApplicationComponent">
+				<AppliesTo>
+					<Apply type="Component">
+						<Property name="isIndirectlyInstantiated" value="true"/>
+					</Apply>
+				</AppliesTo>
+				<TaggedValues>
+					<Tag name="Active" type="" description="" unit="" values="" default=""/>
+					<Tag name="End of Life" type="" description="" unit="" values="" default=""/>
+					<Tag name="Go live" type="" description="" unit="" values="" default=""/>
+					<Tag name="Plan" type="" description="" unit="" values="" default=""/>
+					<Tag name="Sun set" type="" description="" unit="" values="" default=""/>
+				</TaggedValues>
+			</Stereotype>
+			<Stereotype name="Application Function" notes="" cx="0" cy="0" bgcolor="16776895" fontcolor="-1" bordercolor="-1" borderwidth="1" hideicon="0" generalizes="ArchiMate3::ArchiMate_ApplicationFunction" baseStereotypes="ArchiMate3::ArchiMate_ApplicationFunction">
+				<AppliesTo>
+					<Apply type="Activity">
+						<Property name="isReadOnly" value="false"/>
+						<Property name="isSingleExecution" value=""/>
+						<Property name="parameterName" value=""/>
+						<Property name="postcondition" value=""/>
+						<Property name="precondition" value=""/>
+					</Apply>
+				</AppliesTo>
+				<TaggedValues>
+					<Tag name="Active" type="" description="" unit="" values="" default=""/>
+					<Tag name="End of Life" type="" description="" unit="" values="" default=""/>
+					<Tag name="Go live" type="" description="" unit="" values="" default=""/>
+					<Tag name="integer" type="" description="" unit="" values="" default=""/>
+					<Tag name="Plan" type="" description="" unit="" values="" default=""/>
+					<Tag name="Sun set" type="" description="" unit="" values="" default=""/>
+				</TaggedValues>
+			</Stereotype>
+			<Stereotype name="ApplicationCollaboration" notes="" cx="0" cy="0" bgcolor="15658671" fontcolor="-1" bordercolor="-1" borderwidth="1" hideicon="0" generalizes="ArchiMate3::ArchiMate_ApplicationCollaboration" baseStereotypes="ArchiMate3::ArchiMate_ApplicationCollaboration">
+				<AppliesTo>
+					<Apply type="Class">
+						<Property name="isActive" value=""/>
+					</Apply>
+				</AppliesTo>
+				<TaggedValues>
+					<Tag name="Active" type="" description="" unit="" values="" default=""/>
+					<Tag name="End of Life" type="" description="" unit="" values="" default=""/>
+					<Tag name="Go live" type="" description="" unit="" values="" default=""/>
+					<Tag name="memo" type="" description="" unit="" values="" default=""/>
+					<Tag name="Plan" type="" description="" unit="" values="" default=""/>
+					<Tag name="Sun set" type="" description="" unit="" values="" default=""/>
+				</TaggedValues>
+			</Stereotype>
+			<Stereotype name="Association" notes="" cx="0" cy="0" bgcolor="-1" fontcolor="-1" bordercolor="-1" borderwidth="-1" hideicon="0">
+				<AppliesTo>
+					<Apply type="Association">
+						<Property name="compositionKind" value="none"/>
+						<Property name="direction" value="Source -&gt; Destination"/>
+					</Apply>
+				</AppliesTo>
+			</Stereotype>
+			<Stereotype name="Bpmn" notes="" cx="0" cy="0" bgcolor="-1" fontcolor="-1" bordercolor="-1" borderwidth="-1" hideicon="0">
+				<AppliesTo>
+					<Apply type="Activity">
+						<Property name="_Tag" value="1"/>
+						<Property name="isReadOnly" value="false"/>
+						<Property name="isSingleExecution" value=""/>
+						<Property name="parameterName" value=""/>
+						<Property name="postcondition" value=""/>
+						<Property name="precondition" value=""/>
+					</Apply>
+				</AppliesTo>
+				<TaggedValues>
+					<Tag name="integer" type="" description="" unit="" values="" default=""/>
+					<Tag name="memo" type="" description="" unit="" values="" default=""/>
+					<Tag name="Plan" type="" description="" unit="" values="" default=""/>
+				</TaggedValues>
+			</Stereotype>
+			<Stereotype name="BusinessActor" notes="" cx="0" cy="0" bgcolor="10551295" fontcolor="-1" bordercolor="-1" borderwidth="1" hideicon="0" generalizes="ArchiMate3::ArchiMate_BusinessActor" baseStereotypes="ArchiMate3::ArchiMate_BusinessActor">
+				<AppliesTo>
+					<Apply type="Class">
+						<Property name="isActive" value=""/>
+					</Apply>
+				</AppliesTo>
+				<TaggedValues>
+					<Tag name="Active" type="" description="" unit="" values="" default=""/>
+					<Tag name="End of Life" type="" description="" unit="" values="" default=""/>
+					<Tag name="Go live" type="" description="" unit="" values="" default=""/>
+					<Tag name="integer" type="" description="" unit="" values="" default=""/>
+					<Tag name="memo" type="" description="" unit="" values="" default=""/>
+					<Tag name="Plan" type="" description="" unit="" values="" default=""/>
+					<Tag name="Sun set" type="" description="" unit="" values="" default=""/>
+				</TaggedValues>
+			</Stereotype>
+			<Stereotype name="BusinessRole" notes="" cx="0" cy="0" bgcolor="9109502" fontcolor="-1" bordercolor="-1" borderwidth="1" hideicon="0" generalizes="ArchiMate3::ArchiMate_BusinessRole" baseStereotypes="ArchiMate3::ArchiMate_BusinessRole">
+				<AppliesTo>
+					<Apply type="Class">
+						<Property name="isActive" value=""/>
+					</Apply>
+				</AppliesTo>
+				<TaggedValues>
+					<Tag name="Active" type="" description="" unit="" values="" default=""/>
+					<Tag name="End of Life" type="" description="" unit="" values="" default=""/>
+					<Tag name="Go live" type="" description="" unit="" values="" default=""/>
+					<Tag name="integer" type="" description="" unit="" values="" default=""/>
+					<Tag name="Plan" type="" description="" unit="" values="" default=""/>
+					<Tag name="Sun set" type="" description="" unit="" values="" default=""/>
+				</TaggedValues>
+			</Stereotype>
+			<Stereotype name="Capability" notes="" cx="0" cy="0" bgcolor="8044031" fontcolor="-1" bordercolor="-1" borderwidth="1" hideicon="0" generalizes="ArchiMate3::ArchiMate_Capability" baseStereotypes="ArchiMate3::ArchiMate_Capability">
+				<AppliesTo>
+					<Apply type="Class">
+						<Property name="isActive" value=""/>
+					</Apply>
+				</AppliesTo>
+				<TaggedValues>
+					<Tag name="Active" type="" description="" unit="" values="" default=""/>
+					<Tag name="End of Life" type="" description="" unit="" values="" default=""/>
+					<Tag name="Go live" type="" description="" unit="" values="" default=""/>
+					<Tag name="Plan" type="" description="" unit="" values="" default=""/>
+					<Tag name="Sun set" type="" description="" unit="" values="" default=""/>
+				</TaggedValues>
+			</Stereotype>
+			<Stereotype name="component" notes="" cx="0" cy="0" bgcolor="-1" fontcolor="-1" bordercolor="-1" borderwidth="-1" hideicon="0">
+				<AppliesTo>
+					<Apply type="Component">
+						<Property name="isIndirectlyInstantiated" value="true"/>
+					</Apply>
+				</AppliesTo>
+				<TaggedValues>
+					<Tag name="createdMDGdatereview" type="" description="" unit="" values="" default=""/>
+					<Tag name="Go live" type="" description="" unit="" values="" default=""/>
+					<Tag name="integer" type="" description="" unit="" values="" default=""/>
+					<Tag name="Plan" type="" description="" unit="" values="" default=""/>
+				</TaggedValues>
+			</Stereotype>
+			<Stereotype name="usecase" notes="" cx="0" cy="0" bgcolor="-1" fontcolor="-1" bordercolor="-1" borderwidth="-1" hideicon="0">
+				<AppliesTo>
+					<Apply type="UseCase">
+						<Property name="_Tag" value="1"/>
+					</Apply>
+				</AppliesTo>
+				<TaggedValues>
+					<Tag name="memo" type="" description="" unit="" values="" default=""/>
+				</TaggedValues>
+			</Stereotype>
+		</Stereotypes>
+		<TaggedValueTypes/>
+		<ViewDefinitions/>
+		<Metamodel/>
+	</Content>
+</UMLProfile></UMLProfiles><TaggedValueTypes><RefData version="1.0" exporter="EA.25"><DataSet name="Property Types" table="t_propertytypes" filter="Property='#Property#'"><DataRow><Column name="Property" value="Active"/><Column name="Notes" value="Type=Date;"/></DataRow><DataRow><Column name="Property" value="Plan"/></DataRow><DataRow><Column name="Property" value="End of Life"/><Column name="Notes" value="Type=Date;"/></DataRow><DataRow><Column name="Property" value="Go live"/><Column name="Notes" value="Type=Date;"/></DataRow><DataRow><Column name="Property" value="Sun set"/><Column name="Notes" value="Type=Date;"/></DataRow><DataRow><Column name="Property" value="integer"/><Column name="Notes" value="Type=Integer;"/></DataRow><DataRow><Column name="Property" value="memo"/><Column name="Notes" value="Type=Memo;"/></DataRow><DataRow><Column name="Property" value="createdMDGdatereview"/><Column name="Notes" value="Type=Date;"/></DataRow></DataSet></RefData></TaggedValueTypes><DiagramProfile><UMLProfile profiletype="uml2">
+	<Documentation id="FD2701D5-9" name="Re-metamodel" version="1.0" notes="Re-metamodel"/>
+	<Content>
+		<Stereotypes>
+			<Stereotype name="remodel" notes="" cx="0" cy="0" bgcolor="-1" fontcolor="-1" bordercolor="-1" borderwidth="-1" hideicon="0">
+				<AppliesTo>
+					<Apply type="Diagram_Logical">
+						<Property name="toolbox" value="Re-metamodel"/>
+					</Apply>
+				</AppliesTo>
+			</Stereotype>
+		</Stereotypes>
+		<TaggedValueTypes/>
+		<ViewDefinitions/>
+		<Metamodel/>
+	</Content>
+</UMLProfile></DiagramProfile><UIToolboxes><UMLProfile profiletype="uml2">
+	<Documentation id="9C46DF33-2" name="Re-metamodel" version="1.0" notes="Re-metamodel"/>
+	<Content>
+		<Stereotypes>
+			<Stereotype name="remetamodel" notes="" cx="342" cy="179" bgcolor="-1" fontcolor="-1" bordercolor="-1" borderwidth="-1" hideicon="0">
+				<AppliesTo>
+					<Apply type="ToolboxPage"/>
+				</AppliesTo>
+				<TaggedValues>
+					<Tag name="Re-metamodel::Application Component(UML::Component)" type="" description="" unit="" values="" default="Application component"/>
+					<Tag name="Re-metamodel::Application Function(UML::Activity)" type="" description="" unit="" values="" default="Application function"/>
+					<Tag name="Re-metamodel::ApplicationCollaboration(UML::Class)" type="" description="" unit="" values="" default="Application Collaboration"/>
+					<Tag name="Re-metamodel::Bpmn(UML::Activity)" type="" description="" unit="" values="" default="bpmn "/>
+					<Tag name="Re-metamodel::BusinessActor(UML::Class)" type="" description="" unit="" values="" default="Business actor"/>
+					<Tag name="Re-metamodel::BusinessRole(UML::Class)" type="" description="" unit="" values="" default="Business Role"/>
+					<Tag name="Re-metamodel::Capability(UML::Class)" type="" description="" unit="" values="" default="Capability"/>
+					<Tag name="Re-metamodel::component(UML::Component)" type="" description="" unit="" values="" default="Component"/>
+					<Tag name="Re-metamodel::usecase(UML::UseCase)" type="" description="" unit="" values="" default="Usecase"/>
+					<Tag name="Re-metamodel::Aggresation(UML::Aggregation)" type="" description="" unit="" values="" default="Aggresation"/>
+					<Tag name="Re-metamodel::Association(UML::Association)" type="" description="" unit="" values="" default="Association"/>
+				</TaggedValues>
+			</Stereotype>
+		</Stereotypes>
+		<TaggedValueTypes/>
+		<ViewDefinitions/>
+		<Metamodel/>
+	</Content>
+</UMLProfile></UIToolboxes></MDG.Technology>

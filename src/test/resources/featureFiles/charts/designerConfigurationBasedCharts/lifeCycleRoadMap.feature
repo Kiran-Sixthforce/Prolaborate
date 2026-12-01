@@ -533,7 +533,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User click "Next" button
-		Then Validation message should be shown in modal window footer "TC035 Check if user able to navigate to next page without select stereotype"
+		Then Mandatory field validation message should be displayed in model window footer
 		Then Validation message should be shown in stereotype dropdown field "TC036 Check if the validations are shown when the user try to create road map without stereotypes"
 
 	@TC037 @TC044

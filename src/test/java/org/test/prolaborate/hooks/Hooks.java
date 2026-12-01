@@ -14,6 +14,8 @@ import com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter;
 
 import java.util.List;
 
+import static prolaborate.utils.FileUtil.clearDownloadedFiles;
+
 public class Hooks extends BaseSteps {
 
     private static final ThreadLocal<Scenario> SCENARIO = new ThreadLocal<>();
@@ -70,38 +72,75 @@ public class Hooks extends BaseSteps {
             return;
         }
 
-        // Fetch the timestamp we stored in the @Before hook
         String timestamp = CURRENT_DB_TIMESTAMP.get();
 
         if (timestamp == null) {
-            System.out.println("Warning: DB Timestamp is null. Skipping restore.");
+            System.out.println("DB Timestamp is null. Skipping restore.");
             return;
         }
 
-        // Get the Database Service from the Factory
         DatabaseService dbService = DatabaseFactory.getDatabaseService();
-        List<String> modifiedTables = dbService.getProlaborateModifiedTables(timestamp);
 
-        String eaEndPosition = dbService.getEaBinlogPosition();
+        Exception restoreException = null;
 
-        System.out.println("EA DB End Position : " + eaEndPosition);
+        // 1. Restore EA database
+        try {
 
-        String eaStartPosition = EA_START_BINLOG_POSITION.get();
+            String eaEndPosition = dbService.getEaBinlogPosition();
+            String eaStartPosition = EA_START_BINLOG_POSITION.get();
 
-        if (eaStartPosition != null && !eaStartPosition.equals(eaEndPosition)) {
+            System.out.println("EA DB Start Position : " + eaStartPosition);
+            System.out.println("EA DB End Position   : " + eaEndPosition);
 
-            List<String> eaModifiedTables =
-                    dbService.getEaModifiedTables(eaStartPosition, eaEndPosition);
+            if (eaStartPosition != null
+                    && !eaStartPosition.isBlank()
+                    && !eaStartPosition.equals(eaEndPosition)) {
 
-            System.out.println("EA Modified Tables - " + eaModifiedTables);
-            dbService.eaSmartRestore(eaModifiedTables);
+                List<String> eaModifiedTables =
+                        dbService.getEaModifiedTables(
+                                eaStartPosition,
+                                eaEndPosition
+                        );
 
-        } else {
-            System.out.println("No EA database changes detected.");
+                System.out.println("EA Modified Tables - " + eaModifiedTables);
+
+                dbService.eaSmartRestore(eaModifiedTables);
+
+            } else {
+                System.out.println("No EA database changes detected.");
+            }
+
+        } catch (Exception e) {
+
+            restoreException = e;
+            System.err.println("EA database restoration failed: " + e.getMessage());
         }
 
-        System.out.println("Modified Tables - " + modifiedTables);
-        dbService.prolaborateSmartRestore(modifiedTables);
+        // 2. Restore Prolaborate database
+        try {
+
+            List<String> modifiedTables =
+                    dbService.getProlaborateModifiedTables(timestamp);
+
+            System.out.println("Modified Tables - " + modifiedTables);
+
+            dbService.prolaborateSmartRestore(modifiedTables);
+
+        } catch (Exception e) {
+
+            if (restoreException != null) {
+                restoreException.addSuppressed(e);
+            } else {
+                restoreException = e;
+            }
+
+            System.err.println("Prolaborate database restoration failed: "
+                    + e.getMessage());
+        }
+
+        if (restoreException != null) {
+            throw restoreException;
+        }
     }
 
 //    @After(value = "@EA_DB_Update", order = 3)
@@ -119,13 +158,18 @@ public class Hooks extends BaseSteps {
 
     @After(order = 0)
     public void closeBrowser() {
-        BaseClass.quit();
-        clearPages();
+        try {
+            BaseClass.quit();
+            clearDownloadedFiles();
+            clearPages();
 
-        // Always clean up ThreadLocal variables to prevent memory leaks!
-        SCENARIO.remove();
-        CURRENT_DB_TIMESTAMP.remove();
+        } finally {
 
-        System.out.println("\n *Successfully closed the browser* \n");
+            SCENARIO.remove();
+            CURRENT_DB_TIMESTAMP.remove();
+            EA_START_BINLOG_POSITION.remove();
+
+            System.out.println("\n *Successfully closed the browser* \n");
+        }
     }
 }
