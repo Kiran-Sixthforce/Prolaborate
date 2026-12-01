@@ -9,6 +9,7 @@ import org.test.prolaborate.base.BaseSteps;
 import java.util.*;
 
 import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;
 
@@ -88,24 +89,20 @@ public class BarChartSteps extends BaseSteps  {
 
     }
 
-    //tag15
-    @Then("Y-Axis field validation message should be shown when click next without specify {string}")
-    public void yAxisFieldValidationMessageShouldBeShownWhenClickNextWithoutSpecifyRow(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        List<String> expectedMessage = new ArrayList<>();
-        expectedMessage.add("Please choose the required information or fill mandatory fields highlighted in red and then click");
-        expectedMessage.add("Next");
-        expectedMessage.add("to continue.");
+    @Then("Mandatory field validation message should be displayed in model window footer")
+    public void mandatoryFieldValidationMessageShouldBeDisplayed() {
 
-        List<String> actualMessage = new ArrayList<>();
-        List<WebElement> validationMessage = getDriver().findElements(By.xpath("//span[contains(@class,'text-danger text')]//*"));
-        for (WebElement message : validationMessage) {
-            actualMessage.add(message.getText());
-        }
-        System.out.println("actualMessage: " + actualMessage);
-        System.out.println("expectedMessage: " + expectedMessage);
-      assertEquals(actualMessage, expectedMessage, "validation message not shown properly\nTestcase Fail");
+        waitForAppReady();
+        waitForCommonLoader();
+
+        String expectedMessage = "Please choose the required information or fill mandatory fields highlighted in red and then click Next to continue.";
+
+        WebElement actualMessage = waitUntilVisible(By.xpath("//span[contains(@class,'text-danger') " +
+                        "and contains(.,'Please choose the required information')]"));
+        assertTrue(actualMessage.isDisplayed());
+
+        assertEquals(actualMessage.getText().trim(), expectedMessage,
+                "Connector mandatory field validation message is incorrect");
     }
 
 }

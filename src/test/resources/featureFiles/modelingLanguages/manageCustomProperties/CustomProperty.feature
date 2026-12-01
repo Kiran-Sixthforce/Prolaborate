@@ -323,9 +323,8 @@ Feature: Manage Custom Properties Testcases - Custom Property
 		And  User click on the "Modeling Languages" option under Repository Configuration
 		And  User click "Custom Properties" button
 		And  User click More on action column of "demo" CustomProperties
-#		And  User click "Export" button
-#		Then Downloaded file "CustomAttribute-demo.xml" should be available within 5 seconds
-#		And  User click More on action column of "demo" CustomProperties
+		And  User click "Export" button
+		Then Downloaded file "CustomAttribute-demo.xml" should be available within 5 seconds
 		And  User click "Delete" button
 		And  User click "Delete" in model window
 		And  User click "Import" button
@@ -370,6 +369,19 @@ Feature: Manage Custom Properties Testcases - Custom Property
 		And  User click "Open Form Designer" button
 		And  User give write access from specific property "TestCustomProperty" in form designer
 		And  User click "Save" button
+
+		And  User click Home Button
+		And  User expand the "Enterprise Architecture Model"
+		And  User expand the "Local test package"
+		And  Select artifact in repository browser "Actork"
+		And  User click "Properties" button
+
+		And  User select "3" from "TestCustomProperty" dropdown in property window
+		And  User click "Save" button
+
+		And  User performs browser action Refresh
+		Then In element overview page attribute value of "TestCustomProperty" should be
+			| 3 |
 
 	@TC26 @TC27
 	Scenario: Hide the EA attribute from the Form Designer and check whether it is displayed in the property window

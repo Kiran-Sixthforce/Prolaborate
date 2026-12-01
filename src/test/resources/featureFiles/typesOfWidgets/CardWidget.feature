@@ -124,7 +124,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Add New" button
     And  User click on "Cards" widget
     And  User click "Next" button
-    Then Validation message should be shown in modal window footer "TC21 Check whether proper validation is shown when no packages is selected & saved"
+		Then Mandatory field validation message should be displayed in model window footer
 
   @TC22
   Scenario: TC22 Check whether Selected items are displayed on Selected Source

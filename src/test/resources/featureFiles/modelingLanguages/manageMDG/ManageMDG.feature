@@ -46,9 +46,9 @@ Feature: Add, Delete, Update MDG Testcases
 		And  User click on the "Modeling Languages" option under Repository Configuration
 		And  User click More on action column of "ArchiMate 3.1" MDG
 		And  User click "Delete" button
-		Then Delete confirmation popup should be shown
-		Then Delete confirmation popup should contain title "Delete Modeling Language"
-		Then Delete confirmation popup should contain text "Are you sure you want to delete this Modeling Language?"
+		Then Confirmation popup should be shown
+		Then Confirmation popup should contain title "Delete Modeling Language"
+		Then Confirmation popup should contain text "Are you sure you want to delete this Modeling Language?"
 		And  User click "Delete" in model window
 		Then PB Alert message "Modeling language deleted successfully!" should be displayed
 		Then MDG "ArchiMate 3.1" should not be listed in the MDG table

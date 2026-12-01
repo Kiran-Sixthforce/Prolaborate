@@ -808,7 +808,7 @@ public class ReviewsSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-        List<WebElement> error = getDriver().findElements(By.cssSelector("app-nodata-block"));
+        List<WebElement> error = getDriver().findElements(By.cssSelector(".app-nodata, .app-nodata-block"));
         assert !error.isEmpty();
         assertEquals(error.get(0).getText().replaceAll("\\s+", " ").trim(), expectedMessage);
     }

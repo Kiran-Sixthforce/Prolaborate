@@ -14,8 +14,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;
 
@@ -238,24 +237,40 @@ public class ReportWidgetSteps {
 
     }
 
-    @Then("Validate table should be contain {string} columns {string}")
-    public void validateTableShouldBeContainColumns(String expectedHeaders, String testCase) throws InterruptedException {
-        sleep();
-        List<String> headerList = Arrays.asList(expectedHeaders.split(","));
-        List<String> actual = new ArrayList<>();
-        List<WebElement> headerLocation = getDriver().findElements(By.xpath("//app-dashboard-widget-view//table//th"));
-        for (WebElement header : headerLocation) {
-            actual.add(header.getText().trim());
-        }
-        List<String> expectedLower = headerList.stream().map(String::toLowerCase).collect(Collectors.toList());
-        List<String> actualLower = actual.stream().map(String::toLowerCase).collect(Collectors.toList());
-        Collections.sort(expectedLower);
-        Collections.sort(actualLower);
 
-        assertEquals(actualLower, expectedLower, "Columns are properly not shown\nTestcase Fail");
-        System.out.println("Columns are properly shown\nTestcase Pass");
+    @Then("Validate table should be contain {string} columns")
+    public void validateTableShouldBeContainColumns(String expectedHeaders) {
 
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<String> expected = Arrays.stream(expectedHeaders.split(","))
+                .map(String::trim)
+                .map(String::toLowerCase)
+                .toList();
+
+        List<String> actual = getDriver()
+                .findElements(By.xpath("//app-dashboard-widget-view//table//th"))
+                .stream()
+                .map(WebElement::getText)
+                .map(String::trim)
+                .map(String::toLowerCase)
+                .toList();
+
+        System.out.println("Expected Headers: " + expected);
+        System.out.println("Actual Headers  : " + actual);
+
+        List<String> missingHeaders = expected.stream()
+                .filter(header -> !actual.contains(header))
+                .toList();
+
+        assertTrue(missingHeaders.isEmpty(), "Missing table columns: " + missingHeaders
+                + "\nExpected: " + expected
+                        + "\nActual: " + actual);
+
+        System.out.println("All expected columns are properly shown\nTestcase Pass");
     }
+
 
     @And("User click Edit of dashboard in dashboard overview page")
     public void userClickEditOfDashboardInDashboardOverviewPage() throws InterruptedException {

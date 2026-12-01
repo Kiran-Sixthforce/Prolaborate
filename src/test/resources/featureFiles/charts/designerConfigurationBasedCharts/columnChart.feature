@@ -438,7 +438,7 @@ Feature: Column chart widget TestCases
 		And  User open "Type" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "Activity"
 		And  User click "Next" button
-		Then Y-Axis field validation message should be shown when click next without specify "TC15 Check if the Proper error message is shown when we don't specify the Y-axis in chart configuration"
+		Then Mandatory field validation message should be displayed in model window footer
 
 	@TC16
 	Scenario: Check if report table is appeared when click element chart bar

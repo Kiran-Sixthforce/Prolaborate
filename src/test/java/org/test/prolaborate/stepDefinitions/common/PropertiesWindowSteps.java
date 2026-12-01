@@ -74,6 +74,37 @@ public class PropertiesWindowSteps extends BaseSteps {
         assertTrue(attributeFound, "Attribute not found in element overview page: " + attribute);
     }
 
+    @Then("In element overview page attribute value of {string} should be empty")
+    public void inElementOverviewPageAttributeValueOfShouldBeEmpty(String attribute) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<WebElement> rows =
+                getDriver().findElements(By.cssSelector(".element-prop-table tr"));
+
+        boolean attributeFound = false;
+
+        for (WebElement row : rows) {
+
+            String name = row.findElement(By.cssSelector("td:first-child label")).getText().trim();
+
+            if (name.equalsIgnoreCase(attribute)) {
+
+                String actualValue = row.findElement(By.cssSelector("td:nth-child(2)")).getText();
+
+                assertTrue(actualValue.isBlank(), "Expected attribute '" + attribute
+                                + "' to be empty, but found: " + actualValue);
+
+                attributeFound = true;
+                break;
+            }
+        }
+
+        assertTrue(attributeFound,
+                "Attribute not found in element overview page: " + attribute);
+    }
+
     @Then("Properties panel should be open {string}")
     public void propertiesPanelShouldBeOpen(String expectedHeader) {
         assertTrue(artifactPropertiesPage().isPropertiesPanelOpen(expectedHeader),
@@ -95,5 +126,44 @@ public class PropertiesWindowSteps extends BaseSteps {
         waitUntilVisible(dropdown);
         waitForClickable(dropdown).click();
         CommonUiSteps.selectFromDropdown(value);
+    }
+
+    @Then("Property window Alert message {string} should be displayed")
+    public void propertyWindowAlertMessageShouldBeDisplayed(String expectedMessage) {
+
+        String alert = waitUntilVisible(By.xpath("//app-property-window-alert//span")).getText().trim();
+
+        assertEquals(alert, expectedMessage, "Unexpected alert message");
+    }
+
+    @And("User select {string} from dropdown in Properties window header")
+    public void userSelectFromDropdownInPropertiesWindowHeader(String dropdownSelect) {
+        waitForAppReady();
+        waitForClickable(By.xpath(
+                "//app-property-window//div[contains(@class,'property-title')]//ng-select")).click();
+        waitForClickable(By.xpath(
+                "//ng-dropdown-panel//span[text()='" + dropdownSelect + "']")).click();
+
+    }
+
+    @And("User clicks the target element {string} in traceability")
+    public void clickTargetElementInTraceability(String targetElement) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By targetLocator = By.xpath(
+                "//h4[normalize-space()='Traceability']" +
+                        "/following-sibling::app-show-more//table" +
+                        "//tr/td//a[normalize-space()='" + targetElement + "']"
+        );
+
+        WebElement element = waitUntilVisible(targetLocator);
+
+        waitForClickable(element);
+        element.click();
+
+        waitForAppReady();
+        waitForCommonLoader();
     }
 }

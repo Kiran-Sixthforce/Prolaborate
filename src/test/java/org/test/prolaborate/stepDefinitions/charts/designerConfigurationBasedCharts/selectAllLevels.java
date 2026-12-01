@@ -1,5 +1,6 @@
 package org.test.prolaborate.stepDefinitions.charts.designerConfigurationBasedCharts;
 
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -423,8 +424,21 @@ public class selectAllLevels extends BaseSteps  {
         waitForAppReady();
         waitForCommonLoader();
 
-        WebElement artifact = getDriver().findElement(
-                By.xpath("//li[@role='treeitem' and @aria-label='" + artifactName + "']"));
+        // Check whether a visible modal is available
+        List<WebElement> modals = getDriver().findElements(By.xpath("//ngb-modal-window"));
+
+        boolean isModalDisplayed = modals.stream().anyMatch(WebElement::isDisplayed);
+
+        // Use the visible modal as the search context; otherwise use the page
+        WebElement searchContext = isModalDisplayed
+                ? modals.stream()
+                .filter(WebElement::isDisplayed)
+                .findAny().orElseThrow()
+                : getDriver().findElement(By.tagName("body"));
+
+
+        WebElement artifact = searchContext.findElement(
+                By.xpath(".//li[@role='treeitem' and @aria-label='" + artifactName + "']"));
 
         WebElement artifactContent = artifact.findElement(
                 By.xpath("./div[contains(@class,'p-tree-node-content')]")
@@ -438,5 +452,20 @@ public class selectAllLevels extends BaseSteps  {
 
         assertTrue(isHighlighted, "Artifact '" + artifactName + "' is not highlighted");
 
+    }
+
+    @Then("Selected items section should be empty")
+    public void selectedItemsSectionShouldBeEmpty() {
+
+        By selectedItemsLocator = By.xpath(
+                "//*[contains(@class,'badge-tag')]"
+        );
+
+        List<WebElement> selectedItems = getDriver().findElements(selectedItemsLocator);
+
+        assertTrue(
+                selectedItems.isEmpty(),
+                "Selected items section is not empty. Found: " + selectedItems.size() + " items"
+        );
     }
 }

@@ -202,7 +202,7 @@ Feature: Manage Custom Properties Testcases - Integration Property
 		And  User expand the "Local test package"
 		And  Select artifact in repository browser "Actork"
 		And  User click "Properties" button
-		And  User clicks the add button for "PROL_TestIntegrationProperty1" integration property
+		And  User clicks the add button for "PROL_TestIntegrationProperty1" property in property window
 		Then Jira project items popup should be displayed for:
 			| Attribute Name | Integration Property          | Application |
 			| Actork         | PROL_TestIntegrationProperty1 | Jira        |
@@ -213,7 +213,7 @@ Feature: Manage Custom Properties Testcases - Integration Property
 		Then Jira project items should be displayed under Integration property "PROL_TestIntegrationProperty1"
 			| Dashboard   |
 			| Discussions |
-		And  User clicks the add button for "PROL_TestIntegrationProperty1" integration property
+		And  User clicks the add button for "PROL_TestIntegrationProperty1" property in property window
 		When User unselects the following Jira items:
 			| Dashboard   |
 			| Discussions |
@@ -254,7 +254,7 @@ Feature: Manage Custom Properties Testcases - Integration Property
 		And  User expand the "Local test package"
 		And  Select artifact in repository browser "Actork"
 		And  User click "Properties" button
-		And  User clicks the add button for "PROL_TestIntegrationProperty1" integration property
+		And  User clicks the add button for "PROL_TestIntegrationProperty1" property in property window
 		Then Jira project items popup should be displayed for:
 			| Attribute Name | Integration Property          | Application |
 			| Actork         | PROL_TestIntegrationProperty1 | Jira        |
@@ -313,7 +313,7 @@ Feature: Manage Custom Properties Testcases - Integration Property
 		And  User expand the "Local test package"
 		And  Select artifact in repository browser "Actork"
 		And  User click "Properties" button
-		And  User clicks the add button for "PROL_TestIntegrationProperty1" integration property
+		And  User clicks the add button for "PROL_TestIntegrationProperty1" property in property window
 		When User selects the following Jira items:
 			| Dashboard   |
 			| Discussions |
@@ -327,7 +327,7 @@ Feature: Manage Custom Properties Testcases - Integration Property
 		And  User expand the "Charts1"
 		And  Select artifact in repository browser "Module1"
 		And  User click "Properties" button
-		And  User clicks the add button for "PROL_TestIntegrationProperty1" integration property
+		And  User clicks the add button for "PROL_TestIntegrationProperty1" property in property window
 		When User selects the following Jira items:
 			| Reviews |
 
@@ -366,7 +366,7 @@ Feature: Manage Custom Properties Testcases - Integration Property
 		And  User expand the "Local test package"
 		And  Select artifact in repository browser "Actork"
 		And  User click "Properties" button
-		And  User clicks the add button for "PROL_TestIntegrationProperty1" integration property
+		And  User clicks the add button for "PROL_TestIntegrationProperty1" property in property window
 		Then Jira project items popup should be displayed for:
 			| Attribute Name | Integration Property          | Application |
 			| Actork         | PROL_TestIntegrationProperty1 | Jira        |
@@ -435,7 +435,7 @@ Feature: Manage Custom Properties Testcases - Integration Property
 		And  User expand the "Local test package"
 		And  Select artifact in repository browser "Actork"
 		And  User click "Properties" button
-		Then Add button should not be displayed for integration property "PROL_TestIntegrationProperty1"
+		Then Add button should not be displayed for property in property window "PROL_TestIntegrationProperty1"
 
 	@TC26
 	Scenario: Hide the integration attribute from the Form Designer and check whether it is displayed in the property window
@@ -468,5 +468,3 @@ Feature: Manage Custom Properties Testcases - Integration Property
 		And  User expand the "Local test package"
 		And  Select artifact in repository browser "Actork"
 		Then Attribute "PROL_TestIntegrationProperty1" should not be listed in Element Overview Page
-
-

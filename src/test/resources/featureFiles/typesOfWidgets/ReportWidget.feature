@@ -129,7 +129,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Validate table should be contain "Name,Owner,Object_type,Series" columns "TC08 Check if the columns used in the query is not shown in the report when hide_ prefix"
+		Then Validate table should be contain "Name,Owner,Object_type,Series" columns
 		And  User click "testDashboard" in breadcrumbs
 		And  User click Edit of dashboard in dashboard overview page
 		And  User click on configure of Widget "Widget1"
@@ -140,7 +140,7 @@ select name, author as hide_Owner, object_type, stereotype as series , ea_guid a
 		And  User click "Save" in model window
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Validate table should be contain "Name,Object_type,Series" columns "TC08 Check if the columns used in the query is not shown in the report when hide_ prefix"
+		Then Validate table should be contain "Name,Object_type,Series" columns
 
 	@TC11
 	Scenario: TC11 Check if the pagination works in widget itself
@@ -249,7 +249,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "View" on the "Widget1" widget toolbar
 		And  User open edit columns dropdown in report widget
 		And  User click in display columns dropdown in report table "Owner"
-		Then Validate table should be contain "Name,Object_type,Series" columns "TC14 Check if we can able to hide the columns and view the report"
+		Then Validate table should be contain "Name,Object_type,Series" columns
 
 	@TC15
 	Scenario: TC15 Check if the user is not allowed to hide all the columns

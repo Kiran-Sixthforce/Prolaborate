@@ -40,7 +40,6 @@ public class ChartSteps extends BaseSteps {
             default -> throw new IllegalArgumentException("Invalid level: " + level);
         }
 
-
     }
 
     @And("User config single level {string} chart")
@@ -55,13 +54,12 @@ public class ChartSteps extends BaseSteps {
 
     }
 
-
     @And("^(Enter|Update) the query level \"([^\"]*)\"")
     public void enterTheQueryLevel(String action, String level, String query) {
         waitForAppReady();
         By textArea = By.xpath(
                 "//p[normalize-space()='Query | Level " + level + "']/ancestor::div[contains(@class,'border border-CE mb-3')]" +
-                        "//textarea[@placeholder='Enter Query here']");
+                        "//textarea");
 
         WebElement element = waitUntilVisible(textArea);
         if ("Update".equals(action)) {

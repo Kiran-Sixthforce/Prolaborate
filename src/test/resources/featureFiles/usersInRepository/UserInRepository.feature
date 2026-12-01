@@ -165,11 +165,12 @@ Feature: Users in Repository TestCase
 		And  User click "Add Existing Users" button
 		Then Pagination option should be shown
 		Then Validate the user can able to change pagination value to 20
+		And  User performs browser action Refresh
 		Then Validate the user limit is reached 10 then balance user is shown in next page
 		Then Validate Next and previous should be shown
 		Then Validate next and previous button redirect to respective page
 		Then Validate FirstPage FinalPage Option is shown "TC77 Check whether First Page/Final Page Option is Available"
-		Then Validate FirstPage FinalPage directs respective page when clicked "TC78 Check whether First Page/Final Page directs respective page when clicked"
+		Then Validate FirstPage FinalPage directs respective page when clicked
 
 	@TC18 @TC19 @TC20 @TC24 @TC25 @TC26 @TC33 @TC34 @TC35
 	Scenario: checking Sorting in add existing user list page
@@ -982,6 +983,7 @@ Feature: Users in Repository TestCase
 #    Change form 10 to 20
 		Then The pagination should be by default "20"
 		Then Validate the user can able to change pagination value to 10
+		And  User performs browser action Refresh
     #Change from 100 to 50
 		And  Adding multiple number of users in portal (i = 50)
 #    Change form 10 to 20

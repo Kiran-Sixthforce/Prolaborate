@@ -1,6 +1,7 @@
 package prolaborate.pages.components;
 
 public enum Dropdown {
+    CONNECTOR_STEREOTYPE("Connector Stereotype *", null),
     APPLICATION("Application *", null),
     PROJECT("Project *", null),
     ITEM_TYPE("Item Type *", null),

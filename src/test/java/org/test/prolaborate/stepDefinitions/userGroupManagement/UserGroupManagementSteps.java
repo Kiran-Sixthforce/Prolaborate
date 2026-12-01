@@ -189,7 +189,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitForCommonLoader();
 
         String fieldValidationMessage = getDriver().findElement(By.xpath(
-                "//label[normalize-space()='" + fieldName + "']//following::app-validation[1]"))
+                "//label[normalize-space()='" + fieldName + "']//following::*[self::app-validation or self::p][1]"))
                 .getText().trim();
 
         System.out.println("Validation message: " + fieldValidationMessage);
@@ -869,31 +869,6 @@ public class UserGroupManagementSteps extends BaseSteps {
         String deleteButton = getDriver().findElement(By.xpath("//span[text()='" + groupName + "']//following::span[text()='Delete'][1]/parent::button")).getAttribute("class");
         assertFalse(deleteButton.contains("disable"), "Delete button is not clickable\n--->TestCase Fail<---");//retain button validate for enable state
         System.out.println("Delete button is clickable\n--->TestCase Pass<---");
-    }
-
-    @Then("Validate delete confirmation popup should be {string}")
-    public void validateDeleteConfirmationPopupShouldBe(String expectedState) {
-         boolean isPopupDisplayed = getDriver().findElements(By.xpath("//ngb-modal-window//app-confirmdialog")).stream().anyMatch(WebElement::isDisplayed);
-         if (expectedState.equalsIgnoreCase("hidden")) {
-            assertFalse(isPopupDisplayed, "Delete confirmation popup is shown, but it should not be shown\n--->TestCase Fail<---");
-            System.out.println("Delete confirmation popup is not shown\n--->TestCase Pass<---");
-         } else {
-            assertTrue(isPopupDisplayed, "Delete confirmation popup is not shown\n--->TestCase Fail<---");
-            System.out.println("Delete confirmation popup is shown\n--->TestCase Pass<---");
-         }
-    }
-
-    @Then("Validate the confirmation popup message {string}")
-    public void validateTheConfirmationPopupMessage(String testCase) {
-        waitForCommonLoader();
-        System.out.println(testCase);
-        WebElement confirmationMessage1 = getDriver().findElement(By.xpath("(//ngb-modal-window//div//p)[1]"));
-        WebElement confirmationMessage2 = getDriver().findElement(By.xpath("(//ngb-modal-window//div//p)[3]"));
-        System.out.println(confirmationMessage1.getText());
-        boolean warningMessage1 = confirmationMessage1.getText().equals("Are you sure you want to delete this User group?");
-        boolean warningMessage2 = confirmationMessage2.getText().trim().equals("Note: All the access and other configurations will be lost.");
-        assertTrue(warningMessage1 & warningMessage2, "Proper warning message is not shown\n--->TestCase Fail<---");
-        System.out.println("Proper warning message is shown\n--->TestCase Pass<---");
     }
 
     @Then("validate delete window appears with cancel & delete button {string}")
