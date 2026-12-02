@@ -30,7 +30,6 @@ import java.util.*;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.stream.Collectors;
 
 import static org.testng.Assert.*;
 import static prolaborate.base.BaseClass.getTitle;
@@ -2010,8 +2009,12 @@ public class CommonUiSteps extends BaseSteps {
         System.out.println("Sorting Validation Passed");
     }
 
+    @And("User click Diagram object {string}")
+    public void userClickDiagramObject(String arg0) {
+        waitForAppReady();
+        waitForCommonLoader();
 
-
-
-
+        waitUntilVisible(By.cssSelector("app-diagram-view div[aria-label='ProlTask1']"));
+        waitForClickable(By.cssSelector("app-diagram-view div[aria-label='ProlTask1']")).click();
+    }
 }

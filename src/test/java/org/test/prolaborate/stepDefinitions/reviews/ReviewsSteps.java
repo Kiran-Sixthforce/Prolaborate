@@ -802,12 +802,12 @@ public class ReviewsSteps extends BaseSteps {
         WaitUtils.waitForClickable(reviewPage().getReviewDetailsTabLocator(tabName)).click();
     }
 
-    @Then("Review Details page should display no data message {string}")
-    public void reviewDetailsPageShouldDisplayNoDataMessage(String expectedMessage) {
+    @Then("Proper message should display for no data {string}")
+    public void properMessageShouldDisplayForNoData(String expectedMessage) {
 
         waitForAppReady();
         waitForCommonLoader();
-
+        sleep(10000);
         List<WebElement> error = getDriver().findElements(By.cssSelector(".app-nodata, .app-nodata-block"));
         assert !error.isEmpty();
         assertEquals(error.get(0).getText().replaceAll("\\s+", " ").trim(), expectedMessage);

@@ -788,7 +788,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  Select artifact in repository browser "Actork"
 		And  User click "Properties" button
 		And  User clicks the add button for "TestConnector" property in property window
-		Then Review Details page should display no data message "No search results found! Alter your search term and try again"
+		Then Proper message should display for no data "No search results found! Alter your search term and try again"
 
 	@TC65
 	Scenario: Create a query with a base type and stereotype and check whether the stereotype icon is displayed properly in the Connector Properties list

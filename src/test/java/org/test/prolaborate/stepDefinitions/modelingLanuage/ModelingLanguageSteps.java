@@ -845,7 +845,7 @@ public class ModelingLanguageSteps {
         waitForAppReady();
         By value = By.xpath(
                 "//app-property-window//div[.//span[normalize-space()='" + propertyName + "'] " +
-                        "or normalize-space()='" + propertyName + "']//following-sibling::div/p[text()]");
+                        "or normalize-space()='" + propertyName + "']//following-sibling::div//p[text()]");
         String text = waitUntilVisible(value).getText();
         assertEquals(text, expectedValue);
     }
@@ -1407,6 +1407,52 @@ public class ModelingLanguageSteps {
         }
 
         System.out.println("\n========== DIRECT CHILD VALIDATION COMPLETED ==========\n");
+    }
+
+    @Then("User validates element icons in connector {string}")
+    public void validateElementIconsInConnector(String connectorName, DataTable dataTable) {
+
+        List<Map<String, String>> elements = dataTable.asMaps(String.class, String.class);
+
+        for (Map<String, String> element : elements) {
+
+            String elementName = element.get("ElementName");
+            String baseType = element.get("BaseType");
+            boolean expectedIcon = Boolean.parseBoolean(element.get("ExpectedIcon"));
+
+            By rowLocator = By.xpath(
+                    "//div[./div[normalize-space()='"+connectorName+"']]//app-mdg-connector-list" +
+                            "//tr[.//a[normalize-space(translate(., ' ', ' '))='"+elementName+"']]"
+            );
+
+            WebElement row = waitUntilVisible(rowLocator);
+
+            List<WebElement> icons =
+                    row.findElements(By.cssSelector("td i.pbicon"));
+
+            if (expectedIcon) {
+
+                assertFalse(icons.isEmpty(),
+                        "Icon is missing for element: " + elementName);
+
+                WebElement icon = icons.get(0);
+
+                assertTrue(icon.isDisplayed(),
+                        "Icon is not displayed for element: " + elementName);
+
+                String expectedIconClass = "pbicon-UML_" + baseType;
+                String actualIconClass = icon.getAttribute("class");
+
+                assertTrue(actualIconClass != null &&
+                                actualIconClass.contains(expectedIconClass),
+                        "Incorrect icon for element: " + elementName
+                                + ". Expected: " + expectedIconClass
+                                + ", Actual: " + actualIconClass);
+            } else {
+                assertTrue(icons.isEmpty(),
+                        "Icon should not be displayed for element: " + elementName);
+            }
+        }
     }
 
 }

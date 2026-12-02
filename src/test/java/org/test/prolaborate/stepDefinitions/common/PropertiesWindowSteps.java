@@ -36,7 +36,10 @@ public class PropertiesWindowSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-        List<String> expectedItems = table.asList(String.class);
+        List<String> expectedItems = table.asList(String.class).stream()
+                .map(String::trim)
+                .filter(item -> !item.isEmpty())
+                .toList();
 
         List<WebElement> rows = getDriver().findElements(By.cssSelector(".element-prop-table tr"));
 
@@ -44,31 +47,70 @@ public class PropertiesWindowSteps extends BaseSteps {
 
         for (WebElement row : rows) {
 
-            String name = row.findElement(By.cssSelector("td:first-child label")).getText().trim();
+            List<WebElement> labels = row.findElements(By.cssSelector("td:first-child label"));
 
-            if (name.equalsIgnoreCase(attribute)) {
+            if (labels.isEmpty()) continue;
 
-                String actualValue = row.findElement(By.cssSelector("td:nth-child(2)")).getText().trim();
+            String actualAttribute = labels.get(0).getText().trim();
 
-                List<String> actualItems = Arrays.stream(actualValue.split("\\R"))
+            if (!actualAttribute.equalsIgnoreCase(attribute)) continue;
+
+            WebElement valueCell = row.findElement(By.cssSelector("td:nth-child(2)"));
+
+            // Expand Show More if available
+            List<WebElement> showMoreButtons = valueCell.findElements(
+                    By.xpath(".//button[contains(normalize-space(), 'Show More')]")
+            );
+
+            if (!showMoreButtons.isEmpty()) {
+                showMoreButtons.get(0).click();
+
+                waitForAppReady();
+                waitForCommonLoader();
+            }
+            // Handle properties containing linked elements
+            List<WebElement> links = valueCell.findElements(By.cssSelector("a"));
+
+            List<String> actualItems;
+
+            if (!links.isEmpty()) {
+
+                actualItems = links.stream()
+                        .map(WebElement::getText)
                         .map(String::trim)
                         .filter(item -> !item.isEmpty())
                         .toList();
 
-                List<String> sortedActual = actualItems.stream()
-                        .sorted(String.CASE_INSENSITIVE_ORDER)
-                        .toList();
+            } else {
 
-                List<String> sortedExpected = expectedItems.stream()
+                // Handle normal property values
+                String actualValue = valueCell.getText().trim();
+
+                actualItems = Arrays.stream(actualValue.split("\\R"))
                         .map(String::trim)
-                        .sorted(String.CASE_INSENSITIVE_ORDER)
+                        .filter(item -> !item.isEmpty())
                         .toList();
-
-                assertEquals(sortedActual, sortedExpected, "Attribute value mismatch for: " + attribute);
-
-                attributeFound = true;
-                break;
             }
+
+            List<String> sortedActual = actualItems.stream()
+                    .sorted(String.CASE_INSENSITIVE_ORDER)
+                    .toList();
+
+            List<String> sortedExpected = expectedItems.stream()
+                    .sorted(String.CASE_INSENSITIVE_ORDER)
+                    .toList();
+
+            System.out.println("Attribute: " + attribute);
+            System.out.println("Expected count: " + expectedItems.size());
+            System.out.println("Expected values: " + expectedItems);
+
+            System.out.println("Actual count: " + actualItems.size());
+            System.out.println("Actual values: " + actualItems);
+
+            assertEquals(sortedExpected, sortedActual, "Attribute value mismatch for: " + attribute);
+
+            attributeFound = true;
+            break;
         }
 
         assertTrue(attributeFound, "Attribute not found in element overview page: " + attribute);
