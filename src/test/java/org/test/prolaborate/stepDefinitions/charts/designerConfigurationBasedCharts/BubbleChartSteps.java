@@ -163,26 +163,6 @@ public class BubbleChartSteps extends BaseSteps {
 
     }
 
-    @Then("X-Axis and Y-Axis field validation message should be shown when click next without specify")
-    public void xAxisAndYAxisFieldValidationMessageShouldBeShownWhenClickNextWithoutSpecifyRow() {
-        waitForAppReady();
-        waitForCommonLoader();
-
-        List<String> expectedMessage = new ArrayList<>();
-        expectedMessage.add("Please choose the required information or fill mandatory fields highlighted in red and then click");
-        expectedMessage.add("Next");
-        expectedMessage.add("to continue.");
-
-        List<String> actualMessage = new ArrayList<>();
-        List<WebElement> validationMessage = getDriver().findElements(By.xpath("//span[contains(@class,'text-danger text')]//*"));
-        for (WebElement message : validationMessage) {
-            actualMessage.add(message.getText());
-        }
-        System.out.println("actualMessage: " + actualMessage);
-        System.out.println("expectedMessage: " + expectedMessage);
-        assertEquals(actualMessage, expectedMessage, "Testcase Fail");
-    }
-
     @Then("bubble chart should display following count values:")
     public void verifyBubbleCountValues(DataTable table) {
 
@@ -210,6 +190,4 @@ public class BubbleChartSteps extends BaseSteps {
 
 
     }
-
-
 }

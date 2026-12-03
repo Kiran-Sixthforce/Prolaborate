@@ -304,7 +304,7 @@ public class CommonUiSteps extends BaseSteps {
                 // ---------- Special cases ----------
                 if (buttonName.equalsIgnoreCase("CopyIcon")) {
                     clickFirstVisible(
-                            By.xpath("//*[@id='copyCode']"), buttonName);
+                            By.xpath("//*[@id='copyCode' or @aria-label='Copy Link']"), buttonName);
                     return;
                 }
                 if (buttonName.equalsIgnoreCase("Add New")) {
@@ -394,7 +394,7 @@ public class CommonUiSteps extends BaseSteps {
         System.out.println(actionType + " key pressed");
     }
 
-    @And("User click {string} in model window")
+    @And("^User click \"([^\"]*)\" in model window$")
     public void userClickInModelWindow(String elementText) {
         waitForAppReady();
         waitForCommonLoader();
@@ -596,16 +596,80 @@ public class CommonUiSteps extends BaseSteps {
 
     @And("^User select checkbox of \"([^\"]*)\" in table$")
     public void userSelectCheckboxOf(String string) {
-        sleep();
-        String text = string.equals("testuser") ? ConfigReader.get("user.firstname") + " " + ConfigReader.get("user.lastname") : string;
-        WebElement pagintor = getDriver().findElement(By.xpath("//span[@aria-label='Rows per page']"));
-        String numberOfUserShown = pagintor.getText();
-        if (numberOfUserShown.equals("10")) {
-            pagintor.click();
-            waitUntilVisible(By.xpath("//p-selectitem[normalize-space()='50']")).click();
-        }
         waitForAppReady();
-        getDriver().findElement(By.xpath("//span[text()='" + text + "']/ancestor::td/preceding-sibling::td//p-tablecheckbox")).click();
+        waitForCommonLoader();
+
+        String text = string.equals("testuser")
+                ? ConfigReader.get("user.firstname") + " " + ConfigReader.get("user.lastname") : string;
+
+
+        // Search and select checkbox on the current page.
+        if (selectCheckboxForMatchingRow(text)) {
+            return;
+        }
+
+        // If item is not in the first page, navigate through paginator pages.
+        int guard = 0;
+
+        while (goToNextTablePage() && guard++ < 100) {
+
+            if (selectCheckboxForMatchingRow(text)) {
+                return;
+            }
+        }
+
+        throw new NoSuchElementException(
+                "Expected name '" + text + "' is not available in table across paginated pages."
+        );
+    }
+
+    private boolean selectCheckboxForMatchingRow(String expectedName) {
+
+        // Check whether a visible modal is available
+        List<WebElement> modals = getDriver().findElements(By.xpath("//ngb-modal-window"));
+
+        boolean isModalDisplayed = modals.stream().anyMatch(WebElement::isDisplayed);
+
+        // Use the visible modal as the search context; otherwise use the page
+        WebElement searchContext = isModalDisplayed
+                ? modals.stream()
+                .filter(WebElement::isDisplayed)
+                .findAny().orElseThrow()
+                : getDriver().findElement(By.tagName("body"));
+
+        // Find rows only within the selected search context
+        List<WebElement> rows = searchContext.findElements(
+                By.xpath(".//tbody//tr")
+        );
+
+        for (int row = 1; row <= rows.size(); row++) {
+
+            By nameLocator = By.xpath(
+                    ".//tbody//tr[" + row + "]//td[.//span[normalize-space()='" + expectedName + "']]"
+            );
+
+            List<WebElement> nameCells = searchContext.findElements(nameLocator);
+
+            if (nameCells.isEmpty()) {
+                continue;
+            }
+
+            By checkboxLocator = By.xpath(
+                    ".//tbody//tr[" + row + "]//td[.//span[normalize-space()='" + expectedName + "']]" +
+                            "/preceding-sibling::td[1]//p-tablecheckbox"
+            );
+
+            WebElement checkbox = waitForClickable(
+                    searchContext.findElement(checkboxLocator)
+            );
+
+            scroll(checkbox);
+            checkbox.click();
+
+            return true;
+        }
+
+        return false;
     }
 
     @And("User close Pop Up model window")
@@ -721,7 +785,7 @@ public class CommonUiSteps extends BaseSteps {
      * @param buttonName button name in Actions column
      * @param row in which table
      */
-    @And("^User click (Edit|Delete|Copy|More|Remove|FormDesigner) on action column of \"([^\"]*)\" (User|Group|ACP|Repository|MDG|Profile|ReportConfiguration|Dashboards|Survey|StereotypeProfile|CustomProperties)$")
+    @And("^User click (Edit|Delete|Copy|More|Remove|FormDesigner|View) on action column of \"([^\"]*)\" (User|Group|ACP|Repository|MDG|Profile|ReportConfiguration|Dashboards|Survey|StereotypeProfile|CustomProperties)$")
     public void userClickOnActionColumnOf(String buttonName, @NonNull String string, @NonNull String row) {
         waitForAppReady();
         waitForCommonLoader();
@@ -780,7 +844,6 @@ public class CommonUiSteps extends BaseSteps {
             }
 
             String actualName = nameCells.get(0).getText().trim();
-            System.out.println(actualName);
             if (!actualName.equalsIgnoreCase(expectedName.trim())) {
                 continue;
             }
@@ -1300,5 +1363,658 @@ public class CommonUiSteps extends BaseSteps {
         String actualTooltip = tooltip.getText().trim();
 
         assertEquals(actualTooltip, expectedTooltip, "Tooltip text mismatch for " + label + " help icon");
+    }
+
+    @Then("^\"([^\"]*)\" page should be displayed$")
+    public void pageShouldBeDisplayed(String pageName) {
+        By heading = By.xpath("//h3[.//span[normalize-space()='" + pageName + "']]");
+
+        WebElement pageHeading = waitUntilVisible(heading);
+
+        assertTrue(pageHeading.isDisplayed(), pageName + " page is not displayed");
+    }
+
+    @Then("^Confirmation popup should be (shown|hidden)$")
+    public void confirmationPopupShouldBe(String expectedState) {
+        boolean isPopupDisplayed = getDriver().findElements(By.xpath("//ngb-modal-window//app-confirmdialog")).stream().anyMatch(WebElement::isDisplayed);
+        if (expectedState.equalsIgnoreCase("hidden")) {
+            assertFalse(isPopupDisplayed, "Delete confirmation popup is shown, but it should not be shown\n--->TestCase Fail<---");
+            System.out.println("Delete confirmation popup is not shown\n--->TestCase Pass<---");
+        } else {
+            assertTrue(isPopupDisplayed, "Delete confirmation popup is not shown\n--->TestCase Fail<---");
+            System.out.println("Delete confirmation popup is shown\n--->TestCase Pass<---");
+        }
+    }
+
+    @Then("Confirmation popup should contain title {string}")
+    public void confirmationPopupShouldContainTitle(String expectedTitle) {
+        waitForAppReady();
+
+        WebElement dialog = getDriver().findElement(
+                By.xpath("//ngb-modal-window//app-confirmdialog")
+        );
+
+        WebElement title = dialog.findElement(
+                By.xpath(".//*[self::h1 or self::h2 or self::h3 or self::h4]")
+        );
+
+        assertEquals(
+                expectedTitle,
+                title.getText().trim(),
+                "Delete confirmation dialog title does not match"
+        );
+    }
+
+    @Then("Confirmation popup should contain text {string}")
+    public void confirmationPopupShouldContainText(String expectedText) {
+        waitForAppReady();
+
+        WebElement dialog = getDriver().findElement(
+                By.xpath("//ngb-modal-window//app-confirmdialog")
+        );
+        System.out.println(dialog.getText());
+
+        assertTrue(
+                dialog.getText().contains(expectedText),
+                "Expected text not found in delete confirmation popup: " + expectedText
+        );
+    }
+
+    @Then("User validates the {string} table")
+    public void validateTable(String tableName, List<Map<String, String>> expectedRows) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        assertFalse(expectedRows == null || expectedRows.isEmpty(),
+                "Expected rows cannot be empty for table: " + tableName);
+
+        List<String> expectedHeaders = new ArrayList<>(expectedRows.get(0).keySet());
+
+        // Identify table
+        By tableLocator;
+
+        if (tableName.equalsIgnoreCase("Custom Properties")) {
+            tableLocator = By.xpath("//p-table[@data-tablename='mdgCustomPropertyTable']//table");
+        } else if (tableName.equalsIgnoreCase("Reports Configuration")) {
+            tableLocator = By.xpath("//p-table[@data-tablename='manageFilterProfiles']//table");
+        } else if (tableName.equalsIgnoreCase("Search Result Table")) {
+            tableLocator = By.xpath("//p-table[@data-tablename='repositorySearchResultTable']//table");
+        }else {
+            tableLocator = By.xpath("//table[.//th[normalize-space()='" + expectedHeaders.get(0) + "']]");
+        }
+
+        WebElement table = getDriver().findElement(tableLocator);
+
+        // Identify table container and paginator
+        WebElement pTable = table.findElement(By.xpath("./ancestor::p-table[1]"));
+
+        By paginatorLocator = By.cssSelector("p-paginator");
+
+        // Get actual headers
+        List<String> actualHeaders = table.findElements(By.xpath(".//thead//th"))
+                .stream()
+                .map(e -> e.getText().trim())
+                .toList();
+
+        // Validate expected headers
+        for (String header : expectedHeaders) {
+            assertTrue(actualHeaders.contains(header), "Missing column: " + header + " in " + tableName);
+        }
+
+        // Track expected rows already validated
+        Set<Integer> matchedRows = new HashSet<>();
+
+        // Validate current page first
+        validateCurrentPage(table, expectedRows, expectedHeaders, actualHeaders, matchedRows);
+
+        // If all rows are found, stop immediately
+        if (matchedRows.size() == expectedRows.size()) {
+            System.out.println(
+                    "Successfully validated " + matchedRows.size() + " expected rows in " + tableName + " Table");
+            return;
+        }
+
+        // Change page size to 50 if required
+        List<WebElement> paginators = pTable.findElements(paginatorLocator);
+
+        if (!paginators.isEmpty()) {
+            selectPageSize(pTable, 50);
+
+            // Validate again after changing page size
+            table = getDriver().findElement(tableLocator);
+
+            validateCurrentPage(table, expectedRows, expectedHeaders, actualHeaders, matchedRows);
+
+            // Navigate through remaining pages
+            while (matchedRows.size() < expectedRows.size()) {
+
+                WebElement paginator = pTable.findElement(paginatorLocator);
+
+                WebElement nextButton = paginator.findElement(By.cssSelector("button[aria-label='Next Page']"));
+
+                // Last page reached
+                if (!nextButton.isEnabled() || nextButton.getAttribute("class").contains("p-disabled")) {
+                    break;
+                }
+
+                String currentPage = paginator.findElement(By.cssSelector("button[aria-current='page']"))
+                        .getAttribute("aria-label");
+
+                nextButton.click();
+
+                // Wait until page changes
+                waitUntil(() -> {
+                    List<WebElement> currentPages =
+                            pTable.findElements(By.cssSelector(
+                                    "p-paginator button[aria-current='page']"));
+
+                    return !currentPages.isEmpty()
+                            && !currentPages.get(0).getAttribute("aria-label")
+                            .equals(currentPage);
+                });
+
+                // Refresh table reference after pagination
+                table = getDriver().findElement(tableLocator);
+
+                validateCurrentPage(table, expectedRows, expectedHeaders, actualHeaders, matchedRows);
+            }
+        }
+
+        // Final validation
+        if (matchedRows.size() != expectedRows.size()) {
+
+            List<Map<String, String>> missingRows = new ArrayList<>();
+
+            for (int i = 0; i < expectedRows.size(); i++) {
+                if (!matchedRows.contains(i)) {
+                    missingRows.add(expectedRows.get(i));
+                }
+            }
+
+            throw new AssertionError(
+                    "Expected rows not found in " + tableName
+                            + " after checking all available pages."
+                            + "\nMissing rows: " + missingRows
+                            + "\nValidated rows: " + matchedRows.size()
+                            + "/" + expectedRows.size());
+        }
+        System.out.println(
+                "Successfully validated " + matchedRows.size() + " expected rows in " + tableName + " Table");
+    }
+
+    private void validateCurrentPage(WebElement table, List<Map<String, String>> expectedRows,
+                                     List<String> expectedHeaders,
+                                     List<String> actualHeaders,
+                                     Set<Integer> matchedRows) {
+
+        List<WebElement> actualRows = table.findElements(By.xpath(".//tbody/tr[td]"));
+
+        for (int i = 0; i < expectedRows.size(); i++) {
+
+            // Skip rows already validated on previous pages
+            if (matchedRows.contains(i)) continue;
+
+            Map<String, String> expected = expectedRows.get(i);
+
+            for (WebElement actualRow : actualRows) {
+
+                List<WebElement> cells = actualRow.findElements(By.xpath("./td"));
+
+                boolean rowMatched = true;
+
+                for (String columnName : expectedHeaders) {
+
+                    int columnIndex = actualHeaders.indexOf(columnName);
+
+                    if (columnIndex >= cells.size()) {
+                        rowMatched = false;
+                        break;
+                    }
+
+                    String expectedValue = Objects.toString(
+                            expected.get(columnName), "").trim();
+
+                    String actualValue = cells.get(columnIndex)
+                            .getText().trim()
+                            .replaceAll("\\.{3}$", "")
+                            .trim();
+
+                    if (!actualValue.equals(expectedValue)) {
+                        rowMatched = false;
+                        break;
+                    }
+                }
+
+                if (rowMatched) {
+                    matchedRows.add(i);
+                    break;
+                }
+            }
+        }
+    }
+
+    private void selectPageSize(WebElement pTable, int pageSize) {
+
+        By pageSizeLocator = By.cssSelector("p-paginator span[role='combobox'][aria-label='Rows per page']");
+
+        WebElement pageSizeDropdown = pTable.findElement(pageSizeLocator);
+
+        // No need to change if already set to 50
+        if (pageSizeDropdown.getText().trim().equals(String.valueOf(pageSize))) return;
+
+        pageSizeDropdown.click();
+
+        // Select 50 from PrimeNG overlay
+        By optionLocator = By.xpath("//*[@role='option' and normalize-space(.)='" + pageSize + "']");
+
+        WebElement option = waitForClickable(optionLocator);
+
+        option.click();
+
+        // Wait until page size is updated
+        waitUntil(() -> pTable.findElement(pageSizeLocator).getText().trim().equals(String.valueOf(pageSize)));
+    }
+
+    @Then("User validates the {string} table should not contain")
+    public void validateTableShouldNotContain(String tableName, List<Map<String, String>> expectedRows) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        assertFalse(expectedRows == null || expectedRows.isEmpty(),
+                "Expected rows cannot be empty for table: " + tableName);
+
+        List<String> expectedHeaders =
+                new ArrayList<>(expectedRows.get(0).keySet());
+
+        // Identify table
+        By tableLocator;
+
+        if (tableName.equalsIgnoreCase("Custom Properties")) {
+            tableLocator = By.xpath(
+                    "//p-table[@data-tablename='mdgCustomPropertyTable']//table");
+        } else if (tableName.equalsIgnoreCase("Reports Configuration")) {
+            tableLocator = By.xpath(
+                    "//p-table[@data-tablename='manageFilterProfiles']//table");
+        } else if (tableName.equalsIgnoreCase("Search Result Table")) {
+            tableLocator = By.xpath(
+                    "//p-table[@data-tablename='repositorySearchResultTable']//table");
+        } else {
+            tableLocator = By.xpath(
+                    "//table[.//th[normalize-space()='" +
+                            expectedHeaders.get(0) + "']]");
+        }
+
+        WebElement table = getDriver().findElement(tableLocator);
+
+        WebElement pTable = table.findElement(
+                By.xpath("./ancestor::p-table[1]"));
+
+        By paginatorLocator = By.cssSelector("p-paginator");
+
+        // Get actual headers
+        List<String> actualHeaders = table.findElements(
+                        By.xpath(".//thead//th"))
+                .stream()
+                .map(e -> e.getText().trim())
+                .toList();
+
+        // Validate expected headers
+        for (String header : expectedHeaders) {
+            assertTrue(actualHeaders.contains(header),
+                    "Missing column: " + header + " in " + tableName);
+        }
+
+        // Track rows that should NOT exist
+        Set<Integer> matchedRows = new HashSet<>();
+
+        // Validate current page
+        validateCurrentPage(
+                table, expectedRows, expectedHeaders,
+                actualHeaders, matchedRows);
+
+        // Fail immediately if any expected row is found
+        assertFalse(!matchedRows.isEmpty(),
+                "Unexpected rows found in " + tableName
+                        + " Table: " + matchedRows.stream()
+                        .map(expectedRows::get)
+                        .toList());
+
+        // Check pagination
+        List<WebElement> paginators =
+                pTable.findElements(paginatorLocator);
+
+        if (!paginators.isEmpty()) {
+
+            // Change page size to 50
+            selectPageSize(pTable, 50);
+
+            table = getDriver().findElement(tableLocator);
+
+            // Validate after changing page size
+            validateCurrentPage(
+                    table, expectedRows, expectedHeaders,
+                    actualHeaders, matchedRows);
+
+            assertFalse(!matchedRows.isEmpty(),
+                    "Unexpected rows found in " + tableName
+                            + " Table: " + matchedRows.stream()
+                            .map(expectedRows::get)
+                            .toList());
+
+            // Navigate through remaining pages
+            while (true) {
+
+                WebElement paginator =
+                        pTable.findElement(paginatorLocator);
+
+                WebElement nextButton = paginator.findElement(
+                        By.cssSelector("button[aria-label='Next Page']"));
+
+                // Last page reached
+                if (!nextButton.isEnabled()
+                        || nextButton.getAttribute("class")
+                        .contains("p-disabled")) {
+                    break;
+                }
+
+                String currentPage = paginator.findElement(
+                                By.cssSelector("button[aria-current='page']"))
+                        .getAttribute("aria-label");
+
+                nextButton.click();
+
+                // Wait until page changes
+                waitUntil(() -> {
+                    List<WebElement> currentPages =
+                            pTable.findElements(By.cssSelector(
+                                    "p-paginator button[aria-current='page']"));
+
+                    return !currentPages.isEmpty()
+                            && !currentPages.get(0)
+                            .getAttribute("aria-label")
+                            .equals(currentPage);
+                });
+
+                // Refresh table reference
+                table = getDriver().findElement(tableLocator);
+
+                validateCurrentPage(
+                        table, expectedRows, expectedHeaders,
+                        actualHeaders, matchedRows);
+
+                // Fail if any unexpected row is found
+                assertFalse(!matchedRows.isEmpty(),
+                        "Unexpected rows found in " + tableName
+                                + " Table: " + matchedRows.stream()
+                                .map(expectedRows::get)
+                                .toList());
+            }
+        }
+
+        System.out.println(
+                "SUCCESS: Verified that all " + expectedRows.size()
+                        + " expected rows are NOT present in "
+                        + tableName + " Table.");
+    }
+
+    @Then("Validate table records based on global search {string}")
+    public void validateTableRecordsBasedOnGlobalSearch(String searchText) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By searchInput = By.cssSelector("p-table input[placeholder='Search']");
+        By tableRows = By.cssSelector("p-table tbody tr");
+        By paginatorCurrent = By.cssSelector("p-paginator span.p-paginator-current");
+        By nextPageButton = By.cssSelector("p-paginator button[aria-label='Next Page']");
+
+        // Enter search keyword
+        WebElement search = getDriver().findElement(searchInput);
+        search.clear();
+        search.sendKeys(searchText);
+        sleep(2000);
+
+        // Wait until filtered records are displayed
+        waitUntil(() -> {
+            List<WebElement> rows = getDriver().findElements(tableRows);
+
+            return !rows.isEmpty() &&
+                    rows.stream().allMatch(row ->
+                            row.getText().toLowerCase()
+                                    .contains(searchText.toLowerCase())
+                    );
+        });
+
+        int pageCount = 0;
+        int totalValidatedRecords = 0;
+
+        while (true) {
+
+            waitForCommonLoader();
+
+            // Validate current page records
+            List<WebElement> rows = getDriver().findElements(tableRows);
+
+            assertFalse(rows.isEmpty(),
+                    "No records displayed for search: " + searchText);
+
+            for (WebElement row : rows) {
+
+                String rowText = row.getText().trim();
+
+                assertTrue(
+                        rowText.toLowerCase().contains(searchText.toLowerCase()),
+                        "Search keyword not found in row: " + rowText
+                );
+
+                totalValidatedRecords++;
+            }
+
+            pageCount++;
+
+            String currentPageText = getDriver()
+                    .findElement(paginatorCurrent).getText().trim();
+
+            System.out.println("Page " + pageCount + " : " + currentPageText);
+            System.out.println("Records validated on this page: " + rows.size());
+
+            // Stop when Next Page is disabled
+            WebElement nextButton = getDriver().findElement(nextPageButton);
+
+            if (!nextButton.isEnabled()) {
+                break;
+            }
+
+            // Navigate to next page
+            nextButton.click();
+
+            waitUntil(() ->
+                    !getDriver().findElement(paginatorCurrent)
+                            .getText().trim().equals(currentPageText)
+            );
+        }
+
+        System.out.println("--------------------------------");
+        System.out.println("Search Keyword: " + searchText);
+        System.out.println("Total Pages Validated: " + pageCount);
+        System.out.println("Total Records Validated: " + totalValidatedRecords);
+        System.out.println("Global Search Validation Passed");
+    }
+
+    @And("User clicks {string} column to sort {string}")
+    public void userClicksColumnToSort(String columnName, String sortOrder) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        String expectedSort = sortOrder.equalsIgnoreCase("ascending")
+                ? "ascending" : "descending";
+
+        By tableHeaders = By.cssSelector(
+                "p-table[data-tablename='repositorySearchResultTable'] thead th"
+        );
+
+        int headerPosition = 0;
+
+        List<WebElement> headers = getDriver().findElements(tableHeaders);
+
+        for (int i = 0; i < headers.size(); i++) {
+
+            String headerText = headers.get(i).getText()
+                    .replaceAll("\\s+", "").trim();
+
+            if (headerText.equalsIgnoreCase(
+                    columnName.replaceAll("\\s+", ""))) {
+                headerPosition = i + 1;
+                break;
+            }
+        }
+
+        assertTrue(headerPosition > 0,
+                "Column not found: " + columnName);
+
+        By columnHeader = By.cssSelector(
+                "p-table[data-tablename='repositorySearchResultTable'] thead th:nth-child("
+                        + headerPosition + ")"
+        );
+
+        String currentSort = getDriver()
+                .findElement(columnHeader).getAttribute("aria-sort");
+
+        int attempts = 0;
+
+        while (!expectedSort.equalsIgnoreCase(currentSort) && attempts < 2) {
+
+            getDriver().findElement(columnHeader).click();
+
+            String previousSort = currentSort;
+
+            waitUntil(() ->
+                    !getDriver().findElement(columnHeader)
+                            .getAttribute("aria-sort")
+                            .equals(previousSort)
+            );
+
+            currentSort = getDriver()
+                    .findElement(columnHeader).getAttribute("aria-sort");
+
+            attempts++;
+        }
+
+        assertEquals(currentSort, expectedSort,
+                columnName + " sorting state is incorrect");
+
+        System.out.println(columnName + " sorted in " + sortOrder + " order");
+    }
+
+    @Then("Validate {string} column is sorted in {string} order")
+    public void validateColumnIsSorted(String columnName, String sortOrder) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        By tableHeaders = By.cssSelector(
+                "p-table[data-tablename='repositorySearchResultTable'] thead th"
+        );
+
+        int columnIndex = 0;
+
+        List<WebElement> headers = getDriver().findElements(tableHeaders);
+
+        for (int i = 0; i < headers.size(); i++) {
+
+            String headerText = headers.get(i).getText()
+                    .replaceAll("\\s+", "").trim();
+
+            if (headerText.equalsIgnoreCase(
+                    columnName.replaceAll("\\s+", ""))) {
+                columnIndex = i + 1;
+                break;
+            }
+        }
+
+        assertTrue(columnIndex > 0,
+                "Column not found: " + columnName);
+
+        By tableRows = By.cssSelector(
+                "p-table[data-tablename='repositorySearchResultTable'] tbody tr"
+        );
+
+        By paginatorCurrent = By.cssSelector(
+                "p-paginator span.p-paginator-current"
+        );
+
+        By nextPageButton = By.cssSelector(
+                "p-paginator button[aria-label='Next Page']"
+        );
+
+        List<String> actualValues = new ArrayList<>();
+
+        while (true) {
+
+            waitForCommonLoader();
+
+            List<WebElement> rows = getDriver().findElements(tableRows);
+
+            for (WebElement row : rows) {
+
+                String value = row.findElement(
+                        By.cssSelector("td:nth-child(" + columnIndex + ")")
+                ).getText().trim();
+
+                actualValues.add(value);
+            }
+
+            String currentPageText = getDriver()
+                    .findElement(paginatorCurrent).getText().trim();
+
+            WebElement nextButton = getDriver().findElement(nextPageButton);
+
+            if (!nextButton.isEnabled()) {
+                break;
+            }
+
+            nextButton.click();
+
+            waitUntil(() ->
+                    !getDriver().findElement(paginatorCurrent)
+                            .getText().trim().equals(currentPageText)
+            );
+        }
+
+        List<String> expectedValues = new ArrayList<>(actualValues);
+
+        if (sortOrder.equalsIgnoreCase("ascending")) {
+
+            expectedValues.sort(String.CASE_INSENSITIVE_ORDER);
+
+        } else {
+
+            expectedValues.sort(
+                    String.CASE_INSENSITIVE_ORDER.reversed()
+            );
+        }
+
+        assertEquals(
+                actualValues,
+                expectedValues,
+                columnName + " column is not sorted in " + sortOrder + " order"
+        );
+
+        System.out.println("--------------------------------");
+        System.out.println("Column: " + columnName);
+        System.out.println("Sort Order: " + sortOrder);
+        System.out.println("Total Records Validated: " + actualValues.size());
+        System.out.println("Sorting Validation Passed");
+    }
+
+    @And("User click Diagram object {string}")
+    public void userClickDiagramObject(String arg0) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        waitUntilVisible(By.cssSelector("app-diagram-view div[aria-label='ProlTask1']"));
+        waitForClickable(By.cssSelector("app-diagram-view div[aria-label='ProlTask1']")).click();
     }
 }

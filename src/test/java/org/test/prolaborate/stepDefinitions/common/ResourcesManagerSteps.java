@@ -7,10 +7,11 @@ import prolaborate.utils.WaitUtils;
 
 public class ResourcesManagerSteps extends BaseSteps {
 
-    @And("^User click (Reports Configuration|Widgets Library|Pages|Reports Download Center) in Resources Manager sidebar$")
+    @And("^User click (ReportsConfiguration|WidgetsLibrary|Pages|ReportsDownloadCenter) in Resources Manager sidebar$")
     public void userClickInResourcesManagerSidebar(String option) {
         WaitUtils.waitForCommonLoader();
-        By locator = By.xpath("//app-resources-manager-side-bar//p[normalize-space(text())='" + option + "']");
+        String formattedOption = option.replaceAll("([a-z])([A-Z])", "$1 $2");
+        By locator = By.xpath("//app-resources-manager-side-bar//p[normalize-space(text())='" + formattedOption + "']");
         WaitUtils.waitForClickable(locator).click();
     }
 }

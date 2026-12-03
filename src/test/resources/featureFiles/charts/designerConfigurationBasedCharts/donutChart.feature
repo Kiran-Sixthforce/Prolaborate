@@ -474,7 +474,7 @@ Feature: Donut chart widget TestCases
     And  User open "Type" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Component"
     And  User click "Next" button
-    Then Chart Build Chart Based On field validation message should be shown when click next without specify "TC14 Check if the chart can't be created without specifying the value in Build Chart Based On"
+		Then Mandatory field validation message should be displayed in model window footer
 
 
 

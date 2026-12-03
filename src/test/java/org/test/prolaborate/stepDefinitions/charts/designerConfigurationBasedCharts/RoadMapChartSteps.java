@@ -82,27 +82,6 @@ public class RoadMapChartSteps extends BaseSteps  {
 
     }
 
-    @Then("RoadMap chart date field validation message should be shown when click next without specify {string}")
-    public void roadmapChartDateFieldValidationMessageShouldBeShownWhenClickNextWithoutSpecifyRow(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        List<String> expectedMessage = new ArrayList<>();
-        expectedMessage.add("Please choose the required information or fill mandatory fields highlighted in red and then click");
-        expectedMessage.add("Next");
-        expectedMessage.add("to continue.");
-
-        List<String> actualMessage = new ArrayList<>();
-        List<WebElement> validationMessage = getDriver().findElements(By.xpath("//span[contains(@class,'text-danger text')]//*"));
-        for (WebElement message : validationMessage) {
-            actualMessage.add(message.getText());
-        }
-        System.out.println("actualMessage: " + actualMessage);
-        System.out.println("expectedMessage: " + expectedMessage);
-        assertEquals(actualMessage, expectedMessage, "Testcase Fail");
-        
-       
-    }
-
     @Then("RoadMap chart should be displayed error message for end date is prior to start date {string}")
     public void roadmapChartShouldBeDisplayedErrorMessageForEndDateIsPriorToStartDateRow(String testCase) {
         sleep();

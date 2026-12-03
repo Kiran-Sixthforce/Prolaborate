@@ -593,7 +593,7 @@ Feature: Verifying Review Content Scenarios
 
 		And  User clear Review Diagrams Types dropdown
 		And  User select from dropdown "Prolaborate::Prolaborate"
-		Then Review Details page should display no data message "No matches found! Please try searching again."
+		Then Proper message should display for no data "No matches found! Please try searching again."
 
 	@TC45
 	Scenario: Check if the Diagrams Tab visible only when the diagrams are added in review
@@ -1498,7 +1498,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "UML::Package"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Approved"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 		And  User performs browser action Refresh
 		And  User click "Items" tab in Review Details
@@ -1552,7 +1552,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "UML::Package"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Not Yet Approved/Rejected"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 	@TC138 @TC139
 	Scenario: Validating combination of Rejected and Package filter in Items Section
@@ -1582,7 +1582,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "UML::Package"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Rejected"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 		And  User performs browser action Refresh
 		And  User click "Items" tab in Review Details
@@ -1625,7 +1625,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "BPMN2.0::BusinessProcess"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Approved"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 		And  User performs browser action Refresh
 		And  User click "Items" tab in Review Details
@@ -1667,7 +1667,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "UML::Activity"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Approved"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 		And  User performs browser action Refresh
 		And  User click "Items" tab in Review Details
@@ -1709,7 +1709,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "BPMN2.0::BusinessProcess"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Rejected"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 		And  User performs browser action Refresh
 		And  User click "Items" tab in Review Details
@@ -1751,7 +1751,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "UML::Activity"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Rejected"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 		And  User performs browser action Refresh
 		And  User click "Items" tab in Review Details
@@ -1807,7 +1807,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "BPMN2.0::BusinessProcess"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Not Yet Approved/Rejected"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 	@TC150 @TC151
 	Scenario: Validating combination of Not Approved and Diagram filter in Items Section
@@ -1849,7 +1849,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "UML::Activity"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Not Yet Approved/Rejected"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 	@TC152 @TC153
 	Scenario: Validating combination of Reviewed and Package filter in Items Section
@@ -1877,7 +1877,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "UML::Package"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Reviewed"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 		And  User performs browser action Refresh
 		And  User click "Items" tab in Review Details
@@ -1918,7 +1918,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "BPMN2.0::BusinessProcess"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Reviewed"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 		And  User performs browser action Refresh
 		And  User click "Items" tab in Review Details
@@ -1958,7 +1958,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "UML::Activity"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Reviewed"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 		And  User performs browser action Refresh
 		And  User click "Items" tab in Review Details
@@ -2012,7 +2012,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "BPMN2.0::BusinessProcess"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Not Yet Reviewed"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 	@TC160 @TC161
 	Scenario: Validating combination of Not Reviewed and Diagram filter in Items Section
@@ -2052,7 +2052,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "UML::Activity"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Not Yet Reviewed"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 	@TC162 @TC163
 	Scenario: Validating combination of Not Reviewed and Package filter in Items Section
@@ -2092,7 +2092,7 @@ Feature: Verifying Review Content Scenarios
 		And  User select from dropdown "UML::Package"
 		And  User open Review Items Status dropdown
 		And  User select from dropdown "Not Yet Reviewed"
-		Then Review Details page should display no data message "No match found! Please try searching again"
+		Then Proper message should display for no data "No match found! Please try searching again"
 
 	@TC164
 	Scenario: Check if the no of days to start count is shown correctly when the review start date is not reached

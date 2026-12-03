@@ -10,6 +10,8 @@ target/
 /build/
 *.iml
 TestData/
+# Local MDG resource files
+/src/test/resources/ms_ea_db.sql
+/src/test/resources/ms_prolaborate.sql
 /src/test/resources/my_ea_db.sql
-/src/test/resources/my_prolaborate.sql
-/src/test/resources/my_prolaborate_userinrepo.sql
+/src/test/resources/my_prolaborate_use.sql
