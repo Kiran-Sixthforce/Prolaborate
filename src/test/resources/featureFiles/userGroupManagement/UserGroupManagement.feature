@@ -285,7 +285,7 @@ Feature: User Group Management Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Pie" chart type
     And  User config single level "Pie" chart
@@ -314,7 +314,7 @@ Feature: User Group Management Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Charts" widget plus icon
+    And  User click on "Charts" widget
     And  User close the choose report window
     And  User choose "Pie" chart type
     And  User config single level "Pie" chart

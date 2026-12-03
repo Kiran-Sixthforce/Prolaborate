@@ -620,18 +620,39 @@ public class CommonUiSteps extends BaseSteps {
         getDriver().findElement(By.xpath("//th//span[text()='" + action + "']/following-sibling::div")).click();
     }
 
-    @And("^User click (AssociatedRepositories|RepositoryMembership) (edit|view) icon of \"([^\"]*)\" (Group|User)$")
+    @And("^User click (AssociatedRepositories|RepositoryMembership|Action) (edit|view|Eye) icon of \"([^\"]*)\" (Group|User|Element)$")
     public void userClickEditIconOf(String columnHeader, String buttonName, String entityName, String action2) {
         sleep();
         waitForCommonLoader();
+
+        // Check whether a visible modal is available
+        List<WebElement> modals = getDriver().findElements(By.xpath("//ngb-modal-window"));
+
+        boolean isModalDisplayed = modals.stream().anyMatch(WebElement::isDisplayed);
+
+        // Use the visible modal as the search context; otherwise use the page
+        WebElement searchContext = isModalDisplayed
+                ? modals.stream()
+                .filter(WebElement::isDisplayed)
+                .findAny().orElseThrow()
+                : getDriver().findElement(By.tagName("body"));
+
         String uiLabel = columnHeader.replaceAll("([a-z])([A-Z])", "$1 $2");
         System.out.println("Clicking " + uiLabel + " " + buttonName + " of " + entityName + " " + action2);
 
         int columnIndex = TableUtil.getColumnIndex(uiLabel);
 
-        WebElement row = waitUntilVisible(By.xpath("//tbody//tr[td//span[normalize-space()='" + entityName + "']]"));
+        By rowLocator = By.xpath(".//tbody//tr[td//span[normalize-space()='" + entityName + "']]");
 
-        row.findElement(By.xpath("./td[" + columnIndex + "]//fa-icon")).click();
+        WebElement row = searchContext.findElement(rowLocator);
+
+        // Find and click the corresponding icon
+        By iconLocator = By.xpath("./td[" + columnIndex + "]//fa-icon");
+
+        WebElement icon = row.findElement(iconLocator);
+
+        scroll(icon);
+        waitForClickable(icon).click();
     }
 
     @And("^User (enable|disable) the \"([^\"]*)\" toggle$")

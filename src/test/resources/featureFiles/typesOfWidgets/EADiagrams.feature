@@ -19,7 +19,7 @@ Feature: EADiagram Widget Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Diagrams" widget plus icon
+    And  User click on "Diagrams" widget
     And  User expand the "Enterprise Architecture Model"
     Then All packages should be shown based on section in source selection "TC01 Check if the user is shown packages added in sections"
 
@@ -34,7 +34,7 @@ Feature: EADiagram Widget Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Diagrams" widget plus icon
+    And  User click on "Diagrams" widget
     And  User click "Search" button
     Then Validate the digrams only shown in the browser
 
@@ -50,7 +50,7 @@ Feature: EADiagram Widget Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Diagrams" widget plus icon
+    And  User click on "Diagrams" widget
     And  User expand the "Enterprise Architecture Model"
     And  User expand the "Charts1"
     And  User select "Package1" from repository browser
@@ -74,7 +74,7 @@ Feature: EADiagram Widget Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Diagrams" widget plus icon
+    And  User click on "Diagrams" widget
     And  User expand the "Enterprise Architecture Model"
     And  User expand the "Charts5"
     And  User select "Diagram5" from repository browser
@@ -98,7 +98,7 @@ Feature: EADiagram Widget Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Diagrams" widget plus icon
+    And  User click on "Diagrams" widget
     And  User expand the "Enterprise Architecture Model"
     And  User expand the "Charts1"
     And  User select "Package1" from repository browser
@@ -130,7 +130,7 @@ Feature: EADiagram Widget Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Diagrams" widget plus icon
+    And  User click on "Diagrams" widget
     And  User click "Search" button
     And  User click the "01 Common Components" Diagram in the Diagram Widget table
     And  User click find option of selected item in selected item field
@@ -150,7 +150,7 @@ Feature: EADiagram Widget Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Diagrams" widget plus icon
+    And  User click on "Diagrams" widget
     And  User click "Search" button
     And  User enter "01 Brain Storming" into "Search by Name / Alias"
     And  User click "Search" button
@@ -168,7 +168,7 @@ Feature: EADiagram Widget Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Diagrams" widget plus icon
+    And  User click on "Diagrams" widget
     And  User open Type dropdown
     Then dropdown should display following values:
       | Activity           |
@@ -280,7 +280,7 @@ Feature: EADiagram Widget Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Diagrams" widget plus icon
+    And  User click on "Diagrams" widget
     And  User enter "B" into "Search by Name / Alias"
     Then "Clear filters" button should be visible
     And  User click "Clear filters" button
@@ -306,7 +306,7 @@ Feature: EADiagram Widget Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Diagrams" widget plus icon
+    And  User click on "Diagrams" widget
     And  User open Stereotype dropdown
     And  User select from dropdown "BRM::RuleFlow"
     And  User click "Search" button
@@ -328,9 +328,9 @@ Feature: EADiagram Widget Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Diagrams" widget plus icon
+    And  User click on "Diagrams" widget
     And  User click "Search" button
-    And  User click find option in table "01 Common Components"
+    And  User click Action Eye icon of "01 Common Components" Element
     Then Artifact should be highlighted in browser "01 Common Components"
 
     And  User enter "BB" into "Search by Name / Alias"
@@ -349,7 +349,7 @@ Feature: EADiagram Widget Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Diagrams" widget plus icon
+    And  User click on "Diagrams" widget
     And  User click "Search" button
     And  User click the "01 Brain Storming" Diagram in the Diagram Widget table
     And  User click "Select" in model window
