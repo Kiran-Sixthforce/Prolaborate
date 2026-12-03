@@ -330,7 +330,7 @@ Feature: EADiagram Widget Scenarios
     And  Enter the widget title "Widget1"
     And  User click on "Diagrams" widget
     And  User click "Search" button
-    And  User click find option in table "01 Common Components"
+    And  User click Action Eye icon of "01 Common Components" Element
     Then Artifact should be highlighted in browser "01 Common Components"
 
     And  User enter "BB" into "Search by Name / Alias"

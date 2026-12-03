@@ -88,7 +88,6 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		Then "Name *" input field should display error message "Unable to save the changes as the Group Name already exists!"
 
-
 	@TC13
 	Scenario: Check that there Proper breadcrumbs shown on the Create User Group page
 
@@ -675,6 +674,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  Sign out the user
 		And  Login as "testuser@mail.com"
+    And  User click on burger menu
 		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
 		And  User click on burger menu
 		And  Sign out the user

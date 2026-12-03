@@ -169,13 +169,6 @@ public class EADiagramsSteps {
                 "Filter clearing validation failed!");
     }
 
-
-    @And("User click find option in table {string}")
-    public void userClickFindOptionInTable(String diagram) {
-        waitForCommonLoader();
-        getDriver().findElement(By.xpath("//tr//td//a[contains(.,'"+diagram+"')]/ancestor::tr//td//app-datatable-action-view")).click();
-    }
-
     @Then("Table should shown proper message for no match result")
     public void tableShouldShownProperMessageForNoMatchResultRow(){
         waitForCommonLoader();
