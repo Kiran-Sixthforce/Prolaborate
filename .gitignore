@@ -10,3 +10,6 @@ target/
 /build/
 *.iml
 TestData/
+/src/test/resources/my_ea_db.sql
+/src/test/resources/my_prolaborate.sql
+/src/test/resources/my_prolaborate_userinrepo.sql
