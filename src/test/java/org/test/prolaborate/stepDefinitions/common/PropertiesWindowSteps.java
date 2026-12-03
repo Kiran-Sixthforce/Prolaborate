@@ -5,10 +5,15 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.Color;
+import org.openqa.selenium.support.ui.Select;
 import org.test.prolaborate.base.BaseSteps;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
@@ -57,38 +62,63 @@ public class PropertiesWindowSteps extends BaseSteps {
 
             WebElement valueCell = row.findElement(By.cssSelector("td:nth-child(2)"));
 
-            // Expand Show More if available
-            List<WebElement> showMoreButtons = valueCell.findElements(
-                    By.xpath(".//button[contains(normalize-space(), 'Show More')]")
+            // Handle color properties
+            List<WebElement> colorElements = valueCell.findElements(
+                    By.cssSelector("app-colorpicker input.color-pick")
             );
-
-            if (!showMoreButtons.isEmpty()) {
-                showMoreButtons.get(0).click();
-
-                waitForAppReady();
-                waitForCommonLoader();
-            }
-            // Handle properties containing linked elements
-            List<WebElement> links = valueCell.findElements(By.cssSelector("a"));
 
             List<String> actualItems;
 
-            if (!links.isEmpty()) {
-
-                actualItems = links.stream()
-                        .map(WebElement::getText)
-                        .map(String::trim)
-                        .filter(item -> !item.isEmpty())
+            if (!colorElements.isEmpty()) {
+                // Handle color properties
+                actualItems = colorElements.stream()
+                        .map(colorElement -> Color.fromString(
+                                colorElement.getCssValue("background-color")
+                        ).asHex())
                         .toList();
 
             } else {
+                // Expand Show More if available
+                List<WebElement> showMoreButtons = valueCell.findElements(
+                        By.xpath(".//button[contains(normalize-space(), 'Show More')]")
+                );
 
-                // Handle normal property values
-                String actualValue = valueCell.getText().trim();
+                if (!showMoreButtons.isEmpty()) {
+                    showMoreButtons.get(0).click();
 
-                actualItems = Arrays.stream(actualValue.split("\\R"))
-                        .map(String::trim)
-                        .filter(item -> !item.isEmpty())
+                    waitForAppReady();
+                    waitForCommonLoader();
+                }
+                // Handle properties containing linked elements
+                List<WebElement> links = valueCell.findElements(By.cssSelector("a"));
+
+                if (!links.isEmpty()) {
+
+                    actualItems = links.stream()
+                            .map(WebElement::getText)
+                            .map(String::trim)
+                            .filter(item -> !item.isEmpty())
+                            .toList();
+
+                } else {
+
+                    // Handle normal property values
+                    String actualValue = valueCell.getText().trim();
+
+                    actualItems = Arrays.stream(actualValue.split("\\R"))
+                            .map(String::trim)
+                            .filter(item -> !item.isEmpty())
+                            .toList();
+                }
+            }
+
+            List<String> comparisonExpected = expectedItems;
+
+            if (attribute.toLowerCase().contains("date")) {
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+                comparisonExpected = expectedItems.stream()
+                        .map(item -> CommonUiSteps.resolveDate(item).format(formatter))
                         .toList();
             }
 
@@ -96,16 +126,9 @@ public class PropertiesWindowSteps extends BaseSteps {
                     .sorted(String.CASE_INSENSITIVE_ORDER)
                     .toList();
 
-            List<String> sortedExpected = expectedItems.stream()
+            List<String> sortedExpected = comparisonExpected.stream()
                     .sorted(String.CASE_INSENSITIVE_ORDER)
                     .toList();
-
-            System.out.println("Attribute: " + attribute);
-            System.out.println("Expected count: " + expectedItems.size());
-            System.out.println("Expected values: " + expectedItems);
-
-            System.out.println("Actual count: " + actualItems.size());
-            System.out.println("Actual values: " + actualItems);
 
             assertEquals(sortedExpected, sortedActual, "Attribute value mismatch for: " + attribute);
 
@@ -136,7 +159,7 @@ public class PropertiesWindowSteps extends BaseSteps {
                 String actualValue = row.findElement(By.cssSelector("td:nth-child(2)")).getText();
 
                 assertTrue(actualValue.isBlank(), "Expected attribute '" + attribute
-                                + "' to be empty, but found: " + actualValue);
+                        + "' to be empty, but found: " + actualValue);
 
                 attributeFound = true;
                 break;
@@ -163,8 +186,8 @@ public class PropertiesWindowSteps extends BaseSteps {
     public void userSelectFromDropdownInPropertyWindow(String value, String propertyName) {
         waitForAppReady();
         By dropdown = By.xpath(
-                "//app-property-window//label[.//span[normalize-space()='"+propertyName+"'] " +
-                "or normalize-space()='"+propertyName+"']//following::span[@class='ng-arrow-wrapper'][1]");
+                "//app-property-window//label[.//span[normalize-space()='" + propertyName + "'] " +
+                        "or normalize-space()='" + propertyName + "']//following::span[@class='ng-arrow-wrapper'][1]");
         waitUntilVisible(dropdown);
         waitForClickable(dropdown).click();
         CommonUiSteps.selectFromDropdown(value);
@@ -207,5 +230,94 @@ public class PropertiesWindowSteps extends BaseSteps {
 
         waitForAppReady();
         waitForCommonLoader();
+    }
+
+    @And("User select the color {string} for {string} property in property window")
+    public void userSelectColorInPropertyWindow(String color, String propertyName) {
+
+        waitForAppReady();
+
+        By colorPicker = By.xpath(
+                "//app-property-window//label[.//span[normalize-space()='" +
+                        propertyName + "'] or normalize-space()='" + propertyName +
+                        "']//following::button[contains(@class,'color-pick-btn')][1]"
+        );
+
+        waitUntilVisible(colorPicker);
+        waitForClickable(colorPicker).click();
+
+        List<WebElement> presetColors = getDriver().findElements(
+                By.xpath("//div[contains(@class,'preset-colors')]/div"));
+
+        boolean colorFound = false;
+
+        for (WebElement presetColor : presetColors) {
+
+            String actualColor = Color.fromString(presetColor.getCssValue("background-color")).asHex();
+
+            if (actualColor.equalsIgnoreCase(color)) {
+                presetColor.click();
+                colorFound = true;
+                break;
+            }
+        }
+
+        assertTrue(colorFound, "Color not found in preset colors: " + color);
+    }
+
+    @And("User click date {string} for {string} property in property window")
+    public void userClickDateForPropertyInPropertyWindow(String date, String propertyName) {
+
+        waitForAppReady();
+
+        By datePicker = By.xpath(
+                "//app-property-window//div[" +
+                        "./label[.//span[normalize-space()='" + propertyName +
+                        "'] or normalize-space()='" + propertyName + "']]" +
+                        "/following-sibling::div[./app-date-picker]//button"
+        );
+
+        waitForClickable(datePicker).click();
+
+        LocalDate selectedDate = CommonUiSteps.resolveDate(date);
+
+        // Select required month
+        WebElement monthDropdown = waitUntilVisible(
+                By.cssSelector("ngb-datepicker select[aria-label='Select month']")
+        );
+
+        new Select(monthDropdown).selectByValue(
+                String.valueOf(selectedDate.getMonthValue())
+        );
+
+        // Select required year
+        WebElement yearDropdown = waitUntilVisible(
+                By.cssSelector("ngb-datepicker select[aria-label='Select year']")
+        );
+
+        new Select(yearDropdown).selectByValue(
+                String.valueOf(selectedDate.getYear())
+        );
+
+        // Select exact date
+        String ariaLabel = selectedDate.format(
+                DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy", Locale.ENGLISH)
+        );
+
+        By dateLocator = By.cssSelector(
+                "ngb-datepicker div[role='gridcell'][aria-label='" + ariaLabel + "']"
+        );
+
+        waitForClickable(dateLocator).click();
+    }
+
+    @And("User enter {string} in {string} field in property window")
+    public void userEnterInFieldInPropertyWindow(String value, String propertyName) {
+        waitForAppReady();
+        By field = By.xpath(
+                "//app-property-window//div[./label[.//span[normalize-space()='"+propertyName+"'] " +
+                        "or normalize-space()='"+propertyName+"']]" +
+                        "/following-sibling::div//*[self::input or self::textarea]");
+        waitUntilVisible(field).sendKeys(value);
     }
 }

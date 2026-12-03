@@ -15,7 +15,7 @@ import static prolaborate.utils.WaitUtils.*;
 
 public class ReportWidgetSteps {
 
-    @And("^User selects \"([^\"]*)\" from the (Report|Dashboard) selection popup")
+    @And("^User selects \"([^\"]*)\" from the (Report|Dashboard|Diagram) selection popup")
     public void userSelectsFromTheSelectionPopup(String entityName, String entityType) {
         waitForAppReady();
         waitForCommonLoader();
