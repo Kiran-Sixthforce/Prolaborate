@@ -62,7 +62,7 @@ public class MySqlDatabaseUtils implements DatabaseService {
     // =====================================================
 
     private static final String MYSQL_BINLOG =
-            "C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysqlbinlog.exe";
+            "C:\\Program Files\\MySQL\\MySQL Server 9.7\\bin\\mysqlbinlog.exe";
 
 
     // =====================================================
@@ -598,7 +598,7 @@ public class MySqlDatabaseUtils implements DatabaseService {
     @Override
     public String getEaBinlogPosition() throws Exception {
 
-        String query = "SHOW MASTER STATUS";
+        String query = "SHOW BINARY LOG STATUS";
 
         try (Connection conn = getConnectionWithRetry(ea_url, dbUser, dbPassword);
              Statement stmt = conn.createStatement();

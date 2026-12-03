@@ -17,7 +17,7 @@ Feature: Image Widget Scenarios
   @TC01
   Scenario: TC01 Check if the user can able to upload the GIF type image
 
-    And  User click on "Images" widget plus icon
+    And  User click on "Images" widget
     And  User uploads image "img.gif" in Image Widget
     And  User click "Save" in model window
     And  User click "Save" button
@@ -26,7 +26,7 @@ Feature: Image Widget Scenarios
   @TC02
   Scenario: TC02 Check if the user can able to upload the png type image
 
-    And  User click on "Images" widget plus icon
+    And  User click on "Images" widget
     And  User uploads image "test.png" in Image Widget
     And  User click "Save" in model window
     And  User click "Save" button
@@ -35,7 +35,7 @@ Feature: Image Widget Scenarios
   @TC03
   Scenario: TC03 Check if the user can upload JPG type image
 
-    And  User click on "Images" widget plus icon
+    And  User click on "Images" widget
     And  User uploads image "img.jpg" in Image Widget
     And  User click "Save" in model window
     And  User click "Save" button
@@ -44,7 +44,7 @@ Feature: Image Widget Scenarios
   @TC04
   Scenario: TC04 Check if the user can upload JPEG type image
 
-    And  User click on "Images" widget plus icon
+    And  User click on "Images" widget
     And  User uploads image "chart.jpeg" in Image Widget
     And  User click "Save" in model window
     And  User click "Save" button
@@ -53,7 +53,7 @@ Feature: Image Widget Scenarios
   @TC05 @TC06
   Scenario: Check if the user is not allowed to upload the unsupported image type and documents
 
-    And  User click on "Images" widget plus icon
+    And  User click on "Images" widget
     And  User uploads image "test.tiff" in Image Widget
     And  User click "Save" in model window
     Then User can unable to upload the image
@@ -61,7 +61,7 @@ Feature: Image Widget Scenarios
 
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  User click on "Images" widget plus icon
+    And  User click on "Images" widget
     And  User uploads image "chart.pdf" in Image Widget
     And  User click "Save" in model window
     Then User can unable to upload the image
@@ -69,7 +69,7 @@ Feature: Image Widget Scenarios
   @TC07 @TC08
   Scenario: Check if the user is able to add the image widget with SSL enabled website and website without SSL
 
-    And  User click on "Images" widget plus icon
+    And  User click on "Images" widget
     And  User uploads image "test.png" in Image Widget
     And  User enter "https://sparxsystems.com/prolaborate/resources/v4/documentation/add-repositories" into "Link"
     And  User click "Save" in model window
@@ -84,7 +84,7 @@ Feature: Image Widget Scenarios
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  Enter the widget title "Widget1"
-    And  User click on "Images" widget plus icon
+    And  User click on "Images" widget
     And  User uploads image "test.png" in Image Widget
     And  User enter "http://localhost/Account/Login?" into "Link"
     And  User click "Save" in model window
@@ -95,7 +95,7 @@ Feature: Image Widget Scenarios
   @TC09
   Scenario: TC09 Check if the click on image loads the website in new tab if link is added
 
-    And  User click on "Images" widget plus icon
+    And  User click on "Images" widget
     And  User uploads image "test.png" in Image Widget
     And  User enter "https://sparxsystems.com/prolaborate/resources/v4/documentation/add-repositories" into "Link"
     And  User click "Save" in model window
@@ -106,7 +106,7 @@ Feature: Image Widget Scenarios
   @TC10 @TC11
   Scenario: Check if the upload image file and added link is visible in the edit view
 
-    And  User click on "Images" widget plus icon
+    And  User click on "Images" widget
     And  User uploads image "test.png" in Image Widget
     And  User enter "https://sparxsystems.com/prolaborate/resources/v4/documentation/add-repositories" into "Link"
     And  User click "Save" in model window
@@ -119,7 +119,7 @@ Feature: Image Widget Scenarios
   @TC12 @TC13
     Scenario: Check if the user is able to change the image and URL in update
 
-    And  User click on "Images" widget plus icon
+    And  User click on "Images" widget
     And  User uploads image "test.png" in Image Widget
     And  User enter "http://localhost/Account/Login?" into "Link"
     And  User click "Save" in model window
@@ -140,7 +140,7 @@ Feature: Image Widget Scenarios
   @TC14
   Scenario: TC14 Check if the user is able to insert the image using image URL alone from google
 
-    And  User click on "Images" widget plus icon
+    And  User click on "Images" widget
     And  User enter "https://sparxsystems.com/prolaborate/wp-content/uploads/2025/11/Prolaborate-og-image.webp" into "Link"
     And  User click "Save" in model window
     Then User not able to insert the image using image URL alone

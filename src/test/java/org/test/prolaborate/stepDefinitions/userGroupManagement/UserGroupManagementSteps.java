@@ -667,6 +667,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("Validate user should have all repository menu access except {string} {string}")
     public void validateUserShouldHaveAllRepositoryMenuAccessExcept(String removedAccess, String testCase) {
+        waitForAppReady();
         waitForCommonLoader();
         System.out.println("Removed Access is " + removedAccess);
         System.out.println(testCase);
@@ -674,7 +675,6 @@ public class UserGroupManagementSteps extends BaseSteps {
         List<String> expectedRepositoryAccesses = repositorySettingsMenu();
         List<String> expected = expectedRepositoryAccesses.stream().filter(value -> !value.equals(removedAccess)).toList();
         System.out.println(expected);
-        getDriver().findElement(By.id("dropdownManual")).click();
         List<WebElement> repositoryAccesses = getDriver().findElements(By.xpath("//h4[text()='Repository Configuration']/..//following-sibling::div//a/div[1]"));
         for (WebElement repositoryAccess : repositoryAccesses) {
             System.out.println(repositoryAccess.getText());
@@ -1373,6 +1373,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("Validate if uncheck the repository then selected dashboard should be removed automatically {string} {string}")
     public void validateIfUncheckTheRepositoryThenSelectedDashboardShouldBeRemovedAutomatically(String selectedRepositories, String TestCase) {
+        waitForAppReady();
         waitForCommonLoader();
         System.out.println(TestCase);
         String[] expectedRepositories = selectedRepositories.split(",");
