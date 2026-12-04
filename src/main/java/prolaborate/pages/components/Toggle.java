@@ -32,7 +32,6 @@ public enum Toggle {
     REQUIRE_STATUS("Require Status", "requireStatus"),
     DASHBOARD_STATUS("Dashboard Status", "dashStatus"),
     EDIT_DESIGNER_FROM_REFERENCE("Edit Designer From Reference", "editDesigner"),
-    TECHNOLOGY_PROPERTIES_GROUP("Technology Properties Group", "mdgTechnologyProperties"),
     CHOOSE_CUSTOM_COLORS("Choose Custom Colors", "chooseCustomColors"),
     OCA("OCA", "RepositorySharing"),
     APPLY_RECURSIVELY("Apply recursively", "undefined"),
@@ -59,21 +58,29 @@ public enum Toggle {
 
     // MDG toggles
     MDG_STATUS("MDG Status","addMDGActive"),
-    MDG_TECHNOLOGY_PROPERTIES_GROUP("Technology Properties Group","MDGTechnology"),
+    TECHNOLOGY_PROPERTIES_GROUP("Technology Properties Group", "mdgTechnologyProperties", "MDGTechnology"),
     INHERITED_PROPERTIES_GROUP("Inherited Properties Group","MDGInherited"),
     PROPERTIES_OF_BASE_STEREOTYPE("Properties of Base Stereotype","MDGStereotype");
 
 
     private final String displayName;
-    private final String id;
+    private final List<String> ids;
 
-    Toggle(String displayName, String id) {
+    Toggle(String displayName, String... ids) {
         this.displayName = displayName;
-        this.id = id;
+        this.ids = Arrays.asList(ids);
     }
 
     public String getId() {
-        return id;
+        return ids.get(0);
+    }
+
+    public List<String> getIds() {
+        return ids;
+    }
+
+    public String getDisplayName() {
+        return displayName;
     }
 
     public static Toggle fromDisplayName(String name) {
