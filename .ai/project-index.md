@@ -73,13 +73,13 @@
 ### TestRunner — `org.test.prolaborate.runnerClass.TestRunner`
 `src/test/java/org/test/prolaborate/runnerClass/TestRunner.java` — `extends AbstractTestNGCucumberTests`.
 
-Current `@CucumberOptions` **as checked in** — note it is narrowed to a single feature file and a single tag:
+Current `@CucumberOptions` **as checked in**:
 ```java
-features = "src/test/resources/featureFiles/reviews/create/FillReview.feature"
+features = ""
 glue     = {"org.test.prolaborate.stepDefinitions", "org.test.prolaborate.hooks"}
 plugin   = {"pretty", "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"}
 dryRun   = false
-tags     = "@TC13"
+tags     = ""
 ```
 > To run anything else, widen `features` (e.g. to `src/test/resources/featureFiles`) and change `tags`. Newly generated feature files will **not** execute under the configuration above.
 
@@ -109,14 +109,7 @@ tags     = "@TC13"
 - `boolean contains(String key)`
 - `void clear()`
 
-### DatabaseService (interface) — `prolaborate.core.db.DatabaseService`
-`src/main/java/prolaborate/core/db/DatabaseService.java` — Strategy interface for smart DB restore; implemented by both DB utils. All methods `throws Exception`.
-- `String getCurrentDbTimestamp()`
-- `List<String> getModifiedTables(String startTime)`
-- `void smartRestore(List<String> modifiedTables)`
-- `void updateObjectProperty(String objectId, String propertyName, String value)` — generic EA object-property writer; the reusable hook for any `@EA_DB_Update` data seeding
-
-### DatabaseFactory — `prolaborate.core.db.DatabaseFactory`
+### DatabaseService (interface) — `prolaborate.core.db.DatabaseService`\n`src/main/java/prolaborate/core/db/DatabaseService.java` — strategy for Prolaborate and EA restore. All methods throw `Exception`.\n- `String getCurrentDbTimestamp()`\n- `List<String> getProlaborateModifiedTables(String startTime)`\n- `void prolaborateSmartRestore(List<String> modifiedTables)`\n- `void updateObjectProperty(String objectId, String propertyName, String value)`\n- `String getEaBinlogPosition()`\n- `List<String> getEaModifiedTables(String startPosition, String endPosition)`\n- `void eaSmartRestore(List<String> modifiedTables)`\n\n### DatabaseFactory — `prolaborate.core.db.DatabaseFactory`
 `src/main/java/prolaborate/core/db/DatabaseFactory.java` — Factory returning a cached singleton `DatabaseService` (MSSQL vs MySQL) per `db.type` config.
 - `static synchronized DatabaseService getDatabaseService()`
 
