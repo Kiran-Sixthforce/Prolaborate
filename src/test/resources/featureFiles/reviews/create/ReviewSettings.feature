@@ -87,7 +87,7 @@ Feature: Scenarios of Review Default
 		And  User open "Test Repository" Repository in Repositories page
 		And  User click top menu "Reviews"
 		And  User click "Create Review" button
-		Then "Review and Approval process start on different dates" toggle should be disabled
+		Then "Review and Approval process start on different dates" toggle should be OFF
 
 	@TC10
 	Scenario: Check if the "Approval Dates" toggle on existing Review don't show any changes when the "Approval Process Starts Separately" toggle is set ON/Off
@@ -101,28 +101,28 @@ Feature: Scenarios of Review Default
 		And  User click top menu "Reviews"
 		And  User open actions for review "Test"
 		And  User click "Edit" button
-		Then "Review and Approval process start on different dates" toggle should be disabled
+		Then "Review and Approval process start on different dates" toggle should be OFF
 
 	@TC11
 	Scenario: Check if the "Archive Reviews when Closed" toggle is by default set to OFF in the "Review Settings"
 
 		When User click on burger menu
 		And  User click on the "Review Defaults" option under Portal Settings
-		Then "Archive Reviews when Closed" toggle should be disabled
+		Then "Archive Reviews when Closed" toggle should be OFF
 
 	@TC14 @TC15
 	Scenario: Check if the "Invite Contributors" toggle on create review  is enabled when the "Invite Users" option is enabled in the Review Settings
 
 		And  User click on burger menu
 		And  User click on the "Review Defaults" option under Portal Settings
-		Then "Allow Review participants to invite others" toggle should be enable
+		Then "Allow Review participants to invite others" toggle should be ON
 
 		And  User click prolaborate header
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Reviews" option under Repository Configuration
 		And  User click "Create Review" button
-		Then "Invite" toggle should be enable
+		Then "Invite" toggle should be ON
 		And  User enter "TestReview" into "Review Name *"
 		And  Select a To Date "Tomorrow"
 		And  User click "Next" button
@@ -145,14 +145,14 @@ Feature: Scenarios of Review Default
 		And  User click on the "Reviews" option under Repository Configuration
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then "Invite" toggle should be enable
+		Then "Invite" toggle should be ON
 		And  User click "Next" button
 		And  User click "Next" button
 		Then "Invite Contributors" button should be enable
 		And  User click "Cancel" button
 
 		And  User click "Create Review" button
-		Then "Invite" toggle should be disabled
+		Then "Invite" toggle should be OFF
 		And  User enter "TestReview" into "Review Name *"
 		And  Select a To Date "Tomorrow"
 		And  User click "Next" button
@@ -165,14 +165,14 @@ Feature: Scenarios of Review Default
 
 		And  User click on burger menu
 		And  User click on the "Review Defaults" option under Portal Settings
-		Then "Enable Email Notifications" toggle should be disabled
+		Then "Enable Email Notifications" toggle should be OFF
 
 		And  User click prolaborate header
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Reviews" option under Repository Configuration
 		And  User click "Create Review" button
-		Then "Notifications" toggle should be disabled
+		Then "Notifications" toggle should be OFF
 		And  User enter "TestReview" into "Review Name *"
 		And  Select a To Date "Tomorrow"
 		And  User click "Next" button
@@ -193,11 +193,11 @@ Feature: Scenarios of Review Default
 		And  User click on the "Reviews" option under Repository Configuration
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then "Notifications" toggle should be disabled
+		Then "Notifications" toggle should be OFF
 		And  User click "Cancel" button
 
 		And  User click "Create Review" button
-		Then "Notifications" toggle should be enable
+		Then "Notifications" toggle should be ON
 
 	@TC18
 	Scenario: Check if the Review Defaults Learn More Links redirects to the Documentation Page

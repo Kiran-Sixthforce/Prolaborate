@@ -1185,8 +1185,8 @@ Feature: User Group Management Scenarios
 		And  Give Repository "Test Repository" access to group
 		And  Give Repository "Test Repository2" access to group
 		And  User click "Save" button
-		Then Validate associated Repositories column of respective group should contain more link "testUserGroup" "Verify that associated Repositories column for respective group contain 'more' link if multiple repository is associated"
-		Then Validate associated repositories list popup window should be appeared when click more link "testUserGroup" "Test Repository,Test Repository2" "Verify that associated Repositories column for respective group contain 'more' link if multiple repository is associated"
+		Then AssociatedRepositories column of respective group should contain more link "testUserGroup"
+		Then AssociatedRepositories list popup window should be appeared when click more link "testUserGroup" "Test Repository,Test Repository2"
 
 	@TC112 @TC113 @TC114
 	Scenario: Validating Edit icon of associated repositories column
@@ -1386,8 +1386,8 @@ Feature: User Group Management Scenarios
 		And  Give Repository "Test Repository" access to group
 		And  Give Repository "Test Repository2" access to group
 		And  User click "Save" in model window
-		Then Validate associated Repositories column of respective group should contain more link "testUserGroup" "Verify that associated repositories list popup window displayed when click 'more' link"
-		Then Validate associated repositories list popup window should be appeared when click more link "testUserGroup" "Test Repository,Test Repository2" "Verify that associated repositories list popup window displayed when click 'more' link"
+		Then AssociatedRepositories column of respective group should contain more link "testUserGroup"
+		Then AssociatedRepositories list popup window should be appeared when click more link "testUserGroup" "Test Repository,Test Repository2"
 
 	@TC135
 	Scenario: Check that users of that user group is added in assigned repository via repository membership
