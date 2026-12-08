@@ -46,6 +46,28 @@ public class CommonUiSteps extends BaseSteps {
     public static LocalDate selectedFromDate;
     public static LocalDate selectedToDate;
 
+    private String getToggleId(String toggleName) {
+
+        Toggle toggle = Toggle.fromDisplayName(toggleName);
+
+        for (String id : toggle.getIds()) {
+
+            List<WebElement> elements =
+                    getDriver().findElements(By.id(id));
+
+            for (WebElement element : elements) {
+                if (element.isDisplayed()) {
+                    return id;
+                }
+            }
+        }
+
+        throw new NoSuchElementException(
+                "Toggle not found in the current UI: "
+                        + toggle.getDisplayName()
+                        + ". Checked IDs: " + toggle.getIds());
+    }
+
     @ParameterType(".+")
     public Dropdown dropdown(String value) {
         return Arrays.stream(Dropdown.values())
@@ -724,7 +746,7 @@ public class CommonUiSteps extends BaseSteps {
 
         waitForAppReady();
 
-        String toggleId = Toggle.fromDisplayName(toggleName).getId();
+        String toggleId = getToggleId(toggleName);
         boolean shouldEnable = action.equalsIgnoreCase("enable");
 
         WebElement toggle = waitUntilVisible(By.id(toggleId));
@@ -1299,21 +1321,29 @@ public class CommonUiSteps extends BaseSteps {
         assertFalse(mailReceived, "Email notification was unexpectedly received for: " + recipient);
     }
 
-    @Then("{string} toggle should be disabled")
-    public void toggleShouldBeDisabled(String toggleName) {
+    @Then("^\"([^\"]*)\" toggle should be (ON|OFF)$")
+    public void toggleShouldBeInExpectedState(String toggleName, String expectedState) {
         waitForAppReady();
-        String toggleId = Toggle.fromDisplayName(toggleName).getId();
+
+        String toggleId = getToggleId(toggleName);
         boolean selected = waitUntilVisible(By.id(toggleId)).isSelected();
-        assertFalse(selected, "Toggle is not disabled");
+
+        boolean expected = expectedState.equalsIgnoreCase("ON");
+
+        assertEquals(selected, expected, toggleName + " toggle state mismatch. Expected: " + expectedState);
 
     }
 
-    @Then("{string} toggle should be enable")
-    public void toggleShouldBeEnable(String toggleName) {
+    @Then("^\"([^\"]*)\" toggle should be (Enabled|Disabled)$")
+    public void toggleShouldBeInExpectedEnabledState(String toggleName, String expectedState) {
         waitForAppReady();
-        String toggleId = Toggle.fromDisplayName(toggleName).getId();
-        boolean selected = waitUntilVisible(By.id(toggleId)).isSelected();
-        assertTrue(selected, "Toggle is not Enable");
+
+        String toggleId = getToggleId(toggleName);
+        boolean enabled = waitUntilVisible(By.id(toggleId)).isEnabled();
+
+        boolean expected = expectedState.equalsIgnoreCase("Enabled");
+
+        assertEquals(enabled, expected,toggleName + "Toggle interactivity mismatch. Expected: " + expectedState);
 
     }
 
@@ -1456,16 +1486,21 @@ public class CommonUiSteps extends BaseSteps {
                 .map(e -> e.getText().trim())
                 .toList();
 
+        System.out.println(actualHeaders);
         // Validate expected headers
         for (String header : expectedHeaders) {
-            assertTrue(actualHeaders.contains(header), "Missing column: " + header + " in " + tableName);
+            assertTrue(
+                    actualHeaders.stream()
+                            .anyMatch(actual -> actual.equalsIgnoreCase(header.trim())),
+                    "Missing column: " + header + " in " + tableName
+            );
         }
 
         // Track expected rows already validated
         Set<Integer> matchedRows = new HashSet<>();
 
         // Validate current page first
-        validateCurrentPage(table, expectedRows, expectedHeaders, actualHeaders, matchedRows);
+        validateCurrentPage(tableLocator, expectedRows, expectedHeaders, actualHeaders, matchedRows);
 
         // If all rows are found, stop immediately
         if (matchedRows.size() == expectedRows.size()) {
@@ -1478,15 +1513,23 @@ public class CommonUiSteps extends BaseSteps {
         List<WebElement> paginators = pTable.findElements(paginatorLocator);
 
         if (!paginators.isEmpty()) {
-            selectPageSize(pTable, 50);
+            selectPageSize(tableLocator, 50);
 
             // Validate again after changing page size
             table = getDriver().findElement(tableLocator);
 
-            validateCurrentPage(table, expectedRows, expectedHeaders, actualHeaders, matchedRows);
+            pTable = table.findElement(
+                    By.xpath("./ancestor::p-table[1]"));
+
+            validateCurrentPage(tableLocator, expectedRows, expectedHeaders, actualHeaders, matchedRows);
 
             // Navigate through remaining pages
             while (matchedRows.size() < expectedRows.size()) {
+
+                table = getDriver().findElement(tableLocator);
+
+                pTable = table.findElement(
+                        By.xpath("./ancestor::p-table[1]"));
 
                 WebElement paginator = pTable.findElement(paginatorLocator);
 
@@ -1504,19 +1547,30 @@ public class CommonUiSteps extends BaseSteps {
 
                 // Wait until page changes
                 waitUntil(() -> {
-                    List<WebElement> currentPages =
-                            pTable.findElements(By.cssSelector(
-                                    "p-paginator button[aria-current='page']"));
+                    try {
+                        WebElement latestTable =
+                                getDriver().findElement(tableLocator);
 
-                    return !currentPages.isEmpty()
-                            && !currentPages.get(0).getAttribute("aria-label")
-                            .equals(currentPage);
+                        WebElement latestPTable = latestTable.findElement(
+                                By.xpath("./ancestor::p-table[1]"));
+
+                        List<WebElement> currentPages =
+                                latestPTable.findElements(By.cssSelector(
+                                        "p-paginator button[aria-current='page']"));
+
+                        return !currentPages.isEmpty()
+                                && !currentPages.get(0).getAttribute("aria-label")
+                                .equals(currentPage);
+
+                    } catch (StaleElementReferenceException e) {
+                        return false;
+                    }
                 });
 
                 // Refresh table reference after pagination
                 table = getDriver().findElement(tableLocator);
 
-                validateCurrentPage(table, expectedRows, expectedHeaders, actualHeaders, matchedRows);
+                validateCurrentPage(tableLocator, expectedRows, expectedHeaders, actualHeaders, matchedRows);
             }
         }
 
@@ -1542,42 +1596,117 @@ public class CommonUiSteps extends BaseSteps {
                 "Successfully validated " + matchedRows.size() + " expected rows in " + tableName + " Table");
     }
 
-    private void validateCurrentPage(WebElement table, List<Map<String, String>> expectedRows,
+    private void validateCurrentPage(By tableLocator,
+                                     List<Map<String, String>> expectedRows,
                                      List<String> expectedHeaders,
                                      List<String> actualHeaders,
                                      Set<Integer> matchedRows) {
 
-        List<WebElement> actualRows = table.findElements(By.xpath(".//tbody/tr[td]"));
+        List<List<String>> actualData = new ArrayList<>();
 
+        // Retry if Angular/PrimeNG refreshes the table during reading
+        int maxAttempts = 3;
+
+        for (int attempt = 1; attempt <= maxAttempts; attempt++) {
+            try {
+                actualData.clear();
+
+                WebElement table = getDriver().findElement(tableLocator);
+
+                List<WebElement> actualRows =
+                        table.findElements(By.xpath(".//tbody/tr[td]"));
+
+                for (WebElement row : actualRows) {
+
+                    List<WebElement> cells =
+                            row.findElements(By.xpath("./td"));
+
+                    List<String> rowData = new ArrayList<>();
+
+                    for (WebElement cell : cells) {
+                        rowData.add(cell.getText().trim()
+                                .replaceAll("\\.{3}$", "")
+                                .trim());
+                    }
+
+                    actualData.add(rowData);
+                }
+
+                // Snapshot completed successfully
+                // Print all available rows for debugging
+                System.out.println("\n========== TABLE DEBUG ==========");
+
+                for (List<String> row : actualData) {
+
+                    Map<String, String> rowData = new LinkedHashMap<>();
+
+                    for (int i = 0; i < actualHeaders.size() && i < row.size(); i++) {
+                        rowData.put(actualHeaders.get(i), row.get(i));
+                    }
+
+                    System.out.println("Actual Row: " + rowData);
+                }
+
+                System.out.println("=================================\n");
+                break;
+
+            } catch (StaleElementReferenceException e) {
+
+                if (attempt == maxAttempts) {
+                    throw e;
+                }
+
+                waitForAppReady();
+                waitForCommonLoader();
+
+                System.out.println(
+                        "Table refreshed while reading. Retrying page validation: "
+                                + attempt + "/" + maxAttempts);
+            }
+        }
+
+        // Compare snapshot against expected rows
         for (int i = 0; i < expectedRows.size(); i++) {
 
-            // Skip rows already validated on previous pages
-            if (matchedRows.contains(i)) continue;
+            if (matchedRows.contains(i)) {
+                continue;
+            }
 
             Map<String, String> expected = expectedRows.get(i);
 
-            for (WebElement actualRow : actualRows) {
-
-                List<WebElement> cells = actualRow.findElements(By.xpath("./td"));
+            for (List<String> actualRow : actualData) {
 
                 boolean rowMatched = true;
 
                 for (String columnName : expectedHeaders) {
 
-                    int columnIndex = actualHeaders.indexOf(columnName);
+                    // Find column index using case-insensitive comparison
+                    int columnIndex = -1;
 
-                    if (columnIndex >= cells.size()) {
+                    for (int j = 0; j < actualHeaders.size(); j++) {
+                        if (actualHeaders.get(j).trim()
+                                .equalsIgnoreCase(columnName.trim())) {
+                            columnIndex = j;
+                            break;
+                        }
+                    }
+
+                    if (columnIndex < 0 || columnIndex >= actualRow.size()) {
                         rowMatched = false;
                         break;
                     }
 
-                    String expectedValue = Objects.toString(
-                            expected.get(columnName), "").trim();
-
-                    String actualValue = cells.get(columnIndex)
-                            .getText().trim()
-                            .replaceAll("\\.{3}$", "")
+                    // Find expected value using case-insensitive key comparison
+                    String expectedValue = expected.entrySet().stream()
+                            .filter(entry -> entry.getKey().trim()
+                                    .equalsIgnoreCase(columnName.trim()))
+                            .map(Map.Entry::getValue)
+                            .filter(Objects::nonNull)
+                            .findFirst()
+                            .orElse("")
                             .trim();
+
+                    String actualValue = actualRow.get(columnIndex).trim();
 
                     if (!actualValue.equals(expectedValue)) {
                         rowMatched = false;
@@ -1593,26 +1722,46 @@ public class CommonUiSteps extends BaseSteps {
         }
     }
 
-    private void selectPageSize(WebElement pTable, int pageSize) {
+    private void selectPageSize(By tableLocator, int pageSize) {
 
-        By pageSizeLocator = By.cssSelector("p-paginator span[role='combobox'][aria-label='Rows per page']");
+        By pageSizeLocator = By.cssSelector(
+                "p-paginator span[role='combobox'][aria-label='Rows per page']");
+
+        WebElement table = getDriver().findElement(tableLocator);
+
+        WebElement pTable = table.findElement(
+                By.xpath("./ancestor::p-table[1]"));
 
         WebElement pageSizeDropdown = pTable.findElement(pageSizeLocator);
 
-        // No need to change if already set to 50
-        if (pageSizeDropdown.getText().trim().equals(String.valueOf(pageSize))) return;
+        if (pageSizeDropdown.getText().trim()
+                .equals(String.valueOf(pageSize))) {
+            return;
+        }
 
         pageSizeDropdown.click();
 
-        // Select 50 from PrimeNG overlay
-        By optionLocator = By.xpath("//*[@role='option' and normalize-space(.)='" + pageSize + "']");
+        By optionLocator = By.xpath(
+                "//*[@role='option' and normalize-space(.)='" + pageSize + "']");
 
-        WebElement option = waitForClickable(optionLocator);
+        waitForClickable(optionLocator).click();
 
-        option.click();
+        waitUntil(() -> {
+            try {
+                WebElement latestTable =
+                        getDriver().findElement(tableLocator);
 
-        // Wait until page size is updated
-        waitUntil(() -> pTable.findElement(pageSizeLocator).getText().trim().equals(String.valueOf(pageSize)));
+                WebElement latestPTable = latestTable.findElement(
+                        By.xpath("./ancestor::p-table[1]"));
+
+                return latestPTable.findElement(pageSizeLocator)
+                        .getText().trim()
+                        .equals(String.valueOf(pageSize));
+
+            } catch (StaleElementReferenceException e) {
+                return false;
+            }
+        });
     }
 
     @Then("User validates the {string} table should not contain")
@@ -1669,9 +1818,7 @@ public class CommonUiSteps extends BaseSteps {
         Set<Integer> matchedRows = new HashSet<>();
 
         // Validate current page
-        validateCurrentPage(
-                table, expectedRows, expectedHeaders,
-                actualHeaders, matchedRows);
+        validateCurrentPage(tableLocator, expectedRows, expectedHeaders, actualHeaders, matchedRows);
 
         // Fail immediately if any expected row is found
         assertFalse(!matchedRows.isEmpty(),
@@ -1687,14 +1834,15 @@ public class CommonUiSteps extends BaseSteps {
         if (!paginators.isEmpty()) {
 
             // Change page size to 50
-            selectPageSize(pTable, 50);
+            selectPageSize(tableLocator, 50);
 
             table = getDriver().findElement(tableLocator);
 
+            pTable = table.findElement(
+                    By.xpath("./ancestor::p-table[1]"));
+
             // Validate after changing page size
-            validateCurrentPage(
-                    table, expectedRows, expectedHeaders,
-                    actualHeaders, matchedRows);
+            validateCurrentPage(tableLocator, expectedRows, expectedHeaders, actualHeaders, matchedRows);
 
             assertFalse(!matchedRows.isEmpty(),
                     "Unexpected rows found in " + tableName
@@ -1705,8 +1853,12 @@ public class CommonUiSteps extends BaseSteps {
             // Navigate through remaining pages
             while (true) {
 
-                WebElement paginator =
-                        pTable.findElement(paginatorLocator);
+                table = getDriver().findElement(tableLocator);
+
+                pTable = table.findElement(
+                        By.xpath("./ancestor::p-table[1]"));
+
+                WebElement paginator = pTable.findElement(paginatorLocator);
 
                 WebElement nextButton = paginator.findElement(
                         By.cssSelector("button[aria-label='Next Page']"));
@@ -1726,22 +1878,30 @@ public class CommonUiSteps extends BaseSteps {
 
                 // Wait until page changes
                 waitUntil(() -> {
-                    List<WebElement> currentPages =
-                            pTable.findElements(By.cssSelector(
-                                    "p-paginator button[aria-current='page']"));
+                    try {
+                        WebElement latestTable =
+                                getDriver().findElement(tableLocator);
 
-                    return !currentPages.isEmpty()
-                            && !currentPages.get(0)
-                            .getAttribute("aria-label")
-                            .equals(currentPage);
+                        WebElement latestPTable = latestTable.findElement(
+                                By.xpath("./ancestor::p-table[1]"));
+
+                        List<WebElement> currentPages =
+                                latestPTable.findElements(By.cssSelector(
+                                        "p-paginator button[aria-current='page']"));
+
+                        return !currentPages.isEmpty()
+                                && !currentPages.get(0).getAttribute("aria-label")
+                                .equals(currentPage);
+
+                    } catch (StaleElementReferenceException e) {
+                        return false;
+                    }
                 });
 
                 // Refresh table reference
                 table = getDriver().findElement(tableLocator);
 
-                validateCurrentPage(
-                        table, expectedRows, expectedHeaders,
-                        actualHeaders, matchedRows);
+                validateCurrentPage(tableLocator, expectedRows, expectedHeaders, actualHeaders, matchedRows);
 
                 // Fail if any unexpected row is found
                 assertFalse(!matchedRows.isEmpty(),
@@ -2016,5 +2176,20 @@ public class CommonUiSteps extends BaseSteps {
 
         waitUntilVisible(By.cssSelector("app-diagram-view div[aria-label='ProlTask1']"));
         waitForClickable(By.cssSelector("app-diagram-view div[aria-label='ProlTask1']")).click();
+    }
+
+    @Then("{string} toggle state label should be {string}")
+    public void toggleStateLabelText(String toggleName, String expectedStateLabel) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        String toggleId = getToggleId(toggleName);
+
+        String actualStateLabel = getDriver()
+                .findElement(By.xpath("//div[.//app-switch//input[@id='"+toggleId+"']]/following-sibling::span"))
+                .getText()
+                .trim();
+
+        assertEquals(actualStateLabel, expectedStateLabel);
     }
 }

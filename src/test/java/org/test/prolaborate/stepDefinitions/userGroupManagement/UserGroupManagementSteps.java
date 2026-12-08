@@ -1124,27 +1124,42 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Selected Repository is shown Associated Repositories column \n--->TestCase Pass<---");
     }
 
-    @Then("Validate associated Repositories column of respective group should contain more link {string} {string}")
-    public void validateAssociatedRepositoriesColumnOfRespectiveGroupShouldContainMoreLink(String GroupName, String TestCase) {
+    @Then("^(AssociatedRepositories|AssignedUserGroups) column of respective group should contain more link \"([^\"]*)\"$")
+    public void respectiveColumnOfRow(String columnHeader, String entityName) {
         waitForCommonLoader();
-        System.out.println(TestCase);
-        WebElement columnValue = getDriver().findElement(By.xpath("//td[contains(.,'" + GroupName + "')]/following-sibling::td[1]"));
-        System.out.println("Displayed in Associated Repositories column of " + GroupName + " Group is - " + columnValue.getText());
-        assertTrue(columnValue.getText().endsWith("+1 more"), "Associated Repositories column not contain more link when multiple repository is assigned\n--->TestCase Fail<---");
-        System.out.println("Associated Repositories column contain more link when multiple repository is assigned\n--->TestCase Pass<---");
+
+        String uiLabel = columnHeader.replaceAll("([a-z])([A-Z])", "$1 $2");
+        int columnIndex = TableUtil.getColumnIndex(uiLabel);
+        By rowLocator = By.xpath(".//tbody//tr[td//span[normalize-space()='" + entityName + "']]");
+        WebElement row = getDriver().findElement(rowLocator);
+
+        By cellLocator = By.xpath("./td[" + columnIndex + "]");
+
+        WebElement value = row.findElement(cellLocator);
+        assertTrue(value.getText().endsWith("+1 more"));
+
     }
 
-    @Then("Validate associated repositories list popup window should be appeared when click more link {string} {string} {string}")
-    public void validateAssociatedRepositoriesListPopupWindowShouldBeAppearedWhenClickMoreLink(String groupName, String repositories, String testCase) {
+    @Then("^(AssociatedRepositories|AssignedUserGroups) list popup window should be appeared when click more link \"([^\"]*)\" \"([^\"]*)\"$")
+    public void respectiveColumnOfRow(String columnHeader, String entityName, String expectedEntityName) {
         waitForCommonLoader();
-        System.out.println(testCase);
-        String[] expected = repositories.split(",");
+
+        String uiLabel = columnHeader.replaceAll("([a-z])([A-Z])", "$1 $2");
+        int columnIndex = TableUtil.getColumnIndex(uiLabel);
+        By rowLocator = By.xpath("//tbody//tr[td//span[normalize-space()='" + entityName + "']]");
+        WebElement row = getDriver().findElement(rowLocator);
+
+        String[] expected = expectedEntityName.split(",");
         List<String> expectedList = new ArrayList<>(Arrays.asList(expected));
         List<String> actualList = new ArrayList<>();
 
-        getDriver().findElement(By.xpath("//td[contains(.,'" + groupName + "')]/following-sibling::td[1]//a[contains(.,'more')]")).click();
+        By cellLocator = By.xpath("./td[" + columnIndex + "]//a[contains(text(),'more')]");
+        WebElement locatorForClick = row.findElement(cellLocator);
+        waitForClickable(locatorForClick).click();
+
         WebElement popUpWindow = getDriver().findElement(By.xpath("//ngb-modal-window"));
-        assertTrue(popUpWindow.isDisplayed(), "Repository list PopUp Window not appeared\n--->TestCase Fail<---");
+        assertTrue(popUpWindow.isDisplayed(), "PopUp Window not appeared");
+
         List<WebElement> repositoriesList = getDriver().findElements(By.xpath("//ngb-modal-window//app-list-basic//span[text()]"));
         for (WebElement repository : repositoriesList) {
             String text = repository.getText();
@@ -1152,9 +1167,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         }
         sort(expectedList);
         sort(actualList);
-        assertEquals(actualList, expectedList, "Repositories not Listed\n--->TestCase Fail<---");
-        System.out.println("Associated Repositories Listed Properly \n--->TestCase Pass<---");
-
+        assertEquals(actualList, expectedList);
     }
 
     @Then("Validate edit icon should be shown in associated repositories column for all groups {string}")

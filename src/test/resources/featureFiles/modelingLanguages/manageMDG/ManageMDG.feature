@@ -128,7 +128,7 @@ Feature: Add, Delete, Update MDG Testcases
 		And  User select Upload MDG radio button
 		And  User uploads the modeling language file "TestTeam.xml"
 		And  User enter "TestTeam" into "Name *"
-		And  User disable the "MDG_TECHNOLOGY_PROPERTIES_GROUP" toggle
+		And  User disable the "Technology Properties Group" toggle
 		And  User click "Save" button
 		Then MDG added success modal should be displayed for "TestTeam"
 		And  Close Configure window
@@ -179,7 +179,7 @@ Feature: Add, Delete, Update MDG Testcases
 		And  User click "Save" button
 		Then MDG added success modal should be displayed for "ArchiMate2"
 		And  User click "Configure Stereotypes" button
-		Then User should be redirected to the Stereotypes page
+		Then User should be redirected to the Stereotypes page "Default Profile"
 
 	@TC24
 	Scenario: Verify Technology Attributes appear under "Other Attributes" after MDG deletion.

@@ -40,7 +40,8 @@ public enum Dropdown {
     REVIEW_DIAGRAMS_TYPES("Review Diagrams Types", "review-diagrams-type-multiselect"),
     REVIEW_ITEMS_STATUS("Review Items Status", "review-items-status-dropdown"),
     REVIEW_ITEMS_STEREOTYPE("Review Items Stereotype", "review-items-stereotype-multiselect"),
-    CHOOSE_FROM_EXISTING_MDG("Choose from existing MDG", "modlang-existing-dropdown");
+    CHOOSE_FROM_EXISTING_MDG("Choose from existing MDG", "modlang-existing-dropdown"),
+    ASSIGNED_USER_GROUPS("Assigned User Groups", "mdgprofile-usergroups-multiselect");
 
 
     private final String uiValue;
