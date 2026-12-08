@@ -199,6 +199,7 @@ public class CustomizedAccessSteps extends BaseSteps {
     @Then("Repository browser section should shown error message")
     public void repositoryBrowserSectionShouldShownErrorMessage() {
         waitForAppReady();
+        waitForCommonLoader();
         String repoBrowser = getDriver().findElement(By.tagName("app-repository-browser")).getText();
         assertTrue(repoBrowser.contains("Access Permissions are not configured"));
     }

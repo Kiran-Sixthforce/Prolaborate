@@ -40,7 +40,7 @@ Feature: This is for Access Permission
 		And  User click "Add" button
 		Then "test user1" should be listed as having access to the selected artifact
 
-	@TC10	@TC11	@TC12	@TC13	@TC14
+	@TC10  @TC11  @TC12  @TC13  @TC14
 	Scenario: Validating Customized access
 
 		When User open repository
@@ -61,7 +61,7 @@ Feature: This is for Access Permission
 		And  User enter "test" into "Review Name *"
 		And  Select a To Date "today"
 		And  User click "Next" button
-		Then Repository browser section should shown "LifeCycleRoadMap"
+		Then Repository browser section should shown "Charts1,LifeCycleRoadMap"
 		And  User click "Cancel" button
 		And  User click "Discard" in model window
 		And  User click on burger menu
@@ -120,7 +120,7 @@ Feature: This is for Access Permission
 
 	@TC16
 	Scenario: Check if the Registered user shows the artifacts based on access permission or not
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -142,7 +142,7 @@ Feature: This is for Access Permission
 
 	@TC17
 	Scenario: Check if the AD user shows shows the artifacts based on access permission or not
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -164,7 +164,7 @@ Feature: This is for Access Permission
 
 	@TC18
 	Scenario: Check if the AD group user shows the artifacts based on access or not
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -186,7 +186,7 @@ Feature: This is for Access Permission
 
 	@TC19
 	Scenario: Check if the group user shows the artifacts based on access or not
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -216,7 +216,7 @@ Feature: This is for Access Permission
 
 	@TC20
 	Scenario: Check if the identity user shows the artifacts based on access or not
-		
+
 		When Sign out the user
 		And  Login as "SAML User"
 		And  Sign out the user
@@ -227,7 +227,8 @@ Feature: This is for Access Permission
 		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "LifeCycleRoadMap"
-		And  Select User Group in Access Permissions page "kiran kumar"
+#		And  Select User Group in Access Permissions page "kiran kumar"
+		And  Select User in Access Permissions page "kiran kumar"
 		And  User click "Add" button
 		And  Sign out the user
 		And  Login as "SAML User"
@@ -236,7 +237,7 @@ Feature: This is for Access Permission
 
 	@TC21
 	Scenario: Check if the invite user shows the artifacts based on access or not
-		
+
 		When User open repository
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
@@ -284,7 +285,7 @@ Feature: This is for Access Permission
 
 	@TC23
 	Scenario: Check if the registered user can do Read, write and collaborate operation on accessed artifacts or not
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -310,7 +311,7 @@ Feature: This is for Access Permission
 
 	@TC24
 	Scenario: Check if the AD user can do Read, write and collaborate operation on accessed artifacts or not
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -361,7 +362,7 @@ Feature: This is for Access Permission
 
 	@TC26
 	Scenario: Check if the Group user can do Read, write and collaborate operation on accessed artifacts or not
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -395,7 +396,7 @@ Feature: This is for Access Permission
 
 	@TC27
 	Scenario: Check if the identity user can do Read, write and collaborate operation on accessed artifacts or not
-		
+
 		When Sign out the user
 		And  Login as "SAML User"
 		And  Sign out the user
@@ -406,7 +407,8 @@ Feature: This is for Access Permission
 		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
-		And  Select User Group in Access Permissions page "kiran kumar"
+#		And  Select User Group in Access Permissions page "kiran kumar"
+		And  Select User in Access Permissions page "kiran kumar"
 		And  User open permission selector dropdown in Access Permissions page
 		And  User select from dropdown "Write"
 		And  User click "Add" button
@@ -416,10 +418,10 @@ Feature: This is for Access Permission
 		And  User expand the "Local test package"
 		And  Select artifact in repository browser "Actork"
 		Then Validate user access with permissions "Read,Write,Collaborate"
-		
+
 	@TC28
 	Scenario: Check if the invited user can do Read, write and collaborate operation on accessed artifacts or not
-		
+
 		When User open repository
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
@@ -449,7 +451,7 @@ Feature: This is for Access Permission
 
 	@TC29 @TC30
 	Scenario: Check if admin user my Diagrams shown properly based on accessed artifacts
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -479,7 +481,7 @@ Feature: This is for Access Permission
 
 	@TC31 @TC32
 	Scenario: Check if registered user my Diagrams shown properly based on accessed artifacts
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -504,7 +506,7 @@ Feature: This is for Access Permission
 
 	@TC33 @TC34
 	Scenario: Check if AD user my Diagrams shown properly based on accessed artifacts
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -529,7 +531,7 @@ Feature: This is for Access Permission
 
 	@TC35 @TC36
 	Scenario: Check if AD group user my Diagrams shown properly based on accessed artifacts
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -554,7 +556,7 @@ Feature: This is for Access Permission
 
 	@TC37 @TC38
 	Scenario: Check if identity user my Diagrams shown properly based on accessed artifacts
-		
+
 		When Sign out the user
 		And  Login as "SAML User"
 		And  Sign out the user
@@ -565,7 +567,8 @@ Feature: This is for Access Permission
 		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
-		And  Select User Group in Access Permissions page "kiran kumar"
+#		And  Select User Group in Access Permissions page "kiran kumar"
+		And  Select User in Access Permissions page "kiran kumar"
 		And  User open permission selector dropdown in Access Permissions page
 		And  User select from dropdown "Write"
 		And  User click "Add" button
@@ -577,7 +580,7 @@ Feature: This is for Access Permission
 
 	@TC39 @TC40
 	Scenario: Check if group user my Diagrams shown properly based on accessed artifacts
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -610,7 +613,7 @@ Feature: This is for Access Permission
 
 	@TC41 @TC42
 	Scenario: Check if invite user my Diagrams shown properly based on accessed artifacts
-		
+
 		When User open repository
 		And  User select "Enterprise Architecture Model" from repository browser
 		And  User click "Share" button
@@ -638,7 +641,7 @@ Feature: This is for Access Permission
 
 	@TC43 @TC44
 	Scenario: Check if the admin user can do Read and collaborate operation on accessed artifacts or not
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -667,7 +670,7 @@ Feature: This is for Access Permission
 
 	@TC45 @TC46
 	Scenario: Check if the registered user can do Read and collaborate operation on accessed artifacts or not
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -691,7 +694,7 @@ Feature: This is for Access Permission
 
 	@TC47 @TC48
 	Scenario: Check if the AD user can do Read and collaborate operation on accessed artifacts or not
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -715,7 +718,7 @@ Feature: This is for Access Permission
 
 	@TC49 @TC50
 	Scenario: Check if the AD group user can do Read and collaborate operation on accessed artifacts or not
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -739,7 +742,7 @@ Feature: This is for Access Permission
 
 	@TC51 @TC52
 	Scenario: Check if the group user can do Read and collaborate operation on accessed artifacts or not
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -771,7 +774,7 @@ Feature: This is for Access Permission
 
 	@TC53 @TC54
 	Scenario: Check if the identity user can do Read and collaborate operation on accessed artifacts or not
-		
+
 		When Sign out the user
 		And  Login as "SAML User"
 		And  Sign out the user
@@ -782,7 +785,8 @@ Feature: This is for Access Permission
 		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
-		And  Select User Group in Access Permissions page "kiran kumar"
+#		And  Select User Group in Access Permissions page "kiran kumar"
+		And  Select User in Access Permissions page "kiran kumar"
 		And  User click "Add" button
 		And  Sign out the user
 		And  Login as "SAML User"
@@ -793,7 +797,7 @@ Feature: This is for Access Permission
 
 	@TC55 @TC56
 	Scenario: Check if the invite user can do Read and collaborate operation on accessed artifacts or not
-		
+
 		When User open repository
 		And  User select "Enterprise Architecture Model" from repository browser
 		And  User click "Share" button
@@ -977,7 +981,8 @@ Feature: This is for Access Permission
 		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
-		And  Select User Group in Access Permissions page "kiran kumar"
+#		And  Select User Group in Access Permissions page "kiran kumar"
+		And  Select User in Access Permissions page "kiran kumar"
 		And  User open permission selector dropdown in Access Permissions page
 		And  User select from dropdown "Write"
 		And  User unselect from dropdown "Collaborate"
@@ -1086,6 +1091,7 @@ Feature: This is for Access Permission
 		And  Select User in Access Permissions page "test user1"
 		And  User disable the "Apply recursively" toggle
 		And  User click "Add" button
+		And  User performs browser action Refresh
 		And  Select artifact in repository browser "Enterprise Architecture Model"
 		And  User enable the "Apply recursively" toggle
 		And  Select User in Access Permissions page "test user1"
@@ -1108,23 +1114,27 @@ Feature: This is for Access Permission
 		And  User enter the user credentials userNo 1
 		And  User click "Save" button
 		And  User click on burger menu
+		And  User click on the "User Groups" option under Repository Configuration
+		And  User click "Add User Group" button
+		And  User click "Add New User Group" button
+		And  User enter "Test2" into "Name *"
+		And  Add user in group "test user1"
+		And  User click "Save" button
+		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
 		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
-		And  Select User in Access Permissions page "test user1"
+		And  Select User Group in Access Permissions page "Test2"
 		And  User open permission selector dropdown in Access Permissions page
 		And  User select from dropdown "Write"
 		And  User unselect from dropdown "Collaborate"
 		And  User disable the "Apply recursively" toggle
 		And  User click "Add" button
-
+		And  User performs browser action Refresh
 		And  Select artifact in repository browser "Enterprise Architecture Model"
 		And  User enable the "Apply recursively" toggle
 		And  Select User in Access Permissions page "test user1"
-		And  User open permission selector dropdown in Access Permissions page
-		And  User unselect from dropdown "Write"
-		And  User select from dropdown "Collaborate"
 		And  User click "Add" button
 		And  Sign out the user
 		And  Login as "testuser1@mail.com"
