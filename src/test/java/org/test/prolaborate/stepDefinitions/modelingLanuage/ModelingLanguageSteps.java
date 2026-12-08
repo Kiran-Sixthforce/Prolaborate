@@ -1,6 +1,7 @@
 package org.test.prolaborate.stepDefinitions.modelingLanuage;
 
 import io.cucumber.datatable.DataTable;
+import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -9,9 +10,11 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebElement;
 import prolaborate.utils.*;
 
+import javax.swing.*;
 import java.io.IOException;
 import java.nio.file.*;
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
@@ -146,10 +149,10 @@ public class ModelingLanguageSteps {
         );
     }
 
-    @Then("User should be redirected to the Stereotypes page")
-    public void verifyStereotypesPage() {
+    @Then("User should be redirected to the Stereotypes page {string}")
+    public void verifyStereotypesPage(String ProfileName) {
         WebElement pageHeading = WaitUtils.waitUntilVisible(
-                By.xpath("//span[@role='heading' and normalize-space()='Default Profile - Profiles']")
+                By.xpath("//span[@role='heading' and normalize-space()='"+ProfileName+" - Profiles']")
         );
 
         assertTrue(
@@ -1455,4 +1458,79 @@ public class ModelingLanguageSteps {
         }
     }
 
+    @Then("Form Designer property {string} should be hidden")
+    public void verifyFormDesignerPropertyIsHidden(String propertyName) {
+
+        waitForAppReady();
+
+        By visibilityToggleLocator = By.cssSelector(
+                "input[data-test^='mdgprofile-prop-visibility-toggle-'][data-test-id='"+propertyName+"']");
+        WebElement visibilityToggle = getDriver().findElement(visibilityToggleLocator);
+        assertFalse(visibilityToggle.isSelected(),
+                "Expected property '" + propertyName + "' to be hidden, but its Show switch is enabled");
+    }
+
+    @And("User adds a new Form Designer group {string}")
+    public void userAddsNewFormDesignerGroup(String groupName) {
+
+        waitForAppReady();
+
+        By groupInputsLocator = By.cssSelector("input[data-test^='mdgprofile-group-name-input-']");
+
+        // Get existing group count
+        int existingCount = getDriver().findElements(groupInputsLocator).size();
+
+        // Click Add Group
+        // Use your existing Add Group button locator here
+        waitForClickable(By.cssSelector("button[data-test='mdgprofile-designer-addgroup-button']")).click();
+
+        // Wait until a new group input is added
+        waitUntil(() -> getDriver().findElements(groupInputsLocator).size() > existingCount);
+
+        // Get the newly added input
+        List<WebElement> groupInputs = getDriver().findElements(groupInputsLocator);
+
+        WebElement newGroupInput = groupInputs.get(groupInputs.size() - 1);
+
+        // Enter group name
+        newGroupInput.clear();
+        newGroupInput.sendKeys(groupName);
+    }
+
+    @Then("Following From Designer Groups should be shown:")
+    public void followingFromDesignerGroupsShouldBeShown(DataTable dataTable) {
+        waitForAppReady();
+
+        List<String> expectedGroup = dataTable.asList(String.class);
+
+        List<String> actualGroup = getDriver()
+                .findElements(By.cssSelector("input[data-test^='mdgprofile-group-name-input-']"))
+                .stream()
+                .map(element -> element.getDomProperty("value"))
+                .map(String::trim)
+                .filter(text -> !text.isEmpty())
+                .toList();
+
+        assertEquals(actualGroup.size(), expectedGroup.size(), "Group count mismatch.");
+
+        assertTrue(actualGroup.containsAll(expectedGroup), "Group list mismatch.");
+    }
+
+    @Then("MDG Profile added success modal should be displayed for {string}")
+    public void verifyModelingLanguageProfileSuccessModal(String modelingLanguageProfileName) {
+
+        WebElement modal = WaitUtils.waitUntilVisible(By.cssSelector("ngb-modal-window[role='dialog']"));
+
+        assertTrue(modal.isDisplayed(), "Success modal is not displayed");
+
+        assertEquals(modal.findElement(By.cssSelector("span.text-success")).getText().trim(),
+                "Profile created successfully!",
+                "Success message does not match");
+
+        assertEquals(modal.findElement(By.cssSelector("span.font-collaborate")).getText().trim(),
+                modelingLanguageProfileName, "Modeling language Profile name does not match");
+
+        assertTrue(modal.findElement(By.cssSelector("[data-test='mdgprofile-configure-stereotype-button']")).isDisplayed(),
+                "Configure Stereotypes button is not displayed");
+    }
 }

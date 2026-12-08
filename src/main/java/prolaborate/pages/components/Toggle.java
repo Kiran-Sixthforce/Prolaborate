@@ -59,8 +59,8 @@ public enum Toggle {
     // MDG toggles
     MDG_STATUS("MDG Status","addMDGActive"),
     TECHNOLOGY_PROPERTIES_GROUP("Technology Properties Group", "mdgTechnologyProperties", "MDGTechnology"),
-    INHERITED_PROPERTIES_GROUP("Inherited Properties Group","MDGInherited"),
-    PROPERTIES_OF_BASE_STEREOTYPE("Properties of Base Stereotype","MDGStereotype");
+    INHERITED_PROPERTIES_GROUP("Inherited Properties Group","mdgProfilesInheritedProperties", "MDGInherited"),
+    PROPERTIES_OF_BASE_STEREOTYPE("Properties of Base Stereotype","mdgPropertiesBaseStereotype", "MDGStereotype");
 
 
     private final String displayName;

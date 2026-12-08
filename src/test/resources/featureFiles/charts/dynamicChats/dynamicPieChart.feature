@@ -1088,7 +1088,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click on burger menu
 		And  User click on the "Modeling Languages" option under Repository Configuration
 		And  User click "BPMN 2.0" link
-		And  User click Copy on action column of "Default" Profile
+		And  User click Copy on action column of "Default ProfileDefault" Profile
 		And  User click "Save" button
 		And  Close Configure window
 		And  User click More on action column of "Default Profile-Copy" Profile

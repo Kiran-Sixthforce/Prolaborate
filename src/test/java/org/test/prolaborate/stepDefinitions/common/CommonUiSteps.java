@@ -1321,21 +1321,29 @@ public class CommonUiSteps extends BaseSteps {
         assertFalse(mailReceived, "Email notification was unexpectedly received for: " + recipient);
     }
 
-    @Then("{string} toggle should be disabled")
-    public void toggleShouldBeDisabled(String toggleName) {
+    @Then("^\"([^\"]*)\" toggle should be (ON|OFF)$")
+    public void toggleShouldBeInExpectedState(String toggleName, String expectedState) {
         waitForAppReady();
+
         String toggleId = getToggleId(toggleName);
         boolean selected = waitUntilVisible(By.id(toggleId)).isSelected();
-        assertFalse(selected, "Toggle is not disabled");
+
+        boolean expected = expectedState.equalsIgnoreCase("ON");
+
+        assertEquals(selected, expected, toggleName + " toggle state mismatch. Expected: " + expectedState);
 
     }
 
-    @Then("{string} toggle should be enable")
-    public void toggleShouldBeEnable(String toggleName) {
+    @Then("^\"([^\"]*)\" toggle should be (Enabled|Disabled)$")
+    public void toggleShouldBeInExpectedEnabledState(String toggleName, String expectedState) {
         waitForAppReady();
+
         String toggleId = getToggleId(toggleName);
-        boolean selected = waitUntilVisible(By.id(toggleId)).isSelected();
-        assertTrue(selected, "Toggle is not Enable");
+        boolean enabled = waitUntilVisible(By.id(toggleId)).isEnabled();
+
+        boolean expected = expectedState.equalsIgnoreCase("Enabled");
+
+        assertEquals(enabled, expected,toggleName + "Toggle interactivity mismatch. Expected: " + expectedState);
 
     }
 
@@ -1478,9 +1486,14 @@ public class CommonUiSteps extends BaseSteps {
                 .map(e -> e.getText().trim())
                 .toList();
 
+        System.out.println(actualHeaders);
         // Validate expected headers
         for (String header : expectedHeaders) {
-            assertTrue(actualHeaders.contains(header), "Missing column: " + header + " in " + tableName);
+            assertTrue(
+                    actualHeaders.stream()
+                            .anyMatch(actual -> actual.equalsIgnoreCase(header.trim())),
+                    "Missing column: " + header + " in " + tableName
+            );
         }
 
         // Track expected rows already validated
@@ -1620,6 +1633,21 @@ public class CommonUiSteps extends BaseSteps {
                 }
 
                 // Snapshot completed successfully
+                // Print all available rows for debugging
+                System.out.println("\n========== TABLE DEBUG ==========");
+
+                for (List<String> row : actualData) {
+
+                    Map<String, String> rowData = new LinkedHashMap<>();
+
+                    for (int i = 0; i < actualHeaders.size() && i < row.size(); i++) {
+                        rowData.put(actualHeaders.get(i), row.get(i));
+                    }
+
+                    System.out.println("Actual Row: " + rowData);
+                }
+
+                System.out.println("=================================\n");
                 break;
 
             } catch (StaleElementReferenceException e) {
@@ -1652,17 +1680,33 @@ public class CommonUiSteps extends BaseSteps {
 
                 for (String columnName : expectedHeaders) {
 
-                    int columnIndex = actualHeaders.indexOf(columnName);
+                    // Find column index using case-insensitive comparison
+                    int columnIndex = -1;
+
+                    for (int j = 0; j < actualHeaders.size(); j++) {
+                        if (actualHeaders.get(j).trim()
+                                .equalsIgnoreCase(columnName.trim())) {
+                            columnIndex = j;
+                            break;
+                        }
+                    }
 
                     if (columnIndex < 0 || columnIndex >= actualRow.size()) {
                         rowMatched = false;
                         break;
                     }
 
-                    String expectedValue = Objects.toString(
-                            expected.get(columnName), "").trim();
+                    // Find expected value using case-insensitive key comparison
+                    String expectedValue = expected.entrySet().stream()
+                            .filter(entry -> entry.getKey().trim()
+                                    .equalsIgnoreCase(columnName.trim()))
+                            .map(Map.Entry::getValue)
+                            .filter(Objects::nonNull)
+                            .findFirst()
+                            .orElse("")
+                            .trim();
 
-                    String actualValue = actualRow.get(columnIndex);
+                    String actualValue = actualRow.get(columnIndex).trim();
 
                     if (!actualValue.equals(expectedValue)) {
                         rowMatched = false;
