@@ -7,7 +7,7 @@
 **Stack (from `pom.xml`)**
 | Library | Version | Used for |
 |---|---|---|
-| `selenium-java` | 4.26.0 | WebDriver |
+| `selenium-java` | 4.50.0 | WebDriver |
 | `cucumber-java` / `-core` / `-testng` / `-picocontainer` | 7.18.0 | Gherkin glue + TestNG integration |
 | `testng` | 7.7.1 | Runner |
 | `extentreports` + `extentreports-cucumber7-adapter` | 5.1.1 / 1.14.0 | Reporting |
@@ -18,7 +18,7 @@
 | `zxing` core + javase | 3.5.4 | `MFAQRUtil` QR decode |
 | `aerogear-otp-java` | 1.0.0 | `MFASteps` TOTP generation (`org.jboss.aerogear.security.otp.Totp`) |
 | `json` (org.json) | 20231013 | `MailUtil`, `MFAUtil`, `QueryReader` |
-| `webdrivermanager` | 6.2.0 | Driver binaries |
+| `webdrivermanager` | 6.2.0 | Declared; current driver factory uses Selenium driver support |
 | `lombok` | 1.18.24 | `@Getter` on `RadioButton` |
 | `mailslurp-client-java` | 17.0.0 | declared; **also the transitive source of OkHttp** |
 | `commons-validator`, `commons-email`, `ashot`, `snakeyaml`, `commons-configuration2`, `jcommander`, `slf4j-simple`, `log4j-to-slf4j` | — | declared in `pom.xml` |
@@ -38,7 +38,7 @@
 - All step-definition classes extend `org.test.prolaborate.base.BaseSteps` (gives them lazy `PageObjectManager` page accessors).
 - All page classes extend `prolaborate.pages.BasePage`.
 
-**Scale:** 54 step-definition classes · 1,159 step annotations · 16 page classes (incl. `BasePage`) + 5 component classes (`TopNavigationBar` + 4 enums) · 11 utils · 83 feature files · 2,688 scenarios.
+**Scale:** Counts below are generated inventory snapshots; refresh them from source before relying on them.
 
 ---
 
@@ -138,6 +138,7 @@ tags     = "@TC13"
 |---|---|---|
 | `ConfigReader` | `utils/ConfigReader.java` | `static String get(String)`, `static int getInt(String)`, `static boolean getBoolean(String)` — loads `config.properties` + `testdata.properties` |
 | `FeatureUtil` | `utils/FeatureUtil.java` | `static void extractFeatureData(Scenario)`; public static fields `moduleName`, `featureName`, `featureFile` |
+| `GherkinFormatter` | `utils/GherkinFormatter.java` | Gherkin formatting utility; inspect source for current public API |
 | `MailUtil` | `utils/MailUtil.java` | `static String getActivationLink()`, `static String getInviteLink()`, `static void deleteAllMails()`; recipient-scoped (Mailpit `/search`): `static int getMailCountFor(String)`, `static boolean waitForMailFor(String, int)`, `static String getLatestMailSubjectFor(String)`, `static String getLatestMailBodyFor(String)` — Mailpit REST at `http://localhost:8025/api/v1` via OkHttp |
 | `MFAUtil` | `utils/MFAUtil.java` | `static void saveSecretToJson(String user, String secret)`, `static String readSecretFromJson(String user)` |
 | `QueryReader` | `utils/QueryReader.java` | `static String getQuery(String keyName)` — from `queryFilePath` JSON (`src/test/resources/queries.json`) |

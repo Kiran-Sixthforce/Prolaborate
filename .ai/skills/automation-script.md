@@ -64,7 +64,7 @@ Test code — `src/test/java/org/test/prolaborate/`
 - `hooks/Hooks.java` — `@Before`/`@After` lifecycle + DB restore
 - `runnerClass/TestRunner.java` — glue = `org.test.prolaborate.stepDefinitions` + `org.test.prolaborate.hooks`
 - `helpers/{charts/ChartConfigurationHelper, reports/ReportConfigurationHelper}` — reusable multi-step flow orchestration
-- `stepDefinitions/` — nested sub-packages: `common/`, `charts/designerConfigurationBasedCharts/`, `charts/dynamicCharts/`, `typesOfWidgets/`, `dashboardFilters/`, `accessPermission/`, `multiFactorAuthentication/`, `userGroupInRepository/`, `usersInRepository/`, `userGroupManagement/`, `usersAndLicenseManagement/`, `signUpSettings/`, `surveyManager/`, `reviews/` (the current package list is maintained in `.ai/project-index.md` §7 — check it there before assuming a package is missing)
+- `stepDefinitions/` — package inventory and classes are maintained in `.ai/project-index.md`; consult it, then verify against source when it may be stale.
     - `accessPermission/` holds two classes: `SingleAccessSteps` and `CustomizedAccessSteps` (search both when reusing access-permission steps).
     - `dashboardFilters/` holds two classes: `DashboardFilterSteps` and `MultiDashboardFilter` (search both — searching only `DashboardFilterSteps` misses half the package).
     - `surveyManager/` holds **eight** classes: `SurveyManagerSteps`, `SurveyWizardSteps`, `SurveyRespondSteps`, `SurveyTemplateSteps`, `SurveyNotificationSteps`, `SurveyListSteps`, `SurveyQuestionEditSteps`, `SurveyResponsesSteps` (search ALL eight — see Survey Manager Module Standards).
@@ -80,14 +80,14 @@ Do not assume a 1:1 mapping. Confirmed divergences:
 - feature `accessPermissions/` ↔ step pkg `accessPermission/` (singular)
 - feature `userAndLicenseManagement/` ↔ step pkg `usersAndLicenseManagement/`
 - feature `charts/dynamicChats/` (existing typo "Chats") ↔ step pkg `charts/dynamicCharts/`
-- feature `multiDashboardFilter/`, `multiDashboardFilterQuery/`, `dashboardFilter/` have no direct 1:1 package
+- feature `multiDashboardFilter/`, `multiDashboardFilterQuery/`, and `dashboardFilter/` relate to `stepDefinitions/dashboardFilters/`; confirm exact step coverage in source/index before adding definitions.
 - feature `surveyManager/` ↔ step pkg `surveyManager/` (Survey Manager module — new)
 - feature `reviews/create/` (nested sub-folder) ↔ step pkg `reviews/` — Reviews feature files do not sit directly under `featureFiles/<module>/`; add new Reviews features to the existing sub-folder that matches their area
 Also note `src/test/resources/templates/FilterTemplates.feature` exists.
 
 ## BaseSteps / PageObjectManager Rules (Mandatory)
 - Every step-definition class (and every helper class) MUST `extends BaseSteps`.
-- Never instantiate page objects directly in a step. Access them only through `BaseSteps` protected accessors (e.g. `loginPage()`, `repositoryPage()`, `accessPermissionPage()`, `createDashboardPage()`, `myProfilePage()`, `artifactPropertiesPage()`, `topNavigationBar()`, `surveyManagerPage()`, `mySurveysPage()`, `manageSurveysPage()`, `createSurveyPage()`, `surveyDetailPage()`, `surveyResponsesPage()`, `surveyRespondPage()`, `surveyTemplatesPage()`). The complete accessor list is in `.ai/project-index.md` §1 — confirm there before concluding that a page has no accessor.
+- Never instantiate page objects directly in a step. Access them only through `BaseSteps` protected accessors (including `reviewPage()`). The complete current accessor list is in `.ai/project-index.md` §1; verify source if the index may be stale.
 - Page objects are created lazily and cached per thread by `PageObjectManager` (thread-local, set via `initPage()` in `Hooks`).
 - Adding a NEW page object requires TWO registrations, or it will not be reachable:
     1. Add a private field + lazy getter in `PageObjectManager`.
@@ -687,7 +687,7 @@ Second example: the Survey cards were added as `Card` constants and reuse the ex
 - List of reused step phrases.
 - List of newly added steps.
 - The `test-compile` command for the user to run (or its result, if the user asked for the build to be run).
-- **The `TestRunner` change required to execute the generated scenario.** The checked-in runner is pinned to one feature file and one testcase tag, so a newly generated feature or tag does **not** execute automatically. State the required `features` and `tags` values. Do **not** silently modify `TestRunner.java` unless explicitly asked. (This is separate from glue: a new step class in an existing `stepDefinitions` sub-package needs no glue change — see "Which class does a new module step go in?".)
+- State the checked-in `TestRunner` `features` and `tags` values and explain how to select the generated scenario. Verify runner configuration and the requested launch path; Maven/TestNG command-line overrides may be possible and must not be ruled out without checking the invocation. Do not silently modify `TestRunner.java` unless explicitly asked. A new step class under the configured glue package needs no glue change.
 
 ## Guardrails
 - Do not modify unrelated files.
