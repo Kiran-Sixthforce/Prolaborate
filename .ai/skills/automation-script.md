@@ -663,11 +663,10 @@ Second example: the Survey cards were added as `Card` constants and reuse the ex
 
 ## Database Hook Rules (Awareness)
 `hooks/Hooks.java` drives the DB lifecycle around each scenario — respect these when authoring:
-- DB smart-restore runs in `@After` and is gated by config `db.restore.enabled` (via `ConfigReader.getBoolean`). Do not add manual cleanup steps that duplicate this.
-- Tag a scenario `@EA_DB_Update` when it needs the EA demo-data pre-update hook (`@After(value = "@EA_DB_Update")`). Use this tag instead of inventing DB-seeding steps.
-- **EA object seeding is generic.** To seed an EA object property for a scenario, tag the scenario `@EA_DB_Update` and add the required `dbService.updateObjectProperty(objectId, propertyName, value)` call to `Hooks.eaDataBaseUpdate()`. **Never add a testcase-specific method to `DatabaseService` or its implementations for a new EA seed** — the per-testcase `updateDemoValueFor…` pattern was removed in favour of this one generic call.
+- `Hooks.dbRestoring()` performs EA and Prolaborate restore after each scenario when `db.restore.enabled` is true, using EA binlog positions and a Prolaborate timestamp. Avoid duplicate cleanup.
+- Hooks currently has no active `@EA_DB_Update` seeding hook; the former hook is commented out. Do not rely on this tag for data seeding unless an active hook is introduced.
 - A DB timestamp is captured in `@Before`; restore targets only tables modified during the scenario. Keep scenarios self-contained so restore stays correct.
-- The DB provider is selected via `DatabaseFactory` (`DatabaseService` backed by `MySqlDatabaseUtils` or `MsSqlDatabaseUtils`); restore assets exist for both engines under `src/test/resources/` — MSSQL: `ms_ea_db.sql`, `ms_prolaborate.sql`, `ms_prolaborateSurvey.sql`; MySQL: `my_ea_db.sql`, `my_prolaborate.sql`, `my_prolaborate_with serverAD.sql`. Do not hardcode a specific DB engine in steps.
+- The DB provider is selected via `DatabaseFactory` (`DatabaseService` backed by `MySqlDatabaseUtils` or `MsSqlDatabaseUtils`); Database provider selection is `DatabaseFactory` using `db.type` (`mssql` selects MSSQL; otherwise MySQL). Use `DatabaseService` rather than engine-specific operations in steps.
 
 ## MCP / Framework Discovery Rules (Before Generation)
 - Always inspect the ACTUAL framework before generating: current step annotations, component enums, helpers, page accessors, and feature wording.
