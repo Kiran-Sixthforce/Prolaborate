@@ -57,9 +57,14 @@ public class ChartSteps extends BaseSteps {
     @And("^(Enter|Update) the query level \"([^\"]*)\"")
     public void enterTheQueryLevel(String action, String level, String query) {
         waitForAppReady();
-        By textArea = By.xpath(
-                "//p[normalize-space()='Query | Level " + level + "']/ancestor::div[contains(@class,'border border-CE mb-3')]" +
-                        "//textarea");
+
+        boolean isCreateConnectorProperty =
+                getDriver().getTitle().contains("Create Connector Property");
+
+        By textArea = By.xpath("//div[contains(@class,'query-form')]" +
+                "[.//p[normalize-space()='Query | Level " + level + "']]" +
+                (isCreateConnectorProperty ? "//textarea[1]" : "//textarea[@placeholder='Enter Query here']")
+        );
 
         WebElement element = waitUntilVisible(textArea);
         if ("Update".equals(action)) {

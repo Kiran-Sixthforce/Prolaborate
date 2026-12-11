@@ -31,15 +31,64 @@ public class DesignerConfigurationSteps extends BaseSteps  {
 
         waitForCommonLoader();
 
-        return getDriver()
-                .findElements(By.xpath("//ng-dropdown-panel//span[text()] | " +
-                        "//div[contains(@class,'dropdown-menu') and contains(@class,'show')]//a"))
-                .stream()
-                .map(WebElement::getText)
-                .map(String::trim)
-                .filter(text -> !text.isEmpty())
-                .sorted()
-                .toList();
+        WebElement dropdownPanel = getDriver().findElement(By.cssSelector("ng-dropdown-panel"));
+
+        WebElement scrollHost = dropdownPanel.findElement(By.cssSelector(".ng-dropdown-panel-items"));
+
+        JavascriptExecutor js = (JavascriptExecutor) getDriver();
+
+        List<String> values = new ArrayList<>();
+        Set<String> uniqueValues = new LinkedHashSet<>();
+
+        // Start from the beginning
+        js.executeScript("arguments[0].scrollTop = 0;", scrollHost);
+
+        while (true) {
+
+            List<WebElement> options = dropdownPanel.findElements(
+                    By.cssSelector(".ng-option:not(.ng-option-disabled) span.select-option-label"));
+
+            for (WebElement option : options) {
+                String text = option.getText().trim();
+
+                if (!text.isEmpty()) {
+                    uniqueValues.add(text);
+                }
+            }
+
+            long previousScrollTop = ((Number) js.executeScript(
+                    "return arguments[0].scrollTop;", scrollHost)).longValue();
+
+            js.executeScript(
+                    "arguments[0].scrollTop += arguments[0].clientHeight;", scrollHost);
+
+            try {
+                Thread.sleep(200);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                throw new RuntimeException("Dropdown scrolling interrupted", e);
+            }
+
+            long currentScrollTop = ((Number) js.executeScript(
+                    "return arguments[0].scrollTop;", scrollHost)).longValue();
+
+            if (currentScrollTop == previousScrollTop) break;
+        }
+
+        values.addAll(uniqueValues);
+
+        // Include normal Bootstrap dropdown options if present
+        if (values.isEmpty()) {
+            values = getDriver().findElements(By.xpath(
+                    "//div[contains(@class,'dropdown-menu') and contains(@class,'show')]//a"))
+                    .stream()
+                    .map(WebElement::getText)
+                    .map(String::trim)
+                    .filter(text -> !text.isEmpty())
+                    .toList();
+        }
+
+        return values.stream().sorted().toList();
     }
 
     private List<String> getSelectedValues(String fieldName) {
@@ -55,84 +104,6 @@ public class DesignerConfigurationSteps extends BaseSteps  {
                 .map(String::trim)
                 .sorted()
                 .toList();
-    }
-
-// following ADDED BY SARAVANAN
-
-    private List<String> getAllDropdownValuesWithScroll() {
-
-        waitForCommonLoader();
-
-        By scrollLocator = By.xpath(
-                "//ng-dropdown-panel//div[@role='listbox' and contains(@class,'scroll-host')]"
-        );
-
-        By optionLocator = By.xpath(
-                "//ng-dropdown-panel//div[@role='option']//span[contains(@class,'select-option-label')]"
-        );
-
-        WebElement scrollHost = getDriver().findElement(scrollLocator);
-
-        JavascriptExecutor js = (JavascriptExecutor) getDriver();
-
-        Set<String> values = new TreeSet<>();
-
-        try {
-            for (int i = 0; i < 100; i++) {
-
-                getDriver().findElements(optionLocator)
-                        .stream()
-                        .map(WebElement::getText)
-                        .map(String::trim)
-                        .filter(text -> !text.isEmpty())
-                        .forEach(values::add);
-
-                Number scrollTop = (Number) js.executeScript(
-                        "return arguments[0].scrollTop;", scrollHost);
-
-                Number clientHeight = (Number) js.executeScript(
-                        "return arguments[0].clientHeight;", scrollHost);
-
-                Number scrollHeight = (Number) js.executeScript(
-                        "return arguments[0].scrollHeight;", scrollHost);
-
-                if (scrollTop.doubleValue() + clientHeight.doubleValue()
-                        >= scrollHeight.doubleValue() - 1) {
-                    break;
-                }
-
-                js.executeScript(
-                        "arguments[0].scrollTop += arguments[0].clientHeight * 0.8;",
-                        scrollHost
-                );
-
-                Thread.sleep(250);
-            }
-
-            getDriver().findElements(optionLocator)
-                    .stream()
-                    .map(WebElement::getText)
-                    .map(String::trim)
-                    .filter(text -> !text.isEmpty())
-                    .forEach(values::add);
-
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            throw new RuntimeException("Dropdown scrolling interrupted", e);
-        }
-
-        return values.stream().toList();
-    }
-
-    @Then("stereotype scroll dropdown should display following values:")
-    public void stereotypeScrollDropdownShouldDisplayFollowingValues(DataTable table) {
-
-        List<String> expected = table.asList().stream().sorted().toList();
-
-        List<String> actual = getAllDropdownValuesWithScroll();
-
-        assertEquals(actual, expected,
-                "Virtual scroll dropdown values mismatch");
     }
 
     @Then("dropdown should display following values:")

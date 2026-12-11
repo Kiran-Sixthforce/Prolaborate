@@ -463,11 +463,8 @@ public class CommonUiSteps extends BaseSteps {
 
         waitForAppReady();
 
-//        By locator = By.xpath("//label[normalize-space(.)='" + fieldName + "']//following::input[1]");
-        By locator = By.xpath(
-                "//label[normalize-space(.)='" + fieldName + "']" +
-                        "//following::*[self::input or self::textarea][1]"
-        );
+        By locator = By.xpath("//label[normalize-space(.)='" + fieldName + "']" +
+                        "//following::*[self::input or self::textarea][1]");
         waitUntilVisible(locator);
 
         WebElement inputField = waitForClickable(locator);
@@ -481,7 +478,6 @@ public class CommonUiSteps extends BaseSteps {
             inputField.sendKeys(inputText);
         }
 
-//        inputField.sendKeys(Keys.TAB);
         ((JavascriptExecutor) getDriver()).executeScript(
                 "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
                         "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));" +
@@ -561,8 +557,8 @@ public class CommonUiSteps extends BaseSteps {
 
     }
 
-    @And("Fill the porlaborate registration")
-    public void fillThePorlaborateRegistration() {
+    @And("Fill the prolaborate registration")
+    public void fillTheProlaborateRegistration() {
 
         By registrationFormHeader = By.xpath("//h4[contains(text(),'Prolaborate Registration')]");
 
@@ -1633,21 +1629,6 @@ public class CommonUiSteps extends BaseSteps {
                 }
 
                 // Snapshot completed successfully
-                // Print all available rows for debugging
-                System.out.println("\n========== TABLE DEBUG ==========");
-
-                for (List<String> row : actualData) {
-
-                    Map<String, String> rowData = new LinkedHashMap<>();
-
-                    for (int i = 0; i < actualHeaders.size() && i < row.size(); i++) {
-                        rowData.put(actualHeaders.get(i), row.get(i));
-                    }
-
-                    System.out.println("Actual Row: " + rowData);
-                }
-
-                System.out.println("=================================\n");
                 break;
 
             } catch (StaleElementReferenceException e) {

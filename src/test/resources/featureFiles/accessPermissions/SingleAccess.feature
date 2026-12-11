@@ -264,7 +264,7 @@ Feature: This is for Access Permission
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
-		And  Fill the porlaborate registration
+		And  Fill the prolaborate registration
 		And  User click on Header Profile icon
 		And  User click "Login as user" button
 		And  Login as "inviteUser"
@@ -405,7 +405,7 @@ Feature: This is for Access Permission
 		And  User click "Apply" button
 		And  Sign out the user
 		And  Get the invite link from mail
-		And  Fill the porlaborate registration
+		And  Fill the prolaborate registration
 		And  User click on Header Profile icon
 		And  User click "Login as user" button
 		And  Login as "inviteUser"
@@ -549,7 +549,7 @@ Feature: This is for Access Permission
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
-		And  Fill the porlaborate registration
+		And  Fill the prolaborate registration
 		And  User click on Header Profile icon
 		And  User click "Login as user" button
 		And  Login as "inviteUser"
@@ -702,7 +702,7 @@ Feature: This is for Access Permission
 		And  User click "Apply" button
 		And  Sign out the user
 		And  Get the invite link from mail
-		And  Fill the porlaborate registration
+		And  Fill the prolaborate registration
 		And  User click on Header Profile icon
 		And  User click "Login as user" button
 		And  Login as "inviteUser"
