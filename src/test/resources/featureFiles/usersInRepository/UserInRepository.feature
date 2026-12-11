@@ -483,7 +483,7 @@ Feature: Users in Repository TestCase
 		Then Invite user should be added in repository user invited collaborators list
 		And  Sign out the user
 		And  Get the invite link from mail
-		And  Fill the porlaborate registration
+		And  Fill the prolaborate registration
 		And  User click on Header Profile icon
 		And  User click "Login as user" link
 		And  Login as "Admin"

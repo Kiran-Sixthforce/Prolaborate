@@ -116,12 +116,13 @@ Feature: Manage Connector Properties Testcases - Connector Property
 			| Source | Connector Property | Target                | Direction |
 			| Actork | Association        | BPMN Activity element | to        |
 		And  User click "Properties" button
-		And  User remove "TestCustomProperty" from Form designer
+		And  User click "Open Form Designer" button
+		And  User remove "TestConnector" from Form designer
 #	@TC19
-		Then The property "TestCustomProperty" should not be displayed under the "Custom Properties" group in Form Designer Configuration Panel
+		Then The property "TestConnector" should not be displayed under the "Custom Properties" group in Form Designer Configuration Panel
 		And  User click "Custom Properties" button
 #	@TC21
-		Then The "TestCustomProperty" should be listed under the "Custom Properties" section in the Available Properties Panel
+		Then The "TestConnector" should be listed under the "Custom Properties" section in the Available Properties Panel
 
 	@TC09
 	Scenario: Verify the Target-to-Source direction is created properly in Prolaborate
