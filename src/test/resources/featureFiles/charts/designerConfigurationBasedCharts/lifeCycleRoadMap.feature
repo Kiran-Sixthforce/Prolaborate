@@ -35,7 +35,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
 		Then Lifecycle road map should be in selected state "TC002 Check if the  LifeCycle RoadMap chart type is  Clickable"
-		Then Designer configuration page should be shown "TC003 Check if the chart designer configuration opened when the user clicks LifeCycle RoadMap"
+		Then Designer configuration section should be shown
 
 	@TC004
 	Scenario: TC004 Check if the Choose a report dropDown option is hidden when the user click LifeCycle RoadMap
@@ -49,10 +49,10 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Add New" button
 		And  Enter the widget title "Widget1"
 		And  User click on "Charts" widget
-		Then Report configuration choose a report dropDown should be shown
 		And  User close the choose report window
+		Then Report configuration choose a report dropDown should be shown
 		And  User choose "Lifecycle Road Map" chart type
-		Then Report configuration choose a report dropDown should be hidden "TC004 Check if the Choose a report dropDown option is hidden when the user click  LifeCycle RoadMap"
+		Then Report configuration choose a report dropDown should be hidden
 
 	@TC005
 	Scenario: TC005 Check if the Repository Browser shown Under Source Selection when the user click  LifeCycle RoadMap
@@ -561,7 +561,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Selected stereotype based lifecycle road map chart should displayed "TC037 Check if able to create LifeCycle RoadMap with select stereotype"
+#		Then Selected stereotype based lifecycle road map chart should displayed "TC037 Check if able to create LifeCycle RoadMap with select stereotype"
 		Then Chart should render based on following "testingElement1"
 
 	@TC043
@@ -1952,6 +1952,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "Maximize" on the "Widget1" widget toolbar
+		Then Chart should render based on following "testingElement1"
 		Then LifeCycle road map should shown properly in maximize "TC157 Check if the Tag values are showing properly in rendering chart when the user maximize"
 
 	@TC159

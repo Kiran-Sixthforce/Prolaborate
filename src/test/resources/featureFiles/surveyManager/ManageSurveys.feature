@@ -298,7 +298,6 @@ Feature: Manage Surveys
 		And  User click "Next" button
 		And  User click "Publish Survey" button
 
-		And  User click prolaborate header
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
 		And  User open "Test Repository2" Repository in Repositories page

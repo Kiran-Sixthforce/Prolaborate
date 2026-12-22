@@ -254,8 +254,7 @@ Feature: Survey publish, status and close lifecycle
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		And  User click More on action column of "test user" User
-		And  User click "Remove" button
+		And  User click Remove on action column of "test user" User
 		And  User click "Remove" in model window
 
 		And  User click on burger menu

@@ -22,7 +22,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Information on Hover toggle should be show state {string}")
     public void informationOnHoverToggleShouldBeShowStateRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         boolean chartInfoOnHover = getDriver().findElement(By.id("chartInfoOnHover")).isSelected();
         System.out.println("chartInfoOnHover is Show state : " + chartInfoOnHover);
@@ -33,7 +34,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Validate Information about road should not be displayed when hovering the road {string}")
     public void validateInformationAboutRoadShouldNotBeDisplayedWhenHoveringTheRoadRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         WebElement elementsName = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-label highcharts')]/*[text()])[1]"));//road bar
         mouseHover(elementsName);
@@ -47,7 +49,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Validate Information about road should be displayed when hovering the road {string}")
     public void validateInformationAboutRoadShouldBeDisplayedWhenHoveringTheRoadRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         WebElement elementsName = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-label highcharts')]/*[text()])[1]"));//road bar
         mouseHover(elementsName);
@@ -62,7 +65,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Validate display name of road should be displayed when hovering the road {string}")
     public void validateDisplayNameOfRoadShouldBeDisplayedWhenHoveringTheRoadRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         WebElement elementsName = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-label highcharts')]/*[text()])[1]"));//road bar
         mouseHover(elementsName);
@@ -77,7 +81,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Validate property value of road should be displayed when hovering the road {string}")
     public void validatePropertyValueOfRoadShouldBeDisplayedWhenHoveringTheRoadRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         WebElement elementsName = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-label highcharts')]/*[text()])[1]"));//road bar
         mouseHover(elementsName);
@@ -91,7 +96,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Validate property value color of road should be displayed when hovering the road {string}")
     public void validatePropertyValueColorOfRoadShouldBeDisplayedWhenHoveringTheRoadRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         WebElement elementsName = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-label highcharts')]/*[text()])[1]"));//road bar
         mouseHover(elementsName);
@@ -131,7 +137,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Validate color of road should be displayed based on selected color range {string}")
     public void validateColorOfRoadShouldBeDisplayedBasedOnSelectedColorRangeRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<WebElement> roads = getDriver().findElements(By.xpath("//*[@class='highcharts-series-group']//*[contains(@class, 'highcharts-tracker')]/*/*"));
         for (int i = 0; i < roads.size(); i++) {
@@ -148,7 +155,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Validate color of road should be displayed based on selected color range with specific color by data \\(specific color {string}) {string}")
     public void validateColorOfRoadShouldBeDisplayedBasedOnSelectedColorRangeWithSpecificColorByDataSpecificColorRow(String specificName, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<Boolean> shown = new ArrayList<>();
         List<WebElement> roads = getDriver().findElements(By.xpath("//*[@class='highcharts-series-group']//*[contains(@class, 'highcharts-tracker')]/*/*"));
@@ -174,7 +182,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Validate color of road should be displayed based on series Value {string}")
     public void validateColorOfRoadShouldBeDisplayedBasedOnSeriesValueRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<Boolean> shown = new ArrayList<>();
         List<String> legendNames = new ArrayList<>();
@@ -221,7 +230,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Font style of texts in chart should be in selected font family {string} {string}")
     public void fontStyleOfTextsInChartShouldBeInSelectedFontFamilyRow(String fontFamily, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         Set<String> fontFamilyExpected = new HashSet<>();
         fontFamilyExpected.add(fontFamily);
@@ -246,7 +256,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Font size of texts in chart should be in entered font size {string}  {string}")
     public void fontSizeOfTextsInChartShouldBeInEnteredFontSizeRow(String fontSize, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         Set<String> fontSizeExpected = new HashSet<>();
         fontSizeExpected.add(fontSize);
@@ -267,7 +278,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Text color of texts in chart should be in selected color {string}  {string}")
     public void textColorOfTextsInChartShouldBeInSelectedColorRow(String textColorSelected, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         Set<String> textColorExpected = new HashSet<>();
         textColorExpected.add(textColorSelected);
@@ -288,7 +300,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Height of roads in chart should be in entered height {string}  {string}")
     public void heightOfRoadsInChartShouldBeInEnteredHeightRow(String height, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         Set<String> heightExpected = new HashSet<>();
         heightExpected.add(height);
@@ -310,7 +323,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Click through capability toggle button should be in ON state {string}")
     public void clickThroughCapabilityToggleButtonShouldBeInONStateRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         boolean chartClickThroughCapability = getDriver().findElement(By.id("chartClickThroughCapability")).isSelected();
         System.out.println("chartClickThroughCapability toggle is ON : " + chartClickThroughCapability);
@@ -321,7 +335,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Road map bar should be clickable and shown property window after click {string}")
     public void roadMapBarShouldBeClickableAndShownPropertyWindowAfterClickRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         WebElement elementBar = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-data-labels')]/*[1])"));
         elementBar.click();
@@ -333,37 +348,10 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     }
 
-    @Then("Road map bar should not be clickable and not shown property window after click {string}")
-    public void roadMapBarShouldNotBeClickableAndNotShownPropertyWindowAfterClickRow(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        WebElement elementBar = getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-data-labels')]/*"));
-        elementBar.click();
-        String propertyWindow = getDriver().findElement(By.xpath("//div[contains(@class,'property-window ')]")).getAttribute("class");
-        assert propertyWindow != null;
-        boolean propertyWindowShown = propertyWindow.contains("window-open");
-        System.out.println("Property window shown :" + propertyWindowShown);
-        assertFalse(propertyWindowShown, "Testcase Fail");//validating
-
-    }
-
-    @Then("Road map bar of group item should not be clickable {string}")
-    public void roadMapBarOfGroupItemShouldNotBeClickableRow(String testCase)  {
-        sleep();
-        System.out.println(testCase);
-        WebElement elementBar = getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-data-labels')]/*"));
-        elementBar.click();
-        String propertyWindow = getDriver().findElement(By.xpath("//div[contains(@class,'property-window ')]")).getAttribute("class");
-        assert propertyWindow != null;
-        boolean propertyWindowShown = propertyWindow.contains("window-open");
-        System.out.println("Property window shown :" + propertyWindowShown);
-        assertFalse(propertyWindowShown, "Testcase Fail");//validating
-
-    }
-
     @Then("Road map bar of groups should be expanded state  {string}")
     public void roadMapBarOfGroupsShouldBeExpandedStateRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<String> expectedRoadName = new ArrayList<>(Arrays.asList("Module", "Module1", "ProlTask", "ProlTask1", "ProlTask2"));
         List<String> actualRoadName = new ArrayList<>();
@@ -380,7 +368,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Road map bar of groups should be collapsed state {string}")
     public void roadMapBarOfGroupsShouldBeCollapsedStateRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<String> expectedRoadName = new ArrayList<>(Arrays.asList("Module", "ProlTask"));
         List<String> actualRoadName = new ArrayList<>();
@@ -398,7 +387,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Timeline toggle should be in show state {string}")
     public void timelineToggleShouldBeInShowStateRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         boolean chartTimeline = getDriver().findElement(By.id("chartTimeline")).isSelected();
         System.out.println("chartTimeline toggle is ON : " + chartTimeline);
@@ -409,7 +399,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Time of chart should not be shown in road map chart {string}")
     public void timeOfChartShouldNotBeShownInRoadMapChartRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         int chartTimeline = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-axis-labels')]//*[text()='02-Aug-22']")).size();
         System.out.println("chartTimeline is not shown : " + chartTimeline);
@@ -420,7 +411,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Specify start date of chart should be shown in road map chart {string} {string}")
     public void specifyStartDateOfChartShouldBeShownInRoadMapChartRow(String date, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         String chartTimelineStartDate = getDriver().findElement(By.xpath("//*[@data-test='road-map-xaxis-labels-0']/*[1]")).getAttribute("textContent");
         System.out.println("chartTimeline start date  : " + chartTimelineStartDate);
@@ -431,7 +423,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Specify end date of chart should be shown in road map chart {string} {string}")
     public void specifyEndDateOfChartShouldBeShownInRoadMapChartRow(String date, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<String> actualTimeline = new ArrayList<>();
         List<WebElement> timelineDates = getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-axis-labels')])[1]//*"));
@@ -448,7 +441,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Timeline of chart should be shown in road map chart as year wise {string}")
     public void timelineOfChartShouldBeShownInRoadMapChartAsYearWiseRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<String> actualTimeline = new ArrayList<>();
         List<WebElement> timelineDates = getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-axis-labels')])[1]//*"));
@@ -469,7 +463,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Timeline of chart should be shown in road map chart as week wise {string}")
     public void timelineOfChartShouldBeShownInRoadMapChartAsWeekWiseRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<String> actualTimeline = new ArrayList<>();
         List<WebElement> timelineDates = getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-axis-labels')])[1]//*"));
@@ -491,7 +486,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Timeline of chart should be shown in road map chart as date wise {string}")
     public void timelineOfChartShouldBeShownInRoadMapChartAsDateWiseRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<String> actualTimeline = new ArrayList<>();
         List<WebElement> timelineDates = getDriver().findElements(By.xpath("//*[@data-test='road-map-xaxis-labels-0']/*"));
@@ -512,7 +508,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Timeline of chart should be shown in road map chart as month wise {string}")
     public void timelineOfChartShouldBeShownInRoadMapChartAsMonthWiseRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         String chartTimelineDate = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-axis-labels')])[1]//*[3]")).getAttribute("textContent");
         System.out.println("chartTimeline date  : " + chartTimelineDate);
@@ -524,7 +521,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Timeline date format of chart should be shown in as per the chosen {string} {string}")
     public void timelineDateFormatOfChartShouldBeShownInAsPerTheChosenRow(String selectedDateFormat, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         String chartTimelineDate = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-axis-labels')])[1]//*[3]")).getAttribute("textContent");
         System.out.println("chartTimeline date  : " + chartTimelineDate);
@@ -536,7 +534,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Timeline position of chart should be top by default in settings {string}")
     public void timelinePositionOfChartShouldBeTopByDefaultInSettingsRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         String timelinePositionField = getDriver().findElement(By.xpath("//label[text()='Position']//following::span[2]")).getText();
         System.out.println("Timeline by default Position is->" + timelinePositionField);
@@ -548,7 +547,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Separators toggle should be in Yes state {string}")
     public void separatorsToggleShouldBeInYesStateRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         boolean separatorsToggle = getDriver().findElement(By.id("chartSeparators")).isSelected();
         System.out.println("Separators toggle is Yes state -> " + separatorsToggle);
@@ -559,7 +559,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Separators should not be shown in road map chart {string}")
     public void separatorsShouldNotBeShownInRoadMapChartRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         int chartSeparators = getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-grid highcharts')])[1]/*[@stroke-width='1']")).size();
         System.out.println("chartSeparators in charts->" + chartSeparators);
@@ -571,7 +572,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Separators should be shown in road map chart when reduced width {string} {string}")
     public void separatorsShouldBeShownInRoadMapChartWhenReducedWidthRow(String width, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<WebElement> chartSeparators = getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-grid highcharts')])[1]/*"));
         for (WebElement chartSeparator : chartSeparators){
@@ -584,7 +586,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Separators should be shown in road map chart when increase width {string} {string}")
     public void separatorsShouldBeShownInRoadMapChartWhenIncreaseWidthRow(String width, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<WebElement> chartSeparators = getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-grid highcharts')])[1]/*"));
         for (WebElement chartSeparator : chartSeparators){
@@ -597,7 +600,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Separator color should be shown as per the chosen in road map chart {string}")
     public void separatorColorShouldBeShownAsPerTheChosenInRoadMapChartRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<WebElement> chartSeparators = getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-grid highcharts')])[1]/*"));
         assertFalse(chartSeparators.isEmpty());
@@ -611,7 +615,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Milestone should be shown in road map chart with milestone name {string} {string}")
     public void milestoneShouldBeShownInRoadMapChartWithMilestoneNameRow(String expectedMilestoneName, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         List<String> expectedMilestoneNames = new ArrayList<>(Collections.singletonList(expectedMilestoneName));
         List<String> actualMilestoneNames = new ArrayList<>();
@@ -627,7 +632,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Milestone should not be shown in road map chart {string}")
     public void milestoneShouldNotBeShownInRoadMapChart(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<WebElement> milestoneName = getDriver().findElements(By.xpath("//highcharts-chart//span/span"));
         boolean milestoneDisplayed = milestoneName.isEmpty();
@@ -639,7 +645,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Milestone should be shown in road map chart with color {string} {string}")
     public void milestoneShouldBeShownInRoadMapChartWithColorRow(String expectedMilestoneColor, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         String milestoneColor = getDriver().findElement(By.xpath("//highcharts-chart//span/span")).getCssValue("background-color");
         String milestoneColorHex = Color.fromString(milestoneColor).asHex();
@@ -651,7 +658,8 @@ public class RoadMapChartSettingsSteps extends BaseSteps  {
 
     @Then("Multiple Milestone should be shown in road map chart with milestone name {string} {string} {string}")
     public void multipleMilestoneShouldBeShownInRoadMapChartWithMilestoneNameRow(String milestoneName1, String milestoneName2, String testCase)  {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<String> expectedMilestoneNames = new ArrayList<>(Arrays.asList(milestoneName1, milestoneName2));
         List<String> actualMilestoneNames = new ArrayList<>();

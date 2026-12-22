@@ -173,6 +173,7 @@ public class DashboardFilterSteps extends BaseSteps {
 
     private String[] getLifecycleLabels(String widgetTitle) {
 
+        waitForChartFullyLoaded();
         String YAxisLabelLocator;
 
         if (widgetTitle == null || widgetTitle.isBlank()) {
@@ -271,7 +272,7 @@ public class DashboardFilterSteps extends BaseSteps {
     public void chartShouldRenderBasedOnFollowing(@NonNull String expectedValue) {
 
         waitForAppReady();
-        waitForCommonLoader();
+        waitForChartFullyLoaded();
 
         String[] expected = Arrays.stream(expectedValue.split(","))
                 .map(String::trim)
@@ -294,8 +295,7 @@ public class DashboardFilterSteps extends BaseSteps {
     }
 
     @Then("{string} Chart in {string} widget should render based on following {string}")
-    public void chartInWidgetShouldRenderBasedOnFollowing(String chart, String widgetTitle,
-                                                          String expectedValue) {
+    public void chartInWidgetShouldRenderBasedOnFollowing(String chart, String widgetTitle, String expectedValue) {
         waitForAppReady();
         waitForCommonLoader();
 
@@ -806,14 +806,9 @@ public class DashboardFilterSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-        String xpath =
-                "//span[normalize-space()='" + widgetTitle + "']" +
-                        "/ancestor::div[contains(@class,'widget-header')]" +
-                        "/following-sibling::div[contains(@class,'widget-content')]" +
-                        "//app-nodata";
+        By xpath = By.xpath("//gridster-item[.//span[normalize-space()='"+widgetTitle+"']]//app-nodata");
 
-        String error = getDriver().findElement(By.xpath(xpath)).getText();
-        assert !error.isEmpty();
+        String error = waitUntilVisible(xpath).getText();
         assertEquals(error.trim(), expectedMessage);
     }
 
@@ -864,7 +859,7 @@ public class DashboardFilterSteps extends BaseSteps {
             name = name.trim();
             parent = StringUtils.defaultString(parent).trim();
 
-            System.out.println("NODE -> Name: [" + name + "] | Level: [" + level + "] | Parent: [" + parent + "]");
+//            System.out.println("NODE -> Name: [" + name + "] | Level: [" + level + "] | Parent: [" + parent + "]");
 
             /*
              * Build the full path using the current DOM hierarchy.
@@ -991,10 +986,6 @@ public class DashboardFilterSteps extends BaseSteps {
 
     private void verifyAllExpectedParentsAreCovered(DataTable table, HierarchyData hierarchyData) {
 
-        /*
-         * Build the set of parent paths provided in the DataTable.
-         * Group them by parent level.
-         */
         Map<Integer, Set<String>> expectedParentsByLevel = new HashMap<>();
 
         table.asMaps().forEach(row -> {
@@ -1003,51 +994,40 @@ public class DashboardFilterSteps extends BaseSteps {
 
             int parentLevel = Integer.parseInt(row.get("parentLevel"));
 
-            expectedParentsByLevel.computeIfAbsent(parentLevel,
-                            key -> new HashSet<>()).add(parentPath);
+            expectedParentsByLevel
+                    .computeIfAbsent(parentLevel, key -> new HashSet<>())
+                    .add(parentPath);
         });
 
-        /*
-         * Compare actual UI parents with DataTable parents.
-         */
-        hierarchyData.nodesByLevel.forEach(
-                (level, actualNodes) -> {
+        expectedParentsByLevel.forEach((level, expectedParents) -> {
 
-                    /*
-                     * We only need to validate levels that are
-                     * represented as parentLevel in the DataTable.
-                     */
-                    if (!expectedParentsByLevel.containsKey(level)) return;
+            /*
+             * UI nodes at this level that have at least one child.
+             * childrenByLevel is keyed by the CHILD level, hence level + 1.
+             */
+            Set<String> actualParents = hierarchyData.childrenByLevel
+                    .getOrDefault(level + 1, Collections.emptyMap())
+                    .keySet();
 
-                    Set<String> expectedParents = expectedParentsByLevel.get(level);
+            Set<String> missingFromDataTable = new LinkedHashSet<>(actualParents);
+            missingFromDataTable.removeAll(expectedParents);
 
-                    /*
-                     * Nodes present in UI but missing from DataTable.
-                     */
-                    Set<String> missingFromDataTable = new LinkedHashSet<>(actualNodes);
+            assertTrue(missingFromDataTable.isEmpty(),
+                    "Hierarchy validation is incomplete. The following UI parents at level "
+                            + level + " are missing from the DataTable: " + missingFromDataTable);
 
-                    missingFromDataTable.removeAll(expectedParents);
+            /*
+             * Compare against ALL nodes, so a row that declares a leaf
+             * with no children (e.g. "-") is still accepted.
+             */
+            Set<String> unexpectedInDataTable = new LinkedHashSet<>(expectedParents);
+            unexpectedInDataTable.removeAll(
+                    hierarchyData.nodesByLevel.getOrDefault(level, Collections.emptySet()));
 
-                    /*
-                     * Parent paths present in DataTable but
-                     * not present in UI.
-                     */
-                    Set<String> unexpectedInDataTable = new LinkedHashSet<>(expectedParents);
-
-                    unexpectedInDataTable.removeAll(actualNodes);
-
-                    assertTrue(missingFromDataTable.isEmpty(),
-                            "Hierarchy validation is incomplete. " +
-                                    "The following UI nodes at level " +
-                                    level +
-                                    " are missing from the DataTable: " +
-                                    missingFromDataTable
-                    );
-
-                    assertTrue(unexpectedInDataTable.isEmpty(),
-                            "The following DataTable parent paths at level " +
-                                    level + " were not found in the UI: " + unexpectedInDataTable);
-                });
+            assertTrue(unexpectedInDataTable.isEmpty(),
+                    "The following DataTable parent paths at level " + level
+                            + " were not found in the UI: " + unexpectedInDataTable);
+        });
     }
 
     private List<String> parseChildren(String children) {
@@ -1079,8 +1059,7 @@ public class DashboardFilterSteps extends BaseSteps {
 
         table.asMaps().forEach(row -> {
 
-            String parentPath =
-                    row.get("parentPath");
+            String parentPath = row.get("parentPath");
 
             int parentLevel = Integer.parseInt(row.get("parentLevel"));
 

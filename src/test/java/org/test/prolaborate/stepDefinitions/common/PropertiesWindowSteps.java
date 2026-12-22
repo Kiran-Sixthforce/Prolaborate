@@ -40,6 +40,7 @@ public class PropertiesWindowSteps extends BaseSteps {
 
         waitForAppReady();
         waitForCommonLoader();
+        waitForLoaderWithin(By.xpath("//app-element-view-page"));
 
         List<String> expectedItems = table.asList(String.class).stream()
                 .map(String::trim)
@@ -130,7 +131,7 @@ public class PropertiesWindowSteps extends BaseSteps {
                     .sorted(String.CASE_INSENSITIVE_ORDER)
                     .toList();
 
-            assertEquals(sortedExpected, sortedActual, "Attribute value mismatch for: " + attribute);
+            assertEquals(sortedActual, sortedExpected, "Attribute value mismatch for: " + attribute);
 
             attributeFound = true;
             break;
@@ -144,6 +145,7 @@ public class PropertiesWindowSteps extends BaseSteps {
 
         waitForAppReady();
         waitForCommonLoader();
+        waitForLoaderWithin(By.xpath("//app-element-view-page"));
 
         List<WebElement> rows =
                 getDriver().findElements(By.cssSelector(".element-prop-table tr"));
@@ -172,6 +174,8 @@ public class PropertiesWindowSteps extends BaseSteps {
 
     @Then("Properties panel should be open {string}")
     public void propertiesPanelShouldBeOpen(String expectedHeader) {
+        waitForAppReady();
+        waitForCommonLoader();
         assertTrue(artifactPropertiesPage().isPropertiesPanelOpen(expectedHeader),
                 "Properties panel should be open but is not displayed");
     }

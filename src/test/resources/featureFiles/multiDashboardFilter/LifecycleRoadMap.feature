@@ -62,6 +62,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"
@@ -129,6 +130,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		Then Stereotype "ApplicationCollaboration" should be selected by default in the Filter Panel
 		And  User click "Apply" button
@@ -174,6 +176,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ApplicationCollaboration"
@@ -230,6 +233,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "BusinessActor"
@@ -238,6 +242,7 @@ Feature: Multi Dashboard Filters
 		And  Delete widget "Widget2"
 		And  User click "Delete" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		Then Dropdown should shown "ApplicationCollaboration"
@@ -262,6 +267,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Integer"
@@ -291,6 +297,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "demo"
@@ -330,6 +337,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "demo"
@@ -360,6 +368,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "demo"
@@ -398,6 +407,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "demo"
@@ -437,6 +447,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "demo"
@@ -473,6 +484,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "demo"
@@ -509,6 +521,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "demo"
@@ -549,6 +562,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "demo"
@@ -564,6 +578,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Save" button
 		And  Sign out the user
 		And  Login as "registereduser@mail.com"
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "demo"
@@ -647,6 +662,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "demo"
@@ -683,6 +699,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "demo"
@@ -702,6 +719,7 @@ Feature: Multi Dashboard Filters
 		Then Applied filter chips should show stereotype "Stereotype: ApplicationCollaboration"
 		Then Applied filter chip 1 should display "Name Equals testing2"
 		And  User click "testDashboard" in breadcrumbs
+		And  User wait for widget fully loaded
 		Then Applied filter chips should show stereotype "Stereotype: ApplicationCollaboration"
 		Then Applied filter chip 1 should display "demo Includes 2"
 
@@ -725,6 +743,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Integer"
@@ -762,6 +781,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Integer"
@@ -773,7 +793,7 @@ Feature: Multi Dashboard Filters
 		And  Enter the Filter Value in add filter model window "testing1"
 		And  User click "Apply" button
 		And  User open Share dropdown
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Dashboard filter should be read only mode
@@ -817,6 +837,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ApplicationCollaboration"
@@ -854,6 +875,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"
@@ -861,9 +883,10 @@ Feature: Multi Dashboard Filters
 		And  Enter the Filter Value in add filter model window "testing1"
 		And  User click "Apply" button
 		And  User click "share" on the "Widget1" widget toolbar
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
+		And  User wait for widget fully loaded
 		Then Applied filter chips should show stereotype "Stereotype: ApplicationCollaboration"
 		Then Applied filter chip 1 should display "Name Equals testing1"
 		Then Chart should render based on following "testing1"
@@ -888,6 +911,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"
@@ -922,9 +946,8 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
-
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
-
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "äöüandß"
 		And  Select a Condition "Includes"
@@ -1005,6 +1028,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "TEA_Application"
@@ -1035,6 +1059,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "boolean"
@@ -1069,6 +1094,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		Then Dropdown should shown "ApplicationCollaboration"
@@ -1081,6 +1107,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		Then Dropdown should shown "BusinessActor"
@@ -1105,6 +1132,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"
@@ -1118,7 +1146,7 @@ Feature: Multi Dashboard Filters
 		And  User open top menu "Dashboards"
 		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Applied filter chips should show stereotype "Stereotype: ApplicationCollaboration"
@@ -1145,6 +1173,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"
@@ -1160,7 +1189,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Share" button
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Applied filter chips should show stereotype "Stereotype: ApplicationCollaboration"

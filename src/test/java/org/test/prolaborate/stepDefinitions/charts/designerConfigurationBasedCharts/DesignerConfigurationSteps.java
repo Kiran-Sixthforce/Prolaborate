@@ -10,6 +10,7 @@ import org.test.prolaborate.base.BaseSteps;
 import org.test.prolaborate.stepDefinitions.common.SectionSteps;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static java.util.Collections.sort;
 import static org.testng.Assert.*;
@@ -22,45 +23,61 @@ public class DesignerConfigurationSteps extends BaseSteps  {
 
     private String getQueryFieldValue() {
 
-        return waitUntilVisible(
-                By.xpath("//textarea[@placeholder='Enter Query here']")
-        ).getAttribute("value");
+        return waitUntilVisible(By.xpath("//textarea[@placeholder='Enter Query here']"))
+                .getAttribute("value");
     }
 
     private List<String> getDropdownValues() {
 
         waitForCommonLoader();
 
-        WebElement dropdownPanel = getDriver().findElement(By.cssSelector("ng-dropdown-panel"));
+        List<WebElement> panels = getDriver().findElements(By.cssSelector("body .ng-dropdown-panel"));
 
+        if (panels.isEmpty()) {
+            return getDriver().findElements(By.xpath(
+                            "//div[contains(@class,'dropdown-menu') and contains(@class,'show')]//a"))
+                    .stream()
+                    .map(WebElement::getText)
+                    .map(String::trim)
+                    .filter(text -> !text.isEmpty())
+                    .sorted()
+                    .toList();
+        }
+
+        WebElement dropdownPanel = panels.get(0);
         WebElement scrollHost = dropdownPanel.findElement(By.cssSelector(".ng-dropdown-panel-items"));
 
         JavascriptExecutor js = (JavascriptExecutor) getDriver();
 
-        List<String> values = new ArrayList<>();
-        Set<String> uniqueValues = new LinkedHashSet<>();
+        // key = unique option id (position), value = text -> keeps real duplicates, drops scroll overlap
+        Map<String, String> seen = new LinkedHashMap<>();
 
-        // Start from the beginning
         js.executeScript("arguments[0].scrollTop = 0;", scrollHost);
 
         while (true) {
 
             List<WebElement> options = dropdownPanel.findElements(
-                    By.cssSelector(".ng-option:not(.ng-option-disabled) span.select-option-label"));
+                    By.cssSelector(".ng-option:not(.ng-option-disabled)"));
 
             for (WebElement option : options) {
-                String text = option.getText().trim();
+                String id = option.getAttribute("id");
+                String text = "";
+                try {
+                    text = option.findElement(By.cssSelector("span.select-option-label"))
+                            .getText().trim();
+                } catch (NoSuchElementException ignored) {
+                    continue;
+                }
 
-                if (!text.isEmpty()) {
-                    uniqueValues.add(text);
+                if (!text.isEmpty() && id != null && !id.isEmpty()) {
+                    seen.putIfAbsent(id, text);
                 }
             }
 
             long previousScrollTop = ((Number) js.executeScript(
                     "return arguments[0].scrollTop;", scrollHost)).longValue();
 
-            js.executeScript(
-                    "arguments[0].scrollTop += arguments[0].clientHeight;", scrollHost);
+            js.executeScript("arguments[0].scrollTop += arguments[0].clientHeight;", scrollHost);
 
             try {
                 Thread.sleep(200);
@@ -75,18 +92,7 @@ public class DesignerConfigurationSteps extends BaseSteps  {
             if (currentScrollTop == previousScrollTop) break;
         }
 
-        values.addAll(uniqueValues);
-
-        // Include normal Bootstrap dropdown options if present
-        if (values.isEmpty()) {
-            values = getDriver().findElements(By.xpath(
-                    "//div[contains(@class,'dropdown-menu') and contains(@class,'show')]//a"))
-                    .stream()
-                    .map(WebElement::getText)
-                    .map(String::trim)
-                    .filter(text -> !text.isEmpty())
-                    .toList();
-        }
+        List<String> values = new ArrayList<>(seen.values());
 
         return values.stream().sorted().toList();
     }
@@ -113,7 +119,8 @@ public class DesignerConfigurationSteps extends BaseSteps  {
                 table.asList().stream().sorted().toList();
 
         List<String> actual = getDropdownValues();
-
+        System.out.println("expected - "+expected);
+        System.out.println("actual - "+actual);
         assertEquals(actual, expected,
                 "Dropdown values mismatch");
     }
@@ -140,15 +147,16 @@ public class DesignerConfigurationSteps extends BaseSteps  {
 
     @Then("Query entry field should not be empty")
     public void queryEntryFieldShouldNotBeEmpty() {
-        assertFalse(
-                getQueryFieldValue().isEmpty(),
-                "Query field is not empty"
-        );
+        waitForAppReady();
+        waitForCommonLoader();
+        assertFalse(getQueryFieldValue().isEmpty(), "Query field is not empty");
     }
 
     @Then("{string} toggle should be {string}")
     public void toggleShouldBe(String toggleId, String expectedState) {
 
+        waitForAppReady();
+        waitForCommonLoader();
         boolean actual =
                 getDriver().findElement(By.id(toggleId)).isSelected();
 

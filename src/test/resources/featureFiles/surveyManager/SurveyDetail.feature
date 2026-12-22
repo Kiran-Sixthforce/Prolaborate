@@ -135,7 +135,7 @@ Feature: Survey Detail page - overview, responses and export
 		And  User click on burger menu
 		And  User click on the "Surveys" option under Repository Configuration
 		And  User open "Manage Surveys" from the Survey sidebar
-		Then Manager Survey page should display message "No Surveys Available!"
+		Then Proper message should display for no data "No Surveys Available! Click 'Create Survey' or use a template to get started. Learn More"
 
 	@TC-SURV-N042
 	Scenario: Response export downloads an XLSX with the confirmed columns

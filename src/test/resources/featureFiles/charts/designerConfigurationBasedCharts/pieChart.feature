@@ -208,7 +208,7 @@ Feature: Pie chart widget TestCases
 		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-		Then Chart "Widget1" should display no data message "No matching records. Try adjusting your filters."
+		Then Chart "Widget1" should display no data message "No results found. Please update your configuration."
 
   @tag7
   Scenario: TC07 Check if we can create the chart based on the Basic properties
@@ -307,7 +307,7 @@ Feature: Pie chart widget TestCases
     And  User open "Build Chart based on *" dropdown 2 in designer configuration level 0
     And  User select from dropdown "Name"
     And  User click "Next" button
-    And  User ON edit auto-generated query
+		And  User enable the "Edit Auto Generated Query" toggle
     And  User click "Ok" in model window
     And  User click "Set Placeholder Values" button
     And  User enter placeholder value of "FilterValues" is "1"

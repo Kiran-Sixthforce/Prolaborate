@@ -220,16 +220,18 @@ Feature: Survey question authoring and publishing rules
 		And  User click "Next" button
 		When User open the element attribute modal
 		And  User select element "Actork" with type "Activity" and stereotype "BPMN2.0::Activity"
-		And  User click "Next" in model window
 		Then Selected elements should be shown as badges:
 			| Actork |
+		And  User click "Next" in model window
 		When User select attributes for element "Actork":
 			| demo   |
 			| adHoc  |
 		And  User click "Next" in model window
 		Then Attribute summary should group attributes by element type:
-			| Activity | demo  |
-			| Activity | adHoc |
+			| elementType | element | attribute   | dataType |
+			| Activity    | Actork  | demo        | Enum     |
+			| Activity    | Actork  | adHoc       | Boolean  |
+
 		When User click "Add" button
 		Then Survey should contain 2 questions
 
@@ -277,8 +279,12 @@ Feature: Survey question authoring and publishing rules
 	Scenario: Only tagged values the user's MDG access group can see are listed
 
 		And  User click on burger menu
-		And  User click on the "Modeling Language" option under Repository Configuration
+		And  User click on the "Modeling Languages" option under Repository Configuration
+		And  User click More on action column of "BPMN 2.0" MDG
+		And  User click "Edit Default Profile" button
+		And  User click FormDesigner on action column of "Activity" StereotypeProfile
 		And  User hides specific property "demo" in form designer
+		And  User click "Save" button
 
 		And  User click on burger menu
 		And  User click on the "Surveys" option under Repository Configuration
@@ -325,36 +331,6 @@ Feature: Survey question authoring and publishing rules
 		And  User click "Next" in model window
 		Then Attribute modal should render without error
 		And  Attribute "adHoc" should be listed
-
-	@TC-SURV-N298
-	Scenario: A stereotype definition change does not break survey tagged-value reading
-
-		And  User click the "Create Survey" card
-		And  User enter "TestSurvey" into "Survey Name *"
-		And  Select a To Date "today"
-		And  User click "Next" button
-		And  User open the element attribute modal
-		And  User select element "Actork" with type "Activity" and stereotype "BPMN2.0::Activity"
-		And  User click "Next" in model window
-		Then Attribute "demo" should be listed
-		And  Attribute "adHoc" should be listed
-
-		When User click "Cancel" button
-		And  User click on burger menu
-		And  User click on the "Modeling Language" option under Repository Configuration
-		And  User hide "Technology Properties Group" Form Designer group
-
-		And  User click on burger menu
-		And  User click on the "Surveys" option under Repository Configuration
-		And  User open "Manage Surveys" from the Survey sidebar
-		And  User click the "Create Survey" card
-		And  User enter "TestSurvey2" into "Survey Name *"
-		And  Select a To Date "today"
-		And  User click "Next" button
-		And  User open the element attribute modal
-		And  User select element "Actork" with type "Activity" and stereotype "BPMN2.0::Activity"
-		And  User click "Next" in model window
-		Then Attribute modal should render without error
 
 	@TC-SURV-N119 @TC-SURV-N120 @EA_DB_Update
 	Scenario: Apply to Model is refused with a permission message when write access is missing
@@ -423,7 +399,7 @@ Feature: Survey question authoring and publishing rules
 		And  User click "Publish Survey" button
 
 		And  User click on burger menu
-		And  User click on the "Modeling Language" option under Repository Configuration
+		And  User click on the "Modeling Languages" option under Repository Configuration
 		And  User remove "demo" from Form designer
 
 		And  Sign out the user

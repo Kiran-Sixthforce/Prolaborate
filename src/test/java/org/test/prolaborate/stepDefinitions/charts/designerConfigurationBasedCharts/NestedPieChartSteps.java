@@ -15,8 +15,7 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.scroll;
-import static prolaborate.utils.WaitUtils.sleep;
-import static prolaborate.utils.WaitUtils.waitForAppReady;
+import static prolaborate.utils.WaitUtils.*;
 
 public class NestedPieChartSteps extends BaseSteps  {
     
@@ -217,7 +216,8 @@ public class NestedPieChartSteps extends BaseSteps  {
     //tag15
     @Then("Validate tagged values in filter by property should shown based on type or stereotype  {string}")
     public void validateTaggedValuesInFilterByPropertyShouldShownBasedOnTypeOrStereotypeRow(String testCase){
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         //-----------1st type
         getDriver().findElement(By.xpath("//label/span[text()='Type']//following::span[@class='ng-arrow-wrapper'][1]")).click();//Type dropdown
@@ -229,7 +229,7 @@ public class NestedPieChartSteps extends BaseSteps  {
         sleep();
         getDriver().findElement(By.xpath("//label/span[text()='Filter by Property']//following::span[@class='ng-arrow-wrapper'][2]")).click();//Filter by Property dropdown
         sleep();
-        List<String> expectedTaggedValues = new ArrayList<>(Arrays.asList("Activity Type", "Assigned To", "Assignee", "Component", "demo", "End Date", "enum", "Estimate", "Iteration", "Prol Priority", "Prol Status", "Release Versions", "Started Date", "Vendor", "Date"));
+        List<String> expectedTaggedValues = new ArrayList<>(Arrays.asList("Activity Type", "Assigned To", "Assignee", "Component", "demo", "End Date", "enum", "Estimate", "Iteration", "Prol Priority", "Prol Status", "Release Versions", "Started Date", "String", "Vendor", "Date"));
         List<WebElement> taggedValues = getDriver().findElements(By.xpath("//ng-dropdown-panel//span"));
         List<String> actualTaggedValues = new ArrayList<>();
         for (WebElement taggedValue : taggedValues) {

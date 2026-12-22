@@ -1,13 +1,11 @@
 package org.test.prolaborate.stepDefinitions.charts.designerConfigurationBasedCharts;
 
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 
@@ -18,76 +16,6 @@ import static prolaborate.utils.WaitUtils.*;
 
 public class selectAllLevels extends BaseSteps  {
 
-
-    @Then("Validate the child package should not be selected {string} {string}")
-    public void validateTheChildPackageShouldNotBeSelectedRow(String packageName, String testCase) {
-        sleep();
-        System.out.println(testCase);
-        List<String> checkBoxs = new ArrayList<>();
-        List<WebElement> childPackages = getDriver().findElements(By.xpath("//li[@aria-label='" + packageName + "']/child::ul//li"));
-        for (WebElement childPackage : childPackages) {
-            String checkBox = childPackage.getAttribute("aria-checked");
-            checkBoxs.add(checkBox);
-        }
-        System.out.println("Child packages check box sate : " + checkBoxs);
-        boolean childPackageCheckBox = checkBoxs.contains("true");
-        assertFalse(childPackageCheckBox, "Testcase Fail");
-        
-
-    }
-
-    @Then("Validate the child elements should be selected {string} {string}")
-    public void validateTheChildElementsShouldBeSelectedRow(String packageName, String testCase) {
-        sleep();
-        System.out.println(testCase);
-        List<String> validationResults  = new ArrayList<>();
-        List<WebElement> children = getDriver().findElements(By.xpath("//li[@aria-label='" + packageName + "']//li[@role='treeitem']"));
-        for (WebElement child : children) {
-
-            String childName = child.getAttribute("aria-label");
-            System.out.println("Child Artifact Name : " + childName);
-
-            String checkBox = child.getAttribute("aria-checked");
-            System.out.println("Check box Status : " + checkBox);
-
-            boolean isPackage = !child.findElements(By.xpath(".//*[contains(@class,'Package')]")).isEmpty();
-
-            assert checkBox != null;
-            boolean isValid;
-            if (isPackage) {
-                System.out.println("Child Artifact is Package\n");
-                isValid = checkBox.equals("false");
-            } else {
-                System.out.println("Child Artifact is Element/Diagram\n");
-                isValid = checkBox.equals("true");
-            }
-            validationResults .add(String.valueOf(isValid));
-        }
-        assertFalse(validationResults.contains("false"),"Children Package Selected or Children Element/Diagram Not Selected \nTestCase Fail");
-        System.out.println("Children Elements/Diagram Only Selected\nTestCase Pass");
-    }
-
-    @Then("Validate the child elements should not be selected {string} {string}")
-    public void validateTheChildElementsShouldNotBeSelectedRow(String elementName, String testCase) {
-        sleep();
-        System.out.println(testCase);
-        List<String> checkBoxes = new ArrayList<>();
-        scroll(By.xpath("//li[@aria-label='" + elementName + "']//button"));
-        getDriver().findElement(By.xpath("//li[@aria-label='" + elementName + "']//button")).click();//expend the child element
-        List<WebElement> children = getDriver().findElements(By.xpath("//li[@aria-label='" + elementName + "']/child::ul//li"));
-        for (int i = 1; i <= children.size(); i++) {
-            String checkBox = getDriver().findElement(By.xpath("(//li[@aria-label='" + elementName + "']/child::ul//li)[" + i + "]")).getAttribute("aria-checked");
-            System.out.println("check box : " + checkBox);
-            assert checkBox != null;
-            boolean checkBoxSate = checkBox.equals("false");
-            checkBoxes.add(String.valueOf(checkBoxSate));
-        }
-        System.out.println("Child elements of the child check box sate : " + checkBoxes);
-        boolean childElementsCheckBox = checkBoxes.contains("true");
-        assertTrue(childElementsCheckBox, "-->TestCase Failed<--\nSecond Level child elements are selected");
-        System.out.println("-->TestCase pass<--\nSecond Level child elements are not selected");
-
-    }
 
     @Then("Validate User should able to uncheck the elements individually {string} in {string} {string}")
     public void validateUserShouldAbleToUncheckTheElementsIndividuallyInRow(String elementName, String packageName, String testCase) {
@@ -218,41 +146,6 @@ public class selectAllLevels extends BaseSteps  {
         System.out.println("-->TestCase pass<--\nChild Package and elements are not selectable");
 
     }
-
-    @Then("Validate the child element of the child element should be selected {string} {string}")
-    public void validateTheChildElementOfTheChildElementShouldBeSelectedRow(String childElement, String testCase) {
-        sleep();
-        System.out.println(testCase);
-        scroll(By.xpath("//li[@aria-label='" + childElement + "']//button"));
-        getDriver().findElement(By.xpath("//li[@aria-label='" + childElement + "']//button")).click();//expend button
-        String artifactState = getDriver().findElement(By.xpath("//li[@aria-label='" + childElement + "']/child::ul//li")).getAttribute("aria-checked");
-        System.out.println(artifactState);
-        assert artifactState != null;
-        boolean artifactStatus = artifactState.contains("true");
-        assertTrue(artifactStatus, "-->TestCase Fail<--\nChild element of the child element is not selected");
-        System.out.println("-->TestCase pass<--\nChild element of the child element is selected");
-
-    }
-
-//    @Then("Validate all the hierarchical parent artifacts should be disabled {string} {string}")
-//    public void validateAllTheHierarchicalParentArtifactsShouldBeDisabledRow(String elementName, String testCase) {
-//        sleep();
-//        System.out.println(testCase);
-//        System.out.println("Selected element is : " + elementName);
-//        List<String> parentArtifacts = new ArrayList<>();
-//        List<String> parentElements = new ArrayList<>(Arrays.asList("Customer Management", "ApplicationComponents", "ApplicationComponents", "Application Repository", "Application Domain", "Charts2", "Enterprise Architecture Model"));
-//        System.out.println("Parent artifacts are : " + parentElements);
-//        for (String parentElement : parentElements) {
-//            String aClassValueOfParentArtifact = getDriver().findElement(By.xpath("//li[@aria-label='" + parentElement + "']")).getAttribute("class");
-//            assert aClassValueOfParentArtifact != null;
-//            boolean unSelectable = !aClassValueOfParentArtifact.contains("selectable");
-//            parentArtifacts.add(String.valueOf(unSelectable));
-//        }
-//        boolean artifactStatus = !parentArtifacts.contains("false");
-//        assertTrue(artifactStatus, "-->TestCase Fail<--\nHierarchical parents of selected elemnet is not disabled");
-//        System.out.println("-->TestCase pass<--\nHierarchical parents of selected elemnet is disabled");
-//
-//    }
 
     @Then("All the hierarchical parent artifacts should be disabled {string}")
     public void allTheHierarchicalParentArtifactsShouldBeDisabledRow(String elementName) {

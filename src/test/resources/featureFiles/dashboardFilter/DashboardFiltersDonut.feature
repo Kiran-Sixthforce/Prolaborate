@@ -540,7 +540,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Apply" button
 		And  User open Share dropdown
 		And  User open share link type dropdown
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Chart should render based on following "CRM"
@@ -576,7 +576,7 @@ Feature: Dashboard Filter Scenarios
 		And  User open Share dropdown
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		And  Login as "Admin"
@@ -808,7 +808,7 @@ Feature: Dashboard Filter Scenarios
 		And  User click "Apply" button
 		And  User open Share dropdown
 		And  User open share link type dropdown
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  User navigate to incognito browser and get "CopiedURL"
 		And  Switch to incognito window
 		Then Chart should render based on following "PPM,SAM,TMS"
@@ -850,7 +850,7 @@ Feature: Dashboard Filter Scenarios
 		And  User open Share dropdown
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  User navigate to incognito browser and get "CopiedURL"
 		And  Switch to incognito window
 		And  Login as "registereduser@mail.com"

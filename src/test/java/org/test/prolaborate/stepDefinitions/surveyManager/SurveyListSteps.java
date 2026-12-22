@@ -248,7 +248,8 @@ public class SurveyListSteps extends BaseSteps {
 
     @Then("My Surveys action {string} should be enabled for survey {string}")
     public void mySurveysActionShouldBeEnabledForSurvey(String action, String survey) {
-
+        waitForAppReady();
+        waitForCommonLoader();
         assertTrue(mySurveysPage().isActionEnabled(action, survey),
                 "Action '" + action + "' should be enabled for survey '" + survey + "'");
     }

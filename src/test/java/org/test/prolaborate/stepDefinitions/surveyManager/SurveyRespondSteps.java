@@ -89,6 +89,7 @@ public class SurveyRespondSteps extends BaseSteps {
     @Then("completed survey should be in read-only mode")
     public void completedSurveyShouldBeInReadOnlyMode() {
         waitForAppReady();
+        waitForCommonLoader();
         List<WebElement> questionCards = getDriver().findElements(By.cssSelector(".respond-questions .question-card"));
 
         assertFalse(questionCards.isEmpty(), "No survey question cards found");

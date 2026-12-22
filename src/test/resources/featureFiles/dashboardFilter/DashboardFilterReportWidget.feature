@@ -181,7 +181,7 @@ Feature: Dashboard Filter Scenarios
 		And  User open Share dropdown
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		And  Login as "registereduser@mail.com"
@@ -365,7 +365,7 @@ Feature: Dashboard Filter Scenarios
 		And  Enter the Filter Value in add filter model window "ProlTask1"
 		And  User click "Apply" button
 		And  User open Share dropdown
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  User navigate to incognito browser and get "CopiedURL"
 		And  Switch to incognito window
 		Then Report table should contain following artifacts "ProlTask1"
@@ -388,7 +388,7 @@ Feature: Dashboard Filter Scenarios
 		And  User open Share dropdown
 		And  User open Share Link Type dropdown
 		And  User select from dropdown "Private"
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		And  Login as "Admin"
@@ -419,7 +419,7 @@ Feature: Dashboard Filter Scenarios
 		And  User open Share dropdown
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		And  Login as "registereduser@mail.com"

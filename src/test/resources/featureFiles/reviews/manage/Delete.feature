@@ -27,7 +27,7 @@ Feature: Delete Review Scenarios
 		And  User click on the "Reviews" option under Repository Configuration
 		And  User open actions for review "TestReview"
 		And  User click "Delete" button
-		Then Delete confirmation popup should be shown
+		Then Confirmation popup should be shown
 
   @TC02
   Scenario: TC02 Check if the delete review option is visible to the review creator
@@ -44,7 +44,7 @@ Feature: Delete Review Scenarios
 		And  User click "Open Reviews List" in model window
 		And  User open actions for review "TestReview"
 		And  User click "Delete" button
-		Then Delete confirmation popup should be shown
+		Then Confirmation popup should be shown
 
   @TC04
   Scenario: TC04 Check if the deleted review is not listed in manage reviews page
@@ -179,7 +179,7 @@ Feature: Delete Review Scenarios
 		And  User click "Add New Review" button
 		And  User click "Open Reviews List" in model window
 
-		And  User navigate to incognito browser and get "https://localhost/Account/Login?"
+		And  User navigate to incognito browser and get "https://meta.sparxsaas.com/Account/Login?"
 		And  Switch to incognito window
 		And  Login as "adminuser@mail.com"
 		And  User click on Header Notification icon
@@ -299,7 +299,7 @@ Feature: Delete Review Scenarios
 		And  User click "Mark All as Reviewed" button
 		And  User click top menu "Reviews"
 
-		And  User navigate to incognito browser and get "https://localhost/Account/Login?"
+		And  User navigate to incognito browser and get "https://meta.sparxsaas.com/Account/Login?"
 		And  Switch to incognito window
 		And  Login as "Admin"
 		And  User click on Header Notification icon
@@ -369,7 +369,7 @@ Feature: Delete Review Scenarios
 		And  User mark contributor "Admin User" as Moderator
 		And  User click "Update Review" button
 
-		And  User navigate to incognito browser and get "https://localhost/Account/Login?"
+		And  User navigate to incognito browser and get "https://meta.sparxsaas.com/Account/Login?"
 		And  Switch to incognito window
 		And  Login as "adminuser@mail.com"
 		And  User click on Header Notification icon

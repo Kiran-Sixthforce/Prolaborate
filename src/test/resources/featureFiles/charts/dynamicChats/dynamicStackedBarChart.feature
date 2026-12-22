@@ -1393,7 +1393,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
 		And  User open Share dropdown
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Widget should contain filter dropdown
@@ -1444,7 +1444,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User open Share dropdown
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		And  Login as "registereduser@mail.com"
@@ -1485,7 +1485,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User open Share dropdown
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		And  User click "Maximize" on the "Widget1" widget toolbar
@@ -1536,7 +1536,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
 		And  User open Share dropdown
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		And  Login as "registereduser@mail.com"
