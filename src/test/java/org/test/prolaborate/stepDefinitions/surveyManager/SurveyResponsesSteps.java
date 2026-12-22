@@ -159,6 +159,7 @@ public class SurveyResponsesSteps extends BaseSteps {
     @Then("All survey questions should show no responses yet")
     public void allSurveyQuestionsShouldShowNoResponsesYet() {
         waitForAppReady();
+        waitForCommonLoader();
         String actualResponse = surveyResponsesPage().verifyNoResponsesYetForAllQuestions();
         assertTrue(actualResponse.contains("No responses yet"), "Expected 'No responses yet' but found: " + actualResponse);
     }

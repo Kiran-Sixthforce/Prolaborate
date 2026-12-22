@@ -74,7 +74,8 @@ Feature: Multi Dashboard Filters
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "ProlTask"
     And  User click "Add Filter (1/15)" button
@@ -170,7 +171,8 @@ Feature: Multi Dashboard Filters
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     Then Stereotype "ArchiMate_ApplicationComponent" should be selected by default in the Filter Panel
     And  User click "Apply" button
     Then Applied filter chips should show label name
@@ -217,7 +219,8 @@ Feature: Multi Dashboard Filters
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     Then Dropdown should shown "ArchiMate_ApplicationComponent,ArchiMate_ApplicationCollaboration"
 
@@ -262,7 +265,8 @@ Feature: Multi Dashboard Filters
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "ArchiMate_ApplicationCollaboration"
     And  User open Stereotype* dropdown
@@ -345,7 +349,8 @@ Feature: Multi Dashboard Filters
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "Module"
     And  User click "Apply" button
@@ -353,7 +358,8 @@ Feature: Multi Dashboard Filters
     And  Delete widget "Widget2"
     And  User click "Delete" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     Then Dropdown should shown "ProlTask"
 
@@ -398,7 +404,8 @@ Feature: Multi Dashboard Filters
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "ArchiMate_ApplicationCollaboration"
     And  User click "Add Filter (1/15)" button
@@ -522,7 +529,8 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "ArchiMate_ApplicationComponent"
     And  User click "Add Filter (1/15)" button
@@ -575,7 +583,8 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "ArchiMate_ApplicationCollaboration"
     And  User click "Add Filter (1/15)" button
@@ -656,7 +665,8 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "ArchiMate_ApplicationInteraction"
     And  User click "Add Filter (1/15)" button
@@ -664,18 +674,20 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  Select a Condition "Equals"
     And  Enter the Filter Value in add filter model window "ApplicationInteraction1"
     And  User click "Apply" button
-    Then Nested chart render based on following
-      | parentPath                | parentLevel | childLevel | children                                     |
-      | Component1                | 1           | 2          | Collaboration1,Collaboration2,Collaboration3 |
-      | Component2                | 1           | 2          | Collaboration4                               |
-      | Component3                | 1           | 2          | Collaboration4                               |
-      | Component4                | 1           | 2          | Collaboration1,Collaboration2,Collaboration3 |
-      | Component1>Collaboration1 | 2           | 3          | ApplicationInteraction1                      |
-      | Component1>Collaboration2 | 2           | 3          | ApplicationInteraction1                      |
-      | Component1>Collaboration3 | 2           | 3          | ApplicationInteraction1                      |
-      | Component4>Collaboration1 | 2           | 3          | ApplicationInteraction1                      |
-      | Component4>Collaboration2 | 2           | 3          | ApplicationInteraction1                      |
-      | Component4>Collaboration3 | 2           | 3          | ApplicationInteraction1                      |
+		Then Nested chart render based on following
+			| parentPath                | parentLevel | childLevel | children                                     |
+			| Component1                | 1           | 2          | Collaboration1,Collaboration2,Collaboration3 |
+			| Component2                | 1           | 2          | Collaboration4                               |
+			| Component3                | 1           | 2          | Collaboration4                               |
+			| Component4                | 1           | 2          | Collaboration1,Collaboration2,Collaboration3 |
+			| Component1>Collaboration1 | 2           | 3          | ApplicationInteraction1                      |
+			| Component1>Collaboration2 | 2           | 3          | ApplicationInteraction1                      |
+			| Component1>Collaboration3 | 2           | 3          | ApplicationInteraction1                      |
+			| Component2>Collaboration4 | 2           | 3          | -                                            |
+			| Component3>Collaboration4 | 2           | 3          | -                                            |
+			| Component4>Collaboration1 | 2           | 3          | ApplicationInteraction1                      |
+			| Component4>Collaboration2 | 2           | 3          | ApplicationInteraction1                      |
+			| Component4>Collaboration3 | 2           | 3          | ApplicationInteraction1                      |
 
   @TC139
   Scenario: Replacing a widget's stereotype forces a mismatch empty-state when filter stereotype no longer matches
@@ -718,7 +730,8 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     Then Dropdown should shown "ArchiMate_ApplicationInterface,ArchiMate_ApplicationCollaboration"
     And  User click "Edit" button
@@ -731,7 +744,8 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     Then Dropdown should shown "ArchiMate_ApplicationInterface,TEA_Project"
 
@@ -776,7 +790,8 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "ArchiMate_ApplicationComponent"
     And  User click "Add Filter (1/15)" button
@@ -791,7 +806,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User open top menu "Dashboards"
     And  User select from dropdown "testDashboard"
     And  User click "Share" button
-    And  User click "Copy" icon
+    And  User click "CopyIcon" icon
     And  Sign out the user
     And  Get copy url link
     Then Applied filter chips should show stereotype "Stereotype: ArchiMate_ApplicationComponent"
@@ -841,7 +856,8 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "ArchiMate_ApplicationComponent"
     And  User click "Add Filter (1/15)" button
@@ -858,7 +874,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Share" button
     And  User open share link type dropdown
     And  User select from dropdown "Private"
-    And  User click "Copy" icon
+    And  User click "CopyIcon" icon
     And  Sign out the user
     And  Get copy url link
     Then Applied filter chips should show stereotype "Stereotype: ArchiMate_ApplicationComponent"
@@ -923,7 +939,8 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "ArchiMate_ApplicationCollaboration"
     And  User click "Add Filter (1/15)" button
@@ -988,7 +1005,8 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "ArchiMate_ApplicationCollaboration"
     And  User click "Add Filter (1/15)" button
@@ -1064,7 +1082,8 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "ArchiMate_ApplicationCollaboration"
     And  User click "Add Filter (1/15)" button
@@ -1140,7 +1159,8 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "ArchiMate_ApplicationCollaboration"
     And  User click "Add Filter (1/15)" button
@@ -1228,7 +1248,8 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Next" button
     And  User click "Save" in model window
     And  User click "Save" button
-    And  User click "Filters" button
+		And  User wait for widget fully loaded
+		And  User click "Filters" button
     And  User open Stereotype* dropdown
     And  User select from dropdown "ArchiMate_ApplicationCollaboration"
     And  User click "Add Filter (1/15)" button

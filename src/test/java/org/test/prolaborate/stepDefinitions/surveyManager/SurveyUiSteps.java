@@ -13,10 +13,7 @@ import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.WaitUtils.isDisplayed;
-import static prolaborate.utils.WaitUtils.waitForAppReady;
-import static prolaborate.utils.WaitUtils.waitForClickable;
-import static prolaborate.utils.WaitUtils.waitForCommonLoader;
+import static prolaborate.utils.WaitUtils.*;
 
 /**
  * Cross-cutting Survey UI steps — loaders, toast severity and localisation
@@ -65,15 +62,17 @@ public class SurveyUiSteps extends BaseSteps {
 
     @When("User change the application language to {string}")
     public void userChangeTheApplicationLanguageTo(String language) {
+        waitForAppReady();
+        waitForCommonLoader();
         topNavigationBar().clickProfileIcon();
-        waitForClickable(By.xpath(
-                "//*[self::a or self::button][contains(normalize-space(),'Language')"
-                        + " or contains(normalize-space(),'My Profile')]")).click();
+
+        waitUntilVisible(By.xpath(
+                "//*[self::a or self::button][contains(normalize-space(),'Change Language')]")).click();
         waitForAppReady();
 
         waitForClickable(By.cssSelector("[data-test='language-dropdown'], .language-select")).click();
-        waitForClickable(By.xpath("//*[self::span or self::div or self::option]"
-                + "[normalize-space()='" + language + "']")).click();
+        waitForClickable(By.xpath("//div[@role='option'][normalize-space()='"+language+"']")).click();
+        waitForClickable(By.xpath("//ngb-modal-window//button[normalize-space()='Save']")).click();
         waitForAppReady();
         waitForCommonLoader();
     }

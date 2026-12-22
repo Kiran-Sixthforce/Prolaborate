@@ -57,7 +57,7 @@ public class DashboardOverviewSteps extends BaseSteps {
     @And("User click {string} on the {string} widget toolbar")
     public void userClicksActionOnWidget(String action, String widgetTitle) {
         waitForAppReady();
-        waitForCommonLoader();
+        waitForWidgetsLoaded();
 
         WebElement actionButton = getWidgetAction(widgetTitle, action);
         actionButton.click();
@@ -139,7 +139,7 @@ public class DashboardOverviewSteps extends BaseSteps {
     }
 
     private void clickLifecycleRoadMapElement(String elementName) {
-
+        waitForChartFullyLoaded();
         List<WebElement> chartElements = getDriver().findElements(
                 By.xpath("//*[starts-with(@class,'highcharts-data-labels')]/*"));
 
@@ -203,16 +203,14 @@ public class DashboardOverviewSteps extends BaseSteps {
             }
         }
 
-        throw new AssertionError(
-                "Element '" + elementName + "' not found in chart");
+        throw new AssertionError("Element '" + elementName + "' not found in chart");
     }
 
     @When("User clicks {string} in {string} chart")
     public void userClicksElementInChart(String elementName, String chartType) {
 
         waitForAppReady();
-        waitForCommonLoader();
-
+        waitForChartFullyLoaded();
         switch (chartType.trim().toLowerCase()) {
 
             case "bar":

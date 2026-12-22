@@ -51,6 +51,7 @@ select name, author as Owner, object_type, name as series, name as groupname, st
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"
@@ -542,6 +543,7 @@ select name, author as Owner, object_type, name as series, name as groupname, st
 		Then Chart should render based on following "Module1"
 		And  Sign out the user
 		And  Login as "registereduser@mail.com"
+		And  User wait for widget fully loaded
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
 		Then Applied filter chip 1 should display "demo Includes 2"
 		Then Chart should render based on following "ProlTask1,ProlTask2"
@@ -757,7 +759,7 @@ select name, author as Owner, object_type, name as series, name as groupname, st
 		And  Enter the Filter Value in add filter model window "ProlTask1"
 		And  User click "Apply" button
 		And  User open Share dropdown
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Dashboard filter should be read only mode
@@ -829,7 +831,7 @@ select name, author as Owner, object_type, name as series, name as groupname, st
 		And  Enter the Filter Value in add filter model window "ProlTask1"
 		And  User click "Apply" button
 		And  User click "share" on the "Widget1" widget toolbar
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
@@ -1203,7 +1205,7 @@ select name, author as Owner, object_type, name as series, name as groupname, st
 		And  User open top menu "Dashboards"
 		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
@@ -1241,7 +1243,7 @@ select name, author as Owner, object_type, name as series, name as groupname, st
 		And  User click "Share" button
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"

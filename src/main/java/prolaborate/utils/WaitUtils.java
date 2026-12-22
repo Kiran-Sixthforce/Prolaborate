@@ -173,6 +173,134 @@ public final class WaitUtils {
         }
     }
 
+    public static void waitForLoaderWithin(By scopeLocator) {
+
+        WebDriver driver = getDriver();
+
+        Duration defaultImplicit =
+                driver.manage().timeouts().getImplicitWaitTimeout();
+
+        driver.manage().timeouts().implicitlyWait(Duration.ZERO);
+
+        String loaderXPath =
+                ".//*[contains(@class,'block-ui-wrapper') and contains(@style,'display: block')]" +
+                        " | .//*[contains(text(),'Loading Data')]" +
+                        " | .//*[contains(text(),'Generating Chart')]" +
+                        " | .//div[contains(@class,'p-progress-spinner')]" +
+                        " | .//div[contains(@class,'p-progressbar')]" +
+                        " | .//i[contains(@class,'fa-spinner')]" +
+                        " | .//i[contains(@class,'fa-circle-notch')]" +
+                        " | .//div[contains(@class,'loader')]" +
+                        " | .//div[contains(@class,'loading')]" +
+                        " | .//div[contains(@class,'overlay')" +
+                        " and not(contains(@class,'text-center'))" +
+                        " and not(contains(@class,'ck-dialog-overlay'))" +
+                        " and not(contains(@style,'display: none'))]";
+
+        try {
+
+            new FluentWait<>(driver)
+                    .withTimeout(Duration.ofSeconds(30))
+                    .pollingEvery(Duration.ofMillis(300))
+                    .ignoring(NoSuchElementException.class)
+                    .ignoring(StaleElementReferenceException.class)
+                    .until(d -> {
+
+                        List<WebElement> scopes =
+                                d.findElements(scopeLocator);
+
+                        WebElement scope = scopes.stream()
+                                .filter(WebElement::isDisplayed)
+                                .findFirst()
+                                .orElse(null);
+
+                        if (scope == null) {
+                            return false;
+                        }
+
+                        List<WebElement> loaders =
+                                scope.findElements(By.xpath(loaderXPath));
+
+                        for (WebElement loader : loaders) {
+
+                            try {
+                                if (loader.isDisplayed()) {
+                                    return false;
+                                }
+                            } catch (StaleElementReferenceException ignored) {
+                                return false;
+                            }
+                        }
+
+                        return true;
+                    });
+
+        } catch (TimeoutException e) {
+
+            throw new TimeoutException(
+                    "Loader within the specified component did not disappear. Scope: "
+                            + scopeLocator, e
+            );
+
+        } finally {
+
+            driver.manage().timeouts().implicitlyWait(defaultImplicit);
+        }
+    }
+
+    public static void waitForWidgetsLoaded() {
+
+        WebDriver driver = getDriver();
+        waitForCommonLoader();
+
+        String script = """
+        // Dashboard page uses gridster-item, View page does not
+        let widgets = document.querySelectorAll('gridster-item');
+        if (!widgets.length)
+            widgets = document.querySelectorAll('app-dashboard-widget-view');
+        if (!widgets.length) return 'PENDING: no widgets';
+
+        const visible = e => e.getClientRects().length > 0;
+        let signature = widgets.length + ':';
+
+        for (let i = 0; i < widgets.length; i++) {
+            const body = widgets[i].querySelector('.widget-content-in');
+            if (!body) return 'PENDING: widget ' + (i + 1) + ' has no content';
+
+            const loading = [...body.querySelectorAll(
+                '.spinner-border, .spinner-grow, .loader, .loading, mat-spinner')]
+                .some(visible);
+            if (loading) return 'PENDING: widget ' + (i + 1) + ' is loading';
+
+            if (!body.innerText.trim() && !body.querySelector('svg, canvas, img, table, iframe'))
+                return 'PENDING: widget ' + (i + 1) + ' is empty';
+
+            if (body.querySelector('[data-test-rendered="false"]'))
+                return 'PENDING: widget ' + (i + 1) + ' chart rendering';
+
+            if (body.querySelector('.highcharts-container') &&
+                !body.querySelector('.highcharts-point, .highcharts-series path, .highcharts-no-data'))
+                return 'PENDING: widget ' + (i + 1) + ' chart not drawn';
+
+            signature += body.getElementsByTagName('*').length + ',';
+        }
+        return 'READY:' + signature;
+        """;
+
+        String[] last = {""};
+        int[] stableCount = {0};
+
+        new WebDriverWait(driver, Duration.ofSeconds(60))
+                .pollingEvery(Duration.ofMillis(500))
+                .withMessage(() -> "Widgets not loaded. Last state: " + last[0])
+                .until(d -> {
+                    String state = (String) ((JavascriptExecutor) d).executeScript(script);
+                    stableCount[0] = state.equals(last[0]) ? stableCount[0] + 1 : 0;
+                    last[0] = state;
+                    return state.startsWith("READY") && stableCount[0] >= 2;
+                });
+    }
+
     public static void waitForChartFullyLoaded() {
 
         WebDriver driver = getDriver();

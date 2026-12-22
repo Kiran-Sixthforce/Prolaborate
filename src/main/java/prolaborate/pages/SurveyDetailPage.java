@@ -22,7 +22,7 @@ import java.util.stream.Collectors;
  */
 public class SurveyDetailPage extends BasePage {
 
-    private final By overviewCards          = By.cssSelector("app-survey-detail-overview .stat-card .text-uppercase");
+    private final By overviewCards          = By.cssSelector("app-survey-detail-overview .stat-card > div:first-child");
 
     private final By responsesTab           = By.xpath("//app-survey-detail-page//a[normalize-space()='Responses']");
 

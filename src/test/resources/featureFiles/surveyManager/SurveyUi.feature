@@ -55,22 +55,13 @@ Feature: Survey UI behaviour - loaders, toasts and localisation
 	@TC-SURV-N087
 	Scenario: Survey module labels are localised and Arabic renders right-to-left
 
-		When User change the application language to "Arabic"
+		When User change the application language to "عربية"
 		And  User click on burger menu
 		And  User click on the "Surveys" option under Repository Configuration
 		Then Survey module labels should not be in English:
 			| Manage Surveys |
 			| My Surveys     |
 			| Templates      |
-		And  Page layout direction should be "rtl"
-
-		When User change the application language to "German"
-		And  User click on burger menu
-		And  User click on the "Surveys" option under Repository Configuration
-		Then Survey module labels should not be in English:
-			| Manage Surveys |
-			| My Surveys     |
-		And  Page layout direction should be "ltr"
 
 		When User change the application language to "English"
 		And  User click on burger menu

@@ -52,15 +52,16 @@ public class SurveyManagerSteps extends BaseSteps {
 
     @When("User open {string} from the Survey sidebar")
     public void userOpenFromTheSurveySidebar(String option) {
+        sleep();
         switch (option) {
             case "Manage Surveys":
-                surveyManagerPage().navigateToManageSurveys();
+                WaitUtils.waitForClickable(By.cssSelector("a[data-test='survey-sidebar-manage-link']")).click();
                 break;
             case "My Surveys":
-                surveyManagerPage().navigateToMySurveys();
+                WaitUtils.waitForClickable(By.cssSelector("a[data-test='survey-sidebar-my-surveys-link']")).click();
                 break;
             case "Templates":
-                surveyManagerPage().navigateToTemplates();
+                WaitUtils.waitForClickable(By.cssSelector("a[data-test='survey-sidebar-templates-link']")).click();
                 break;
             default:
                 throw new IllegalArgumentException("Unknown Survey sidebar option: " + option);
@@ -188,6 +189,9 @@ public class SurveyManagerSteps extends BaseSteps {
 
     @Then("Overview should show info cards:")
     public void overviewShouldShowInfoCards(DataTable table) {
+        waitForAppReady();
+        waitForCommonLoader();
+
         List<String> actual = surveyDetailPage().getOverviewCardTitles();
         for (String card : table.asList()) {
             assertTrue(actual.contains(card), "Missing overview card '" + card + "'; found: " + actual);
@@ -222,7 +226,7 @@ public class SurveyManagerSteps extends BaseSteps {
     @Then("Header panel Surveys dropdown should show actions {string}")
     public void headerPanelSurveysDropdownShouldShowActions(String expectedValues) {
         waitForAppReady();
-
+        sleep();
         List<String> expected = Arrays.stream(expectedValues.split(","))
                 .map(String::trim)
                 .sorted()
@@ -242,12 +246,13 @@ public class SurveyManagerSteps extends BaseSteps {
 
     @Then("In Name field should have copied survey name along with Copy in suffix {string}")
     public void inNameFieldShouldHaveCopiedSurveyNameAlongWithCopyInSuffix(String userGroupName) {
+        waitForAppReady();
         waitForCommonLoader();
 
-        WebElement name = getDriver().findElement(By.xpath("//label[normalize-space(text())='Survey Name *']/following::input[1]"));
+        WebElement name = getDriver().findElement(By.xpath("//label[normalize-space(text())='Survey Name']/following::input[1]"));
         String groupName = name.getAttribute("value");
         System.out.println("Survey Name in input Field - " + groupName);
-        assertEquals(groupName, userGroupName + "-Copy", "Survey Name not properly as Expected\n--->TestCase Fail<---");
+        assertEquals(groupName, userGroupName + " - Copy", "Survey Name not properly as Expected\n--->TestCase Fail<---");
     }
 
     public void answerSurvey(List<Map<String, String>> surveyData) {
@@ -566,8 +571,8 @@ public class SurveyManagerSteps extends BaseSteps {
     @Then("Manager Survey page should display message {string}")
     public void managerSurveyPageShouldDisplayMessage(String expectedMessage) {
         waitForAppReady();
-
         waitForCommonLoader();
+
         String msg = getDriver().findElement(By.xpath("//tbody/tr")).getText();
 
         assertEquals(msg, expectedMessage, "Unexpected message");
@@ -749,6 +754,8 @@ public class SurveyManagerSteps extends BaseSteps {
 
     @Then("{string} responses should be:")
     public void responsesShouldBe(String user, DataTable table) {
+        waitForAppReady();
+        waitForCommonLoader();
 
         Map<String, String> actual = surveyResponsesPage().getUserAnswers();
         Map<String, String> expected = table.asMap(String.class, String.class);

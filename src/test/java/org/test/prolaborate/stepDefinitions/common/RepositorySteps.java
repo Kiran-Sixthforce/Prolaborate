@@ -30,13 +30,17 @@ public class RepositorySteps extends BaseSteps {
 
     @And("User open {string} Repository in Repositories page")
     public void userOpenRepositoryInRepositoriesPage(String repositoryName) {
-        waitForAppReady();
-        waitForCommonLoader();
-        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(30));
-        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//table//tbody//tr[1]")));
-        wait.until(driver -> !element.getAttribute("class").contains("disable"));
-        getDriver().findElement(By.xpath("//td[1]//a//span[text()='" + repositoryName + "']")).click();
-        System.out.println("Repository opened");
+
+        waitForRepositoryPage();
+        repositoryPage().openRepository(repositoryName);
+
+//        waitForAppReady();
+//        waitForCommonLoader();
+//        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(30));
+//        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//table//tbody//tr[1]")));
+//        wait.until(driver -> !element.getAttribute("class").contains("disable"));
+//        getDriver().findElement(By.xpath("//td[1]//a//span[text()='" + repositoryName + "']")).click();
+//        System.out.println("Repository opened");
     }
 
     @And("^Note (all|active) the repositories names$")

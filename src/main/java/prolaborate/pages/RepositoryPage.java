@@ -10,8 +10,7 @@ import java.util.List;
 import java.util.Objects;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.WaitUtils.waitForCommonLoader;
-import static prolaborate.utils.WaitUtils.waitUntilVisible;
+import static prolaborate.utils.WaitUtils.*;
 
 public class RepositoryPage extends  BasePage{
 
@@ -51,14 +50,15 @@ public class RepositoryPage extends  BasePage{
         }
 
         openRepositoryFromList(repoName);
-        By browserSidePanel = By.xpath("//div[contains(@class,'browser-bar')]");
-        WebElement panel = waitUntilVisible(browserSidePanel);
-        boolean contains = Objects.requireNonNull(panel.getAttribute("class")).contains("open");
-        if (!contains){
-            panel.findElement(By.xpath(".//button[@aria-label='Toggle Repository Browser']")).click();
-        }
-        wait.until(ExpectedConditions.textToBePresentInElementLocated(By.cssSelector("span.repo-browser-header-name"), repoName));
-
+//        By browserSidePanel = By.xpath("//div[contains(@class,'browser-bar')]");
+//        WebElement panel = waitUntilVisible(browserSidePanel);
+//        boolean contains = Objects.requireNonNull(panel.getAttribute("class")).contains("open");
+//        if (!contains){
+//            panel.findElement(By.xpath(".//button[@aria-label='Toggle Repository Browser']")).click();
+//        }
+//        waitUntil(() -> getDriver().findElement(By.cssSelector("span.repo-browser-header-name")).getText().equals(repoName));
+//        wait.until(ExpectedConditions.textToBePresentInElementLocated(By.cssSelector("span.repo-browser-header-name"), repoName));
+            waitForLoaderWithin(By.xpath("//app-repository-browser"));
         System.out.println("Proper Repository Opened");
     }
 

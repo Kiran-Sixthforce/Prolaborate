@@ -32,9 +32,12 @@ public class ChartConfigurationHelper extends BaseSteps {
         selectMultipleFromDropdown(inputMap, "Specify Type", "Type", level);
         toggleFullyQualifiedName(inputMap, level);
 
-        // Handle Lifecycle Road Map stereotype quirk
-        String stereotypeLabel = "Lifecycle Road Map".equals(Chart_Type) ? "Stereotype*" : "Stereotype";
-        selectMultipleFromDropdown(inputMap, "Specify Stereotype", stereotypeLabel, level);
+        // Stereotype handling: Lifecycle Road Map allows only a single stereotype
+        if ("Lifecycle Road Map".equals(Chart_Type)) {
+            selectSingleFromDropdown(inputMap, "Specify Stereotype", "Stereotype*", 1, level);
+        } else {
+            selectMultipleFromDropdown(inputMap, "Specify Stereotype", "Stereotype", level);
+        }
 
         configureFilterByProperty(inputMap, level);
 
