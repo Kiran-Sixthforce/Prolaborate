@@ -46,17 +46,16 @@ Feature: Verifying Review Content Scenarios
 			| Diagram2     |
 			| Diagram3     |
 		Then Displayed items should belong to the selected review
-			| itemNames       |
-			| element1        |
-			| element2        |
-			| element3        |
-			| element4        |
-			| ElementPackage  |
-			| Package Diagram |
-			| DiagramPackage  |
-			| Diagram3        |
-			| Diagram2        |
-			| Diagram1        |
+			| itemNames      |
+			| element1       |
+			| element2       |
+			| element3       |
+			| element4       |
+			| ElementPackage |
+			| DiagramPackage |
+			| Diagram3       |
+			| Diagram2       |
+			| Diagram1       |
 
 	@TC02
 	Scenario: Check if all review content tab not shown when the diagrams are not added in review
@@ -811,17 +810,16 @@ Feature: Verifying Review Content Scenarios
 		And  User click "Open Review" in model window
 		And  User click "Items" tab in Review Details
 		Then Displayed items should belong to the selected review
-			| itemNames       |
-			| element1        |
-			| element2        |
-			| element3        |
-			| element4        |
-			| ElementPackage  |
-			| Package Diagram |
-			| DiagramPackage  |
-			| Diagram3        |
-			| Diagram2        |
-			| Diagram1        |
+			| itemNames      |
+			| element1       |
+			| element2       |
+			| element3       |
+			| element4       |
+			| ElementPackage |
+			| DiagramPackage |
+			| Diagram3       |
+			| Diagram2       |
+			| Diagram1       |
 		And  User open Review Items Stereotype dropdown
 		Then Dropdown should shown "UML::Activity,UML::Logical,BPMN::Activity,BPMN1.1::Activity,BPMN2.0::Activity,BPMN::BusinessProcess,BPMN1.1::BusinessProcess,BPMN2.0::BusinessProcess,ArchiMate3::ArchiMate_ApplicationComponent,UML::UMLDiagram,UML::Package"
 		And  User select from dropdown "UML::Logical"
@@ -921,17 +919,16 @@ Feature: Verifying Review Content Scenarios
 		And  User click "Items" tab in Review Details
 
 		Then Each items should display its descriptions
-			| itemNames       | itemDescription      |
-			| Diagram1        | Diagram1 Notes       |
-			| Diagram2        | Diagram2 Notes       |
-			| Diagram3        | Diagram3 Notes       |
-			| element1        | element1 Notes       |
-			| element2        | element2 Notes       |
-			| element3        | element3 Notes       |
-			| element4        | element4 Notes       |
-			| ElementPackage  |                      |
-			| Package Diagram |                      |
-			| DiagramPackage  | DiagramPackage Notes |
+			| itemNames      | itemDescription      |
+			| Diagram1       | Diagram1 Notes       |
+			| Diagram2       | Diagram2 Notes       |
+			| Diagram3       | Diagram3 Notes       |
+			| element1       | element1 Notes       |
+			| element2       | element2 Notes       |
+			| element3       | element3 Notes       |
+			| element4       | element4 Notes       |
+			| ElementPackage |                      |
+			| DiagramPackage | DiagramPackage Notes |
 
 	@TC94 @TC95 @TC96 @TC97
 	Scenario: Validating items long Description in Items tab
@@ -980,9 +977,9 @@ Feature: Verifying Review Content Scenarios
 
 		Then Tree view should be selected by default
 		Then Following packages should display their child items in tree view
-			| packageName    | expectedChildren                                    |
-			| DiagramPackage | Diagram2;Diagram3;Diagram1                          |
-			| ElementPackage | element2;element3;element1;element4;Package Diagram |
+			| packageName    | expectedChildren                     |
+			| DiagramPackage | Diagram2;Diagram3;Diagram1           |
+			| ElementPackage | element2;element3;element1;element4; |
 
 		When User click list view option in Review Items tab
 		Then Displayed items should belong to the selected review
@@ -1008,7 +1005,6 @@ Feature: Verifying Review Content Scenarios
 			| Diagram3        |
 			| Diagram2        |
 			| Diagram1        |
-			| Package Diagram |
 
 	@TC104 @TC105
 	Scenario: Validating Items tab discussions option
@@ -2368,7 +2364,6 @@ Feature: Verifying Review Content Scenarios
 			| element3        | 0                | 0                  | 0           | 0        | 0        |
 			| element4        | 0                | 0                  | 0           | 0        | 0        |
 			| ElementPackage  | 0                | 0                  | 0           | 0        | 1        |
-			| Package Diagram | 0                | 0                  | 0           | 0        | 0        |
 
 		And  Sign out the user
 		And  Login as "registereduser@mail.com"
@@ -2403,7 +2398,6 @@ Feature: Verifying Review Content Scenarios
 			| element3        | 0                | 0                  | 0           | 0        | 0        |
 			| element4        | 0                | 0                  | 0           | 0        | 0        |
 			| ElementPackage  | 0                | 0                  | 0           | 1        | 0        |
-			| Package Diagram | 0                | 0                  | 0           | 0        | 0        |
 
 	@TC191
 	Scenario: Check if the moderator can create discussion on review items
@@ -2886,7 +2880,6 @@ Feature: Verifying Review Content Scenarios
 			| element3        | 0                | 0                  | 0           | 0        | 0        |
 			| element4        | 0                | 0                  | 0           | 0        | 0        |
 			| ElementPackage  | 0                | 0                  | 0           | 0        | 0        |
-			| Package Diagram | 0                | 0                  | 0           | 0        | 0        |
 
 		When User clicks "Open Discussions" column value for item "Diagram1" in Status of Review Items table
 		Then User should see discussion "Test Discussion1 of Diagram1" for item "Diagram1"
@@ -2938,7 +2931,6 @@ Feature: Verifying Review Content Scenarios
 			| element3        | 0                | 0                  | 0           | 0        | 0        |
 			| element4        | 0                | 0                  | 0           | 0        | 0        |
 			| ElementPackage  | 0                | 0                  | 0           | 0        | 0        |
-			| Package Diagram | 0                | 0                  | 0           | 0        | 0        |
 
 		When User clicks "Closed Discussions" column value for item "Diagram1" in Status of Review Items table
 		Then User should see discussion "Test Discussion of Diagram1 Close" for item "Diagram1"
@@ -2994,7 +2986,6 @@ Feature: Verifying Review Content Scenarios
 			| element3        | 0                | 0                  | 0           | 0        | 0        |
 			| element4        | 0                | 0                  | 0           | 0        | 0        |
 			| ElementPackage  | 0                | 0                  | 0           | 0        | 1        |
-			| Package Diagram | 0                | 0                  | 0           | 0        | 0        |
 
 		When User clicks "Review Done" column value for item "DiagramPackage" in Status of Review Items table
 		Then Contributors should be shown in modal dialog with header "DiagramPackage - Review Done"
@@ -3044,7 +3035,6 @@ Feature: Verifying Review Content Scenarios
 			| element3        | 0                | 0                  | 0           | 0        | 0        |
 			| element4        | 0                | 0                  | 0           | 0        | 0        |
 			| ElementPackage  | 0                | 0                  | 0           | 1        | 0        |
-			| Package Diagram | 0                | 0                  | 0           | 0        | 0        |
 
 	@TC259
 	Scenario: Check if the report get updated when the item is removed from review
@@ -3078,7 +3068,6 @@ Feature: Verifying Review Content Scenarios
 			| element3        | 0                | 0                  | 0           | 0        | 0        |
 			| element4        | 0                | 0                  | 0           | 0        | 0        |
 			| ElementPackage  | 0                | 0                  | 0           | 0        | 0        |
-			| Package Diagram | 0                | 0                  | 0           | 0        | 0        |
 
 		And  User click top menu "Reviews"
 		And  User open actions for review "TestReview"
@@ -3101,7 +3090,6 @@ Feature: Verifying Review Content Scenarios
 			| element3        | 0                | 0                  | 0           | 0        | 0        |
 			| element4        | 0                | 0                  | 0           | 0        | 0        |
 			| ElementPackage  | 0                | 0                  | 0           | 0        | 0        |
-			| Package Diagram | 0                | 0                  | 0           | 0        | 0        |
 
 	@TC260
 	Scenario: Check if the we are redirected to overview page when click on Review Done/Approved/Rejected items
@@ -3199,7 +3187,6 @@ Feature: Verifying Review Content Scenarios
 			| element3        |
 			| element4        |
 			| ElementPackage  |
-			| Package Diagram |
 		And  User click "Close" in model window
 
 		When User clicks "Approved" column value for item "Registered User" in Status of Contributors table
