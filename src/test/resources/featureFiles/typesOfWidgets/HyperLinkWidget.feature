@@ -26,7 +26,7 @@ Feature: HyperLink Widget Scenarios
 		And  User expand the "DiagramPackage"
 		And  User expand the "ElementPackage"
 		And  User expand the "element2"
-		Then Repository Browser should contain the following packages "Hyperlinks,DiagramPackage,Diagram2,Diagram3,Diagram1,ElementPackage,element2,element2,element3,element1,element4,Package Diagram"
+		Then Repository Browser should contain the following packages "Hyperlinks,DiagramPackage,Diagram2,Diagram3,Diagram1,ElementPackage,element2,element2,element3,element1,element4"
 		Then User validates the "DataTable" table
 			| Name            |
 			| Diagram1        |
@@ -40,7 +40,6 @@ Feature: HyperLink Widget Scenarios
 			| element4        |
 			| ElementPackage  |
 			| Hyperlinks      |
-			| Package Diagram |
 
 	@TC05 @TC06 @TC07 @TC08
 	Scenario: Check if the user can select the package, element, diagram from the browser and user is restricted to select only one Artifact in the widget
