@@ -59,12 +59,12 @@ public class MySurveysPage extends BasePage {
 
     /** Applies the My Status column filter for a participation status. */
     public void filterByStatus(String status) {
-        waitForClickable(By.xpath("//th//span[text()='My Status']/following-sibling::div")).click();
+        waitForClickable(By.xpath("//th//span[text()='Status']/following-sibling::div")).click();
         waitForClickable(By.xpath("//p-columnfilterformelement//p-multiselect")).click();
         By option = By.xpath("//p-multiselect-item[.='"+status+"']");
         WaitUtils.waitForClickable(option).click();
         sleep(2000);
-        waitForClickable(By.xpath("//th//span[text()='My Status']/following-sibling::div")).click();
+        waitForClickable(By.xpath("//th//span[text()='Status']/following-sibling::div")).click();
     }
 
     /** True when the given column header carries a sort control. */

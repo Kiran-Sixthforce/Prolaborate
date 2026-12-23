@@ -25,7 +25,6 @@ Feature: Delete Repository Scenarios
       | Menu         |
       | Copy Repo ID |
 
-
   @TC03 @TC04 @TC05 @TC06
   Scenario: Verify the delete confirmation message appears on clicking Delete, closes on clicking Cancel, and displays the appropriate message after deletion, with the deleted repository removed from the repository list.
 

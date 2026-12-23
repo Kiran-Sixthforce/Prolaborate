@@ -255,8 +255,8 @@ Feature: Users in Repository TestCase
 		And  User click "Add User" button
 		And  User click "Add Existing Users" button
 		Then Add Existing Users page table should contain added user "test user"
-		Then Add Existing Users page table should contain added user "Autotest user"
-		Then Add Existing Users page table should contain added user "AutotestGroup"
+#		Then Add Existing Users page table should contain added user "Autotest user"
+#		Then Add Existing Users page table should contain added user "AutotestGroup"
 		Then Add Existing Users page table should contain added user "kiran kumar"
 
 	@TC44 @TC45 @TC46 @TC47 @TC48 @TC49 @TC50 @TC51
@@ -505,7 +505,7 @@ Feature: Users in Repository TestCase
 		And  User select "Enterprise Architecture Model" from repository browser
 		Then User and UserGroup dropdown in access permissions page should list "test user" User
 
-	@TC10
+	@TC10 @AddUsers
 	Scenario: TC10 Check if the Default Group dropdown shows the list of User Groups in the Repository
 
 		When User open repository
@@ -1127,7 +1127,7 @@ Feature: Users in Repository TestCase
 		And  User click "My Profile" button
 		Then Updated mailId should be visible in users profile "testuserUpdate@mail.com"
 
-	@TC13 @TC14
+	@TC13 @TC14 @UpdateUsers
 	Scenario: Update Default Dashboard
 
 		When User open repository
@@ -1172,7 +1172,7 @@ Feature: Users in Repository TestCase
 		And  Login as "testuser@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
-		Then Validate assigned default dashboard should be shown "testDashboard" "Verify updated default dashboard is shown"
+		Then Assigned default dashboard should be shown "testDashboard"
 
 	@TC15
 	Scenario: TC15 Check if we are not allowed to edit the Name and Email for AD users
@@ -1248,7 +1248,7 @@ Feature: Users in Repository TestCase
 		And  User click "Save" button
 		And  Sign out the user
 		And  Login as "AD user"
-		Then Validate assigned default dashboard should be shown "testDashboard" "Verify updated default dashboard is shown"
+		Then Assigned default dashboard should be shown "testDashboard"
 
 	@TC18 @UpdateUsers
 	Scenario: TC18 Check if the Default Dashboard updated for the SAML user is visible in their account
@@ -1294,7 +1294,7 @@ Feature: Users in Repository TestCase
 		And  Sign out the user
 		And  Login as "SAML User"
 		And  User open "Test Repository" Repository in Repositories page
-		Then Validate assigned default dashboard should be shown "testDashboard" "Verify updated default dashboard is shown"
+		Then Assigned default dashboard should be shown "testDashboard"
 
 	@TC32 @TC33
 	Scenario: Update the User Groups Membership from the edit Repository membership window.

@@ -12,6 +12,42 @@ import static prolaborate.core.driver.DriverManager.getDriver;
 
 public class TableUtil {
 
+//    public static int getColumnIndex(String columnName) {
+//
+//        List<String> headers = new ArrayList<>();
+//
+//        // Check whether a visible modal is available
+//        List<WebElement> modals = getDriver().findElements(By.xpath("//ngb-modal-window"));
+//
+//        boolean isModalDisplayed = modals.stream().anyMatch(WebElement::isDisplayed);
+//
+//        // Use the visible modal as the search context; otherwise use the page
+//        WebElement searchContext = isModalDisplayed
+//                ? modals.stream()
+//                .filter(WebElement::isDisplayed)
+//                .findAny().orElseThrow()
+//                : getDriver().findElement(By.tagName("body"));
+//
+//        // Wait until the table is visible
+//        WaitUtils.waitUntilVisible(By.xpath(isModalDisplayed
+//                        ? "//ngb-modal-window//table"
+//
+//                        : "//table"));
+//        List<WebElement> tableHeaders = searchContext.findElements(By.xpath(".//table//th"));
+//
+//        for (WebElement header : tableHeaders) {
+//            headers.add(header.getText().trim());
+//        }
+//
+//        int index = headers.indexOf(columnName);
+//
+//        if (index == -1) {
+//            throw new RuntimeException("Column not found: " + columnName);
+//        }
+//
+//        return index + 1; // for XPath (1-indexed)
+//    }
+
     public static int getColumnIndex(String columnName) {
 
         List<String> headers = new ArrayList<>();
@@ -21,6 +57,11 @@ public class TableUtil {
 
         boolean isModalDisplayed = modals.stream().anyMatch(WebElement::isDisplayed);
 
+        // Wait until the table is visible
+        WaitUtils.waitUntilVisible(By.xpath(isModalDisplayed
+                ? "//ngb-modal-window//table"
+
+                : "//table"));
         // Use the visible modal as the search context; otherwise use the page
         WebElement searchContext = isModalDisplayed
                 ? modals.stream()
@@ -28,10 +69,7 @@ public class TableUtil {
                 .findAny().orElseThrow()
                 : getDriver().findElement(By.tagName("body"));
 
-        // Wait until the table is visible
-        WaitUtils.waitUntilVisible(By.xpath(isModalDisplayed
-                        ? "//ngb-modal-window//table"
-                        : "//table"));
+
         List<WebElement> tableHeaders = searchContext.findElements(By.xpath(".//table//th"));
 
         for (WebElement header : tableHeaders) {

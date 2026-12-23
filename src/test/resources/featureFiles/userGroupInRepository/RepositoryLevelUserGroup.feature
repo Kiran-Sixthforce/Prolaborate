@@ -835,7 +835,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User click on the "User Group Management" option under Portal Settings
 		Then User Group should be listed in User Group Management table "testUserGroup"
 
-	@TC85  @TC86  @TC87  @TC89  @TC93
+	@TC85 @TC86 @TC87 @TC89 @TC93 @TC98
 	Scenario: Validating Add Existing User Group
 
 		When User click on burger menu
@@ -1170,6 +1170,16 @@ Feature: UserGroup - Repository level TestCase
 		And  Select Default Dashboard "testDashboard"
 		And  Add user in group "test user1"
 		And  User click "Save" button
+
+		And  Sign out the user
+		And  Login as "testuser1@mail.com"
+		And  Set password to the user
+		And  User click "Skip for now" link
+		Then User should redirected to default dashboard page "testDashboard"
+		And  Sign out the user
+
+		And  Login as "Admin"
+		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
 		And  User click Edit on action column of "test user1" User
@@ -1177,8 +1187,6 @@ Feature: UserGroup - Repository level TestCase
 		And  User click "Save" button
 		And  Sign out the user
 		And  Login as "testuser1@mail.com"
-		And  Set password to the user
-		And  User click "Skip for now" link
 		Then User should redirected to default dashboard page "Prolaborate - Start Here"
 
 	@TC114

@@ -7,7 +7,6 @@ import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
-import org.test.prolaborate.stepDefinitions.common.CommonUiSteps;
 import prolaborate.utils.ActionUtils;
 import prolaborate.utils.TableUtil;
 
@@ -192,6 +191,8 @@ public class SurveyRespondSteps extends BaseSteps {
      */
     @When("User enters only spaces in question {string}")
     public void userEntersOnlySpacesInQuestion(String question) {
+        waitForAppReady();
+        waitForCommonLoader();
         surveyRespondPage().enterAnswer(question, "   ");
     }
 

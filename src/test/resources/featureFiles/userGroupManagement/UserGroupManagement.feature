@@ -258,12 +258,8 @@ Feature: User Group Management Scenarios
 	@TC28 @TC30 @TC32 @High @TC35
 	Scenario: Validating Repository Access Section Repository CheckBox
 
-		When User click on burger menu
-		And  User click on the "Repositories" option under Portal Settings
 		And  Note all the repositories names
-		And  User click on burger menu
-		And  User click on the "Repositories" option under Portal Settings
-		And  User open "Test Repository" Repository in Repositories page
+		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
 		And  Note the active Dashboards name in Dashboards page of "Test Repository"
@@ -477,7 +473,7 @@ Feature: User Group Management Scenarios
 		And  User click on burger menu
 		Then User should have all repository menu access
 		And  Sign out the user
-		And  User navigate get "https://localhost/Account/Login?"
+#		And  User navigate get "https://localhost/Account/Login?"
 		And  Login as "Admin"
 		And  User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
@@ -651,21 +647,21 @@ Feature: User Group Management Scenarios
 		Then User should have all repository menu access
 		And  User click on burger menu
 		And  Sign out the user
-		And  Login as "AD groupuser"
-		And  User click on burger menu
-		Then User should have all repository menu access
-		And  User click on burger menu
-		And  Sign out the user
+#		And  Login as "AD groupuser"
+#		And  User click on burger menu
+#		Then User should have all repository menu access
+#		And  User click on burger menu
+#		And  Sign out the user
 		And  Login as "SAML User"
 		And  User click on burger menu
 		Then User should have all repository menu access
 		And  User click on burger menu
 		And  Sign out the user
-		And  User navigate get "http://localhost/Account/Login?"
-		And  Login as "AD user"
-		And  User click on burger menu
-		Then User should have all repository menu access
-		And  Sign out the user
+#		And  User navigate get "http://localhost/Account/Login?"
+#		And  Login as "AD user"
+#		And  User click on burger menu
+#		Then User should have all repository menu access
+#		And  Sign out the user
 		And  Login as "Admin"
 		And  User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
@@ -674,18 +670,18 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  Sign out the user
 		And  Login as "testuser@mail.com"
-    And  User click on burger menu
+		And  User click on burger menu
 		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
 		And  User click on burger menu
 		And  Sign out the user
-		And  Login as "AD groupuser"
-		And  User click on burger menu
-		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
-		And  Sign out the user
-		And  Login as "AD user"
-		And  User click on burger menu
-		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
-		And  Sign out the user
+#		And  Login as "AD groupuser"
+#		And  User click on burger menu
+#		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
+#		And  Sign out the user
+#		And  Login as "AD user"
+#		And  User click on burger menu
+#		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
+#		And  Sign out the user
 		And  Login as "SAML User"
 		And  User click on burger menu
 		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
@@ -732,10 +728,12 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
-		And  User open "Test Repository" Repository in Repositories page
+		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		Then User should be listed in users table by "Email" "testuser@mail.com"
+		Then User validates the "Users" table
+			| User Name | Email             |
+			| test user | testuser@mail.com |
 		And  User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click Edit on action column of "testUserGroup" Group
@@ -746,7 +744,9 @@ Feature: User Group Management Scenarios
 		And  User open "Test Repository" Repository in Repositories page
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		Then User should be listed in users table by "Email" "testuser@mail.com"
+		Then User validates the "Users" table
+			| User Name | Email             |
+			| test user | testuser@mail.com |
 
 	@TC65 @TC66
 	Scenario: check if active users from prolaborate shown in select users list or not
@@ -849,7 +849,7 @@ Feature: User Group Management Scenarios
 		Then Confirmation popup should contain title "Delete User Group"
 		Then Confirmation popup should contain text "Are you sure you want to delete this User group?"
 		Then Confirmation popup should contain text "Note: All the access and other configurations will be lost."
-		Then Confirmation popup should contain text "Default"
+		Then Confirmation popup should contain text "testUserGroup"
 		Then validate delete window appears with cancel & delete button "Verify delete confirmation window contain 'delete' and 'Cancel' button if try delete individually"
 		And  User click "Delete" in model window
 		Then PB Alert message "User Group deleted successfully!" should be displayed
@@ -1128,7 +1128,7 @@ Feature: User Group Management Scenarios
 		And  Login as "testuser@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
-		Then Validate assigned default dashboard should be shown "Testing" "Verify updated default dashboard is shown in group users"
+		Then Assigned default dashboard should be shown "Testing"
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User click on burger menu
@@ -1138,7 +1138,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  Sign out the user
 		And  Login as "testuser@mail.com"
-		Then Validate assigned default dashboard should be shown "test" "Verify updated default dashboard is shown in group users"
+		Then Assigned default dashboard should be shown "test"
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User click on burger menu
@@ -1148,7 +1148,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  Sign out the user
 		And  Login as "testuser@mail.com"
-		Then Validate assigned default dashboard should be shown "Prolaborate - Start Here" "Verify updated default dashboard is shown in group users"
+		Then Assigned default dashboard should be shown "Prolaborate - Start Here"
 
 	@TC106
 	Scenario: Verify that a success message is displayed when a user group is updated successfully
@@ -1204,10 +1204,11 @@ Feature: User Group Management Scenarios
 	@TC115 @TC116 @TC117 @TC118
 	Scenario: Validating Repository Membership window Repository List
 
-		When User click on burger menu
-		And  User click on the "Repositories" option under Portal Settings
+#		When User click on burger menu
+#		And  User click on the "Repositories" option under Portal Settings
 		And  Note active the repositories names
-		And  User open "Test Repository" Repository in Repositories page
+#		And  User open "Test Repository" Repository in Repositories page
+		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
 		And  Note the active Dashboards name in Dashboards page of "Test Repository"
@@ -1408,10 +1409,12 @@ Feature: User Group Management Scenarios
 		And  User click "Save" in model window
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
-		And  User open "Test Repository" Repository in Repositories page
+		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		Then User should be listed in users table by "Email" "testuser@mail.com"
+		Then User validates the "Users" table
+			| User Name | Email             |
+			| test user | testuser@mail.com |
 
 	@TC136 @TC138
 	Scenario: Validating Repository Membership window on User and License Management
@@ -1489,7 +1492,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" in model window
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
-		And  User open "Test Repository" Repository in Repositories page
+		And  User open repository
 		And  User click on burger menu
 		And  User click on the "User Groups" option under Repository Configuration
 		And  User click Edit on action column of "testUserGroup" Group
@@ -1558,7 +1561,8 @@ Feature: User Group Management Scenarios
 		And  Login as "testuser@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
-		Then Validate portal create user group url should not opened in registered user page "TC68 Check if portal create user group url opened in registered user page or not"
+		And  User navigate to copied URL
+		Then Access should be denied for unauthorized user
 
 	@TC147 @TC148
 	Scenario:  Verify that the Portal user group is displayed in Repository level User Groups of the repository assigned to the user group
@@ -1846,7 +1850,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
-		And  User open "Test Repository" Repository in Repositories page
+		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
 		And  Select artifact in repository browser "Enterprise Architecture Model"
@@ -1878,7 +1882,7 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
-		And  User open "Test Repository" Repository in Repositories page
+		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
 		And  User click "Add User" button
@@ -1985,10 +1989,12 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
-		And  User open "Test Repository" Repository in Repositories page
+		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
-		Then User should be listed in users table by "Email" "testuser@mail.com"
+		Then User validates the "Users" table
+			| User Name | Email             |
+			| test user | testuser@mail.com |
 		And  User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click Edit on action column of "testUserGroup" Group

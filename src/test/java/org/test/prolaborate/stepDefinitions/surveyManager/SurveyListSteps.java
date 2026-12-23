@@ -104,7 +104,7 @@ public class SurveyListSteps extends BaseSteps {
 
     @Then("Manage Surveys column {string} should be sortable both directions")
     public void manageSurveysColumnShouldBeSortableBothDirections(String column) {
-
+        waitForCommonLoader();
         assertTrue(manageSurveysPage().isColumnSortable(column),
                 "Manage Surveys column '" + column + "' offers no sort control");
 
@@ -127,6 +127,7 @@ public class SurveyListSteps extends BaseSteps {
 
     @Then("Manage Surveys should show {int} rows")
     public void manageSurveysShouldShowRows(int expected) {
+        waitForAppReady();
         waitForCommonLoader();
         int actual = manageSurveysPage().getListedSurveyNames().size();
         assertEquals(actual, expected,
@@ -184,6 +185,8 @@ public class SurveyListSteps extends BaseSteps {
 
     @When("User filter My Surveys by status {string}")
     public void userFilterMySurveysByStatus(String status) {
+        waitForAppReady();
+        waitForCommonLoader();
         mySurveysPage().filterByStatus(status);
     }
 

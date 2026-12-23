@@ -16,7 +16,7 @@ public class BurgerMenuSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-        waitForClickable(By.xpath("//*[@id='dropdownManual']")).click();
+        waitForClickable(By.xpath("//a[./*[@id='dropdownManual']]")).click();
     }
 
     /**

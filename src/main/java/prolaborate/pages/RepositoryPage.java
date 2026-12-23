@@ -7,7 +7,6 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.util.List;
-import java.util.Objects;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;
@@ -27,7 +26,7 @@ public class RepositoryPage extends  BasePage{
         return !header.isEmpty() && header.get(0).getText().equals(repoName);
     }
 
-    private void openRepositoryFromList(String repoName) {
+    public void openRepositoryFromList(String repoName) {
 
         waitForCommonLoader();
         waitUntilVisible(By.cssSelector("a[aria-label='Repository List Link']"));
@@ -56,9 +55,9 @@ public class RepositoryPage extends  BasePage{
 //        if (!contains){
 //            panel.findElement(By.xpath(".//button[@aria-label='Toggle Repository Browser']")).click();
 //        }
-//        waitUntil(() -> getDriver().findElement(By.cssSelector("span.repo-browser-header-name")).getText().equals(repoName));
 //        wait.until(ExpectedConditions.textToBePresentInElementLocated(By.cssSelector("span.repo-browser-header-name"), repoName));
-            waitForLoaderWithin(By.xpath("//app-repository-browser"));
+        waitUntil(() -> getDriver().findElement(By.cssSelector("span.repo-browser-header-name")).getText().equals(repoName));
+
         System.out.println("Proper Repository Opened");
     }
 

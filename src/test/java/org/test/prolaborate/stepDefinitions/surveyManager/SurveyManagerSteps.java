@@ -20,7 +20,6 @@ import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 import static org.test.prolaborate.stepDefinitions.common.CommonUiSteps.resolveDate;
-import static org.test.prolaborate.stepDefinitions.common.CommonUiSteps.selectedToDate;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
@@ -164,12 +163,14 @@ public class SurveyManagerSteps extends BaseSteps {
 
     @When("User add participant {string}")
     public void userAddParticipant(String name) {
-        createSurveyPage().searchInviteUser(name);
+        createSurveyPage().searchInviteUser(name,"user");
         createSurveyPage().clickAddForUser(name);
     }
 
     @When("User add participant group {string}")
     public void userAddParticipantGroup(String group) {
+        waitForAppReady();
+        waitForCommonLoader();
         createSurveyPage().addParticipantGroup(group);
     }
 

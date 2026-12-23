@@ -18,7 +18,7 @@ import static prolaborate.utils.WaitUtils.*;
 /**
  * Cross-cutting Survey UI steps — loaders, toast severity and localisation
  * (TC-SURV-N075, N076, N087).
- *
+
  * These are one-off validations used by a single scenario each, so per the skill's Page Object
  * Design Rules the locators stay inline here rather than being promoted onto a page object.
  * The toast message itself is still asserted with the existing common step

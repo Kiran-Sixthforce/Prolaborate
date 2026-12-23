@@ -183,7 +183,7 @@ Feature: This is for Access Permission
 
 	@TC16 @TC22
 	Scenario: Validating Single access Read, Write, Collaborate for AD user
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -207,7 +207,7 @@ Feature: This is for Access Permission
 
 	@TC17	@TC23
 	Scenario: Validating Single access Read, Write, Collaborate for AD group user
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -326,7 +326,7 @@ Feature: This is for Access Permission
 
 	@TC30 @TC31
 	Scenario: Validating the read and write operations only can be performed for AD users
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
@@ -350,7 +350,7 @@ Feature: This is for Access Permission
 
 	@TC32 @TC33
 	Scenario: Validating the read and write operations only can be performed for AD group users
-		
+
 		When User open repository
 		And  User click on burger menu
 		And  User click on the "Users" option under Repository Configuration
