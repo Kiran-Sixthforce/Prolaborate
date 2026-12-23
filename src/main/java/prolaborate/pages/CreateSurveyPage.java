@@ -31,7 +31,6 @@ public class CreateSurveyPage extends BasePage {
 
     // Step 3 — Invite (ngb-nav-* ids are dynamic; target tabs by data-test / aria-label)
     private final By inviteMessage     = By.cssSelector("textarea[data-test='survey-step3-message-textarea']");
-//    private final By userSearchInput   = By.cssSelector("[data-test='survey-step3-user-search-input']");
 
     // --- Additions for testcase automation (N013, N016, N018-N022) ---
     private final By designQuestions      = By.cssSelector("app-create-survey-step-two .question-item");
@@ -360,9 +359,7 @@ public class CreateSurveyPage extends BasePage {
 
     /** True when the Required toggle of the given question can be changed. */
     public boolean isRequiredToggleEditable(int questionNum) {
-//        List<WebElement> toggles = driver.findElements(
-//                By.cssSelector("[data-test='survey-step2-question-required-toggle-" + questionNum + "'] input,"
-//                        + " [data-test='survey-step2-question-required-toggle-" + questionNum + "']"));
+
         List<WebElement> toggles = driver.findElements(
                 By.cssSelector("[data-test='survey-step2-required-toggle-"+questionNum+"']"));
         if (toggles.isEmpty()) {
@@ -374,8 +371,7 @@ public class CreateSurveyPage extends BasePage {
 
     /** Toggles the Required switch of the given question. */
     public void setQuestionRequired(int questionNum, boolean required) {
-//        WebElement toggle = WaitUtils.waitForClickable(By.cssSelector(
-//                "[data-test='survey-step2-question-required-toggle-" + questionNum + "'] input"));
+
         WebElement toggle = WaitUtils.waitForClickable(By.cssSelector(
                 "[data-test='survey-step2-required-toggle-"+questionNum+"']"));
         if (toggle.isSelected() != required) {
@@ -409,11 +405,7 @@ public class CreateSurveyPage extends BasePage {
         for (int i = 0; i < options.size(); i++) {
             if (value.equals(options.get(i).getAttribute("value"))) {
                 WebElement remove = getDriver().findElement(By.cssSelector(
-                        "[data-test='survey-step2-option-remove-button-"
-                                + questionNum + "-" + (i + 1) + "']"));
-//                WebElement remove = getDriver().findElement(By.cssSelector(
-//                        "[data-test='survey-step2-remove-option-link-"
-//                                + questionNum + "-" + (i + 1) + "']"));
+                        "[data-test='survey-step2-option-remove-button-" + questionNum + "-" + (i + 1) + "']"));
                 ActionUtils.scroll(remove);
                 WaitUtils.waitForClickable(remove).click();
                 return;
@@ -588,8 +580,7 @@ public class CreateSurveyPage extends BasePage {
         waitForAppReady();
         WebElement option = WaitUtils.waitUntilVisible(By.xpath(
                 "//ng-dropdown-panel//span[normalize-space()='" + templateName + "']"));
-//        WebElement group = option.findElement(By.xpath(
-//                "./preceding::div[contains(@class,'ng-optgroup')][1]"));
+
         WebElement group = option.findElement(By.xpath(
                 "./preceding::div[@role='group'][1]/span[normalize-space()]"));
         return group.getText().trim();

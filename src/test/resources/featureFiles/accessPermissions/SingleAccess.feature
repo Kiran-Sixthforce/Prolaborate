@@ -19,8 +19,8 @@ Feature: This is for Access Permission
 		Then PB Alert message "Settings Updated Successfully!" should be displayed
 		Then Single Access should be selected
 		Then Single access help icon mouseover text
-		Then Validate select field shown all access by default "TC04 Check the selected field is shown all access by default(read,write,collaborate)"
-		Then Validate apply button show properly
+		Then Single access permission dropdown should have "Read,Write,Collaborate" selected
+		Then "Apply" button should be visible
 		And  User click Home Button
 		Then Repository browser section should shown "Enterprise Architecture Model"
 

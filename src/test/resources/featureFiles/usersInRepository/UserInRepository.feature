@@ -255,8 +255,8 @@ Feature: Users in Repository TestCase
 		And  User click "Add User" button
 		And  User click "Add Existing Users" button
 		Then Add Existing Users page table should contain added user "test user"
-#		Then Add Existing Users page table should contain added user "Autotest user"
-#		Then Add Existing Users page table should contain added user "AutotestGroup"
+		Then Add Existing Users page table should contain added user "Autotest user"
+		Then Add Existing Users page table should contain added user "AutotestGroup"
 		Then Add Existing Users page table should contain added user "kiran kumar"
 
 	@TC44 @TC45 @TC46 @TC47 @TC48 @TC49 @TC50 @TC51

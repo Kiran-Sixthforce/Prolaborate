@@ -9,7 +9,6 @@ import io.cucumber.testng.CucumberOptions;
         glue = {"org.test.prolaborate.stepDefinitions",
                 "org.test.prolaborate.hooks"},
 
-
         plugin = {"pretty",
                 "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"},
         dryRun = false,
@@ -17,4 +16,3 @@ import io.cucumber.testng.CucumberOptions;
 public class TestRunner extends AbstractTestNGCucumberTests {
 
 }
-

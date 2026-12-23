@@ -1560,7 +1560,6 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-//         boolean pagination = getDriver().findElement(By.xpath("//p-select")).isDisplayed();
         WebElement pagination = waitUntilVisible(By.xpath("//p-select"));
         assertTrue(pagination.isDisplayed(), "Pagination option is not shown\n--->TestCase Fail<---");
         System.out.println("Pagination option is shown\n--->TestCase Pass<---");

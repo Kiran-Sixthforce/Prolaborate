@@ -1,5 +1,6 @@
 package org.test.prolaborate.stepDefinitions.accessPermission;
 
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.jspecify.annotations.NonNull;
@@ -11,6 +12,7 @@ import org.test.prolaborate.base.BaseSteps;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
@@ -65,55 +67,49 @@ public class CustomizedAccessSteps extends BaseSteps {
     public void accessHelpIconMouseoverTextMessageRow(String helpIconLabel) {
         waitForCommonLoader();
 
+        String expectedMessage = helpIconLabel.equals("Customized")
+                ? "Customized access for users based on their roles or groups"
+                : "Single access for everyone in the repository";
+
         WebElement helpIconOfCustomizedAccess = getDriver().findElement(By.xpath("//label[text()='"+helpIconLabel+" Access']//following::app-helpicon[1]"));
         mouseHover(helpIconOfCustomizedAccess);
         String tooltipMessage = getDriver().findElement(By.xpath("//ngb-tooltip-window")).getText();
         System.out.println(tooltipMessage);
-        assertEquals(tooltipMessage, "Customized access for users based on their roles or groups");
+        assertEquals(tooltipMessage, expectedMessage);
     }
 
-    @Then("Validate the user or group tap is disabled state until user choose repository browser")
-    public void validateTheUserOrGroupTapIsDisabledStateUntilUserChooseRepositoryBrowserRow() {
+    @Then("User or Group tab should be disabled before repository selection and enabled after repository selection")
+    public void userOrGroupTabShouldBeDisabledBeforeRepositorySelectionAndEnabledAfterRepositorySelection() {
+        waitForAppReady();
+        waitForCommonLoader();
 
-        By tableFooterSection = By.xpath("//app-access-permissions//div[contains(@class,'table-footer')]");
-        String before = getDriver().findElement(tableFooterSection).getAttribute("class");
-        assert before != null;
-        assertTrue(before.contains("disable"));
-        getDriver().findElement(By.xpath("(//p-treenode//li//span[text()])[1]")).click(); //Select Repository Browser
+        By footer = By.xpath("//app-access-permissions//div[contains(@class,'table-footer')]");
+        By repositoryNode = By.xpath("(//p-treenode//li//span[text()])[1]");
+
+        String before = waitUntilVisible(footer).getAttribute("class");
+        assertTrue(before.contains("disable"), "Should be disabled before selection");
+
+        waitForClickable(repositoryNode).click(); //Select Repository Browser
         sleep();
-        String after = getDriver().findElement(tableFooterSection).getAttribute("class");
-        assert after != null;
-        assertFalse(after.contains("disable"));
+        String after = getDriver().findElement(footer).getAttribute("class");
+
+        assertFalse(after.contains("disable"),
+                "User/Group tab should be enabled after repository selection");
     }
 
-    @Then("Validate the read and collaborate access is selected by default in customized access permission")
-    public void validateTheReadAndCollaborateAccessIsSelectedByDefaultInCustomizedAccessPermissionRow() {
-        waitForCommonLoader();
-        List<String> expected = new ArrayList<>();
-        expected.add("Read");
-        expected.add("Collaborate");
-        List<String> actual = new ArrayList<>();
-        List<WebElement> elements = getDriver().findElements(By.xpath("//ng-select//span//span[text()]"));
-        for (WebElement element : elements) {
-            String text = element.getText();
-            actual.add(text);
-        }
-        assertEquals(actual, expected);
-    }
-
-    @Then("Validate the apply recursively toggle button is on by default")
-    public void validateTheApplyRecursivelyToggleButtonIsOnByDefaultRow() {
-
-        boolean undefined = getDriver().findElement(By.id("undefined")).isSelected();
-        assertTrue(undefined);
-    }
-
-    @Then("Validate add button is shown properly")
-    public void validateAddButtonIsShownProperlyRow() {
+    @Then("^(Customized|Single) access permission dropdown should have \"([^\"]*)\" selected$")
+    public void accessPermissionDropdownShouldHaveSelected(String type, String permissions) {
         waitForCommonLoader();
 
-        boolean displayed = getDriver().findElement(By.xpath("//app-access-permissions//span[text()='Add']")).isDisplayed();
-        assertTrue(displayed);
+        By selected = By.xpath("//ng-select//span//span[text()]");
+        waitUntilVisible(selected);
+
+        List<String> expected = Arrays.asList(permissions.split("\\s*,\\s*"));
+        List<String> actual = getDriver().findElements(selected).stream()
+                .map(WebElement::getText)
+                .collect(Collectors.toList());
+
+        assertEquals(actual, expected, type + " access default permissions are wrong");
     }
 
     @Then("{string} should be listed as having access to the selected artifact")
@@ -158,23 +154,20 @@ public class CustomizedAccessSteps extends BaseSteps {
         assertEquals(actual, expectedAccess, "Nodes are not shown properly");
     }
 
-    @Then("Validate my Diagrams shown properly")
-    public void validateMyDiagramsShownProperlyRow() {
+    @Then("My Diagrams page should shown following diagrams:")
+    public void myDiagramsPageShouldShownFollowingDiagrams(DataTable table) {
         waitForCommonLoader();
-        String header = getDriver().findElement(By.tagName("h3")).getText();
-        assertEquals(header, "My Diagrams");
-    }
+        By headers = By.cssSelector("app-diagrams-list-item h4");
+        List<String> expectedDiagrams = table.asList();
 
-    @Then("Validate the child artifacts of the selected package is shown properly")
-    public void validateTheChildArtifactsOfTheSelectedPackageIsShownProperlyRow() {
-        waitForAppReady();
-        waitForCommonLoader();
+        List<String> actualDiagrams = getDriver()
+                .findElements(headers)
+                .stream()
+                .filter(WebElement::isDisplayed)
+                .map(element -> element.getText().trim())
+                .toList();
 
-        waitUntilVisible(By.xpath("//app-tree-repository//li//p-treenode"));
-        int actualCount = getDriver().findElements(By.xpath("//app-tree-repository//li//p-treenode")).size();
-        System.out.println("Total Elements actual -" + actualCount);
-        assertEquals(actualCount, size);
-
+        assertEquals(actualDiagrams, expectedDiagrams, "Diagrams are not shown properly");
     }
 
     @Then("Validate the child artifacts of the selected package is not shown")
@@ -185,17 +178,6 @@ public class CustomizedAccessSteps extends BaseSteps {
         assertEquals(size, 0);
     }
 
-    @Then("Validate the child artifacts of the selected package is shown properly based on parent package access")
-    public void validateTheChildArtifactsOfTheSelectedPackageIsShownProperlyBasedOnParentPackageAccessRow() {
-        waitForCommonLoader();
-        int actualCount = getDriver()
-                .findElements(By.xpath("//li[@aria-label='Local test package']//p-treenode"))
-                .size();
-        System.out.println("Total Elements actual -" + actualCount);
-        assertEquals(actualCount, size);
-
-    }
-
     @Then("Repository browser section should shown error message")
     public void repositoryBrowserSectionShouldShownErrorMessage() {
         waitForAppReady();
@@ -203,22 +185,6 @@ public class CustomizedAccessSteps extends BaseSteps {
         waitForLoaderWithin(By.cssSelector("app-repository-browser"));
         String repoBrowser = getDriver().findElement(By.tagName("app-repository-browser")).getText();
         assertTrue(repoBrowser.contains("Access Permissions are not configured"));
-    }
-
-    @Then("Add element option should not visible to the user")
-    public void addElementOptionShouldNotVisibleToTheUser() {
-        waitForCommonLoader();
-        sleep();
-        int addElement = getDriver().findElements(By.xpath("//button[normalize-space()='Add Element']")).size();
-        assertEquals(addElement, 0);
-    }
-
-    @Then("Add element option should be visible to the user")
-    public void addElementOptionShouldBeVisibleToTheUserRow() {
-        waitForCommonLoader();
-        sleep();
-        int addElement = getDriver().findElements(By.xpath("//button[normalize-space()='Add Element']")).size();
-        assertEquals(addElement, 2);
     }
 
     @And("^(Select|Unselect) artifact in repository browser \"([^\"]*)\"$")

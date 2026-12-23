@@ -19,10 +19,11 @@ Feature: This is for Access Permission
 		Then PB Alert message "Settings Updated Successfully!" should be displayed
 		Then Customized access help icon mouseover text
 		Then Repository browser section should shown "Enterprise Architecture Model"
-		Then Validate the user or group tap is disabled state until user choose repository browser
-		Then Validate the read and collaborate access is selected by default in customized access permission
-		Then Validate the apply recursively toggle button is on by default
-		Then Validate add button is shown properly
+		Then User or Group tab should be disabled before repository selection and enabled after repository selection
+		Then Customized access permission dropdown should have "Read,Collaborate" selected
+		Then "Apply recursively" toggle should be ON
+		Then "Add" button should be visible
+#		Then Validate add button is shown properly
 
 	@TC09
 	Scenario: TC09 Check whether user is add in user or group list when click add button
@@ -227,7 +228,6 @@ Feature: This is for Access Permission
 		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "LifeCycleRoadMap"
-#		And  Select User Group in Access Permissions page "kiran kumar"
 		And  Select User in Access Permissions page "kiran kumar"
 		And  User click "Add" button
 		And  Sign out the user
@@ -407,7 +407,6 @@ Feature: This is for Access Permission
 		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
-#		And  Select User Group in Access Permissions page "kiran kumar"
 		And  Select User in Access Permissions page "kiran kumar"
 		And  User open permission selector dropdown in Access Permissions page
 		And  User select from dropdown "Write"
@@ -477,7 +476,8 @@ Feature: This is for Access Permission
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click top menu "Diagrams"
-		Then Validate my Diagrams shown properly
+		Then My Diagrams page should shown following diagrams:
+			| New wlemen |
 
 	@TC31 @TC32
 	Scenario: Check if registered user my Diagrams shown properly based on accessed artifacts
@@ -502,7 +502,8 @@ Feature: This is for Access Permission
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click top menu "Diagrams"
-		Then Validate my Diagrams shown properly
+		Then My Diagrams page should shown following diagrams:
+			| New wlemen |
 
 	@TC33 @TC34
 	Scenario: Check if AD user my Diagrams shown properly based on accessed artifacts
@@ -527,7 +528,8 @@ Feature: This is for Access Permission
 		And  Sign out the user
 		And  Login as "AD user"
 		And  User click top menu "Diagrams"
-		Then Validate my Diagrams shown properly
+		Then My Diagrams page should shown following diagrams:
+			| New wlemen |
 
 	@TC35 @TC36
 	Scenario: Check if AD group user my Diagrams shown properly based on accessed artifacts
@@ -552,7 +554,8 @@ Feature: This is for Access Permission
 		And  Sign out the user
 		And  Login as "AD groupuser"
 		And  User click top menu "Diagrams"
-		Then Validate my Diagrams shown properly
+		Then My Diagrams page should shown following diagrams:
+			| New wlemen |
 
 	@TC37 @TC38
 	Scenario: Check if identity user my Diagrams shown properly based on accessed artifacts
@@ -567,7 +570,6 @@ Feature: This is for Access Permission
 		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
-#		And  Select User Group in Access Permissions page "kiran kumar"
 		And  Select User in Access Permissions page "kiran kumar"
 		And  User open permission selector dropdown in Access Permissions page
 		And  User select from dropdown "Write"
@@ -576,7 +578,8 @@ Feature: This is for Access Permission
 		And  Login as "SAML User"
 		And  User open repository
 		And  User click top menu "Diagrams"
-		Then Validate my Diagrams shown properly
+		Then My Diagrams page should shown following diagrams:
+			| New wlemen |
 
 	@TC39 @TC40
 	Scenario: Check if group user my Diagrams shown properly based on accessed artifacts
@@ -609,7 +612,8 @@ Feature: This is for Access Permission
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User click top menu "Diagrams"
-		Then Validate my Diagrams shown properly
+		Then My Diagrams page should shown following diagrams:
+			| New wlemen |
 
 	@TC41 @TC42
 	Scenario: Check if invite user my Diagrams shown properly based on accessed artifacts
@@ -637,7 +641,8 @@ Feature: This is for Access Permission
 		And  Login as "inviteUser"
 		And  User click "Skip for now" link
 		And  User click top menu "Diagrams"
-		Then Validate my Diagrams shown properly
+		Then My Diagrams page should shown following diagrams:
+			| New wlemen |
 
 	@TC43 @TC44
 	Scenario: Check if the admin user can do Read and collaborate operation on accessed artifacts or not
@@ -785,7 +790,6 @@ Feature: This is for Access Permission
 		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
-#		And  Select User Group in Access Permissions page "kiran kumar"
 		And  Select User in Access Permissions page "kiran kumar"
 		And  User click "Add" button
 		And  Sign out the user
@@ -981,7 +985,6 @@ Feature: This is for Access Permission
 		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
 		And  Select artifact in repository browser "Local test package"
-#		And  Select User Group in Access Permissions page "kiran kumar"
 		And  Select User in Access Permissions page "kiran kumar"
 		And  User open permission selector dropdown in Access Permissions page
 		And  User select from dropdown "Write"
@@ -1047,7 +1050,8 @@ Feature: This is for Access Permission
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  User expand the "Local test package"
-		Then Validate the child artifacts of the selected package is shown properly
+		And  Select artifact in repository browser "Actork"
+		Then Validate user access with permissions "Read,Collaborate"
 
 	@TC72
 	Scenario: Apply non-recursive access to a single artifact and check whether the access is applied to the child artifacts or not
@@ -1102,10 +1106,11 @@ Feature: This is for Access Permission
 		And  User click "Skip for now" link
 		And  User expand the "Enterprise Architecture Model"
 		And  User expand the "Local test package"
-		Then Validate the child artifacts of the selected package is shown properly based on parent package access
+		And  Select artifact in repository browser "Actork"
+		Then Validate user access with permissions "Read,Collaborate"
 
 	@TC74
-	Scenario: Verify that system correctly combines permissions from group and user level.
+	Scenario: Apply non-recursive write access to child artifact and then apply collaborate access recursively to that parent package and check whether the write and collaborate access is applied to the child artifact or not
 
 		When User open repository
 		And  User click on burger menu
@@ -1113,37 +1118,33 @@ Feature: This is for Access Permission
 		And  User click "Add User" button
 		And  User enter the user credentials userNo 1
 		And  User click "Save" button
-		And  User click on burger menu
-		And  User click on the "User Groups" option under Repository Configuration
-		And  User click "Add User Group" button
-		And  User click "Add New User Group" button
-		And  User enter "Test2" into "Name *"
-		And  Add user in group "test user1"
-		And  User click "Save" button
+
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
 		And  User select Customized Access radio button
 		And  User expand the "Enterprise Architecture Model"
-		And  Select artifact in repository browser "Local test package"
-		And  Select User Group in Access Permissions page "Test2"
+		And  User expand the "Local test package"
+		And  Select artifact in repository browser "Actork"
+		And  Select User in Access Permissions page "test user1"
 		And  User open permission selector dropdown in Access Permissions page
 		And  User select from dropdown "Write"
 		And  User unselect from dropdown "Collaborate"
 		And  User disable the "Apply recursively" toggle
 		And  User click "Add" button
+
 		And  User performs browser action Refresh
-		And  Select artifact in repository browser "Enterprise Architecture Model"
-		And  User enable the "Apply recursively" toggle
+		And  User expand the "Enterprise Architecture Model"
+		And  Select artifact in repository browser "Local test package"
 		And  Select User in Access Permissions page "test user1"
 		And  User click "Add" button
+
 		And  Sign out the user
 		And  Login as "testuser1@mail.com"
 		And  Set password to the user
 		And  User click "Skip for now" link
-		And  User expand the "Enterprise Architecture Model"
 		And  User expand the "Local test package"
 		And  Select artifact in repository browser "Actork"
-		Then Validate user access with permissions "Read,Collaborate"
+		Then Validate user access with permissions "Read,Write,Collaborate"
 
 	@TC75
 	Scenario: Apply access to inactive user group and check whether the access is applied to that group user or not
@@ -1178,8 +1179,8 @@ Feature: This is for Access Permission
 		And  User click "Skip for now" link
 		Then Repository browser section should shown error message
 
-	@TC76
-	Scenario: Apply read and write access to group level and read and collaborate to user level && check whether user can able to do read write and collaborate
+	@TC76 @TC77 @TC78
+	Scenario: Validating User and Group level accesses
 
 		When User open repository
 		And  User click on burger menu
@@ -1187,6 +1188,7 @@ Feature: This is for Access Permission
 		And  User click "Add User" button
 		And  User enter the user credentials userNo 1
 		And  User click "Save" button
+
 		And  User click on burger menu
 		And  User click on the "User Groups" option under Repository Configuration
 		And  User click "Add User Group" button
@@ -1194,17 +1196,20 @@ Feature: This is for Access Permission
 		And  User enter "Test2" into "Name *"
 		And  Add user in group "test user1"
 		And  User click "Save" button
+
 		And  User click on burger menu
 		And  User click on the "Access Permissions" option under Repository Configuration
 		And  User select Customized Access radio button
 		And  Select artifact in repository browser "Enterprise Architecture Model"
 		And  Select User in Access Permissions page "test user1"
 		And  User click "Add" button
+
 		And  Select User Group in Access Permissions page "Test2"
 		And  User open permission selector dropdown in Access Permissions page
 		And  User select from dropdown "Write"
 		And  User unselect from dropdown "Collaborate"
 		And  User click "Add" button
+
 		And  Sign out the user
 		And  Login as "testuser1@mail.com"
 		And  Set password to the user
@@ -1213,6 +1218,7 @@ Feature: This is for Access Permission
 		And  User expand the "Local test package"
 		And  Select artifact in repository browser "Actork"
 		Then Validate user access with permissions "Read,Write,Collaborate"
+
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User open repository
@@ -1221,12 +1227,14 @@ Feature: This is for Access Permission
 		And  User select Customized Access radio button
 		And  Select artifact in repository browser "Enterprise Architecture Model"
 		And  User removes "Test2" from artifact access permissions
+
 		And  Sign out the user
 		And  Login as "testuser1@mail.com"
 		And  User expand the "Enterprise Architecture Model"
 		And  User expand the "Local test package"
 		And  Select artifact in repository browser "Actork"
 		Then Validate user access with permissions "Read,Collaborate"
+
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User open repository
@@ -1240,6 +1248,7 @@ Feature: This is for Access Permission
 		And  User select from dropdown "Write"
 		And  User unselect from dropdown "Collaborate"
 		And  User click "Add" button
+
 		And  Sign out the user
 		And  Login as "testuser1@mail.com"
 		And  User expand the "Enterprise Architecture Model"
@@ -1267,7 +1276,7 @@ Feature: This is for Access Permission
 		And  Set password to the user
 		And  User click "Skip for now" link
 		And  Select artifact in repository browser "Enterprise Architecture Model"
-		Then Add element option should not visible to the user
+		Then "Add Element" button should not be visible
 		And  Sign out the user
 		And  Login as "Admin"
 		And  User open repository
@@ -1284,4 +1293,4 @@ Feature: This is for Access Permission
 		And  Sign out the user
 		And  Login as "testuser1@mail.com"
 		And  Select artifact in repository browser "Enterprise Architecture Model"
-		Then Add element option should be visible to the user
+		Then "Add Element" button should be visible
