@@ -41,7 +41,6 @@ Feature: EADiagram Widget Scenarios
     And  User click "Add New" button
     And  User click on "Diagrams" widget
     And  User click "Search" button
-#    Then Validate the digrams only shown in the browser
     Then Validate the "diagram" artifacts only shown in the table
 
   @TC03 @TC08

@@ -2297,7 +2297,6 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click Edit on action column of "test user1" User
 		Then MFA Configured toggle state label should be No
 		And  User click "Cancel" button
-#		And  User click Edit on action column of "test user1" User
 		And  User click Edit on action column of "test user2" User
 		Then MFA Configured toggle state label should be No
 

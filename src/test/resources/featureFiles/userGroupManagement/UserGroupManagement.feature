@@ -469,11 +469,9 @@ Feature: User Group Management Scenarios
 		And  User click "Save" button
 		And  Sign out the user
 		And  Login as "SAML User"
-#		And  User open "Test Repository" Repository in Repositories page
 		And  User click on burger menu
 		Then User should have all repository menu access
 		And  Sign out the user
-#		And  User navigate get "https://localhost/Account/Login?"
 		And  Login as "Admin"
 		And  User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
@@ -647,21 +645,21 @@ Feature: User Group Management Scenarios
 		Then User should have all repository menu access
 		And  User click on burger menu
 		And  Sign out the user
-#		And  Login as "AD groupuser"
-#		And  User click on burger menu
-#		Then User should have all repository menu access
-#		And  User click on burger menu
-#		And  Sign out the user
+		And  Login as "AD groupuser"
+		And  User click on burger menu
+		Then User should have all repository menu access
+		And  User click on burger menu
+		And  Sign out the user
 		And  Login as "SAML User"
 		And  User click on burger menu
 		Then User should have all repository menu access
 		And  User click on burger menu
 		And  Sign out the user
-#		And  User navigate get "http://localhost/Account/Login?"
-#		And  Login as "AD user"
-#		And  User click on burger menu
-#		Then User should have all repository menu access
-#		And  Sign out the user
+		And  User navigate get "http://localhost/Account/Login?"
+		And  Login as "AD user"
+		And  User click on burger menu
+		Then User should have all repository menu access
+		And  Sign out the user
 		And  Login as "Admin"
 		And  User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
@@ -674,14 +672,14 @@ Feature: User Group Management Scenarios
 		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
 		And  User click on burger menu
 		And  Sign out the user
-#		And  Login as "AD groupuser"
-#		And  User click on burger menu
-#		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
-#		And  Sign out the user
-#		And  Login as "AD user"
-#		And  User click on burger menu
-#		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
-#		And  Sign out the user
+		And  Login as "AD groupuser"
+		And  User click on burger menu
+		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
+		And  Sign out the user
+		And  Login as "AD user"
+		And  User click on burger menu
+		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
+		And  Sign out the user
 		And  Login as "SAML User"
 		And  User click on burger menu
 		Then Validate user should have all repository menu access except "Repository Settings" " Verify if user Unselect repository menu item individually, Check that the users in that group loss that repository access"
@@ -788,7 +786,7 @@ Feature: User Group Management Scenarios
 		And  User click on the "User Group Management" option under Portal Settings
 		And  User click "Create User Group" button
 		And  Give Admin access to group
-#    And  Add user in group "Super Admin"
+    And  Add user in group "Super Admin"
 		Then Validate Prolaborate Super Admin user should be selected "Verify that when the Admin Access option is selected, Prolaborate Super Admin user is selected automatically"
 		Then Validate Super Admin check box should be uncheckable "Verify that when Admin Access is selected for a group, Prolaborate Super Admin user cannot be removed"
 		Then Validate Tooltip message should shown on uncheckable super admin check box "Verify that when Admin Access is selected, Super Admin cannot be removed and a tooltip is shown for the restriction to unselect"
@@ -920,7 +918,6 @@ Feature: User Group Management Scenarios
 
 		When User click on burger menu
 		And  User click on the "User Group Management" option under Portal Settings
-    #user group name click
 		And  User click "Administrators" link
 		Then Validate user should be redirected to the edit user group page
 
@@ -1204,10 +1201,7 @@ Feature: User Group Management Scenarios
 	@TC115 @TC116 @TC117 @TC118
 	Scenario: Validating Repository Membership window Repository List
 
-#		When User click on burger menu
-#		And  User click on the "Repositories" option under Portal Settings
 		And  Note active the repositories names
-#		And  User open "Test Repository" Repository in Repositories page
 		And  User open repository
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
