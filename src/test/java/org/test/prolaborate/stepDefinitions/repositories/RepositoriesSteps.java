@@ -50,7 +50,7 @@ public class RepositoriesSteps {
 
     @Then("Validate the entered data should be retained in the Add repository page:")
     public void validateEnteredDataShouldBeRetainedInAddRepositoryPage(DataTable table) {
-
+        waitForCommonLoader();
         Map<String, String> expectedData = table.asMap(String.class, String.class);
         for (Map.Entry<String, String> entry : expectedData.entrySet()) {
 
@@ -188,6 +188,7 @@ public class RepositoriesSteps {
 
     @Then("All users should be listed in the Users table:")
     public void allUsersShouldBeListedInTheUsersTable(DataTable table) {
+        waitForAppReady();
         waitForCommonLoader();
         List<String> expectedUsers = table.asList(String.class);
         List<WebElement> actualUserElements =

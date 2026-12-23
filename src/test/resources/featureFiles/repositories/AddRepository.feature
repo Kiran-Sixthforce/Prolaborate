@@ -291,7 +291,6 @@ Feature: Add Repository Scenarios
     And  User click "Save" button
     Then Proper Error Message "User Name should not be blank" Appears for "UserID"
 
-
   @TC27
   Scenario: TC27 Check if the proper error message is shown when EA user password is left empty
 
@@ -340,7 +339,6 @@ Feature: Add Repository Scenarios
     And  User click "Save" button
     Then PB Alert message "Pro Cloud Server could not be reached! Please check the details in the Application Server" should be displayed
 
-
   @TC44
   Scenario: TC44 Check if the user is shown Unsaved Changes warning when tries to go away from the Add repository form window
 
@@ -374,8 +372,7 @@ Feature: Add Repository Scenarios
     And  User click "Go Back" in model window
     Then Validate the entered data should be retained in the Add repository page:
       | Repository Name * | Demo Repository |
-      | Model Name *     | ea_db           |
-
+      | Model Name *      | ea_db           |
 
   @TC46
   Scenario: TC46 Check if the form get closed and redirects to appropriate page when click on discard in Unsaved Changes
@@ -431,7 +428,6 @@ Feature: Add Repository Scenarios
     And  User click "Save" button
     And  User click "Configure Manually" in model window
     Then User should be navigate to the "Sections | Prolaborate" page
-
 
   @TC52
   Scenario: TC52 Check if the Sections, Access Permissions and MDG are configured automatically when click on Automatically

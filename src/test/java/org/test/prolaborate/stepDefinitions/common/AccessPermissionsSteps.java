@@ -4,11 +4,9 @@ import io.cucumber.java.en.And;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.locators.RelativeLocator;
 import org.test.prolaborate.base.BaseSteps;
-import prolaborate.utils.WaitUtils;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.WaitUtils.waitForCommonLoader;
-import static prolaborate.utils.WaitUtils.waitUntilVisible;
+import static prolaborate.utils.WaitUtils.*;
 
 public class AccessPermissionsSteps extends BaseSteps {
 
@@ -27,6 +25,7 @@ public class AccessPermissionsSteps extends BaseSteps {
 
     @And("User removes {string} from artifact access permissions")
     public void userRemovesFromArtifactAccessPermissions(String userName) {
+        waitForAppReady();
         waitForCommonLoader();
 
         By deleteButton = By.xpath(

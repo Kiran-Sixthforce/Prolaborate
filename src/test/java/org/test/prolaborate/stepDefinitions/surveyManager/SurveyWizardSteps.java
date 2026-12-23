@@ -427,7 +427,8 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @When("User select attributes for element {string}:")
     public void userSelectAttributesForElement(String elementName, List<String> attributes) {
-
+        waitForAppReady();
+        waitForCommonLoader();
         createSurveyPage().selectAttributesForElement(elementName,
                 attributes);
     }
@@ -545,7 +546,7 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @When("User search participants for {string}")
     public void userSearchParticipantsFor(String text) {
-        createSurveyPage().searchInviteUser(text);
+        createSurveyPage().searchInviteUser(text,"user");
     }
 
     @Then("Participant picker should list only:")
@@ -609,6 +610,8 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @When("User filter elements by type {string} and stereotype {string}")
     public void userFilterElementsByTypeAndStereotype(String type, String stereotype) {
+        waitForAppReady();
+        waitForCommonLoader();
         createSurveyPage().filterElements(type, stereotype);
     }
 
@@ -639,7 +642,7 @@ public class SurveyWizardSteps extends BaseSteps {
         List<String> badgeTexts = getDriver().findElements(selectedItemsLocator)
                 .stream()
                 .map(badge -> badge.getText().trim())
-                .collect(Collectors.toList());
+                .toList();
 
         for (String expected : table.asList()) {
             assertTrue(badgeTexts.contains(expected.trim()),
@@ -649,6 +652,8 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @Then("Attribute list should be identical for elements:")
     public void attributeListShouldBeIdenticalForElements(DataTable table) {
+        waitForAppReady();
+        waitForCommonLoader();
         List<String> elements = table.asList();
         assertTrue(elements.size() >= 2,
                 "Provide at least two elements to compare attribute lists");
@@ -665,6 +670,8 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @Then("Attribute {string} should be listed")
     public void attributeShouldBeListed(String attribute) {
+        waitForAppReady();
+        waitForCommonLoader();
         assertTrue(createSurveyPage().isAttributeListed(attribute),
                 "Tagged value '" + attribute + "' should be visible to this MDG access group");
     }
@@ -677,6 +684,8 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @Then("Attribute {string} should show type badge {string}")
     public void attributeShouldShowTypeBadge(String attribute, String badge) {
+        waitForAppReady();
+        waitForCommonLoader();
         String actual = createSurveyPage().getAttributeTypeBadge(attribute);
         assertTrue(actual.contains(badge),
                 "Attribute '" + attribute + "' badge was '" + actual + "', expected '" + badge + "'");

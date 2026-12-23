@@ -335,7 +335,7 @@ public class ReviewsSteps extends BaseSteps {
 
     @Then("Invite Approver dialog should be displayed")
     public void inviteApproverDialogShouldBeDisplayed() {
-
+        waitForCommonLoader();
         WebElement inviteApproverDialog = getDriver().findElement(
                 By.xpath("//div[contains(@class,'invite-reviewers-dialog')]"));
 
@@ -393,6 +393,7 @@ public class ReviewsSteps extends BaseSteps {
     @Then("^Author name should be displayed as \"([^\"]*)\" for Review \"([^\"]*)\"$")
     public void authorNameShouldBeDisplayedAs(String expectedAuthor, String reviewName) {
         waitForAppReady();
+        waitForCommonLoader();
         String actualAuthor = reviewPage().getReviewAuthor(reviewName);
 
         assertEquals(actualAuthor, expectedAuthor, "Author name is not displayed correctly");
@@ -401,6 +402,7 @@ public class ReviewsSteps extends BaseSteps {
     @Then("Review days left should be displayed as {string} for Review {string}")
     public void reviewDaysLeftShouldBeDisplayedAs(String expectedDays, String reviewName) {
         waitForAppReady();
+        waitForCommonLoader();
         String actualDays = reviewPage().getReviewDaysLeft(reviewName);
 
         assertEquals(actualDays, expectedDays, "Review days left is not displayed correctly");
@@ -409,6 +411,7 @@ public class ReviewsSteps extends BaseSteps {
     @Then("My status should be displayed as {string} for Review {string}")
     public void myStatusShouldBeDisplayedAs(String expectedStatus, String reviewName) {
         waitForAppReady();
+        waitForCommonLoader();
         String actualStatus = reviewPage().getMyStatus(reviewName);
 
         assertEquals(actualStatus, expectedStatus, "My status is not displayed correctly");
@@ -456,6 +459,7 @@ public class ReviewsSteps extends BaseSteps {
     @Then("Action menu for {string} should be visible")
     public void actionMenuForShouldBeVisible(String reviewName) {
         waitForAppReady();
+        waitForCommonLoader();
         boolean empty = getDriver().findElements(reviewPage().reviewActionDropdown(reviewName)).isEmpty();
         assertFalse(empty, "Action menu is not visible for : " + reviewName);
     }
@@ -463,6 +467,7 @@ public class ReviewsSteps extends BaseSteps {
     @Then("Review action dropdown button should not be visible")
     public void reviewActionDropdownButtonShouldNotBeVisible() {
         waitForAppReady();
+        waitForCommonLoader();
         boolean empty = getDriver().findElements(By.cssSelector("[data-test='review-detail-menu-dropdown'] a[ngbdropdowntoggle]")).isEmpty();
         assertTrue(empty, "Action Dropdown button is visible");
     }
@@ -470,6 +475,7 @@ public class ReviewsSteps extends BaseSteps {
     @Then("Review action dropdown button should be visible")
     public void reviewActionDropdownButtonShouldBeVisible() {
         waitForAppReady();
+        waitForCommonLoader();
         boolean empty = getDriver().findElements(By.cssSelector("[data-test='review-detail-menu-dropdown'] a[ngbdropdowntoggle]")).isEmpty();
         assertFalse(empty, "Action Dropdown button is not visible");
     }
@@ -719,7 +725,7 @@ public class ReviewsSteps extends BaseSteps {
 
     @Then("All review items should be rejected")
     public void allReviewItemsShouldBeRejected() {
-
+        waitForAppReady();
         By itemsLocator = By.cssSelector("[data-test='review-item-open-link']");
         waitUntilVisible(itemsLocator);
         List<WebElement> items = getDriver().findElements(itemsLocator);
@@ -730,7 +736,7 @@ public class ReviewsSteps extends BaseSteps {
             WebElement row = item.findElement(By.xpath("./ancestor::li[1]"));
             ActionUtils.scroll(row);
             boolean currentState = !row.findElements(By.cssSelector(
-                    ".check-icon-width > div:first-child " + "fa-icon.text-danger svg[data-icon='xmark']")).isEmpty();
+                    ".check-icon-width > div:first-child fa-icon.text-danger svg[data-icon='xmark']")).isEmpty();
             assertTrue(currentState, "Item is not rejected");
         }
 

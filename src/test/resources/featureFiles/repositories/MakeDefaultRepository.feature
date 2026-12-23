@@ -39,7 +39,6 @@ Feature: Make Default Repository Scenarios
     And  User click "Remove Default" link
     Then User should hidden the default label for the "Test Repository" Repository
 
-
   @TC04 @TC12 @TC07
   Scenario: Validating Default label of Repository name
 
@@ -58,7 +57,6 @@ Feature: Make Default Repository Scenarios
     And  User click on the "Repositories" option under Portal Settings
     Then User should hidden the default label for the "Test Repository" Repository
 
-
   @TC05
   Scenario: TC05 Check if the option changes to Remove Default for the default repository
 
@@ -71,7 +69,6 @@ Feature: Make Default Repository Scenarios
       | Copy           |
       | Delete         |
       | Copy Repo ID   |
-
 
   @TC06
   Scenario: TC06 Check if the user login to the application they should be navigated to the default repository

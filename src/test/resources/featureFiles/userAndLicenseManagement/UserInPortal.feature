@@ -16,7 +16,7 @@ Feature: Users in UserManagement TestCases
 		And  User click "Save" button
 		Then Added User should be available in Table
 
-	@TC02
+	@TC02 @AddUser
 	Scenario: TC02 Add System User by assigning the particular repository and check whether the repository is assigned properly or not
 
 		And  User click on burger menu
@@ -194,7 +194,7 @@ Feature: Users in UserManagement TestCases
 		And  User click "Delete" button
 		Then Confirmation PopUp window should be displayed for Delete user from Portal
 
-	@TC03
+	@TC03 @DeleteUser
 	Scenario: TC03 Check if the user is removed from the Access Permissions users list
 
 		When User click on burger menu
@@ -223,7 +223,7 @@ Feature: Users in UserManagement TestCases
 		And  User select "Enterprise Architecture Model" from repository browser
 		Then User and UserGroup dropdown in access permissions page should not list "test user" User
 
-	@TC04
+	@TC04 @DeleteUser
 	Scenario: TC04 Check if the user is removed from the User Group
 
 		When User click on burger menu
@@ -264,6 +264,7 @@ Feature: Users in UserManagement TestCases
 		And  User enter the user credentials
 		And  Assign Access Control Profile "TestACP"
 		And  User click "Save" button
+
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
 		And  User open repository
@@ -272,11 +273,13 @@ Feature: Users in UserManagement TestCases
 		And  User click "Create Review" button
 		And  User enter "demo" into "Review Name *"
 		And  User create one review with added user
+
 		And  User click on burger menu
 		And  User click on the "User and License Management" option under Portal Settings
 		And  User click More on action column of "test user" User
 		And  User click "Delete" button
 		And  User click "Delete" in model window
+
 		And  User click on burger menu
 		And  User click on the "Repositories" option under Portal Settings
 		And  User open repository
@@ -483,7 +486,7 @@ Feature: Users in UserManagement TestCases
 		And  User click "Save" button
 		Then Validate user is listed with name "testUpdate user", email "testuser@mail.com", type "Registered User" and status "Active"
 
-	@TC03
+	@TC03 @UpdateUsers
 	Scenario: TC03 Update Last name of user and check whether it is updated properly
 
 		When User click on burger menu

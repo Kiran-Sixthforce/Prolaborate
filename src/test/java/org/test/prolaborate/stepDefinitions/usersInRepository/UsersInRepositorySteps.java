@@ -1144,7 +1144,7 @@ public class UsersInRepositorySteps extends BaseSteps {
     @Then("The following Users table headers should be sortable")
     public void theFollowingUsersTableHeadersShouldBeSortable(List<String> expectedHeadersWithSortOption) {
         waitForAppReady();
-
+        waitForCommonLoader();
         List<String> actualHeadersWithSortOption = new ArrayList<>();
 
         List<WebElement> tableHeaders = getDriver().findElements(

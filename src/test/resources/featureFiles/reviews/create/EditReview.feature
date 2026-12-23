@@ -38,7 +38,7 @@ Feature: Edit and Update Review
 		And  User click "Open Reviews List" in model window
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then "Review start" date field should be disabled
+		Then "Review Start" date field should be disabled
 
 	@TC03
 	Scenario: Check if the Approve start date is not allowed to edit even when the review process alone started.
@@ -56,7 +56,7 @@ Feature: Edit and Update Review
 		And  User click "Open Reviews List" in model window
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then "Approval start" date field should be disabled
+		Then "Approval Start" date field should be disabled
 
 	@TC04
 	Scenario: Check if the user is not allowed to update the review end date beyond the Approval end date
@@ -134,7 +134,7 @@ Feature: Edit and Update Review
 
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then "Review start" date field should be disabled
+		Then "Review Start" date field should be disabled
 
 	@TC08
 	Scenario: Check if the user is not allowed to update the Approve start date when the review is closed
@@ -158,7 +158,7 @@ Feature: Edit and Update Review
 
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then "Approval start" date field should be disabled
+		Then "Approval Start" date field should be disabled
 
 	@TC09
 	Scenario: Check if the user is able to update the Review start date and end date when the review is ON-Hold
@@ -330,7 +330,7 @@ Feature: Edit and Update Review
 
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then "Review start" date field should be disabled
+		Then "Review Start" date field should be disabled
 
 	@TC15
 	Scenario: Check if the user is not allowed to update the Approval start date when the review is Archived
@@ -365,7 +365,7 @@ Feature: Edit and Update Review
 
 		And  User open actions for review "TestReview"
 		And  User click "Edit" button
-		Then "Approval start" date field should be disabled
+		Then "Approval Start" date field should be disabled
 
 	@TC16
 	Scenario: Check if the user can update the review start date when the review is Incomplete

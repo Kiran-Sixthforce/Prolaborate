@@ -61,7 +61,7 @@ public class DesignerConfigurationSteps extends BaseSteps  {
 
             for (WebElement option : options) {
                 String id = option.getAttribute("id");
-                String text = "";
+                String text;
                 try {
                     text = option.findElement(By.cssSelector("span.select-option-label"))
                             .getText().trim();
@@ -79,12 +79,7 @@ public class DesignerConfigurationSteps extends BaseSteps  {
 
             js.executeScript("arguments[0].scrollTop += arguments[0].clientHeight;", scrollHost);
 
-            try {
-                Thread.sleep(200);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                throw new RuntimeException("Dropdown scrolling interrupted", e);
-            }
+            sleep(200);
 
             long currentScrollTop = ((Number) js.executeScript(
                     "return arguments[0].scrollTop;", scrollHost)).longValue();
@@ -96,7 +91,6 @@ public class DesignerConfigurationSteps extends BaseSteps  {
 
         return values.stream().sorted().toList();
     }
-
     private List<String> getSelectedValues(String fieldName) {
 
         By values = By.xpath(
@@ -119,8 +113,7 @@ public class DesignerConfigurationSteps extends BaseSteps  {
                 table.asList().stream().sorted().toList();
 
         List<String> actual = getDropdownValues();
-        System.out.println("expected - "+expected);
-        System.out.println("actual - "+actual);
+
         assertEquals(actual, expected,
                 "Dropdown values mismatch");
     }

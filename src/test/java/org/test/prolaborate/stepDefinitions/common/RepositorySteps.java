@@ -6,11 +6,8 @@ import io.cucumber.java.en.When;
 import org.jspecify.annotations.NonNull;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.test.prolaborate.base.BaseSteps;
 
-import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -30,22 +27,15 @@ public class RepositorySteps extends BaseSteps {
 
     @And("User open {string} Repository in Repositories page")
     public void userOpenRepositoryInRepositoriesPage(String repositoryName) {
-
         waitForRepositoryPage();
-        repositoryPage().openRepository(repositoryName);
-
-//        waitForAppReady();
-//        waitForCommonLoader();
-//        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(30));
-//        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath("//table//tbody//tr[1]")));
-//        wait.until(driver -> !element.getAttribute("class").contains("disable"));
-//        getDriver().findElement(By.xpath("//td[1]//a//span[text()='" + repositoryName + "']")).click();
-//        System.out.println("Repository opened");
+        repositoryPage().openRepositoryFromList(repositoryName);
+        waitForLoaderWithin(By.xpath("//app-repository-browser"));
     }
 
     @And("^Note (all|active) the repositories names$")
     public void noteAllTheRepositoriesNames(String basedON) {
-        sleep();
+        waitForAppReady();
+        waitForRepositoryPage();
         int columnNumber = -1;
         List<WebElement> repositoryTableHeaders = getDriver().findElements(By.xpath("//table//th"));
         for (int i = 0; i < repositoryTableHeaders.size(); i++) {

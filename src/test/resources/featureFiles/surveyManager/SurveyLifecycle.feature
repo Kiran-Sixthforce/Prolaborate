@@ -90,7 +90,7 @@ Feature: Survey publish, status and close lifecycle
 		And  User click on burger menu
 		And  User click on the "Surveys" option under Repository Configuration
 		Then survey "TestSurvey" should have the following values
-			| My Status | Closed |
+			| Status | Closed |
 
 	@TC-SURV-N035
 	Scenario: A plain participant cannot close a survey

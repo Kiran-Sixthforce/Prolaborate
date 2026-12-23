@@ -10,6 +10,8 @@ import java.util.List;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
+import static prolaborate.utils.WaitUtils.waitForAppReady;
+import static prolaborate.utils.WaitUtils.waitForCommonLoader;
 
 /**
  * Step-2 question structural edit rules and option list editing (TC-SURV-N116, N282-N287,
@@ -55,18 +57,24 @@ public class SurveyQuestionEditSteps extends BaseSteps {
 
     @Then("Question options should not be editable for Q{int}")
     public void questionOptionsShouldNotBeEditableForQ(int questionNum) {
+        waitForAppReady();
+        waitForCommonLoader();
         assertFalse(createSurveyPage().areOptionsEditable(questionNum),
                 "Options should be locked for Q" + questionNum);
     }
 
     @Then("Required toggle should be editable for Q{int}")
     public void requiredToggleShouldBeEditableForQ(int questionNum) {
+        waitForAppReady();
+        waitForCommonLoader();
         assertTrue(createSurveyPage().isRequiredToggleEditable(questionNum),
                 "Required toggle should be editable for Q" + questionNum);
     }
 
     @When("User marks Q{int} as not required")
     public void userMarksQuestionAsNotRequired(int questionNum) {
+        waitForAppReady();
+        waitForCommonLoader();
         createSurveyPage().setQuestionRequired(questionNum, false);
     }
 
@@ -79,6 +87,8 @@ public class SurveyQuestionEditSteps extends BaseSteps {
 
     @When("User remove option {string} from Q{int}")
     public void userRemoveOptionFromQuestion(String value, int questionNum) {
+        waitForAppReady();
+        waitForCommonLoader();
         createSurveyPage().removeOption(questionNum, value);
     }
 
@@ -96,6 +106,8 @@ public class SurveyQuestionEditSteps extends BaseSteps {
 
     @Then("Design step preview input for question {string} should be non-interactive")
     public void designStepPreviewInputShouldBeNonInteractive(String questionText) {
+        waitForAppReady();
+        waitForCommonLoader();
         assertFalse(createSurveyPage().isDesignPreviewInputInteractive(questionText),
                 "The author must not be able to enter an answer value in the Design step "
                         + "preview for question: " + questionText);

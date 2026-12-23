@@ -21,9 +21,9 @@ Feature: Multi Dashboard Filters
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -45,9 +45,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'ApplicationComponents') and tv1.property ='Technical Completeness' and tv2.property='Cost' and stereotype = 'ArchiMate_ApplicationComponent'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -68,9 +68,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -100,9 +100,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum' and stereotype = 'ProlTask'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -120,9 +120,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -151,9 +151,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum' and stereotype = 'ProlTask'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Add Widget" icon
@@ -164,9 +164,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum' and stereotype = 'Module'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -190,9 +190,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -215,9 +215,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -237,9 +237,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -264,9 +264,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -299,9 +299,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum' and tv1.property ='demo' and tv1.value ='2'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -323,9 +323,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -357,9 +357,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -392,9 +392,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -424,9 +424,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -462,9 +462,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -498,9 +498,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -555,9 +555,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -591,9 +591,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -623,9 +623,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -661,9 +661,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -696,9 +696,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -737,9 +737,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -771,9 +771,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum' and stereotype = 'Module'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Add Widget" icon
@@ -784,9 +784,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum' and stereotype = 'ProlTask'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -815,9 +815,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -846,9 +846,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -875,9 +875,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -902,9 +902,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -938,9 +938,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -960,9 +960,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -1047,9 +1047,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name IN ('Activity' , 'Application Component')) and tv1.property ='demo' and tv2.property='integer'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -1069,9 +1069,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum' and stereotype = 'ProlTask'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -1093,9 +1093,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bar" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select name, author as Owner, object_type, name as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1') and stereotype = 'ProlTask'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -1109,9 +1109,9 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -1139,9 +1139,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select name, author as Owner, object_type, stereotype as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -1155,9 +1155,9 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -1167,9 +1167,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User click "Edit" button
 		And  User click on configure of Widget "Widget1"
 		And  Update the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and stereotype = 'Module' and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -1185,9 +1185,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -1221,9 +1221,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype as stereotype , tv1.Value  AS xvalue , tv2.Value  AS yvalue, o.ea_guid as classguid from t_object o join t_objectproperties tv1 ON o.object_id = tv1.object_id join t_objectproperties tv2 ON o.object_id = tv2.object_id  where package_ID in (select Package_ID from t_package where Name = 'Charts1') and tv1.property ='demo' and tv2.property='enum'
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
@@ -1258,9 +1258,9 @@ select o.name, o.author as Owner, o.object_type, o.name as series, o.stereotype 
 		And  User choose "Bubble" chart type
 		And  User click "Skip to Query" button
 		And  Enter the query level "1"
-		"""
+   """
 select name, author as Owner, object_type, stereotype as series, stereotype as stereotype , ea_guid as classguid from t_object where package_ID in (select Package_ID from t_package where Name = 'Charts1')
-		"""
+   """
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button

@@ -28,15 +28,21 @@ Feature: EADiagram Widget Scenarios
 
     When User open repository
     And  User click on burger menu
+    And  User click on the "Sections" option under Repository Configuration
+    And  User click "Remove All" button
+    And  User click "Remove Anyway" in model window
+    And  User expand the "Enterprise Architecture Model"
+    And  User drag and drop the "Hyperlinks"
+    And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
     And  User click "Create New" button
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  Enter the widget title "Widget1"
     And  User click on "Diagrams" widget
     And  User click "Search" button
-    Then Validate the digrams only shown in the browser
+#    Then Validate the digrams only shown in the browser
+    Then Validate the "diagram" artifacts only shown in the table
 
   @TC03 @TC08
   Scenario: Check if the user allowed to choose only one Diagram and restricted to select only one Diagram from the table
@@ -56,11 +62,11 @@ Feature: EADiagram Widget Scenarios
     And  User select "Package1" from repository browser
     And  User expand the "Charts5"
     And  User select "Diagram5" from repository browser
-    Then Verify only the "Diagram5" diagram is selected
+    Then Verify only the "Diagram5" artifact is selected
     And  User click "Search" button
     And  User click the "01 Brain Storming" Diagram in the Diagram Widget table
     And  User click the "01 Common Components" Diagram in the Diagram Widget table
-    Then Verify only the "01 Common Components" diagram is selected
+    Then Verify only the "01 Common Components" artifact is selected
 
   @TC04 @TC05 @TC07
   Scenario: Check if the user is able to save the widget with a Diagram and able to see the Diagram on dashboard and user is navigated to Diagram overview page when click on it
@@ -199,7 +205,7 @@ Feature: EADiagram Widget Scenarios
       |UML::Timing|
     And  User click "Clear filters" button
     And  User open Stereotype dropdown
-    Then stereotype scroll dropdown should display following values:
+    Then dropdown should display following values:
       |UML::Activity|
       |BRM::RuleFlow|
 
@@ -313,7 +319,7 @@ Feature: EADiagram Widget Scenarios
     Then Diagram should shown in table "RuleFlow"
 
     And  User click the "RuleFlow" Diagram in the Diagram Widget table
-    Then Verify only the "RuleFlow" diagram is selected
+    Then Verify only the "RuleFlow" artifact is selected
 
   @TC23 @TC27
 

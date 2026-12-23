@@ -20,6 +20,7 @@ public class SingleAccessSteps extends BaseSteps {
 
     @And("Note the artifacts under the sections")
     public void noteTheArtifactsUnderTheSections() {
+        waitForCommonLoader();
         List<WebElement> browser = getDriver().findElements(By.xpath("//div//td//span//span//span"));
         artifacts = new ArrayList<>();
         for (WebElement webElement : browser) {

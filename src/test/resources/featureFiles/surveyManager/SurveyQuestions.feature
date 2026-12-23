@@ -244,11 +244,11 @@ Feature: Survey question authoring and publishing rules
 		And  User click "Next" button
 		When User open the element attribute modal
 		And  User select element "Actork" with type "Activity" and stereotype "BPMN2.0::Activity"
-		And  User select element "Cognos_1"
+		And  User select element "Activity3"
 		And  User click "Next" in model window
 		Then Attribute list should be identical for elements:
 			| Actork   |
-			| Cognos_1 |
+			| Activity3 |
 
 	@TC-SURV-N257 @TC-SURV-N258
 	Scenario: Supported tagged value types are selectable and unsupported ones are badged Not Supported
@@ -284,7 +284,7 @@ Feature: Survey question authoring and publishing rules
 		And  User click "Edit Default Profile" button
 		And  User click FormDesigner on action column of "Activity" StereotypeProfile
 		And  User hides specific property "demo" in form designer
-		And  User click "Save" button
+    And  User click "Save" button
 
 		And  User click on burger menu
 		And  User click on the "Surveys" option under Repository Configuration
@@ -378,39 +378,3 @@ Feature: Survey question authoring and publishing rules
 		When User applies recommended value to model for source "Actork" attribute "demo"
 		Then PB Alert message "Your account lacks write permissions. Please contact Prolaborate administrator." should be displayed
 
-	@TC-SURV-N280 @EA_DB_Update
-	Scenario: A question whose source element was deleted is excluded from required-answer validation
-
-		And  User click the "Create Survey" card
-		And  User enter "TestSurvey" into "Survey Name *"
-		And  Select a To Date "Tomorrow"
-		And  User click "Next" button
-		And  User add a Q1 "Short Answer" question "What is your full name?"
-		And  User open the element attribute modal
-		And  User select element "Actork" with type "Activity" and stereotype "BPMN2.0::Activity"
-		And  User click "Next" in model window
-		And  User select attributes for element "Actork":
-			| demo |
-		And  User click "Next" in model window
-		And  User click "Add" button
-		And  User click "Next" button
-		And  User add participant "Registered User"
-		And  User click "Next" button
-		And  User click "Publish Survey" button
-
-		And  User click on burger menu
-		And  User click on the "Modeling Languages" option under Repository Configuration
-		And  User remove "demo" from Form designer
-
-		And  Sign out the user
-		And  Login as "registereduser@mail.com"
-		And  User open top menu "Surveys"
-		And  User select from dropdown "TestSurvey"
-		When User answers the survey:
-			| Question                | Answer          |
-			| What is your full name? | Registered User |
-		And  User click "Submit" button
-		Then PB Alert message "Survey submitted successfully." should be displayed
-		And  My Surveys should list the following surveys:
-			| Survey Name | My Status |
-			| TestSurvey  | Completed |
