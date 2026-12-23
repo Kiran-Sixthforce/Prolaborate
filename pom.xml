@@ -27,7 +27,7 @@
         <dependency>
             <groupId>io.github.bonigarcia</groupId>
             <artifactId>webdrivermanager</artifactId>
-            <version>6.2.0</version>
+            <version>6.4.1</version>
         </dependency>
 
         <!-- for Read/write Excel files -->
@@ -171,7 +171,7 @@
         <dependency>
             <groupId>com.microsoft.sqlserver</groupId>
             <artifactId>mssql-jdbc</artifactId>
-            <version>12.6.1.jre11</version> </dependency>
+            <version>12.6.5.jre11</version> </dependency>
         <!-- for Mssql DB connection  -->
 
         <!-- Extent Reports Core -->
@@ -190,9 +190,9 @@
 
         <!-- Email Activation -->
         <dependency>
-            <groupId>com.mailslurp</groupId>
-            <artifactId>mailslurp-client-java</artifactId>
-            <version>17.0.0</version>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>okhttp</artifactId>
+            <version>4.12.0</version>
         </dependency>
 
         <dependency>
