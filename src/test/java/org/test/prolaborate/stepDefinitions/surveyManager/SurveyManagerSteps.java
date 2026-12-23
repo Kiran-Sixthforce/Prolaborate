@@ -20,7 +20,6 @@ import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 import static org.test.prolaborate.stepDefinitions.common.CommonUiSteps.resolveDate;
-import static org.test.prolaborate.stepDefinitions.common.CommonUiSteps.selectedToDate;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
 import static org.testng.Assert.assertTrue;
@@ -52,15 +51,16 @@ public class SurveyManagerSteps extends BaseSteps {
 
     @When("User open {string} from the Survey sidebar")
     public void userOpenFromTheSurveySidebar(String option) {
+        sleep();
         switch (option) {
             case "Manage Surveys":
-                surveyManagerPage().navigateToManageSurveys();
+                WaitUtils.waitForClickable(By.cssSelector("a[data-test='survey-sidebar-manage-link']")).click();
                 break;
             case "My Surveys":
-                surveyManagerPage().navigateToMySurveys();
+                WaitUtils.waitForClickable(By.cssSelector("a[data-test='survey-sidebar-my-surveys-link']")).click();
                 break;
             case "Templates":
-                surveyManagerPage().navigateToTemplates();
+                WaitUtils.waitForClickable(By.cssSelector("a[data-test='survey-sidebar-templates-link']")).click();
                 break;
             default:
                 throw new IllegalArgumentException("Unknown Survey sidebar option: " + option);
@@ -163,12 +163,14 @@ public class SurveyManagerSteps extends BaseSteps {
 
     @When("User add participant {string}")
     public void userAddParticipant(String name) {
-        createSurveyPage().searchInviteUser(name);
+        createSurveyPage().searchInviteUser(name,"user");
         createSurveyPage().clickAddForUser(name);
     }
 
     @When("User add participant group {string}")
     public void userAddParticipantGroup(String group) {
+        waitForAppReady();
+        waitForCommonLoader();
         createSurveyPage().addParticipantGroup(group);
     }
 
@@ -749,7 +751,6 @@ public class SurveyManagerSteps extends BaseSteps {
 
     @Then("{string} responses should be:")
     public void responsesShouldBe(String user, DataTable table) {
-
         Map<String, String> actual = surveyResponsesPage().getUserAnswers();
         Map<String, String> expected = table.asMap(String.class, String.class);
 

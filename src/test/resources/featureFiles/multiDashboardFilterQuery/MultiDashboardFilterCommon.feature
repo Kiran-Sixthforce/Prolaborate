@@ -577,7 +577,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 
 		And  User click "Apply" button
 		And  User open Share dropdown
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Check if the +X more chip expands filter chips inline

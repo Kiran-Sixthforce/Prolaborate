@@ -14,27 +14,40 @@ import static prolaborate.core.driver.DriverManager.getDriver;
 
 public class EADiagramsSteps {
 
-    @Then("Validate the digrams only shown in the browser")
-    public void validateTheDigramsOnlyShownInTheBrowser() {
+    @Then("Validate the {string} artifacts only shown in the table")
+    public void validateOnlySpecificArtifactsShownInTable(String expectedType) {
 
         waitForCommonLoader();
-
-        getDriver().findElement(By.xpath("//p-select")).click();
-
-        getDriver().findElement(By.xpath("//span[text()='50']")).click();
-
-        List<String> artifactsIcon = new ArrayList<>();
 
         while (true) {
 
             waitForCommonLoader();
 
-            List<WebElement> nameList =
-                    getDriver().findElements(By.xpath("//app-datatables-name//i"));
+            List<WebElement> nameList = getDriver()
+                    .findElements(By.xpath("//app-datatables-name//i"));
 
-            for (WebElement element : nameList) {
-                artifactsIcon.add(element.getAttribute("class"));
-            }
+            assertFalse(nameList.isEmpty(), "No artifacts found in the table");
+
+            boolean allMatch = nameList.stream()
+                    .map(element -> element.getAttribute("class"))
+                    .allMatch(iconClass -> {
+
+                        if (iconClass == null) {
+                            return false;
+                        }
+
+                        return switch (expectedType.toLowerCase()) {
+                            case "diagram" -> iconClass.contains("Diagram");
+                            case "package" -> iconClass.contains("Package");
+                            case "element" -> !iconClass.contains("Diagram")
+                                    && !iconClass.contains("Package");
+                            default -> throw new IllegalArgumentException(
+                                    "Invalid artifact type: " + expectedType);
+                        };
+                    });
+
+            assertTrue(allMatch,
+                    "Other than " + expectedType + " artifacts are shown in the table");
 
             String currentPage = getDriver()
                     .findElement(By.xpath("//button[contains(@class,'selected')]"))
@@ -50,30 +63,25 @@ public class EADiagramsSteps {
 
             nextButton.click();
 
-            waitUntilVisible(By.xpath("//button[contains(@class,'selected') and @aria-label='"
-                                    + (Integer.parseInt(currentPage) + 1) + "']"));
-
+            waitUntilVisible(By.xpath(
+                    "//button[contains(@class,'selected') and @aria-label='"
+                            + (Integer.parseInt(currentPage) + 1) + "']"
+            ));
         }
-
-        assertTrue(
-                !artifactsIcon.isEmpty()
-                        && artifactsIcon.stream().allMatch(icon ->
-                        icon != null && icon.contains("Diagram")),
-                "Other than diagrams also shown in the browser"
-        );
     }
 
-    @Then("Verify only the {string} diagram is selected")
-    public void verifyOnlyTheDiagramIsSelected(String diagramName) {
+
+    @Then("Verify only the {string} artifact is selected")
+    public void verifyOnlyTheArtifactIsSelected(String artifactName) {
         List<WebElement> selectedItems = getDriver().findElements(
                 By.xpath("//label[normalize-space()='Selected Item']/../following-sibling::div//label[contains(@class,'badge-tag')]")
         );
 
         assertEquals(selectedItems.size(), 1,
-                "More than one diagram is selected");
+                "More than one artifact is selected");
 
-        assertEquals(selectedItems.get(0).getText().trim(), diagramName,
-                "Expected diagram is not selected");
+        assertEquals(selectedItems.get(0).getText().trim(), artifactName,
+                "Expected artifact is not selected");
     }
 
 

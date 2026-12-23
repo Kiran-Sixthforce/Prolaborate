@@ -1,20 +1,16 @@
 package org.test.prolaborate.stepDefinitions.common;
 
 import io.cucumber.datatable.DataTable;
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import org.jspecify.annotations.NonNull;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 import org.test.prolaborate.helpers.charts.ChartConfigurationHelper;
-import prolaborate.utils.WaitUtils;
 
 import java.util.Map;
 
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.ActionUtils.leftClick;
-import static prolaborate.utils.ActionUtils.mouseHover;
 import static prolaborate.utils.WaitUtils.*;
 
 public class ChartSteps extends BaseSteps {
@@ -57,9 +53,14 @@ public class ChartSteps extends BaseSteps {
     @And("^(Enter|Update) the query level \"([^\"]*)\"")
     public void enterTheQueryLevel(String action, String level, String query) {
         waitForAppReady();
-        By textArea = By.xpath(
-                "//p[normalize-space()='Query | Level " + level + "']/ancestor::div[contains(@class,'border border-CE mb-3')]" +
-                        "//textarea");
+
+        boolean isCreateConnectorProperty =
+                getDriver().getTitle().contains("Create Connector Property");
+
+        By textArea = By.xpath("//div[contains(@class,'query-form')]" +
+                "[.//p[normalize-space()='Query | Level " + level + "']]" +
+                (isCreateConnectorProperty ? "//textarea[1]" : "//textarea[@placeholder='Enter Query here']")
+        );
 
         WebElement element = waitUntilVisible(textArea);
         if ("Update".equals(action)) {
@@ -105,5 +106,10 @@ public class ChartSteps extends BaseSteps {
         waitForCommonLoader();
 
         waitUntilVisible(By.xpath("//app-navigate-dashboard-widget//div[contains(@class,'widget-preview border')]")).click();
+    }
+
+    @And("User wait for widget fully loaded")
+    public void userWaitForWidgetFullyLoaded() {
+        waitForWidgetsLoaded();
     }
 }

@@ -2297,7 +2297,8 @@ Feature: Multi-Factor Authentication Scenarios
 		And  User click Edit on action column of "test user1" User
 		Then MFA Configured toggle state label should be No
 		And  User click "Cancel" button
-		And  User click Edit on action column of "test user1" User
+#		And  User click Edit on action column of "test user1" User
+		And  User click Edit on action column of "test user2" User
 		Then MFA Configured toggle state label should be No
 
   @TC147
@@ -6321,7 +6322,7 @@ Feature: Multi-Factor Authentication Scenarios
     And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
-    And  Fill the porlaborate registration
+    And  Fill the prolaborate registration
 		And  User click on Header Profile icon
 		And  User click "Login as user" button
     And  Login as "inviteUser"
@@ -6342,7 +6343,7 @@ Feature: Multi-Factor Authentication Scenarios
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
-		And  Fill the porlaborate registration
+		And  Fill the prolaborate registration
 		And  User click on Header Profile icon
 		And  User click "Login as user" button
 		And  Login as "inviteUser"

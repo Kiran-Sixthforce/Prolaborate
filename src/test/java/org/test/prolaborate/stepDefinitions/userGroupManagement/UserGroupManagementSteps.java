@@ -117,7 +117,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("User should navigate to create user group page")
     public void userShouldNavigateToCreateUserGroupPage() {
-
+        waitForAppReady();
         waitForCommonLoader();
         String pageTitle = getTitle();
         String pageHeader = getDriver().findElement(By.tagName("h3")).getText().trim();
@@ -200,6 +200,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("Validate added users should be selected {string}")
     public void validateAddedUsersShouldBeSelected(@NonNull String usersName) {
+        waitForAppReady();
         waitForCommonLoader();
 
         String[] expected = usersName.split(",");
@@ -239,6 +240,7 @@ public class UserGroupManagementSteps extends BaseSteps {
 
     @Then("User should have all repository menu access")
     public void userShouldHaveAllRepositoryMenuAccess() {
+        waitForAppReady();
         waitForCommonLoader();
 
         List<String> expectedRepositoryAccesses = repositorySettingsMenu();
@@ -483,6 +485,7 @@ public class UserGroupManagementSteps extends BaseSteps {
         List<String> expectedRepositories = Arrays.stream(repositories.split(","))
                 .map(String::trim)
                 .toList();
+        waitUntilVisible(By.xpath("//tbody//td[1]//a//span[normalize-space(text())]"));
 
         List<String> actualRepositories = getDriver()
                 .findElements(By.xpath("//tbody//td[1]//a//span[normalize-space(text())]"))
@@ -704,21 +707,10 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Tooltip message is shown properly\n ---TestCase Pass---");
     }
 
-    @Then("User should be listed in users table by {string} {string}")
-    public void userShouldBeListedInUsersTableBy(String columnName, String expectedValue) {
-        waitForCommonLoader();
-        int columnIndex = TableUtil.getColumnIndex(columnName);
-        List<String> user = new ArrayList<>();
-        List<WebElement> list = getDriver().findElements(By.xpath("//td["+columnIndex+"]//span[text()]"));
-        for (WebElement webElement : list) {
-            user.add(webElement.getText());
-        }
-        assertTrue(user.contains(expectedValue), "User not added\n--->TestCase Fail<---");
-    }
-
     @Then("^(Create|Edit) User Group page should list all expected users \"([^\"]*)\"$")
     public void createUserGroupPageShouldListAllExpectedUsers(String action, String testCase) {
         waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         List<WebElement> listedUsers = getDriver().findElements(By.xpath("//div[contains(@class,'user-groups-user-list')]//ul//span[text()]"));
         List<String> usersInCreateUserGroupPage = new ArrayList<>();
@@ -1104,13 +1096,11 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("\"User is restricted Configuration page\n<---TestCase Pass---> ");
     }
 
-    @Then("Validate assigned default dashboard should be shown {string} {string}")
-    public void validateAssignedDefaultDashboardShouldBeShown(String expectedDashboardName, String TestCase) {
-        sleep();
+    @Then("Assigned default dashboard should be shown {string}")
+    public void assignedDefaultDashboardShouldBeShown(String expectedDashboardName) {
         waitForAppReady();
-        waitForCommonLoader();
-        System.out.println(TestCase);
-        String dashboardName = getDriver().findElement(By.xpath("//h3")).getText();
+        waitForWidgetsLoaded();
+        String dashboardName = waitUntilVisible(By.xpath("//app-title//h3")).getText();
         assertEquals(expectedDashboardName, dashboardName, "Assigned dashboard not shown\n<---TestCase Fail--->");
         System.out.println("Assigned Dashboard shown properly\n<---TestCase Pass---> ");
     }
@@ -1570,9 +1560,9 @@ public class UserGroupManagementSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-         boolean pagination = getDriver().findElement(By.xpath("//p-select")).isDisplayed();
-
-        assertTrue(pagination, "Pagination option is not shown\n--->TestCase Fail<---");
+//         boolean pagination = getDriver().findElement(By.xpath("//p-select")).isDisplayed();
+        WebElement pagination = waitUntilVisible(By.xpath("//p-select"));
+        assertTrue(pagination.isDisplayed(), "Pagination option is not shown\n--->TestCase Fail<---");
         System.out.println("Pagination option is shown\n--->TestCase Pass<---");
     }
 

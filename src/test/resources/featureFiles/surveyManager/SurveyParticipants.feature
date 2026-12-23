@@ -260,9 +260,8 @@ Feature: Survey templates, participants and co-authors
 		And  Login as "registereduser@mail.com"
 		And  User click on burger menu
 		And  User click on the "Surveys" option under Repository Configuration
-		And  User open "My Surveys" from the Survey sidebar
 		Then My Surveys should list the following surveys:
-			| Survey Name | My Status |
+			| Survey Name |  Status   |
 			| TestSurvey  | Completed |
 		When User open "TestSurvey" from the "My Survey" table
 		Then completed survey should be in read-only mode
@@ -425,7 +424,6 @@ Feature: Survey templates, participants and co-authors
 		And  Login as "registereduser@mail.com"
 		And  User click on burger menu
 		And  User click on the "Surveys" option under Repository Configuration
-		And  User open "My Surveys" from the Survey sidebar
 		Then Survey "TestSurvey" should not be listed in My Surveys
 		When User open "Manage Surveys" from the Survey sidebar
 		Then survey "TestSurvey" should have the following values

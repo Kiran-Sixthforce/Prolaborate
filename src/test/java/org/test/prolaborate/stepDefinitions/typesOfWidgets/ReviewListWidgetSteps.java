@@ -53,17 +53,18 @@ public class ReviewListWidgetSteps {
     public void userClickButtonInTheActionsWidget(String pillName) {
         waitForAppReady();
         waitForCommonLoader();
-        WebElement pill = getDriver().findElement(By.xpath("//div[contains(@class,'widget-pills-row')]//button/span[normalize-space()='"+pillName+"']"));
-        waitForClickable(pill);
+        By pillLocator= By.xpath("//div[contains(@class,'widget-pills-row')]//button/span[normalize-space()='"+pillName+"']");
+        WebElement pill = waitForClickable(pillLocator);
         pill.click();
     }
 
     @Then("Widgets should shown the reviews who is part of the review {string}")
     public void widgetsShouldShownTheReviewsWhoIsPartOfTheReview(String review) {
-        boolean mustShownReview = getDriver().findElement(By.xpath("//a[contains(text(),'" + review + "')]")).isDisplayed();
-        boolean notShownReview = getDriver().findElement(By.xpath("//a[contains(text(),'Test')]")).isDisplayed();
+        waitForCommonLoader();
+        boolean mustShownReview = getDriver().findElement(By.xpath("//a[text()='"+review+"']")).isDisplayed();
+        boolean notShownReview = !getDriver().findElements(By.xpath("//a[text()='Test']")).stream().anyMatch(WebElement::isDisplayed);
         assertTrue(mustShownReview,"Widget not show the review who is part of the review");
-        assertFalse(notShownReview,"Widget show the review who is not part of the review");
+        assertTrue(notShownReview,"Widget show the review who is not part of the review");
     }
 
     @And("Note the reviews start and end date")

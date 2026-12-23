@@ -233,7 +233,7 @@ Feature: Survey list search, filtering, sorting and pagination
 		When User open "My Surveys" from the Survey sidebar
 		Then My Surveys column "Survey Name" should be sortable both directions
 		And  My Surveys column "Author" should be sortable both directions
-		And  My Surveys column "My Status" should be sortable both directions
+		And  My Surveys column "Status" should be sortable both directions
 		And  My Surveys column "Due Date" should be sortable both directions
 		And  My Surveys column "Description" should not offer sort control
 		And  My Surveys column "Actions" should not offer sort control
@@ -325,7 +325,7 @@ Feature: Survey list search, filtering, sorting and pagination
 		And  Login as "registereduser@mail.com"
 		And  User click on burger menu
 		And  User click on the "Surveys" option under Repository Configuration
-		And  User open "My Surveys" from the Survey sidebar
+#		And  User open "My Surveys" from the Survey sidebar
 		When User set survey page size to 10
 		Then My Surveys should show 10 rows
 		When User go to My Surveys page 2

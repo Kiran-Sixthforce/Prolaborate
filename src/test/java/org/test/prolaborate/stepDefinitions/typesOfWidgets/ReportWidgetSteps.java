@@ -15,10 +15,10 @@ import static prolaborate.utils.WaitUtils.*;
 
 public class ReportWidgetSteps {
 
-    @And("^User selects \"([^\"]*)\" from the (Report|Dashboard|Diagram) selection popup")
+    @And("^User selects \"([^\"]*)\" from the (Report|Dashboard|Diagram|Hyperlinks) selection popup")
     public void userSelectsFromTheSelectionPopup(String entityName, String entityType) {
         waitForAppReady();
-        waitForCommonLoader();
+        waitForLoaderWithin(By.cssSelector("ngb-modal-window"));
         By radioButton  = By.xpath("//tr[.//span[normalize-space()='"+entityName+"']]//p-radiobutton");
         waitForClickable(radioButton ).click();
     }

@@ -49,7 +49,8 @@ public class UserGroupSteps extends BaseSteps {
 
     @And("^(Give|Revoke) Admin access to group$")
     public void AdminAccessToGroup(@NonNull String action) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         By adminAccess = By.id("FeatureSetGroup");
         scroll(adminAccess);
         WebElement adminAccessCheckbox = getDriver().findElement(adminAccess);
@@ -69,6 +70,7 @@ public class UserGroupSteps extends BaseSteps {
 
     @And("^(Give|Remove) Repository \"([^\"]*)\" access to group$")
     public void giveRepositoryAccessToGroup(String action, String repositoryName) {
+        waitForAppReady();
         waitForCommonLoader();
         System.out.println("User " + action + " " + repositoryName + " Access");
 

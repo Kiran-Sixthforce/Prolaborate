@@ -61,8 +61,8 @@ public class CustomizedAccessSteps extends BaseSteps {
         assertTrue(radioButton);
     }
 
-    @Then("Validate customized access help icon mouseover text")
-    public void validateCustomizedAccessHelpIconMouseoverTextMessageRow() {
+    @Then("^(Customized|Single) access help icon mouseover text$")
+    public void accessHelpIconMouseoverTextMessageRow(String helpIconLabel) {
         waitForCommonLoader();
 
         WebElement helpIconOfCustomizedAccess = getDriver().findElement(By.xpath("//label[text()='Customized Access']//following::app-helpicon[1]"));
@@ -200,6 +200,7 @@ public class CustomizedAccessSteps extends BaseSteps {
     public void repositoryBrowserSectionShouldShownErrorMessage() {
         waitForAppReady();
         waitForCommonLoader();
+        waitForLoaderWithin(By.cssSelector("app-repository-browser"));
         String repoBrowser = getDriver().findElement(By.tagName("app-repository-browser")).getText();
         assertTrue(repoBrowser.contains("Access Permissions are not configured"));
     }

@@ -791,7 +791,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User open top menu "Dashboards"
     And  User select from dropdown "testDashboard"
     And  User click "Share" button
-    And  User click "Copy" icon
+    And  User click "CopyIcon" icon
     And  Sign out the user
     And  Get copy url link
     Then Applied filter chips should show stereotype "Stereotype: ArchiMate_ApplicationComponent"
@@ -858,7 +858,7 @@ where o.Stereotype = 'ArchiMate_ApplicationInteraction'
     And  User click "Share" button
     And  User open share link type dropdown
     And  User select from dropdown "Private"
-    And  User click "Copy" icon
+    And  User click "CopyIcon" icon
     And  Sign out the user
     And  Get copy url link
     Then Applied filter chips should show stereotype "Stereotype: ArchiMate_ApplicationComponent"

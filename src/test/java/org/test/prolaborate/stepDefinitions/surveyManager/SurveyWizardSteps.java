@@ -12,6 +12,7 @@ import prolaborate.utils.*;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertFalse;
@@ -423,7 +424,8 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @When("User select attributes for element {string}:")
     public void userSelectAttributesForElement(String elementName, List<String> attributes) {
-
+        waitForAppReady();
+        waitForCommonLoader();
         createSurveyPage().selectAttributesForElement(elementName,
                 attributes);
     }
@@ -541,7 +543,7 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @When("User search participants for {string}")
     public void userSearchParticipantsFor(String text) {
-        createSurveyPage().searchInviteUser(text);
+        createSurveyPage().searchInviteUser(text,"user");
     }
 
     @Then("Participant picker should list only:")
@@ -603,6 +605,8 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @When("User filter elements by type {string} and stereotype {string}")
     public void userFilterElementsByTypeAndStereotype(String type, String stereotype) {
+        waitForAppReady();
+        waitForCommonLoader();
         createSurveyPage().filterElements(type, stereotype);
     }
 
@@ -624,15 +628,34 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @Then("Selected elements should be shown as badges:")
     public void selectedElementsShouldBeShownAsBadges(DataTable table) {
-        List<String> actual = createSurveyPage().getSelectedElementBadges();
-        for (String element : table.asList()) {
-            assertTrue(actual.stream().anyMatch(b -> b.contains(element)),
-                    "Badge for '" + element + "' is missing. Badges: " + actual);
+        waitForAppReady();
+        waitForCommonLoader();
+        By selectedItemsLocator = By.xpath(
+                "//*[contains(@class,'badge-tag')]"
+        );
+
+        List<String> badgeTexts = getDriver().findElements(selectedItemsLocator)
+
+                .stream()
+
+                .map(badge -> badge.getText().trim())
+
+                .collect(Collectors.toList());
+
+        for (String expected : table.asList()) {
+
+            assertTrue(badgeTexts.contains(expected.trim()),
+
+                    "Badge for '" + expected + "' is missing. Badges: " + badgeTexts);
+
         }
+
     }
 
     @Then("Attribute list should be identical for elements:")
     public void attributeListShouldBeIdenticalForElements(DataTable table) {
+        waitForAppReady();
+        waitForCommonLoader();
         List<String> elements = table.asList();
         assertTrue(elements.size() >= 2,
                 "Provide at least two elements to compare attribute lists");
@@ -649,6 +672,8 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @Then("Attribute {string} should be listed")
     public void attributeShouldBeListed(String attribute) {
+        waitForAppReady();
+        waitForCommonLoader();
         assertTrue(createSurveyPage().isAttributeListed(attribute),
                 "Tagged value '" + attribute + "' should be visible to this MDG access group");
     }
@@ -661,6 +686,8 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @Then("Attribute {string} should show type badge {string}")
     public void attributeShouldShowTypeBadge(String attribute, String badge) {
+        waitForAppReady();
+        waitForCommonLoader();
         String actual = createSurveyPage().getAttributeTypeBadge(attribute);
         assertTrue(actual.contains(badge),
                 "Attribute '" + attribute + "' badge was '" + actual + "', expected '" + badge + "'");
@@ -668,16 +695,36 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @Then("Attribute summary should group attributes by element type:")
     public void attributeSummaryShouldGroupAttributesByElementType(DataTable table) {
-        Map<String, String> expected = table.asMap(String.class, String.class);
+        List<List<String>> expected = table.asLists(String.class);
         Map<String, List<String>> actual = createSurveyPage().getAttributeSummaryByType();
+        System.out.println(actual);
+        for (List<String> row : expected) {
 
-        for (Map.Entry<String, String> row : expected.entrySet()) {
-            List<String> attributes = actual.get(row.getKey());
-            assertTrue(attributes != null && attributes.contains(row.getValue()),
-                    "Summary group '" + row.getKey() + "' should contain '" + row.getValue()
-                            + "'. Actual grouping: " + actual);
+            String elementType = row.get(0);
+            String attribute = row.get(1);
+
+            List<String> attributes = actual.get(elementType);
+
+            assertTrue(
+                    attributes != null && attributes.contains(attribute),
+                    "Missing attribute: " + attribute + " for " + elementType
+            );
         }
     }
+
+//    @Then("Attribute summary should group attributes by element type:")
+//    public void attributeSummaryShouldGroupAttributesByElementType(DataTable table) {
+//        Map<String, String> expected = table.asMap(String.class, String.class);
+//        Map<String, List<String>> actual = createSurveyPage().getAttributeSummaryByType();
+//
+//        for (Map.Entry<String, String> row : expected.entrySet()) {
+//            List<String> attributes = actual.get(row.getKey());
+//            assertTrue(attributes != null && attributes.contains(row.getValue()),
+//                    "Summary group '" + row.getKey() + "' should contain '" + row.getValue()
+//                            + "'. Actual grouping: " + actual);
+//        }
+//    }
+
 
     private WebElement findGeneratedResponseCard(String source, String attribute) {
 

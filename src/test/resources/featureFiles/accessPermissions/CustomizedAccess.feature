@@ -17,7 +17,7 @@ Feature: This is for Access Permission
 		And  User select Customized Access radio button
 		Then Customized Access should be selected
 		Then PB Alert message "Settings Updated Successfully!" should be displayed
-		Then Validate customized access help icon mouseover text
+		Then Customized access help icon mouseover text
 		Then Repository browser section should shown "Enterprise Architecture Model"
 		Then Validate the user or group tap is disabled state until user choose repository browser
 		Then Validate the read and collaborate access is selected by default in customized access permission
@@ -245,7 +245,7 @@ Feature: This is for Access Permission
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
-		And  Fill the porlaborate registration
+		And  Fill the prolaborate registration
 		And  User click on Header Profile icon
 		And  User click "Login as user" button
 		And  Login as "inviteUser"
@@ -429,7 +429,7 @@ Feature: This is for Access Permission
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
-		And  Fill the porlaborate registration
+		And  Fill the prolaborate registration
 		And  User click on Header Profile icon
 		And  User click "Login as user" button
 		And  Login as "Admin"
@@ -620,7 +620,7 @@ Feature: This is for Access Permission
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
-		And  Fill the porlaborate registration
+		And  Fill the prolaborate registration
 		And  User click on Header Profile icon
 		And  User click "Login as user" button
 		And  Login as "Admin"
@@ -804,7 +804,7 @@ Feature: This is for Access Permission
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
-		And  Fill the porlaborate registration
+		And  Fill the prolaborate registration
 		And  User click on Header Profile icon
 		And  User click "Login as user" button
 		And  Login as "Admin"
@@ -1003,7 +1003,7 @@ Feature: This is for Access Permission
 		And  Invite user via email
 		And  Sign out the user
 		And  Get the invite link from mail
-		And  Fill the porlaborate registration
+		And  Fill the prolaborate registration
 		And  User click on Header Profile icon
 		And  User click "Login as user" button
 		And  Login as "Admin"

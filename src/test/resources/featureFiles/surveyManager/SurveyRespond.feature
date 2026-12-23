@@ -24,10 +24,9 @@ Feature: Survey respond - My Surveys, answering, save progress and submit
 		And  Login as "registereduser@mail.com"
 		And  User click on burger menu
 		And  User click on the "Surveys" option under Repository Configuration
-		When User open "My Surveys" from the Survey sidebar
 		Then My Surveys should list the following surveys:
-			| Survey Name | My Status |
-			| TestSurvey  | Open      |
+			| Survey Name | Status |
+			| TestSurvey  | Open   |
 		And  Breadcrumbs should shown "Test Repository / Repository Configuration / My Surveys"
 
 	@TC-SURV-N048
@@ -56,7 +55,7 @@ Feature: Survey respond - My Surveys, answering, save progress and submit
 		And  User click on the "Surveys" option under Repository Configuration
 		And  User open "My Surveys" from the Survey sidebar
 		Then My Surveys should list the following surveys:
-			| Survey Name | My Status   |
+			| Survey Name | Status      |
 			| TestSurvey  | In Progress |
 		When User open top menu "Surveys"
 		And  User select from dropdown "TestSurvey"
@@ -86,7 +85,7 @@ Feature: Survey respond - My Surveys, answering, save progress and submit
 		And  User click "Submit" button
 		Then PB Alert message "Survey submitted successfully." should be displayed
 		Then My Surveys should list the following surveys:
-			| Survey Name | My Status |
+			| Survey Name | Status |
 			| TestSurvey  | Completed |
 		And  User open "TestSurvey" from the "My Survey" table
 		Then Completed survey answers should be:
@@ -110,7 +109,6 @@ Feature: Survey respond - My Surveys, answering, save progress and submit
 		And  Login as "registereduser@mail.com"
 		And  User click on burger menu
 		And  User click on the "Surveys" option under Repository Configuration
-		And  User open "My Surveys" from the Survey sidebar
 		Then My Survey page should display message "Scheduled to begin on" when hover in survey name "Future Survey"
 
 	@TC-SURV-N051
@@ -138,7 +136,7 @@ Feature: Survey respond - My Surveys, answering, save progress and submit
 		When User click on burger menu
 		And  User click on the "Surveys" option under Repository Configuration
 		Then My Surveys should list the following surveys:
-			| Survey Name | My Status |
+			| Survey Name | Status |
 			| TestSurvey  | Open      |
 
 	@TC-SURV-N052
@@ -202,7 +200,7 @@ Feature: Survey respond - My Surveys, answering, save progress and submit
 		And  User click on the "Surveys" option under Repository Configuration
 		And  User open "My Surveys" from the Survey sidebar
 		Then My Surveys should list the following surveys:
-			| Survey Name | My Status |
+			| Survey Name | Status |
 			| TestSurvey  | Closed    |
 		And  User open "TestSurvey" from the "My Survey" table
 		Then Completed survey answers should be:
@@ -313,7 +311,6 @@ Feature: Survey respond - My Surveys, answering, save progress and submit
 		And  Login as "registereduser@mail.com"
 		And  User click on burger menu
 		And  User click on the "Surveys" option under Repository Configuration
-		And  User open "My Surveys" from the Survey sidebar
 		Then My Survey page should display message "Scheduled to begin on" when hover in survey name "Future Survey"
 		And  User performs browser action Back
 		And  My Surveys action "Respond" should be disabled for survey "Future Survey"

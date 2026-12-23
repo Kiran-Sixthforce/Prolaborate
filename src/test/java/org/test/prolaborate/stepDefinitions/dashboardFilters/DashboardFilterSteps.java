@@ -173,6 +173,7 @@ public class DashboardFilterSteps extends BaseSteps {
 
     private String[] getLifecycleLabels(String widgetTitle) {
 
+        waitForChartFullyLoaded();
         String YAxisLabelLocator;
 
         if (widgetTitle == null || widgetTitle.isBlank()) {
@@ -271,7 +272,7 @@ public class DashboardFilterSteps extends BaseSteps {
     public void chartShouldRenderBasedOnFollowing(@NonNull String expectedValue) {
 
         waitForAppReady();
-        waitForCommonLoader();
+        waitForChartFullyLoaded();
 
         String[] expected = Arrays.stream(expectedValue.split(","))
                 .map(String::trim)
@@ -294,8 +295,7 @@ public class DashboardFilterSteps extends BaseSteps {
     }
 
     @Then("{string} Chart in {string} widget should render based on following {string}")
-    public void chartInWidgetShouldRenderBasedOnFollowing(String chart, String widgetTitle,
-                                                          String expectedValue) {
+    public void chartInWidgetShouldRenderBasedOnFollowing(String chart, String widgetTitle, String expectedValue) {
         waitForAppReady();
         waitForCommonLoader();
 
@@ -806,14 +806,9 @@ public class DashboardFilterSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-        String xpath =
-                "//span[normalize-space()='" + widgetTitle + "']" +
-                        "/ancestor::div[contains(@class,'widget-header')]" +
-                        "/following-sibling::div[contains(@class,'widget-content')]" +
-                        "//app-nodata";
+        By xpath = By.xpath("//gridster-item[.//span[normalize-space()='"+widgetTitle+"']]//app-nodata");
 
-        String error = getDriver().findElement(By.xpath(xpath)).getText();
-        assert !error.isEmpty();
+        String error = waitUntilVisible(xpath).getText();
         assertEquals(error.trim(), expectedMessage);
     }
 

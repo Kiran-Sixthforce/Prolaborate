@@ -41,6 +41,7 @@ public class SurveyResponsesSteps extends BaseSteps {
     @Then("Overview participant table should contain columns:")
     public void overviewParticipantTableShouldContainColumns(DataTable table) {
         waitForAppReady();
+        waitForCommonLoader();
         List<String> expected = table.asList();
         List<String> actual = surveyDetailPage().getParticipantColumnHeaders();
 
@@ -52,6 +53,8 @@ public class SurveyResponsesSteps extends BaseSteps {
 
     @Then("Overview participant column {string} should be sortable both directions")
     public void overviewParticipantColumnShouldBeSortableBothDirections(String column) {
+        waitForAppReady();
+        waitForCommonLoader();
         assertTrue(surveyDetailPage().isParticipantColumnSortable(column),
                 "Participant column '" + column + "' offers no sort control");
 
@@ -74,6 +77,8 @@ public class SurveyResponsesSteps extends BaseSteps {
 
     @Then("Overview participant {string} should have status {string}")
     public void overviewParticipantShouldHaveStatus(String participant, String status) {
+        waitForAppReady();
+        waitForCommonLoader();
         List<String> names = surveyDetailPage().getParticipantColumnValues("Participant Name");
         List<String> statuses = surveyDetailPage().getParticipantColumnValues("Status");
 
@@ -159,6 +164,7 @@ public class SurveyResponsesSteps extends BaseSteps {
     @Then("All survey questions should show no responses yet")
     public void allSurveyQuestionsShouldShowNoResponsesYet() {
         waitForAppReady();
+        waitForCommonLoader();
         String actualResponse = surveyResponsesPage().verifyNoResponsesYetForAllQuestions();
         assertTrue(actualResponse.contains("No responses yet"), "Expected 'No responses yet' but found: " + actualResponse);
     }
@@ -166,6 +172,7 @@ public class SurveyResponsesSteps extends BaseSteps {
     @Then("deleted user response should be shown as archived user with answer {string}")
     public void deletedUserResponseShouldBeShownAsArchivedUser(String expectedAnswer) {
         waitForAppReady();
+        waitForCommonLoader();
         surveyResponsesPage().verifyDeletedUserIsShownAsArchivedUser(expectedAnswer);
     }
 }

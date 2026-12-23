@@ -757,7 +757,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  Enter the Filter Value in add filter model window "ProlTask1"
 		And  User click "Apply" button
 		And  User open Share dropdown
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Dashboard filter should be read only mode
@@ -829,7 +829,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  Enter the Filter Value in add filter model window "ProlTask1"
 		And  User click "Apply" button
 		And  User click "share" on the "Widget1" widget toolbar
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
@@ -1174,7 +1174,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User open top menu "Dashboards"
 		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
@@ -1212,7 +1212,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click "Share" button
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"

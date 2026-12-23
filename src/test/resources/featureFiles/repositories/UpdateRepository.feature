@@ -68,7 +68,7 @@ Feature: Update Repository Scenarios
       | Port            | 1806      |
       | Model Security  |           |
       | UserID          |           |
-      | Password        |           |
+      | Password        |password   |
     And  User click "Save" button
     Then PB Alert message "Invalid Pro Cloud Server details! Please check the details in the Application Server" should be displayed
 
@@ -80,7 +80,6 @@ Feature: Update Repository Scenarios
       | Model Security  | Disabled |
     And  User click "Save" button
     Then PB Alert message "Security has been enabled in the EA repository. Toggle 'Model Security' and provide valid credentials." should be displayed
-
 
   @TC15
   Scenario: TC15 Check if the proper error message is shown when incorrect EA user login is updated
@@ -99,7 +98,6 @@ Feature: Update Repository Scenarios
     And  User enter "testrepository2" into "Alias Name *"
     And  User click "Save" button
     Then Proper Error Message "Alias Name already exists" Appears for "Alias Name"
-
 
   @TC19
   Scenario: TC19 Check if the edit option is not visible to the user when administrative access is given in user group level

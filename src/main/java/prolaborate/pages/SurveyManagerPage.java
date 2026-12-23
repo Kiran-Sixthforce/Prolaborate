@@ -7,10 +7,6 @@ import prolaborate.utils.WaitUtils;
 
 public class SurveyManagerPage extends BasePage {
 
-    private final By manageSurveysLink = By.cssSelector("a[data-test='survey-sidebar-manage-link']");
-    private final By mySurveysLink     = By.cssSelector("a[data-test='survey-sidebar-my-surveys-link']");
-    private final By templatesLink     = By.cssSelector("a[data-test='survey-sidebar-templates-link']");
-
     private final By permissionDenied    = By.xpath("//*[normalize-space()='Permission Denied!' or contains(@class,'permission-denied')]");
 
     private final WebDriverWait wait;
@@ -21,21 +17,6 @@ public class SurveyManagerPage extends BasePage {
     }
 
     // --- Page Actions ---
-
-    public void navigateToManageSurveys() {
-        WaitUtils.waitForClickable(manageSurveysLink).click();
-        WaitUtils.waitForAppReady();
-    }
-
-    public void navigateToMySurveys() {
-        WaitUtils.waitForClickable(mySurveysLink).click();
-        WaitUtils.waitForAppReady();
-    }
-
-    public void navigateToTemplates() {
-        WaitUtils.waitForClickable(templatesLink).click();
-        WaitUtils.waitForAppReady();
-    }
 
     public boolean isSidebarItemVisible(String name) {
         By item = By.xpath("//app-survey-manager-side-bar//p[normalize-space()='" + name + "']");

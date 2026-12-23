@@ -285,6 +285,7 @@ public class CommonUiSteps extends BaseSteps {
 
     @And("User (select|unselect) from dropdown \"([^\"]*)\"$")
     public void userSelectFromDropdown(String action, String optionText) {
+        waitForAppReady();
 
         System.out.println("User is : " + action);
         System.out.println("START dropdown: " + optionText);
@@ -419,7 +420,7 @@ public class CommonUiSteps extends BaseSteps {
     @And("^User click \"([^\"]*)\" in model window$")
     public void userClickInModelWindow(String elementText) {
         waitForAppReady();
-        waitForCommonLoader();
+        waitForLoaderWithin(By.cssSelector("ngb-modal-window"));
         getDriver().findElement(By.xpath("//ngb-modal-window//span[normalize-space()='" + elementText + "']")).click();
     }
 
@@ -463,7 +464,6 @@ public class CommonUiSteps extends BaseSteps {
 
         waitForAppReady();
 
-//        By locator = By.xpath("//label[normalize-space(.)='" + fieldName + "']//following::input[1]");
         By locator = By.xpath(
                 "//label[normalize-space(.)='" + fieldName + "']" +
                         "//following::*[self::input or self::textarea][1]"
@@ -481,7 +481,6 @@ public class CommonUiSteps extends BaseSteps {
             inputField.sendKeys(inputText);
         }
 
-//        inputField.sendKeys(Keys.TAB);
         ((JavascriptExecutor) getDriver()).executeScript(
                 "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));" +
                         "arguments[0].dispatchEvent(new Event('change', { bubbles: true }));" +
@@ -561,8 +560,8 @@ public class CommonUiSteps extends BaseSteps {
 
     }
 
-    @And("Fill the porlaborate registration")
-    public void fillThePorlaborateRegistration() {
+    @And("Fill the prolaborate registration")
+    public void fillTheProlaborateRegistration() {
 
         By registrationFormHeader = By.xpath("//h4[contains(text(),'Prolaborate Registration')]");
 
@@ -745,6 +744,7 @@ public class CommonUiSteps extends BaseSteps {
     public void updateToggle(String action, String toggleName) {
 
         waitForAppReady();
+        waitForCommonLoader();
 
         String toggleId = getToggleId(toggleName);
         boolean shouldEnable = action.equalsIgnoreCase("enable");
@@ -1100,7 +1100,8 @@ public class CommonUiSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='" + buttonName + "']"));
+//        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='" + buttonName + "']"));
+        WebElement addFilterDropdown = waitUntilVisible(By.xpath("//button[normalize-space()='" + buttonName + "']"));
         assertTrue(addFilterDropdown.isDisplayed(), "DropDown is Not Displayed \n ---> TestCase Fail");
     }
 
@@ -1178,27 +1179,30 @@ public class CommonUiSteps extends BaseSteps {
 
         LocalDate selectedDate = resolveDate(date);
 
-        By datePicker = getDatePicker(dateType);
-        // Store selected date
         if ("From".equalsIgnoreCase(dateType) || dateType.contains("Start")) {
             selectedFromDate = selectedDate;
         } else {
             selectedToDate = selectedDate;
         }
 
-        waitForClickable(datePicker).click();
+        waitForClickable(getDatePicker(dateType)).click();
+
+        // Year first, then month
+        new Select(waitForClickable(
+                By.cssSelector("ngb-datepicker select[aria-label='Select year']")))
+                .selectByValue(String.valueOf(selectedDate.getYear()));
+
+        new Select(waitForClickable(
+                By.cssSelector("ngb-datepicker select[aria-label='Select month']")))
+                .selectByValue(String.valueOf(selectedDate.getMonthValue()));
 
         // Select date from calendar
         String ariaLabel = selectedDate.format(
-                DateTimeFormatter.ofPattern(
-                        "EEEE, MMMM d, yyyy",
-                        Locale.ENGLISH
-                )
-        );
+                DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy", Locale.ENGLISH));
 
-        By dateLocator = By.xpath("//div[@aria-label='" + ariaLabel + "']");
+        By day = By.xpath("//ngb-datepicker//div[@role='gridcell' and @aria-label='" + ariaLabel + "']");
 
-        waitForClickable(dateLocator).click();
+        waitForClickable(day).click();
     }
 
     public static LocalDate resolveDate(String date) {
@@ -1223,6 +1227,7 @@ public class CommonUiSteps extends BaseSteps {
         DateTimeFormatter[] formatters = {
                 DateTimeFormatter.ofPattern("dd/MMM/yyyy", Locale.ENGLISH),
                 DateTimeFormatter.ofPattern("dd/MM/yyyy"),
+                DateTimeFormatter.ofPattern("yyyy-MM-dd"),
                 DateTimeFormatter.ofPattern("dd-MM-yyyy")
         };
 
@@ -1337,7 +1342,7 @@ public class CommonUiSteps extends BaseSteps {
     @Then("^\"([^\"]*)\" toggle should be (Enabled|Disabled)$")
     public void toggleShouldBeInExpectedEnabledState(String toggleName, String expectedState) {
         waitForAppReady();
-
+        waitForCommonLoader();
         String toggleId = getToggleId(toggleName);
         boolean enabled = waitUntilVisible(By.id(toggleId)).isEnabled();
 
@@ -1473,7 +1478,7 @@ public class CommonUiSteps extends BaseSteps {
             tableLocator = By.xpath("//table[.//th[normalize-space()='" + expectedHeaders.get(0) + "']]");
         }
 
-        WebElement table = getDriver().findElement(tableLocator);
+        WebElement table = waitUntilVisible(tableLocator);
 
         // Identify table container and paginator
         WebElement pTable = table.findElement(By.xpath("./ancestor::p-table[1]"));
@@ -1568,8 +1573,7 @@ public class CommonUiSteps extends BaseSteps {
                 });
 
                 // Refresh table reference after pagination
-                table = getDriver().findElement(tableLocator);
-
+                waitUntilVisible(tableLocator);
                 validateCurrentPage(tableLocator, expectedRows, expectedHeaders, actualHeaders, matchedRows);
             }
         }

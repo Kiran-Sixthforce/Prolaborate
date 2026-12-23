@@ -48,7 +48,6 @@ Feature: Review List widget Scenarios
     And  User click "Create Review" button
     And  User enter "TestReview" into "Review Name *"
     And  User create one review with added user
-    And  Note the reviews list
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button

@@ -11,8 +11,7 @@ import java.util.Map;
 
 import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.WaitUtils.sleep;
-import static prolaborate.utils.WaitUtils.waitForAppReady;
+import static prolaborate.utils.WaitUtils.*;
 
 public class SignUpUserSteps extends BaseSteps {
 
@@ -21,6 +20,7 @@ public class SignUpUserSteps extends BaseSteps {
     @And("^User (Enable|Disable) (SignUpSettings|MailerConfiguration|ReviewDefault)$")
     public void userClickSwitch(String action, String page) {
         waitForAppReady();
+        waitForCommonLoader();
         System.out.println("Page on : "+page);
         By switchOption = By.xpath(
                 "//app-switchbtn//label[normalize-space()='" + action + "']");

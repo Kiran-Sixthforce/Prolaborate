@@ -372,7 +372,7 @@ public class WidgetConfigurationSteps extends BaseSteps {
         waitForCommonLoader();
         getDriver().findElement(By.xpath(
                 "//*[contains(@class,'badge-tag')][.//*[normalize-space()='"+artifactName+"']]" +
-                        "//fa-icon[.//*[@data-icon='eye']]")).click();//find icon
+                        "//fa-icon[.//*[@data-icon='eye']] | //app-create-review-step-two-right-section//fa-icon[@data-test-name='"+artifactName+"']")).click();//find icon
     }
 
     @And("User config level {int} Report with:")

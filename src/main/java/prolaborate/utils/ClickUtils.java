@@ -64,7 +64,8 @@ public final class ClickUtils {
                             " | //button[contains(@class,'p-button')]//span[contains(.,'" + buttonName + "')]" +
                             " | //button[normalize-space(text())='" + buttonName + "']" +
                             " | //a[@aria-label='" + buttonName + "']" +
-                            " | //a[normalize-space(.)='" + buttonName + "']"
+                            " | //a[normalize-space(.)='" + buttonName + "']" +
+                            " | //a[.//*[normalize-space(.)='"+buttonName+"']]"
             );
         } else {
             return By.xpath(

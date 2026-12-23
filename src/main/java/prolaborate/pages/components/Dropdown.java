@@ -27,6 +27,7 @@ public enum Dropdown {
     STEREOTYPE("Stereotype*", null),
 //    Following line is added by the Saravanan
     STEREOTYPE_DIAGRAM("Stereotype", null),
+    CATEGORY("Category", null),//this add by saravanan for the category in the hyperlink
     PROPERTY("PROPERTY", null),
     CONDITION("CONDITION", null),
     VALUE("VALUE", null),

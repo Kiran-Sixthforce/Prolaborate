@@ -135,7 +135,7 @@ Feature: Multi Dashboard Filters
 
 		And  User click "Apply" button
 		And  User open Share dropdown
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Check if the +X more chip expands filter chips inline
@@ -195,7 +195,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		Then Applied filter chip 1 should display "Name Equals ProlTask1"
 		Then Report table should contain following artifacts "ProlTask1"
 		And  User click "share" on the "Widget1" widget toolbar
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
@@ -301,7 +301,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User open top menu "Dashboards"
 		And  User select from dropdown "testDashboard"
 		And  User click "Share" button
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
@@ -343,7 +343,7 @@ select name, author as Owner, object_type, stereotype as series, stereotype as s
 		And  User click "Share" button
 		And  User open share link type dropdown
 		And  User select from dropdown "Private"
-		And  User click "Copy" icon
+		And  User click "CopyIcon" icon
 		And  Sign out the user
 		And  Get copy url link
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"

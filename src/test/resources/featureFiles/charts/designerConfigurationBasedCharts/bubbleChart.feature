@@ -516,5 +516,5 @@ Feature: Bubble chart widget TestCases
 		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-		And  User redirects to detailed reports page by click element "Module1" in "Bubble" chart
+		And  User clicks "Module1" in "Bubble" chart
 		Then Detailed report should display data for "Module1"

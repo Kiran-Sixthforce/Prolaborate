@@ -237,5 +237,5 @@ Feature: Survey question structural edit rules and option editing
 		And  User click "Submit" button
 		Then PB Alert message "Survey submitted successfully." should be displayed
 		And  My Surveys should list the following surveys:
-			| Survey Name | My Status |
+			| Survey Name |   Status |
 			| TestSurvey  | Completed |

@@ -13,7 +13,6 @@ import static prolaborate.core.driver.DriverManager.getDriver;
 public class ArtifactPropertiesPage extends BasePage{
     // --- Locators ---
     private final By propertiesButton = By.xpath("//button[.//span[normalize-space(text())='Properties']]");
-//    private final By writeInputLocator = By.xpath("(//label[contains(text(),'Name')])[2]/following-sibling::div//input");
     private final By writeInputLocator = By.xpath("//label[normalize-space()='Name']/parent::div/following-sibling::div[1]//input");
     private final By discussButton = By.xpath("//button[contains(.,'Discuss')]");
     private final By discussionInput = By.xpath("//app-property-window-discussion//app-input//input");
@@ -69,15 +68,11 @@ public class ArtifactPropertiesPage extends BasePage{
     }
 
     public boolean isPropertiesPanelOpen(String expectedHeader) {
-        By panelLocator = By.cssSelector(
-                "app-property-window .property-window"
-        );
+        By panelLocator = By.cssSelector("app-property-window .property-window");
 
         List<WebElement> panels = getDriver().findElements(panelLocator);
 
-        if (panels.isEmpty()) {
-            return false;
-        }
+        if (panels.isEmpty()) return false;
 
         WebElement panel = panels.get(0);
 
@@ -87,8 +82,7 @@ public class ArtifactPropertiesPage extends BasePage{
             return false;
         }
 
-        List<WebElement> headers =
-                panel.findElements(By.cssSelector(".property-title h4"));
+        List<WebElement> headers = panel.findElements(By.cssSelector(".property-title h4"));
 
         return !headers.isEmpty()
                 && headers.get(0).isDisplayed()
