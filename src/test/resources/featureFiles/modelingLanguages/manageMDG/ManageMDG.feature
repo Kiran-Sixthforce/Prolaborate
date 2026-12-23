@@ -356,14 +356,14 @@ Feature: Add, Delete, Update MDG Testcases
 		And  User click on the "Repositories" option under Portal Settings
 		And  User click "Add Repository" button
 		And  Create Repository with:
-			| Repository Name | Demo Repository |
-			| Model Name      | ea_db           |
-			| Protocol        | http            |
-			| Server          | localhost       |
-			| Port            | 1804            |
-			| Model Security  | Enabled         |
-			| UserID          | admin           |
-			| Password        | password        |
+			| Repository Name | Demo Repository       |
+			| Model Name      | ea_db_automation      |
+			| Protocol        | https                 |
+			| Server          | meta-ea.sparxsaas.com |
+			| Port            | 443                   |
+			| Model Security  | Enabled               |
+			| UserID          | admin                 |
+			| Password        | password              |
 		And  User click "Save" button
 		And  User click "Configure Automatically" in model window
 		Then Configuration should be configured successfully

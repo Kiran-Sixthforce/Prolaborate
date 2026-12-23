@@ -107,6 +107,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ArchiMate_ApplicationComponent"
@@ -156,6 +157,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ProlTask"
@@ -195,6 +197,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ProlTask"
@@ -233,6 +236,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "Module"
@@ -340,6 +344,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "Module"
@@ -389,6 +394,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "Module"
@@ -432,6 +438,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "BusinessRole"
@@ -474,6 +481,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "Module"
@@ -516,6 +524,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "Module"
@@ -560,6 +569,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Date"
@@ -599,6 +609,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "Module"
@@ -639,6 +650,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "Module"
@@ -691,6 +703,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ProlTask"
@@ -795,6 +808,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "Module"
@@ -978,6 +992,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ProlTask"
@@ -1150,6 +1165,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ProlTask"
@@ -1369,6 +1385,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ProlTask"
@@ -1535,6 +1552,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ProlTask"
@@ -1585,6 +1603,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ProlTask"
@@ -1679,6 +1698,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ProlTask"
@@ -1724,6 +1744,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "ProlTask"
@@ -1785,6 +1806,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		#Then Filter panel should be visible
 		And  User open Stereotype* dropdown
@@ -1828,6 +1850,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User open Stereotype* dropdown
 		And  User select from dropdown "Module"
@@ -1968,6 +1991,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Date"

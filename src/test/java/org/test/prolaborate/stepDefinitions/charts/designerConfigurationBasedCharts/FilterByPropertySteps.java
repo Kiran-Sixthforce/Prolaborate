@@ -7,7 +7,6 @@ import org.test.prolaborate.base.BaseSteps;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
 import static org.testng.Assert.assertEquals;
@@ -23,9 +22,6 @@ public class FilterByPropertySteps extends BaseSteps  {
         System.out.println(testCase);
         String conditionType = getDriver().findElement(By.xpath("//label[text()='Condition (on how this works)']/parent::div//div//span[2]")).getText();
         assertEquals(conditionType, "IN", "Testcase Fail");
-        
-        
-
     }
 
     @Then("Validate The condition field enabled only after chose filter property value {string}")
@@ -54,8 +50,6 @@ public class FilterByPropertySteps extends BaseSteps  {
         boolean afterChoseProperty = afterConditionField.contains("disable") && afterFilterValueField.contains("disable");
         boolean conditionField = beforeChoseProperty && !afterChoseProperty;
         assertTrue(conditionField, "Testcase Fail");
-        
-        
     }
 
     @Then("Bar chart should be displayed based on Filter by property multiple IN condition {string}")
@@ -71,41 +65,6 @@ public class FilterByPropertySteps extends BaseSteps  {
         System.out.println("ActualYAxisLabelNames: " + actualYAxisLabelNames);
         System.out.println("ExpectedYAxisLabelNames: " + expectedYAxisLabelNames);
         assertEquals(actualYAxisLabelNames, expectedYAxisLabelNames, "Testcase Fail");
-        
-        
-    }
-
-    @Then("Bar chart should be displayed based on Filter by property multiple NOT IN condition {string}")
-    public void barChartShouldBeDisplayedBasedOnFilterByPropertyMultipleNOTINConditionRow(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        List<String> expectedYAxisLabelNames = new ArrayList<>(Collections.singletonList("ProlTask1"));
-        List<String> actualYAxisLabelNames = new ArrayList<>();
-        List<WebElement> yAxisLabelNames = getDriver().findElements(By.xpath("//*[contains(@class,'highcharts-axis-labels highcharts-xaxis')]/*"));
-        for (WebElement yAxisLabelName : yAxisLabelNames) {
-            actualYAxisLabelNames.add(yAxisLabelName.getText());
-        }
-        System.out.println("ActualYAxisLabelNames: " + actualYAxisLabelNames);
-        System.out.println("ExpectedYAxisLabelNames: " + expectedYAxisLabelNames);
-        assertEquals(actualYAxisLabelNames, expectedYAxisLabelNames, "Testcase Fail");
-        
-        
-    }
-
-    @Then("Bar chart should be displayed based on Filter by property filter value with special character {string}")
-    public void barChartShouldBeDisplayedBasedOnFilterByPropertyFilterValueWithSpecialCharacterRow(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        List<String> expectedYAxisLabelNames = new ArrayList<>(Collections.singletonList("Applications - By Vendor"));
-        List<String> actualYAxisLabelNames = new ArrayList<>();
-        List<WebElement> yAxisLabelNames = getDriver().findElements(By.xpath("//*[contains(@class,'highcharts-axis-labels highcharts-xaxis')]/*"));
-        for (WebElement yAxisLabelName : yAxisLabelNames) {
-            actualYAxisLabelNames.add(yAxisLabelName.getText());
-        }
-        System.out.println("ActualYAxisLabelNames: " + actualYAxisLabelNames);
-        System.out.println("ExpectedYAxisLabelNames: " + expectedYAxisLabelNames);
-        assertEquals(actualYAxisLabelNames, expectedYAxisLabelNames, "Testcase Fail");
-        
         
     }
 }

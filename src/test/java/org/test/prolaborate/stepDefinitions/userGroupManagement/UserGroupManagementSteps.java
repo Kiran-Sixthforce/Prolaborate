@@ -188,9 +188,9 @@ public class UserGroupManagementSteps extends BaseSteps {
 
         waitForCommonLoader();
 
-        String fieldValidationMessage = getDriver().findElement(By.xpath(
-                "//label[normalize-space()='" + fieldName + "']//following::*[self::app-validation or self::p][1]"))
-                .getText().trim();
+        String xpath = "//label[normalize-space()='" + fieldName + "']/following::*[self::app-validation or (self::p and not(contains(@class,'bg-E')))][1]";
+
+        String fieldValidationMessage = getDriver().findElement(By.xpath(xpath)).getText().trim();
 
         System.out.println("Validation message: " + fieldValidationMessage);
 

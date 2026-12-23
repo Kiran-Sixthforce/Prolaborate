@@ -51,6 +51,7 @@ select name, author as Owner, object_type, name as series, name as groupname, st
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"
@@ -542,6 +543,7 @@ select name, author as Owner, object_type, name as series, name as groupname, st
 		Then Chart should render based on following "Module1"
 		And  Sign out the user
 		And  Login as "registereduser@mail.com"
+		And  User wait for widget fully loaded
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
 		Then Applied filter chip 1 should display "demo Includes 2"
 		Then Chart should render based on following "ProlTask1,ProlTask2"

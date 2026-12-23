@@ -15,7 +15,7 @@ import static prolaborate.utils.WaitUtils.*;
 
 public class ReportWidgetSteps {
 
-    @And("^User selects \"([^\"]*)\" from the (Report|Dashboard|Diagram|Hyperlinks) selection popup")
+    @And("^User selects \"([^\"]*)\" from the (Report|Dashboard|Diagram|Hyperlinks|Analyzer) selection popup")
     public void userSelectsFromTheSelectionPopup(String entityName, String entityType) {
         waitForAppReady();
         waitForLoaderWithin(By.cssSelector("ngb-modal-window"));

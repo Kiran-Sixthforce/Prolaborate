@@ -275,6 +275,8 @@ public class ReviewsSteps extends BaseSteps {
 
     @Then("Following review items should be list:")
     public void followingReviewItemsShouldBeList(DataTable dataTable) {
+        waitForAppReady();
+        waitForCommonLoader();
 
         List<String> expectedItems = dataTable.asList(String.class);
 
@@ -813,18 +815,15 @@ public class ReviewsSteps extends BaseSteps {
 
         waitForAppReady();
         waitForCommonLoader();
-        By noDataLocator = By.cssSelector("app-nodata, .app-nodata, .app-nodata-block, app-nodata-block");
-        waitUntilVisible(noDataLocator);
-        List<WebElement> noDataElements = getDriver().findElements(noDataLocator);
 
-//        List<WebElement> noDataElements = getDriver().findElements(
-//                By.cssSelector("app-nodata, .app-nodata, .app-nodata-block"));
+        List<WebElement> noDataElements = getDriver().findElements(
+                By.cssSelector("app-nodata, .app-nodata, .app-nodata-block, app-nodata-block"));
 
         assertFalse(noDataElements.isEmpty(), "No data message element was not found.");
 
         String actualMessage = noDataElements.get(0).getText().replaceAll("\\s+", " ").trim();
 
-        assertEquals(expectedMessage, actualMessage, "No data message does not match.");
+        assertEquals(actualMessage, expectedMessage, "No data message does not match.");
     }
 
     @Then("{string} tab should be displayed in Review Details")

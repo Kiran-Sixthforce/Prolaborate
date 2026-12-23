@@ -421,7 +421,7 @@ public class CommonUiSteps extends BaseSteps {
     public void userClickInModelWindow(String elementText) {
         waitForAppReady();
         waitForLoaderWithin(By.cssSelector("ngb-modal-window"));
-        getDriver().findElement(By.xpath("//ngb-modal-window//span[normalize-space()='" + elementText + "']")).click();
+        waitUntilVisible(By.xpath("//ngb-modal-window//span[normalize-space()='" + elementText + "']")).click();
     }
 
     @And("User click {string} in breadcrumbs")
@@ -464,10 +464,8 @@ public class CommonUiSteps extends BaseSteps {
 
         waitForAppReady();
 
-        By locator = By.xpath(
-                "//label[normalize-space(.)='" + fieldName + "']" +
-                        "//following::*[self::input or self::textarea][1]"
-        );
+        By locator = By.xpath("//label[normalize-space(.)='" + fieldName + "']" +
+                        "//following::*[self::input or self::textarea][1]");
         waitUntilVisible(locator);
 
         WebElement inputField = waitForClickable(locator);
@@ -1100,8 +1098,7 @@ public class CommonUiSteps extends BaseSteps {
         waitForAppReady();
         waitForCommonLoader();
 
-//        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='" + buttonName + "']"));
-        WebElement addFilterDropdown = waitUntilVisible(By.xpath("//button[normalize-space()='" + buttonName + "']"));
+        WebElement addFilterDropdown = getDriver().findElement(By.xpath("//button[normalize-space()='" + buttonName + "']"));
         assertTrue(addFilterDropdown.isDisplayed(), "DropDown is Not Displayed \n ---> TestCase Fail");
     }
 
@@ -1343,6 +1340,7 @@ public class CommonUiSteps extends BaseSteps {
     public void toggleShouldBeInExpectedEnabledState(String toggleName, String expectedState) {
         waitForAppReady();
         waitForCommonLoader();
+
         String toggleId = getToggleId(toggleName);
         boolean enabled = waitUntilVisible(By.id(toggleId)).isEnabled();
 
@@ -1574,6 +1572,7 @@ public class CommonUiSteps extends BaseSteps {
 
                 // Refresh table reference after pagination
                 waitUntilVisible(tableLocator);
+
                 validateCurrentPage(tableLocator, expectedRows, expectedHeaders, actualHeaders, matchedRows);
             }
         }
@@ -1637,21 +1636,6 @@ public class CommonUiSteps extends BaseSteps {
                 }
 
                 // Snapshot completed successfully
-                // Print all available rows for debugging
-                System.out.println("\n========== TABLE DEBUG ==========");
-
-                for (List<String> row : actualData) {
-
-                    Map<String, String> rowData = new LinkedHashMap<>();
-
-                    for (int i = 0; i < actualHeaders.size() && i < row.size(); i++) {
-                        rowData.put(actualHeaders.get(i), row.get(i));
-                    }
-
-                    System.out.println("Actual Row: " + rowData);
-                }
-
-                System.out.println("=================================\n");
                 break;
 
             } catch (StaleElementReferenceException e) {

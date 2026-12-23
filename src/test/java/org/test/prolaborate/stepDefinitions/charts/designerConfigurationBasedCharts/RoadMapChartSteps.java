@@ -15,7 +15,7 @@ import static org.testng.Assert.assertEquals;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.mouseHover;
 import static prolaborate.utils.ActionUtils.scroll;
-import static prolaborate.utils.WaitUtils.sleep;
+import static prolaborate.utils.WaitUtils.*;
 
 public class RoadMapChartSteps extends BaseSteps  {
 
@@ -33,22 +33,10 @@ public class RoadMapChartSteps extends BaseSteps  {
         }
     }
 
-    @Then("RoadMap chart should be displayed error message for invalid date format {string}")
-    public void roadmapChartShouldBeDisplayedErrorMessageForInvalidDateFormatRow(String testCase) {
-        sleep();
-        System.out.println(testCase);
-//        String errorMessage = "An error occurred retrieving information. This could be either from incorrect date format or invalid syntax in the query. Please update the query.";
-        String errorMessage = "No results found. Please update your configuration.";
-        boolean errorMessageShown = getDriver().findElement(By.xpath("//div[text()='" + errorMessage + "']")).isDisplayed();
-        System.out.println("Error message is shown : " + errorMessageShown);
-        Assert.assertTrue(errorMessageShown, "Testcase Fail");
-        
-
-    }
-
     @Then("RoadMap chart should be displayed based on Basic Properties chosen {string}")
     public void roadmapChartShouldBeDisplayedBasedOnBasicPropertiesChosenRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         List<String> expectedGroupRoadName = new ArrayList<>(Arrays.asList("Module","ProlTask"));
         List<String> actualGroupRoadName = new ArrayList<>();
@@ -65,7 +53,8 @@ public class RoadMapChartSteps extends BaseSteps  {
 
     @Then("RoadMap chart should be displayed based on Tagged value chosen {string}")
     public void roadmapChartShouldBeDisplayedBasedOnTaggedValueChosenRow(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         List<String> expectedGroupRoadName = new ArrayList<String>(Arrays.asList("1","2"));
         List<String> actualGroupRoadName = new ArrayList<String>();
@@ -78,20 +67,6 @@ public class RoadMapChartSteps extends BaseSteps  {
         System.out.println("Actual Road Group Names: " + actualGroupRoadName);
         System.out.println("Expected Road Group Names: " + expectedGroupRoadName);
         Assert.assertEquals(actualGroupRoadName,expectedGroupRoadName, "Testcase Fail");
-        
-
-    }
-
-    @Then("RoadMap chart should be displayed error message for end date is prior to start date {string}")
-    public void roadmapChartShouldBeDisplayedErrorMessageForEndDateIsPriorToStartDateRow(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        String errorMessage = "No results found. Please update your configuration.";
-        boolean errorMessageShown = getDriver().findElement(By.xpath("//div[text()='" + errorMessage + "']")).isDisplayed();
-        System.out.println("Error message is shown : " + errorMessageShown);
-        Assert.assertTrue(errorMessageShown, "Testcase Fail");
-        
-       
     }
 
     @Then("RoadMap chart should be displayed based on with dependency query {string}")

@@ -537,6 +537,7 @@ select name, author as Owner, object_type, name as series, stereotype as stereot
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
 		And  User open "testDashboard" from the "Dashboards" table
+		And  User wait for widget fully loaded
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
 		Then Chart should render based on following "Module1"

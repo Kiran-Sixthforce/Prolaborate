@@ -388,7 +388,7 @@ Feature: RoadMap chart widget TestCases
 		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-    Then RoadMap chart should be displayed error message for invalid date format "TC11 Check if the user is shown proper error message on executing invalid date format which do not have results to show"
+		Then Chart "Widget1" should display no data message "No results found. Please update your configuration."
 
   @tag11
   Scenario: TC13 Check if the chart items are Group Roadmap Items By using basic property
@@ -532,7 +532,7 @@ Feature: RoadMap chart widget TestCases
 		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-    Then RoadMap chart should be displayed error message for invalid date format "TC17 Check if the items Invalid start date value is not shown in chart"
+		Then Chart "Widget1" should display no data message "No results found. Please update your configuration."
 
   @tag15
   Scenario: TC18 Check if the items Invalid end date value is not shown in chart
@@ -573,7 +573,7 @@ Feature: RoadMap chart widget TestCases
 		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-    Then RoadMap chart should be displayed error message for invalid date format "TC17 Check if the items Invalid start date value is not shown in chart"
+		Then Chart "Widget1" should display no data message "No results found. Please update your configuration."
 
   @tag16
   Scenario: TC19 Check if the item with same start and end date is shown properly in chart
@@ -653,7 +653,7 @@ Feature: RoadMap chart widget TestCases
 		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
-    Then RoadMap chart should be displayed error message for end date is prior to start date "TC20 Check if the item with end date prior to the start date is shown in the chart"
+		Then Chart "Widget1" should display no data message "No results found. Please update your configuration."
 
   @tag18
   Scenario: TC22 Check if the dependency item with proper start and end date is shown in the chart

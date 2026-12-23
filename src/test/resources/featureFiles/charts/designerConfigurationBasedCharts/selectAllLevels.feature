@@ -23,7 +23,7 @@ Feature: Select all level feature TestCases
     And  User Unchecked select all levels
     And User expand the "Enterprise Architecture Model"
     And User select "Hyperlinks" from source selection
-    Then Validate the child package should not be selected "Hyperlinks" "TC01 Check if a selected package alone get added when user choose a package with children packages while Select All level option is disabled"
+    Then Level one artifacts only should be selected for "Hyperlinks"
 
   @tag2
   Scenario: TC02 Check if a selected package and its children elements alone get added when user choose package with elements and packages while select all levels option is disabled
@@ -62,7 +62,8 @@ Feature: Select all level feature TestCases
     And User expand the "Application Domain"
     And User expand the "Application Repository"
     And User select "ApplicationComponents" from source selection
-    Then Validate the child elements should not be selected "Customer Management" "TC03 Check if the parent element alone get selected when user select package with second level children while select all levels option is disabled"
+		And User expand the "Customer Management"
+		Then Level one artifacts only should be selected for "ApplicationComponents"
 
   @tag4
   Scenario: TC04 Check if the user can remove any of the selected Package's child element through Repository Browser while select all level disabled
@@ -170,7 +171,8 @@ Feature: Select all level feature TestCases
     And User expand the "Application Domain"
     And User expand the "Application Repository"
     And User select "ApplicationComponents" from source selection
-    Then Validate the child element of the child element should be selected "Customer Management" "TC09 Check if the child element also get selected when choosing the parent element while select all level is enabled"
+		And User expand the "Customer Management"
+		Then All level artifacts should be selected for "ApplicationComponents"
 
   @tag10
   Scenario: TC10 Check if a children element in 12 th level package is selected then all its hierarchical parent packages /elements get grayed out while select all level is enabled
@@ -206,11 +208,12 @@ Feature: Select all level feature TestCases
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget
-    And User close the choose report window
-    And User choose "Road Map" chart type
+    And  User close the choose report window
+    And  User choose "Road Map" chart type
     And  User Unchecked select all levels
-    And User expand the "Enterprise Architecture Model"
-    And User select "Charts1" from source selection
+    And  User expand the "Enterprise Architecture Model"
+    And  User select "Charts1" from source selection
+		And  User Checked select all levels
     Then Selected package should be disabled "Charts1"
 
   @tag12
@@ -259,14 +262,16 @@ Feature: Select all level feature TestCases
     And  User click "Add Widget" icon
     And  User click "Add New" button
     And  User click on "Charts" widget
-    And User close the choose report window
-    And User choose "Road Map" chart type
+    And  User close the choose report window
+    And  User choose "Road Map" chart type
     And  User Unchecked select all levels
-    And User expand the "Enterprise Architecture Model"
-    And User select "Charts1" from source selection
-    And User remove artifact from selected source "Charts1"
+    And  User expand the "Enterprise Architecture Model"
+    And  User select "Charts1" from source selection
+    And  User remove artifact from selected source "Charts1"
 		Then Following artifact should be unchecked "Charts1"
-		Then Level one artifacts only should be selected for "Charts1"
+		Then Following artifact should be checked "Module1"
+		Then Following artifact should be checked "ProlTask1"
+		Then Following artifact should be checked "ProlTask2"
 
   @tag15
   Scenario: TC15 Check if all level elements/packages get unchecked when the recursively selected package is removed from selected items list

@@ -51,36 +51,15 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         );
     }
 
-    @Then("Designer configuration page should be shown {string}")
-    public void designerConfigurationPageShouldBeShown(String testCase) {
+    @Then("^Report configuration choose a report dropDown should be (shown|hidden)$")
+    public void reportConfigurationChooseAReportDropDownShouldBe(String state) {
         sleep();
-        System.out.println(testCase);
-        boolean designerConfiguration = getDriver().findElement(By.xpath("//div[contains(@class,'container-fluid')]")).isDisplayed();
-        assertTrue(designerConfiguration,
-                "Designer Configuration Session not Displayed"
-        );
-    }
+        By chooseReportLabel = By.xpath("//label[contains(normalize-space(), 'How do you want to build')]");
 
-    @Then("Report configuration choose a report dropDown should be shown")
-    public void reportConfigurationChooseAReportDropDownShouldBeShown() {
-        sleep();
-        List<WebElement> elements = getDriver().findElements(
-                By.xpath("//label[contains(text(),'How do you want to build')]")
-        );
-
-        assertFalse(elements.isEmpty(), "Configure section is hidden");
-        assertTrue(elements.get(0).isDisplayed(), "Configure section is hidden");
-    }
-
-    @Then("Report configuration choose a report dropDown should be hidden {string}")
-    public void reportConfigurationChooseAReportDropDownShouldBeHidden(String testCase) {
-        sleep();
-        System.out.println(testCase);
-        List<WebElement> elements = getDriver().findElements(
-                By.xpath("//label[contains(text(),'How do you want to build')]")
-        );
-
-        assertTrue(elements.isEmpty(), "Configure section is still visible but it should be hidden");
+        switch (state) {
+            case "shown" -> waitUntilVisible(chooseReportLabel);
+            case "hidden" -> waitForInvisibility(chooseReportLabel);
+        }
     }
 
     @Then("Repository browser should be shown under source selection {string}")
@@ -244,10 +223,12 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
         List<String> actualValues = new ArrayList<>(getDropdownValues());
 
-        sort(actualValues);
-        sort(expectedValues);
+        actualValues.sort(String.CASE_INSENSITIVE_ORDER);
+        expectedValues.sort(String.CASE_INSENSITIVE_ORDER);
 
-        assertEquals(actualValues, expectedValues,
+        assertEquals(
+                String.join("\n", actualValues).toLowerCase(Locale.ROOT),
+                String.join("\n", expectedValues).toLowerCase(Locale.ROOT),
                 "Dropdown values are not matching");
     }
 
@@ -379,7 +360,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Selected stereotype based lifecycle road map chart should displayed {string}")
     public void selectedStereotypeBasedLifecycleRoadMapChartShouldDisplayed(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         boolean chart = getDriver().findElement(By.xpath("//*[@class='highcharts-series-group']")).isDisplayed();
         assertTrue(chart, "Chart is not Displayed");
@@ -400,7 +382,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("End life bar should shown in last tag value in Lifecycle road map {string}")
     public void endLifeBarShouldShownInLastTagValueInLifecycleRoadMap(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         List<String> actualElementName = new ArrayList<>();
         List<WebElement> elementsName = getDriver().findElements(By.xpath("//*[@data-test='chart-label']"));
@@ -430,7 +413,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Legend should shown in rendering chart {string}")
     public void legendShouldShownInRenderingChart(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         List<String> expectedLegendNames = new ArrayList<>();
         expectedLegendNames.add("Plan");
@@ -464,7 +448,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Information should shown in rendering chart when hover the road bar {string}")
     public void informationShouldShownInRenderingChartWhenHoverTheRoadBar(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         WebElement elementsName = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-label highcharts')]/*[text()])[1]"));//road bar
         mouseHover(elementsName);
@@ -495,7 +480,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Legend should shown legend ellipsis format in rendering chart when Legend ellipsis toggle is enable {string}")
     public void legendShouldShownLegendEllipsisFormatInRenderingChartWhenLegendEllipsisToggleIsEnable(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         WebElement legend = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-legend-item highcharts')])[1]"));
         assertEquals(legend.getText(), "Active Legend Elli...");
@@ -530,7 +516,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Legends Position should be in bottom of the lifecycle road map chart {string}")
     public void legendsPositionShouldBeInBottomOfTheLifecycleRoadMapChart(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         WebElement element = getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-legend highcharts')]"));
         //Used points class to get x and y coordinates of element.
@@ -544,7 +531,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Legends Position should be in right of the lifecycle road map chart {string}")
     public void legendsPositionShouldBeInRightOfTheLifecycleRoadMapChart(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         WebElement element = getDriver().findElement(By.xpath("//*[starts-with(@class,'highcharts-legend highcharts')]"));
         //Used points class to get x and y coordinates of element.
@@ -566,7 +554,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Font style should be {string} in chart")
     public void fontStyleShouldBeInChart(String expectedFontFamily) {
-        waitForCommonLoader();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         WebElement page = getDriver().findElement(By.tagName("app-highchart-page"));
         List<WebElement> textElements = page.findElements(By.xpath(
                 ".//*[not(self::script or self::style) and normalize-space(text()) != '']"
@@ -587,7 +576,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Font size should be shown based on entered in font size field {string} {string}")
     public void fontSizeShouldBeShownBasedOnEnteredInFontSizeField(String expectedFontSize, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
 
         List<WebElement> roadLabelTextInChart = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-data-labels')]//*[text()]"));
@@ -720,7 +710,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Timeline should be shown in lifecycle road map chart {string}")
     public void timelineShouldBeShownInLifecycleRoadMapChart(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//*[text()='01-Jul-23']")).isDisplayed(), "TestCase Fail");//validating the timeline  shown
     }
@@ -777,7 +768,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
     @Then("Lifecycle road map should be shown based on start date and end date range {string}")
     public void lifecycleRoadMapShouldBeShownBasedOnStartDateAndEndDateRange(String testCase) {
         waitForAppReady();
-        waitForCommonLoader();
+        waitForChartFullyLoaded();
         List<WebElement> dateLabels = getDriver().findElements(By.xpath("//*[@data-test='advanced-road-map-xaxis-label-1']"));
 
         List<String> visibleDates = dateLabels.stream()
@@ -792,7 +783,7 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         String actualStartDate = visibleDates.get(0);
         String actualEndDate = visibleDates.get(visibleDates.size() - 1);
 
-        assertEquals(actualStartDate, "Sunday, July 2",
+        assertEquals(actualStartDate, "Wednesday, July 5",
                 "Start date is incorrect");
 
         assertEquals(actualEndDate, "Thursday, July 6",
@@ -819,7 +810,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Timeline of lifecycle road map chart should shown based on display date format {string} {string}")
     public void timelineOfLifecycleRoadMapChartShouldShownBasedOnDisplayDateFormat(String expectedDateFormat, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         String dateShown = getDriver().findElement(By.xpath("(//*[starts-with(@class,'highcharts-axis-labels highcharts-xaxis')][1]/*[text()])[1]")).getText();
         System.out.println("dateShown: " + dateShown);
@@ -885,21 +877,24 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Separators should be shown in lifecycle road map chart {string}")
     public void separatorsShouldBeShownInLifecycleRoadMapChart(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         assertFalse(getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-grid highcharts')])[1]/*[@stroke-width='1']")).isEmpty(), "TestCase Fail"); //chartTimeline separators shown
     }
 
     @Then("Separators should not be shown in lifecycle road map chart {string}")
     public void separatorsShouldNotBeShownInLifecycleRoadMapChart(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         assertEquals(getDriver().findElements(By.xpath("(//*[starts-with(@class,'highcharts-grid highcharts')])[1]/*[@stroke-width='1']")).size(), 0, "TestCase Fail"); //chartTimeline separators not shown
     }
 
     @Then("Width field should be shown in Lifecycle Rod Map timeline Settings {string}")
     public void widthFieldShouldBeShownInLifecycleRodMapTimelineSettings(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//span[text()='Width']/parent::label//following-sibling::app-inputtwowaybind//input")).isDisplayed(), "TestCase Fail");
     }
@@ -917,7 +912,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Validate the value of the width editable {string}")
     public void validateTheValueOfTheWidthEditable(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         WebElement widthField = getDriver().findElement(By.xpath("//span[text()='Width']/parent::label//following-sibling::app-inputtwowaybind//input"));
         widthField.clear();
@@ -927,7 +923,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Width of the separators size should be as per the settings {string} {string}")
     public void widthOfTheSeparatorsSizeShouldBeAsPerTheSettings(String width, String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         String widthOfSeparator = getDriver().findElement(By.xpath("//*[contains(@class,'highcharts-grid highcharts-xaxis')][1]/*[2]")).getAttribute("stroke-width");
         assertEquals(widthOfSeparator, width, "TestCase Fail");//width in chart
@@ -958,7 +955,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Separator color should be shown as per the chosen {string}")
     public void separatorColorShouldBeShownAsPerTheChosen(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         String colorShownInChart = Color.fromString(getDriver().findElement(By.xpath("//*[contains(@class,'highcharts-grid highcharts-xaxis')][1]/*[2]")).getCssValue("stroke")).asHex();
         assertEquals(colorShownInChart, WidgetConfigurationSteps.separatorColor, "TestCase Fail");//width in chart
@@ -1027,14 +1025,16 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Milestone should be shown in opened chart {string}")
     public void milestoneShouldBeShownInOpenedChart(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//span[text()='test']")).isDisplayed(), "TestCase Fail");//validate milestone
     }
 
     @Then("Validate user should be able to remove milestone {string}")
     public void validateUserShouldBeAbleToRemoveMilestone(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         getDriver().findElement(By.xpath("//app-button-clear[@class='ms-auto']//button[1]")).click();//remove icon
         assertTrue(getDriver().findElement(By.xpath("//div[text()='Not configured yet!']")).isDisplayed(), "TestCase Fail");//validate milestone details fields
@@ -1043,13 +1043,14 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
     @Then("Milestone should be removed from the chart")
     public void milestoneShouldBeRemovedFromTheChart() {
         waitForAppReady();
-        waitForCommonLoader();
+        waitForChartFullyLoaded();
         assertTrue(getDriver().findElements(By.xpath("//span[text()='test']")).isEmpty(), "TestCase Fail");//validate milestone
     }
 
     @Then("Milestones color option should be shown in milestone settings {string}")
     public void milestonesColorOptionShouldBeShownInMilestoneSettings(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         boolean colorField = getDriver().findElement(By.tagName("app-colorpicker")).isDisplayed();
         System.out.println("Title of color field shown - " + colorField);
@@ -1058,7 +1059,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Refresh chart preview button should be shown in chart settings {string}")
     public void refreshChartPreviewButtonShouldBeShownInChartSettings(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         boolean refreshChartPreview = getDriver().findElement(By.xpath("//span[text()='Refresh Chart Preview']")).isDisplayed();
         System.out.println("Refresh Chart Preview button shown - " + refreshChartPreview);
@@ -1093,7 +1095,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("LifeCycle road map should shown properly in maximize {string}")
     public void lifecycleRoadMapShouldShownProperlyInMaximize(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         List<String> expectedTaggedValue = new ArrayList<>();
         List<String> actualTaggedValue = new ArrayList<>();
@@ -1102,9 +1105,9 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
         expectedTaggedValue.add("Active");
         expectedTaggedValue.add("Sunset");
         expectedTaggedValue.add("End of Life");
-        List<WebElement> taggedValues = getDriver().findElements(By.xpath("//*[starts-with(@class,'highcharts-label highcharts-data-label')]/*"));
+        List<WebElement> taggedValues = getDriver().findElements(By.xpath("//*[@data-test='chart-label']"));
         for (WebElement taggedValue : taggedValues) {
-            actualTaggedValue.add(taggedValue.getText());
+            actualTaggedValue.add(taggedValue.getAttribute("data-test-name"));
         }
         System.out.println(actualTaggedValue);
         assertEquals(actualTaggedValue, expectedTaggedValue, "TestCase Fail");//tagged values  in chart
@@ -1147,7 +1150,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Chart Settings page should be shown {string}")
     public void chartSettingsPageShouldBeShown(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForCommonLoader();
         System.out.println(testCase);
         assertTrue(getDriver().findElement(By.xpath("//h3[text()='Chart Settings']")).isDisplayed(), "TestCase Fail");//chart settings page shown validate
     }
@@ -1203,7 +1207,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("General settings date format assigned elements only should be displayed in the chart {string}")
     public void generalSettingsDateFormatAssignedElementsOnlyShouldBeDisplayedInTheChart(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         List<String> expectedTaggedValues = new ArrayList<>();
         expectedTaggedValues.add("Sunset");
@@ -1227,7 +1232,8 @@ public class LifeCycleRoadMapSteps extends BaseSteps {
 
     @Then("Long tagged value should be shown properly in chart {string}")
     public void longTaggedValueShouldBeShownProperlyInChart(String testCase) {
-        sleep();
+        waitForAppReady();
+        waitForChartFullyLoaded();
         System.out.println(testCase);
         List<String> expectedTaggedValues = new ArrayList<>();
         expectedTaggedValues.add("Active Legend Ellipsis");

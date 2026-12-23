@@ -10,6 +10,7 @@ import org.test.prolaborate.base.BaseSteps;
 import org.test.prolaborate.stepDefinitions.common.SectionSteps;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 import static java.util.Collections.sort;
 import static org.testng.Assert.*;
@@ -22,16 +23,15 @@ public class DesignerConfigurationSteps extends BaseSteps  {
 
     private String getQueryFieldValue() {
 
-        return waitUntilVisible(
-                By.xpath("//textarea[@placeholder='Enter Query here']")
-        ).getAttribute("value");
+        return waitUntilVisible(By.xpath("//textarea[@placeholder='Enter Query here']"))
+                .getAttribute("value");
     }
 
     private List<String> getDropdownValues() {
 
         waitForCommonLoader();
 
-        List<WebElement> panels = getDriver().findElements(By.cssSelector("ng-dropdown-panel"));
+        List<WebElement> panels = getDriver().findElements(By.cssSelector("body .ng-dropdown-panel"));
 
         if (panels.isEmpty()) {
             return getDriver().findElements(By.xpath(
@@ -140,15 +140,16 @@ public class DesignerConfigurationSteps extends BaseSteps  {
 
     @Then("Query entry field should not be empty")
     public void queryEntryFieldShouldNotBeEmpty() {
-        assertFalse(
-                getQueryFieldValue().isEmpty(),
-                "Query field is not empty"
-        );
+        waitForAppReady();
+        waitForCommonLoader();
+        assertFalse(getQueryFieldValue().isEmpty(), "Query field is not empty");
     }
 
     @Then("{string} toggle should be {string}")
     public void toggleShouldBe(String toggleId, String expectedState) {
 
+        waitForAppReady();
+        waitForCommonLoader();
         boolean actual =
                 getDriver().findElement(By.id(toggleId)).isSelected();
 

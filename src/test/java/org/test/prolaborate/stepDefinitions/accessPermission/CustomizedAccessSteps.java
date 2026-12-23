@@ -65,7 +65,7 @@ public class CustomizedAccessSteps extends BaseSteps {
     public void accessHelpIconMouseoverTextMessageRow(String helpIconLabel) {
         waitForCommonLoader();
 
-        WebElement helpIconOfCustomizedAccess = getDriver().findElement(By.xpath("//label[text()='Customized Access']//following::app-helpicon[1]"));
+        WebElement helpIconOfCustomizedAccess = getDriver().findElement(By.xpath("//label[text()='"+helpIconLabel+" Access']//following::app-helpicon[1]"));
         mouseHover(helpIconOfCustomizedAccess);
         String tooltipMessage = getDriver().findElement(By.xpath("//ngb-tooltip-window")).getText();
         System.out.println(tooltipMessage);

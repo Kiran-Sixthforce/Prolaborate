@@ -633,7 +633,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User expand the "Enterprise Architecture Model"
     And  User select "Charts1" from source selection
     And  User click "Next" button
-    And  User enable the "Edit Auto Generated Query" toggle
+		And  User enable the "Edit Auto Generated Query" toggle
     And  User click "Ok" in model window
     Then Validate query textarea should be Editable "TC90 To check whether user is able to edit query when Edit Auto Generated Query is Toggled ON"
     Then validate prev button in Query Configuration page should hidden "TC91 check whether Designer Configuration is changed to Query Based Configuration and hided the previous button when Edit Auto Generated Query is Toggled ON"
@@ -751,7 +751,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User open "Type" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Component"
     And  User click "Next" button
-    And  User enable the "Edit Auto Generated Query" toggle
+		And  User enable the "Edit Auto Generated Query" toggle
     And  User click "Ok" in model window
     And  User click "Execute" button
     And  User enter placeholder value of "type" is "Requirement"

@@ -33,7 +33,8 @@ public class ModelingLanguageSteps extends BaseSteps {
 
     @And("User remove {string} Form Designer group")
     public void userRemoveFormDesignerGroup(String groupName) {
-        WaitUtils.waitForAppReady();
+        waitForAppReady();
+        waitForCommonLoader();
 
         List<WebElement> groupRows = getDriver().findElements(
                 By.xpath("//tr[.//input[starts-with(@data-test,'mdgprofile-group-name-input-')]]")
@@ -169,7 +170,7 @@ public class ModelingLanguageSteps extends BaseSteps {
     @And("User clear query variable value for placeholder {string}")
     public void userClearQueryVariableValueForPlaceholder(String placeholderName) {
         waitForAppReady();
-
+        waitForLoaderWithin(By.xpath("//app-mdg-custom-attributes-view"));
         getDriver().findElement(By.id("Identified Placeholders-toggle")).click();
         sleep();
         WebElement input = getDriver().findElement(By.xpath("//div[contains(@class,'table-body-item')]" +

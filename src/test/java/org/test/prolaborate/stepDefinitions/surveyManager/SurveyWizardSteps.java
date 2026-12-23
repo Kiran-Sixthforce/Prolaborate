@@ -6,12 +6,13 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.test.prolaborate.base.BaseSteps;
 import prolaborate.utils.*;
 
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
+import java.time.Duration;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import static org.testng.Assert.assertEquals;
@@ -205,6 +206,8 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @Then("survey {string} status badge should use style {string}")
     public void surveyStatusBadgeShouldUseStyle(String surveyName, String style) {
+        waitForAppReady();
+        waitForCommonLoader();
 
         Map<String, Map<String, String>> expectedStatusDetails = new LinkedHashMap<>();
 
@@ -548,6 +551,8 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @Then("Participant picker should list only:")
     public void participantPickerShouldListOnly(DataTable table) {
+        waitForAppReady();
+        waitForCommonLoader();
         List<String> expected = table.asList();
         List<String> actual = createSurveyPage().getPickerNames();
 
@@ -635,21 +640,14 @@ public class SurveyWizardSteps extends BaseSteps {
         );
 
         List<String> badgeTexts = getDriver().findElements(selectedItemsLocator)
-
                 .stream()
-
                 .map(badge -> badge.getText().trim())
-
-                .collect(Collectors.toList());
+                .toList();
 
         for (String expected : table.asList()) {
-
             assertTrue(badgeTexts.contains(expected.trim()),
-
                     "Badge for '" + expected + "' is missing. Badges: " + badgeTexts);
-
         }
-
     }
 
     @Then("Attribute list should be identical for elements:")
@@ -695,36 +693,58 @@ public class SurveyWizardSteps extends BaseSteps {
 
     @Then("Attribute summary should group attributes by element type:")
     public void attributeSummaryShouldGroupAttributesByElementType(DataTable table) {
-        List<List<String>> expected = table.asLists(String.class);
-        Map<String, List<String>> actual = createSurveyPage().getAttributeSummaryByType();
-        System.out.println(actual);
-        for (List<String> row : expected) {
+        waitForAppReady();
+        waitForCommonLoader();
 
-            String elementType = row.get(0);
-            String attribute = row.get(1);
+        Set<String> expected = table.asMaps().stream()
+                .map(r -> String.join("|", r.get("elementType"), r.get("element"),
+                        r.get("attribute"), r.get("dataType")))
+                .collect(Collectors.toSet());
 
-            List<String> attributes = actual.get(elementType);
+        Set<String> actual = getAttributeSummaryRows();
 
-            assertTrue(
-                    attributes != null && attributes.contains(attribute),
-                    "Missing attribute: " + attribute + " for " + elementType
-            );
-        }
+        assertEquals(actual, expected, "Attribute summary grouping mismatch");
     }
 
-//    @Then("Attribute summary should group attributes by element type:")
-//    public void attributeSummaryShouldGroupAttributesByElementType(DataTable table) {
-//        Map<String, String> expected = table.asMap(String.class, String.class);
-//        Map<String, List<String>> actual = createSurveyPage().getAttributeSummaryByType();
-//
-//        for (Map.Entry<String, String> row : expected.entrySet()) {
-//            List<String> attributes = actual.get(row.getKey());
-//            assertTrue(attributes != null && attributes.contains(row.getValue()),
-//                    "Summary group '" + row.getKey() + "' should contain '" + row.getValue()
-//                            + "'. Actual grouping: " + actual);
-//        }
-//    }
+    public Set<String> getAttributeSummaryRows() {
+        WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
+        By panels = By.cssSelector("div.accordion-item[id^='summary-panel-']");
 
+        List<String> panelIds = wait
+                .until(ExpectedConditions.presenceOfAllElementsLocatedBy(panels))
+                .stream()
+                .map(p -> p.getAttribute("id"))
+                .toList();
+
+        Set<String> rows = new HashSet<>();
+
+        for (String id : panelIds) {
+            WebElement toggle = wait.until(
+                    ExpectedConditions.elementToBeClickable(By.id(id + "-toggle")));
+            if ("false".equals(toggle.getAttribute("aria-expanded"))) {
+                toggle.click();
+            }
+
+            // "show" is added once the panel has finished opening
+            WebElement body = wait.until(ExpectedConditions.visibilityOfElementLocated(
+                    By.cssSelector("#" + id + "-collapse.show")));
+
+            // "Activity (1)" -> "Activity"
+            String type = toggle.getText().replaceAll("\\s*\\(\\d+\\)\\s*$", "").trim();
+
+            for (WebElement block : body.findElements(By.cssSelector(".accordion-body > div"))) {
+                String element = block.findElement(
+                        By.cssSelector("[role='heading'][aria-level='6']")).getText().trim();
+
+                for (WebElement attr : block.findElements(By.cssSelector("div[aria-label]"))) {
+                    String name = attr.findElement(By.cssSelector("span:not(.badge)")).getText().trim();
+                    String dataType = attr.findElement(By.cssSelector("span.badge")).getText().trim();
+                    rows.add(String.join("|", type, element, name, dataType));
+                }
+            }
+        }
+        return rows;
+    }
 
     private WebElement findGeneratedResponseCard(String source, String attribute) {
 

@@ -12,14 +12,14 @@ import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;
 
-public class AddNewChartWidgetSteps extends BaseSteps  {
+public class AddNewChartWidgetSteps extends BaseSteps {
 
-    
+
     @Then("Create chart widget window should be appeared")
-    public void createChartWidgetWindowShouldBeAppearedRow() {
+    public void createChartWidgetWindowShouldBeAppeared() {
         sleep();
         boolean createChartWidget = getDriver().findElement(By.xpath("//h4[text()='Create Chart Widget']")).isDisplayed();
-        assertTrue(createChartWidget,"-->TestCase Fail<--\nChart widget window not shown");
+        assertTrue(createChartWidget, "-->TestCase Fail<--\nChart widget window not shown");
     }
 
     @Then("Validate user should not able to select multiple charts in widget")
@@ -37,7 +37,7 @@ public class AddNewChartWidgetSteps extends BaseSteps  {
         String roadMapChart = roadMap.getAttribute("class");
 
         boolean multipleCharts = bubbleChart.contains("selected") && !roadMapChart.contains("selected");
-        assertTrue(multipleCharts,"-->TestCase Fail<--\nUser can select multiple charts");
+        assertTrue(multipleCharts, "-->TestCase Fail<--\nUser can select multiple charts");
     }
 
     @Then("Designer configuration section should be shown")

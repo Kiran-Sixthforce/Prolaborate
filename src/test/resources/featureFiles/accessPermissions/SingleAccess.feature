@@ -18,7 +18,7 @@ Feature: This is for Access Permission
 		And  User select Single Access radio button
 		Then PB Alert message "Settings Updated Successfully!" should be displayed
 		Then Single Access should be selected
-		Then Validate single access help icon mouseover text "TC03 Verifying the single access help icon mouse over text is shown properly"
+		Then Single access help icon mouseover text
 		Then Validate select field shown all access by default "TC04 Check the selected field is shown all access by default(read,write,collaborate)"
 		Then Validate apply button show properly
 		And  User click Home Button

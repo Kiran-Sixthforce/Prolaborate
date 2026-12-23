@@ -693,73 +693,29 @@ public class UsersInRepositorySteps extends BaseSteps {
         };
     }
 
-//    private void validateSortOrder(String columnXpath, boolean descending) {
-//
-//        List<String> actual = new ArrayList<>();
-//
-//        for (int attempt = 0; attempt < 3; attempt++) {
-//            try {
-//                List<WebElement> elements =
-//                        getDriver().findElements(By.xpath(columnXpath));
-//
-//                actual.clear();
-//
-//                for (WebElement element : elements) {
-//                    actual.add(element.getText().trim());
-//                }
-//
-//                break;
-//
-//            } catch (StaleElementReferenceException e) {
-//                // Table refreshed. Re-fetch elements.
-//            }
-//        }
-//
-//        List<String> expected = new ArrayList<>(actual);
-//        Collections.sort(expected);
-//
-//        if (descending) {
-//            Collections.reverse(expected);
-//        }
-//
-//        assertEquals(actual, expected);
-//    }
-private void validateSortOrder(String columnXpath, boolean descending) {
+    private void validateSortOrder(String columnXpath, boolean descending) {
 
-    List<String> actual = null;
+        List<String> actual = null;
 
-    for (int attempt = 0; attempt < 3 && actual == null; attempt++) {
-
-        try {
-
-            actual = getDriver().findElements(By.xpath(columnXpath))
-
-                    .stream()
-
-                    .map(element -> element.getText().trim())
-
-                    .toList();
-
-        } catch (StaleElementReferenceException e) {
-
-            // Table refreshed. Re-fetch elements.
-
+        for (int attempt = 0; attempt < 3 && actual == null; attempt++) {
+            try {
+                actual = getDriver().findElements(By.xpath(columnXpath))
+                        .stream()
+                        .map(element -> element.getText().trim())
+                        .toList();
+            } catch (StaleElementReferenceException e) {
+                // Table refreshed. Re-fetch elements.
+            }
         }
 
+        assertNotNull(actual, "Table kept refreshing, could not read column: " + columnXpath);
+        assertFalse(actual.isEmpty(), "No rows found for column: " + columnXpath);
+
+        List<String> expected = new ArrayList<>(actual);
+        expected.sort(descending ? Comparator.reverseOrder() : Comparator.naturalOrder());
+
+        assertEquals(actual, expected, "Column is not sorted: " + columnXpath);
     }
-
-    assertNotNull(actual, "Table kept refreshing, could not read column: " + columnXpath);
-
-    assertFalse(actual.isEmpty(), "No rows found for column: " + columnXpath);
-
-    List<String> expected = new ArrayList<>(actual);
-
-    expected.sort(descending ? Comparator.reverseOrder() : Comparator.naturalOrder());
-
-    assertEquals(actual, expected, "Column is not sorted: " + columnXpath);
-
-}
-
 
     @And("^Select AD (user|group)$")
     public void addADUser(String action) {

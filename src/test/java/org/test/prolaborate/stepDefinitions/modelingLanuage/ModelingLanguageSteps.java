@@ -76,6 +76,7 @@ public class ModelingLanguageSteps {
     @Then("Form Designer group {string} should be hidden")
     public void verifyFormDesignerGroupIsHidden(String groupName) {
         waitForAppReady();
+        waitForCommonLoader();
 
         List<WebElement> groupNameInputs = getDriver().findElements(
                 By.cssSelector("input[data-test^='mdgprofile-group-name-input-']")
@@ -290,6 +291,7 @@ public class ModelingLanguageSteps {
     @Then("Only Basic Attributes group should have its delete button disabled")
     public void verifyAttributeGroupDeleteButtons() {
         waitForAppReady();
+        waitForCommonLoader();
 
         List<WebElement> groupNameInputs = getDriver().findElements(
                 By.xpath("//tr[.//input[contains(@data-test,'mdgprofile-group-name-input')]]"));
@@ -1064,30 +1066,23 @@ public class ModelingLanguageSteps {
 
     @Then("^User validates the following relationships in Traceability panel$")
     public void validateTraceabilityPanelRelationships(DataTable dataTable) {
+        waitForAppReady();
+        waitForCommonLoader();
 
-        List<Map<String, String>> relationships =
-                dataTable.asMaps(String.class, String.class);
+        List<Map<String, String>> relationships = dataTable.asMaps(String.class, String.class);
 
-        WebElement traceabilityPanel =
-                getDriver().findElement(By.cssSelector("app-property-traceability-section"));
+        WebElement traceabilityPanel = getDriver().findElement(By.cssSelector("app-property-traceability-section"));
 
-        assertTrue(traceabilityPanel.isDisplayed(),
-                "Traceability panel is not displayed");
+        assertTrue(traceabilityPanel.isDisplayed(), "Traceability panel is not displayed");
 
-        assertEquals(
-                traceabilityPanel.findElement(By.cssSelector("h4"))
-                        .getText().trim(),
+        assertEquals(traceabilityPanel.findElement(By.cssSelector("h4")).getText().trim(),
                 "Traceability",
                 "Traceability heading mismatch"
         );
 
-        List<WebElement> rows =
-                traceabilityPanel.findElements(
-                        By.cssSelector(".traceability table tr")
-                );
+        List<WebElement> rows = traceabilityPanel.findElements(By.cssSelector(".traceability table tr"));
 
-        assertFalse(rows.isEmpty(),
-                "No traceability relationships found in panel");
+        assertFalse(rows.isEmpty(), "No traceability relationships found in panel");
 
         for (Map<String, String> relationship : relationships) {
 
@@ -1129,6 +1124,8 @@ public class ModelingLanguageSteps {
 
     @Then("^User should see \"([^\"]*)\" message in Traceability panel$")
     public void validateNoTraceabilityMessage(String expectedMessage) {
+        waitForAppReady();
+        waitForCommonLoader();
 
         WebElement traceabilityPanel =
                 getDriver().findElement(By.cssSelector("app-property-traceability-section"));
@@ -1415,6 +1412,7 @@ public class ModelingLanguageSteps {
     @Then("User validates element icons in connector {string}")
     public void validateElementIconsInConnector(String connectorName, DataTable dataTable) {
 
+        waitForLoaderWithin(By.xpath("//app-property-window"));
         List<Map<String, String>> elements = dataTable.asMaps(String.class, String.class);
 
         for (Map<String, String> element : elements) {
@@ -1430,18 +1428,15 @@ public class ModelingLanguageSteps {
 
             WebElement row = waitUntilVisible(rowLocator);
 
-            List<WebElement> icons =
-                    row.findElements(By.cssSelector("td i.pbicon"));
+            List<WebElement> icons = row.findElements(By.cssSelector("td i.pbicon"));
 
             if (expectedIcon) {
 
-                assertFalse(icons.isEmpty(),
-                        "Icon is missing for element: " + elementName);
+                assertFalse(icons.isEmpty(), "Icon is missing for element: " + elementName);
 
                 WebElement icon = icons.get(0);
 
-                assertTrue(icon.isDisplayed(),
-                        "Icon is not displayed for element: " + elementName);
+                assertTrue(icon.isDisplayed(), "Icon is not displayed for element: " + elementName);
 
                 String expectedIconClass = "pbicon-UML_" + baseType;
                 String actualIconClass = icon.getAttribute("class");
@@ -1452,8 +1447,7 @@ public class ModelingLanguageSteps {
                                 + ". Expected: " + expectedIconClass
                                 + ", Actual: " + actualIconClass);
             } else {
-                assertTrue(icons.isEmpty(),
-                        "Icon should not be displayed for element: " + elementName);
+                assertTrue(icons.isEmpty(), "Icon should not be displayed for element: " + elementName);
             }
         }
     }
@@ -1500,6 +1494,7 @@ public class ModelingLanguageSteps {
     @Then("Following From Designer Groups should be shown:")
     public void followingFromDesignerGroupsShouldBeShown(DataTable dataTable) {
         waitForAppReady();
+        waitForCommonLoader();
 
         List<String> expectedGroup = dataTable.asList(String.class);
 

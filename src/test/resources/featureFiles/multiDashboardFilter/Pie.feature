@@ -138,6 +138,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		Then Stereotype "ProlTask" should be selected by default in the Filter Panel
 		And  User click "Apply" button
@@ -726,6 +727,7 @@ Feature: Multi Dashboard Filters
 		Then Chart should render based on following "Module1"
 		And  Sign out the user
 		And  Login as "registereduser@mail.com"
+		And  User wait for widget fully loaded
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
 		Then Applied filter chip 1 should display "demo Includes 2"
 		Then Chart should render based on following "ProlTask1,ProlTask2"
@@ -806,6 +808,7 @@ Feature: Multi Dashboard Filters
 		And  User select from dropdown "1"
 		And  User open Value dropdown
 		And  User click "Apply" button
+		And  User wait for widget fully loaded
 		Then Applied filter chips should show label name
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
@@ -900,6 +903,7 @@ Feature: Multi Dashboard Filters
 		And  User click the applied filter chip edit icon
 		And  User click remove icon of filter block 1
 		And  User click "Apply" button
+		And  User wait for widget fully loaded
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
 		Then Applied filter chip 1 should display "Name Equals ProlTask1"
 
@@ -939,6 +943,7 @@ Feature: Multi Dashboard Filters
 		And  Select a Condition "Equals"
 		And  Enter the Filter Value in add filter model window "ProlTask1"
 		And  User click "Apply" button
+		And  User wait for widget fully loaded
 		And  User clicks "ProlTask1" in "pie" chart
 		Then Applied filter chips should show stereotype "Stereotype: ProlTask"
 		Then Applied filter chip 1 should display "demo Includes 2"
@@ -1442,6 +1447,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"

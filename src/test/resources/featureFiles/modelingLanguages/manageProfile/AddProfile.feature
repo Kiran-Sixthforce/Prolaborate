@@ -83,6 +83,7 @@ Feature: Manage Profiles Testcases - Add Profile
 		Then Attributes page should contain only
 			| Basic Attributes |
 			| Other Attributes |
+			| Children         |
 
 	@TC08 @TC09
 	Scenario: Check if the user is able to add a Profile with Attributes of Base Stereotype excluded
@@ -110,6 +111,7 @@ Feature: Manage Profiles Testcases - Add Profile
 		Then Attributes page should contain only
 			| Basic Attributes |
 			| Other Attributes |
+			| Children         |
 
 	@TC12
 	Scenario: Check if the active User Groups are listed under "Assigned User Groups"

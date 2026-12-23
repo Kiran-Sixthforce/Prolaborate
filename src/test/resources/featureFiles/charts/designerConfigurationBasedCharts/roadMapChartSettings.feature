@@ -634,7 +634,8 @@ Feature: RoadMap chart Settings TestCases
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
-    Then Road map bar should not be clickable and not shown property window after click "TC23 Check if the RoadMap items are not clickable when the Click through Capability is set Off"
+		And  User clicks "Module1" in "road map" chart
+		Then Properties panel should be closed "Module1"
 
   @tag18
   Scenario: TC24 Check if the Group item on roadmap is not clicable even the Click Through Capability is set ON
@@ -678,7 +679,8 @@ Feature: RoadMap chart Settings TestCases
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
-    Then Road map bar of group item should not be clickable "TC24 Check if the Group item on roadmap is not clickable even the Click Through Capability is set ON"
+		And  User clicks "Module" in "road map" chart
+		Then Properties panel should be closed "Module"
 
   @tag19
   Scenario: TC25 Check if the Expand Parent is kept NO, the chart will render with groups opened
@@ -1179,10 +1181,6 @@ Feature: RoadMap chart Settings TestCases
     And User expand the "Application Repository"
     And User expand the "ApplicationComponents"
     And User select "Genesys" from source selection
-    # Designer Configuration
-    # Time Intervals
-    And  User open "DATE FORMAT *" dropdown 1 in designer configuration level 0
-    And User select from dropdown "dd-MM-yyyy"
     # Start Date
     And  User open "START DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Go Live Date"
@@ -1261,10 +1259,6 @@ Feature: RoadMap chart Settings TestCases
     And User expand the "Application Repository"
     And User expand the "ApplicationComponents"
     And User select "Genesys" from source selection
-    # Designer Configuration
-    # Time Intervals
-    And  User open "DATE FORMAT *" dropdown 1 in designer configuration level 0
-    And User select from dropdown "dd-MM-yyyy"
     # Start Date
     And  User open "START DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Go Live Date"
@@ -1380,10 +1374,6 @@ Feature: RoadMap chart Settings TestCases
     And User expand the "Application Repository"
     And User expand the "ApplicationComponents"
     And User select "Genesys" from source selection
-    # Designer Configuration
-    # Time Intervals
-    And  User open "DATE FORMAT *" dropdown 1 in designer configuration level 0
-    And User select from dropdown "dd-MM-yyyy"
     # Start Date
     And  User open "START DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Go Live Date"
@@ -1420,10 +1410,6 @@ Feature: RoadMap chart Settings TestCases
     And User expand the "Application Repository"
     And User expand the "ApplicationComponents"
     And User select "Genesys" from source selection
-    # Designer Configuration
-    # Time Intervals
-#    And  User open "DATE FORMAT *" dropdown 1 in designer configuration level 0
-#    And User select from dropdown "dd-MM-yyyy"
     # Start Date
     And  User open "START DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Go Live Date"
@@ -1539,10 +1525,6 @@ Feature: RoadMap chart Settings TestCases
     And User expand the "Application Repository"
     And User expand the "ApplicationComponents"
     And User select "Genesys" from source selection
-    # Designer Configuration
-    # Time Intervals
-#    And  User open "DATE FORMAT *" dropdown 1 in designer configuration level 0
-#    And User select from dropdown "dd-MM-yyyy"
     # Start Date
     And  User open "START DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Go Live Date"
@@ -1590,10 +1572,6 @@ Feature: RoadMap chart Settings TestCases
     And User expand the "Application Repository"
     And User expand the "ApplicationComponents"
     And User select "Genesys" from source selection
-    # Designer Configuration
-    # Time Intervals
-    And  User open "DATE FORMAT *" dropdown 1 in designer configuration level 0
-    And User select from dropdown "dd-MM-yyyy"
     # Start Date
     And  User open "START DATE *" dropdown 2 in designer configuration level 0
     And User select from dropdown "Go Live Date"
@@ -1620,9 +1598,3 @@ Feature: RoadMap chart Settings TestCases
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
     Then Milestone should not be shown in road map chart "TC48 Check if we can remove any of the milestone from the chart"
-
-
-
-
-
-

@@ -12,7 +12,6 @@ import java.util.List;
 import static org.testng.Assert.assertEquals;
 import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.ActionUtils.mouseHover;
 import static prolaborate.utils.WaitUtils.sleep;
 import static prolaborate.utils.WaitUtils.waitForCommonLoader;
 
@@ -20,17 +19,6 @@ public class SingleAccessSteps extends BaseSteps {
 
     public static List<String> artifacts = null;
 
-
-    @Then("Validate single access help icon mouseover text {string}")
-    public void validateSingleAccessHelpIconMouseoverTextMessageRow(String testCase) {
-        waitForCommonLoader();
-        System.out.println(testCase);
-        WebElement helpIconOfCustomizedAccess = getDriver().findElement(By.xpath("//label[text()='Single Access']//following::app-helpicon"));
-        mouseHover(helpIconOfCustomizedAccess);
-        String tooltipMessage = getDriver().findElement(By.xpath("//ngb-tooltip-window")).getText();
-        System.out.println(tooltipMessage);
-        assertEquals(tooltipMessage, "Single access for everyone in the repository");
-    }
 
     @Then("Validate select field shown all access by default {string}")
     public void validate_select_field_shown_all_access_by_default_row(String testCase) {

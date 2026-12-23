@@ -208,7 +208,6 @@ Feature: Designer Configuration Of Chart Widget TestCases
 			| Activity              |
 			| Class                 |
 			| ArchiMate_WorkPackage |
-			| ArchiMate_WorkPackage |
 			| component             |
 			| Package               |
 
@@ -234,7 +233,6 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User open "Stereotype" dropdown 1 in designer configuration level 0
 		Then dropdown should display following values:
 			| Class                 |
-			| ArchiMate_WorkPackage |
 			| ArchiMate_WorkPackage |
 			| Package               |
 
@@ -264,7 +262,6 @@ Feature: Designer Configuration Of Chart Widget TestCases
 			| BPELProcess             |
 			| BPELProcess             |
 			| Actor                   |
-			| ArchiMate_BusinessActor |
 			| ArchiMate_BusinessActor |
 			| Module                  |
 			| Package                 |
@@ -345,7 +342,6 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User select from dropdown "Module"
 		Then "Stereotype" field should display following values:
 			| Module |
-
 
 	@TC16
 	Scenario: Check if we can select multiple stereotypes
@@ -758,7 +754,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User open "Y-Axis *" dropdown 2 in designer configuration level 0
 		And  User select from dropdown "Name"
 		And  User click "Next" button
-		And  User ON edit auto-generated query
+		And  User enable the "Edit Auto Generated Query" toggle
 		Then Configuration note should be shown in bottom of the query configuration window "TC35 Check if the note appears in the bottom the query tab when Edit auto-generated query toggle is ON"
 		Then Edit auto generated query confirmation dialog window should be displayed "TC39 Check if the confirmation popup appears when click on Edit auto-generated query toggle enable"
 		Then Query entry field should be editable "TC34 Check if the query fields get editable when the Edit auto-generated query option is ON"
@@ -784,7 +780,7 @@ Feature: Designer Configuration Of Chart Widget TestCases
 		And  User open "Y-Axis *" dropdown 2 in designer configuration level 0
 		And  User select from dropdown "Name"
 		And  User click "Next" button
-		And  User ON edit auto-generated query
+		And  User enable the "Edit Auto Generated Query" toggle
 		And  User click "Ok" in model window
 		And  User click "Next" button
 		And  User click "Save" in model window

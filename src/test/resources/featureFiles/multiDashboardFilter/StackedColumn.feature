@@ -79,6 +79,7 @@ Feature: Multi Dashboard Filters
 		And  User click "Next" button
 		And  User click "Save" in model window
 		And  User click "Save" button
+		And  User wait for widget fully loaded
 		And  User click "Filters" button
 		And  User click "Add Filter (1/15)" button
 		And  Select a Property Name in add filter model window "Name"
@@ -768,6 +769,7 @@ Feature: Multi Dashboard Filters
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
 		And  User open "testDashboard" from the "Dashboards" table
+		And  User wait for widget fully loaded
 		Then Applied filter chips should show label name
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
@@ -835,6 +837,7 @@ Feature: Multi Dashboard Filters
 		And  User click on burger menu
 		And  User click on the "Dashboards" option under Repository Configuration
 		And  User open "testDashboard" from the "Dashboards" table
+		And  User wait for widget fully loaded
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
 		Then Chart should render based on following "Module1"
@@ -932,6 +935,7 @@ Feature: Multi Dashboard Filters
 		And  User select from dropdown "1"
 		And  User open Value dropdown
 		And  User click "Apply" button
+		And  User wait for widget fully loaded
 		Then Applied filter chips should show label name
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
@@ -979,6 +983,7 @@ Feature: Multi Dashboard Filters
 		And  User open Value dropdown
 		And  User click "Apply" button
 		And  User click "View" on the "Widget1" widget toolbar
+		And  User wait for widget fully loaded
 		Then Applied filter chips should show stereotype "Stereotype: Module"
 		Then Applied filter chip 1 should display "demo Includes 1"
 		And  User click the applied filter chip edit icon
