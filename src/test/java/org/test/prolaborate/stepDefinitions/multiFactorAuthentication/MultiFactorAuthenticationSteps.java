@@ -3,11 +3,12 @@ package org.test.prolaborate.stepDefinitions.multiFactorAuthentication;
 import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
-import org.openqa.selenium.*;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 import org.test.prolaborate.stepDefinitions.common.MFASteps;
 import prolaborate.utils.ConfigReader;
-import prolaborate.utils.*;
+import prolaborate.utils.TableUtil;
 
 import java.awt.*;
 import java.awt.datatransfer.DataFlavor;

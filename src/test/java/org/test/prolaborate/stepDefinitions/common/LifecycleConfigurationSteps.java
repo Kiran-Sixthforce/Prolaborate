@@ -24,7 +24,6 @@ public class LifecycleConfigurationSteps extends BaseSteps {
         List<WebElement> lifeCycleNames = getDriver().findElements(By.xpath("//app-reactiveforminput[@controlname='lifecycleName']/input"));
         List<WebElement> lifeCycleColors = getDriver().findElements(By.xpath("//input[@class='color-pick']"));
 
-        // Safety check (important)
         if (lifeCycleNames.size() != lifeCycleColors.size()) {
             throw new RuntimeException("Mismatch between lifecycle names and colors");
         }

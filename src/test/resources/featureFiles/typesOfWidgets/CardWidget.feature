@@ -138,7 +138,9 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User expand the "Enterprise Architecture Model"
     And  User select "LifeCycleRoadMap" from source selection
     And  User select "Charts1" from source selection
-    Then Selected item should be shown in selected source field "LifeCycleRoadMap,Charts1" "TC008 Check if the selected source is shown under selected source"
+		Then Only the following artifacts should be shown in the selected item section
+			| LifeCycleRoadMap |
+			| Charts1 |
 
   @TC23
   Scenario: TC23 Check whether Selected Packages are displayed with recursive on Selected Source when Packages are selected using Select All Levels
@@ -319,7 +321,6 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Feature"
     And  User open "Stereotype" dropdown 1 in designer configuration level 0
-    Then Filter by property dropdown filed should be shown "TC38 Check whether Filter by Property is displayed under Designer Configuration Tab"
     And  User open "Filter by Property" dropdown 1 in designer configuration level 0
     Then Dropdown should shown "Basic Properties,Tagged Values"
     And  User select from dropdown "Basic Properties"
@@ -370,7 +371,9 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User open "Filter by Property" dropdown 2 in designer configuration level 0
     And  User select from dropdown "Name"
     And  User open "Filter by Property" dropdown 3 in designer configuration level 0
-    Then Filter by property condition drop down should be shown all conditions "TC43 Check whether Condition Dropdown box lists IN or NOT IN options"
+		Then dropdown should display following values:
+			| IN     |
+			| NOT IN |
 
   @TC44 @TC45
   Scenario: TC45 Check whether user can add multiple values manually based on Filter
@@ -383,13 +386,20 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click on "Cards" widget
     And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
-    And  User open "Stereotype" dropdown 1 in designer configuration level 0
-    And  User select from dropdown "BusinessActor"
     And  User open "Filter by Property" dropdown 1 in designer configuration level 0
     And  User select from dropdown "Basic Properties"
     And  User open "Filter by Property" dropdown 2 in designer configuration level 0
     And  User select from dropdown "Name"
-    Then Filter value field should be accepts multiple input values "TC44 TC45 Check whether user can add multiple values manually based on Filter"
+		And  User enter filter value for filter by property level 1 "testing1"
+		And  User do keyboard action "ENTER"
+		And  User enter filter value for filter by property level 1 "testing2"
+		And  User do keyboard action "ENTER"
+		And  User click "Next" button
+		And  User click "Next" button
+		And  User click "Save" in model window
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Save" button
+		Then Card widget should render "2"
 
   @TC47
   Scenario: TC47 Check whether proper validation is shown when hovered on grey out Search dropdown, Condition & Filter values
@@ -463,7 +473,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-    Then Validate card widget should render Properly "12" "TC53 TC172 Check whether Count is rendered in Card when configured using count option"
+    Then Card widget should render "12"
 
   @TC54
   Scenario: TC54 Check whether Count is rendered in Card based on no. of Elements Filtered
@@ -487,7 +497,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-    Then Validate card widget should render Properly "2" "TC54 Check whether Count is rendered in Card based on no. of Elements Filtered"
+    Then Card widget should render "2"
 
   @TC56 @TC57 @TC58 @TC59 @TC60 @TC61 @TC62
   Scenario: Validating Sum option under Display Results Based On
@@ -567,7 +577,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-    Then Validate card widget should render Properly "5" "TC64 Check whether proper sum of All Tagged values is rendered in Card"
+    Then Card widget should render "5"
 
   @TC82
   Scenario: TC82 Check whether Card Title input Field is displayed when switched to Query Tab
@@ -653,7 +663,7 @@ Feature: Prolaborate --- Card_Widget Testing
     And  User select from dropdown "BusinessActor"
     And  User click "Next" button
     And  User click "Set Placeholder Values" button
-    Then Stereotype field shown selected stereotype in Lifecycle Road Map designer configuration "BusinessActor" "TC95 To check whether user is able to view List of Place Holder Names & Value list when clicked"
+    Then Stereotype field shown selected stereotype in Lifecycle Road Map designer configuration "BusinessActor"
 
   @TC96
   Scenario: TC96 To check whether sample query is displayed under Note
@@ -812,7 +822,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-    Then Validate card widget should render Properly "517" "TC104 Check whether custom query based on count display proper value in Card"
+    Then Card widget should render "517"
 
   @TC116
   Scenario: TC116 Check whether proper validation is shown when invalid query is given
@@ -977,7 +987,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-    Then Validate card widget should render Properly "$3" "TC130 TC137 To Check whether selected symbol should be displayed in Card Widget"
+    Then Card widget should render "$3"
 
   @TC135
   Scenario: TC135 Check whether Suffix should be displayed by default when Symbol is clicked as Percentage
@@ -1031,7 +1041,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-    Then Validate card widget should render Properly "3$" "TC138 Check whether selected symbol in Suffix Format should be displayed in Card Widget when Suffix is selected"
+    Then Card widget should render "3$"
 
   @TC139 @TC147 @TC155
   Scenario: Validating Title Format, Data Format, Definition Format
@@ -1336,7 +1346,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "Next" button
     And  User click "Next" button
     And  User click "Refresh Card Preview" button
-    Then Validate card widget should render Properly "12" "TC165 Check whether Card Settings Configuration is displayed on Card Preview when Clicked on Refresh Chart Preview"
+    Then Card widget should render "12"
     Then Validate card widget preview title should render Properly with selected font family "Arial" "TC166 Check whether Card Title is Displayed in Card Preview Display"
 
   @TC167 @TC168
@@ -1357,11 +1367,11 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User open Prefix/Suffix dropdown
     And  User select from dropdown "Prefix"
     And  User click "Refresh Card Preview" button
-    Then Validate card widget should render Properly "$12" "TC167 Check whether selected Symbol is Displayed in Card Preview Display"
+    Then Card widget should render "$12"
     And  User open Prefix/Suffix dropdown
     And  User select from dropdown "Suffix"
     And  User click "Refresh Card Preview" button
-    Then Validate card widget should render Properly "12$" "TC168 Check whether Symbol based on Prefix/ Suffix Position is Displayed in Card Preview Display"
+    Then Card widget should render "12$"
 
   @TC169
   Scenario: TC169 Check whether configured Title Format with Font, Size & Colour is displayed in Card Preview Display
@@ -1452,7 +1462,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     Then Validate card widget should render Properly with title "Test" "TC174 Check whether Card Widget is displayed based onCard Setting Configuration"
-    Then Validate card widget should render Properly "3" "TC174 Check whether Card Widget is displayed based onCard Setting Configuration"
+    Then Card widget should render "3"
     Then Validate card widget should render Properly with Definition "Automation" "TC174 Check whether Card Widget is displayed based onCard Setting Configuration"
 
   @TC175
@@ -1575,7 +1585,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User click "CopyIcon" icon
     And  Sign out the user
     And  Get copy url link
-    Then Validate card widget should render Properly "3" "TC180 Check whether Card Widget can be shared through Public Link using Share icon"
+    Then Card widget should render "3"
 
   @TC181
   Scenario: TC181 Check whether Card Widget can be shared through Private Link using Share icon
@@ -1611,7 +1621,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  Sign out the user
     And  Get copy url link
     And  Login as "registereduser@mail.com"
-    Then Validate card widget should render Properly "3" "TC180 Check whether Card Widget can be shared through Public Link using Share icon"
+    Then Card widget should render "3"
 
   @TC197
   Scenario: TC197 Check whether user is able to View Card Widget in View Mode
@@ -1633,7 +1643,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
-    Then Validate card widget should render Properly "3" "TC197 Check whether user is able to View Card Widget in View Mode"
+    Then Card widget should render "3"
 
   @TC199
   Scenario: TC199 Check whether Respective Icon (Refresh, Discussion and Share) should Function working fine in View mode of card widget
@@ -1655,7 +1665,7 @@ select name, author as Owner, object_type, stereotype as series , ea_guid as cla
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
     And  User click "View" on the "Widget1" widget toolbar
-    Then Validate card widget should render Properly "3" "TC197 Check whether user is able to View Card Widget in View Mode"
+    Then Card widget should render "3"
     Then Validate Refresh button should working properly for widget "TC199 Check whether Respective Icon (Refresh, Discussion and Share) should Function working fine in View mode of card widget"
     And  User click "Share" button
     Then Validate Share form should be displayed "TC199 Check whether Respective Icon (Refresh, Discussion and Share) should Function working fine in View mode of card widget"
@@ -1807,7 +1817,7 @@ select  CONVERT(COUNT(*), CHAR) as cards from t_object where Object_Type = 'clas
     And  User click "Save" in model window
     And  User enter "testDashboard" into "Name *"
     And  User click "Save" button
-    Then Validate card widget should render Properly "3" "TC211 Check whetherAD/AD Group user is able to create Card Widget"
+    Then Card widget should render "3"
 
   @Card_Widget_TC146
   Scenario: TC212 Check whether Card Widget can be configured with all type of widget in Dashboard

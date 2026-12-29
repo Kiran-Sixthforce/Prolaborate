@@ -1704,7 +1704,7 @@ Feature: User Group Management Scenarios
 		And  User enter "testUserGroup1" into "Name *"
 		And  User click "Save" button
 		And  User click filter icon of Group Name column
-		Then Validate input field dialog window should be displayed "Verify that input text field dialog window displayed when click filter icon of Group Name header"
+		Then Validate input field dialog window should be displayed
 		Then Validate user should able to remove the typed text in group name filter input field by remove icon "Remove icon Available & remove the selection"
 
 	@TC167

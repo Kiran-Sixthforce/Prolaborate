@@ -23,7 +23,6 @@ import static prolaborate.base.BaseClass.getTitle;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.scroll;
 import static prolaborate.utils.WaitUtils.*;
-import static prolaborate.utils.WaitUtils.waitForAppReady;
 
 public class WidgetConfigurationSteps extends BaseSteps {
 

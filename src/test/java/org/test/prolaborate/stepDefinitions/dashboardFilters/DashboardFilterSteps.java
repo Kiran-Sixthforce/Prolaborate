@@ -4,17 +4,17 @@ import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.NonNull;
-import org.openqa.selenium.*;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
 import org.test.prolaborate.base.BaseSteps;
 import org.test.prolaborate.stepDefinitions.common.ChartSteps;
 
 import java.util.*;
-import java.util.List;
 
 import static java.util.Collections.sort;
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.ActionUtils.*;
+import static prolaborate.utils.ActionUtils.mouseHover;
 import static prolaborate.utils.WaitUtils.*;
 
 public class DashboardFilterSteps extends BaseSteps {

@@ -1,12 +1,10 @@
 package org.test.prolaborate.stepDefinitions.common;
 
-import io.cucumber.java.PendingException;
 import io.cucumber.java.en.And;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.Color;
 import org.test.prolaborate.base.BaseSteps;
 import prolaborate.utils.ActionUtils;
-import prolaborate.utils.WaitUtils;
 
 import java.util.List;
 

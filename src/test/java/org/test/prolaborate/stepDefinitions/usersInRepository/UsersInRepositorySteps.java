@@ -16,7 +16,9 @@ import prolaborate.utils.ConfigReader;
 import prolaborate.utils.TableUtil;
 import prolaborate.utils.WaitUtils;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 

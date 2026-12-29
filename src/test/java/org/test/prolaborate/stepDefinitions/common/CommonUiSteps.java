@@ -15,7 +15,10 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.test.prolaborate.base.BaseSteps;
 import prolaborate.core.driver.DriverFactory;
-import prolaborate.pages.components.*;
+import prolaborate.pages.components.Card;
+import prolaborate.pages.components.Dropdown;
+import prolaborate.pages.components.RadioButton;
+import prolaborate.pages.components.Toggle;
 import prolaborate.utils.*;
 
 import java.awt.*;
@@ -1326,6 +1329,7 @@ public class CommonUiSteps extends BaseSteps {
     @Then("^\"([^\"]*)\" toggle should be (ON|OFF)$")
     public void toggleShouldBeInExpectedState(String toggleName, String expectedState) {
         waitForAppReady();
+        waitForCommonLoader();
 
         String toggleId = getToggleId(toggleName);
         boolean selected = waitUntilVisible(By.id(toggleId)).isSelected();
@@ -1411,11 +1415,9 @@ public class CommonUiSteps extends BaseSteps {
     public void confirmationPopupShouldBe(String expectedState) {
         boolean isPopupDisplayed = getDriver().findElements(By.xpath("//ngb-modal-window//app-confirmdialog")).stream().anyMatch(WebElement::isDisplayed);
         if (expectedState.equalsIgnoreCase("hidden")) {
-            assertFalse(isPopupDisplayed, "Delete confirmation popup is shown, but it should not be shown\n--->TestCase Fail<---");
-            System.out.println("Delete confirmation popup is not shown\n--->TestCase Pass<---");
+            assertFalse(isPopupDisplayed, "Confirmation popup is shown, but it should not be shown");
         } else {
-            assertTrue(isPopupDisplayed, "Delete confirmation popup is not shown\n--->TestCase Fail<---");
-            System.out.println("Delete confirmation popup is shown\n--->TestCase Pass<---");
+            assertTrue(isPopupDisplayed, "Confirmation popup is not shown\n--->TestCase Fail<---");
         }
     }
 
@@ -1451,6 +1453,20 @@ public class CommonUiSteps extends BaseSteps {
                 dialog.getText().contains(expectedText),
                 "Expected text not found in delete confirmation popup: " + expectedText
         );
+    }
+
+    @Then("Confirmation popup should contain close icon")
+    public void confirmationPopupShouldContainCloseIcon() {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<WebElement> buttons = getDriver().findElements(By.xpath(
+                "//ngb-modal-window//app-confirmdialog//button[@class='btn-close']"));
+
+        boolean isVisible = buttons.stream().anyMatch(WebElement::isDisplayed);
+
+        assertTrue(isVisible, "Close Icon is visible \n ---> TestCase Fail");
     }
 
     @Then("User validates the {string} table")
@@ -2158,12 +2174,12 @@ public class CommonUiSteps extends BaseSteps {
     }
 
     @And("User click Diagram object {string}")
-    public void userClickDiagramObject(String arg0) {
+    public void userClickDiagramObject(String name) {
         waitForAppReady();
         waitForCommonLoader();
 
-        waitUntilVisible(By.cssSelector("app-diagram-view div[aria-label='ProlTask1']"));
-        waitForClickable(By.cssSelector("app-diagram-view div[aria-label='ProlTask1']")).click();
+        waitUntilVisible(By.cssSelector("app-diagram-view div[aria-label='"+name+"']"));
+        waitForClickable(By.cssSelector("app-diagram-view div[aria-label='"+name+"']")).click();
     }
 
     @Then("{string} toggle state label should be {string}")
@@ -2179,5 +2195,113 @@ public class CommonUiSteps extends BaseSteps {
                 .trim();
 
         assertEquals(actualStateLabel, expectedStateLabel);
+    }
+
+    private List<String> getDropdownValues() {
+
+        WaitUtils.waitUntilVisible(By.xpath("//ng-dropdown-panel//span"));
+
+        List<WebElement> elements = getDriver().findElements(By.xpath("//ng-dropdown-panel//span"));
+        return elements.stream()
+                .map(WebElement::getText)
+                .map(String::trim)
+                .toList();
+    }
+
+    private void validateDropdownValues(List<String> expectedValues) {
+
+        List<String> actualValues = new ArrayList<>(getDropdownValues());
+
+        actualValues.sort(String.CASE_INSENSITIVE_ORDER);
+        expectedValues.sort(String.CASE_INSENSITIVE_ORDER);
+
+        assertEquals(
+                String.join("\n", actualValues).toLowerCase(Locale.ROOT),
+                String.join("\n", expectedValues).toLowerCase(Locale.ROOT),
+                "Dropdown values are not matching");
+    }
+
+    @Then("{string} dropdown should list")
+    public void dropdownShouldList(String dropdownName, @NonNull DataTable table) {
+        sleep();
+        System.out.println("DropDown : " + dropdownName);
+        List<String> expectedValues = new ArrayList<>(table.asList());
+        validateDropdownValues(expectedValues);
+    }
+
+    @Then("Dropdown should shown {string}")
+    public void dropdownShouldShown(String expectedValues) {
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<String> expected = Arrays.stream(expectedValues.split(","))
+                .map(String::trim)
+                .sorted()
+                .toList();
+
+        By dropdownList = By.xpath("//ng-dropdown-panel//*[@role='option']");
+
+        List<WebElement> values = getDriver().findElements(dropdownList);
+
+        List<String> actual = values.stream()
+                .map(e -> e.getText().trim())
+                .sorted()
+                .toList();
+
+        assertEquals(actual, expected, "Dropdown values mismatch");
+    }
+
+    @Then("Dropdown should contain {string}")
+    public void dropdownShouldContain(String expectedValues) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<String> expected = Arrays.stream(expectedValues.split(","))
+                .map(String::trim)
+                .toList();
+
+        By dropdownList = By.xpath(
+                "//ng-dropdown-panel//*[@role='option']"
+                        + " | //div[contains(@class,'dropdown-menu') "
+                        + "and contains(@class,'show')]"
+                        + "//a[contains(@class,'dropdown-item')]"
+        );
+
+        List<String> actual = getDriver().findElements(dropdownList)
+                .stream()
+                .map(e -> e.getText().trim())
+                .toList();
+
+        assertTrue(
+                actual.containsAll(expected),
+                "Dropdown values not found. Expected: "
+                        + expected + " Actual: " + actual
+        );
+    }
+
+    @Then("Dropdown should not contain {string}")
+    public void dropdownShouldNotContain(String unexpectedValues) {
+
+        waitForAppReady();
+        waitForCommonLoader();
+
+        List<String> unexpected = Arrays.stream(unexpectedValues.split(","))
+                .map(String::trim)
+                .toList();
+
+        By dropdownList = By.xpath("//ng-dropdown-panel//*[@role='option'] | //a[contains(@data-test,'-action-')]");
+
+        List<String> actual = getDriver().findElements(dropdownList)
+                .stream()
+                .map(e -> e.getText().trim())
+                .toList();
+
+        for (String value : unexpected) {
+            assertFalse(
+                    actual.contains(value),
+                    "Dropdown should not contain '" + value + "'. Actual values: " + actual
+            );
+        }
     }
 }
