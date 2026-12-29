@@ -952,7 +952,7 @@ Feature: UserGroup - Repository level TestCase
 		And  User enter "testUserGroup1" into "Name *"
 		And  User click "Save" button
 		And  User click filter icon of Group Name column
-		Then Validate input field dialog window should be displayed "Verify that input text field dialog window displayed when click filter icon of Group Name header"
+		Then Validate input field dialog window should be displayed
 
 #	@TC107
 #	Scenario: Validating Status column filter
