@@ -15,7 +15,6 @@ import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.ActionUtils.scroll;
 import static prolaborate.utils.WaitUtils.*;
-import static prolaborate.utils.WaitUtils.waitForClickable;
 
 public class UserGroupSteps extends BaseSteps {
     public static List<String> groupName = null;

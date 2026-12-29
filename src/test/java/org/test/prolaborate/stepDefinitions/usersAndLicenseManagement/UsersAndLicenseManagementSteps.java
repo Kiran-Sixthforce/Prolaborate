@@ -1,6 +1,5 @@
 package org.test.prolaborate.stepDefinitions.usersAndLicenseManagement;
 
-import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -11,7 +10,6 @@ import prolaborate.utils.TableUtil;
 import java.util.ArrayList;
 import java.util.List;
 
-import static java.util.Collections.sort;
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;

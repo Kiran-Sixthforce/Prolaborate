@@ -1,5 +1,6 @@
 package org.test.prolaborate.hooks;
 
+import com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter;
 import io.cucumber.java.After;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
@@ -9,8 +10,6 @@ import prolaborate.core.db.DatabaseFactory;
 import prolaborate.core.db.DatabaseService;
 import prolaborate.utils.ConfigReader;
 import prolaborate.utils.FeatureUtil;
-
-import com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter;
 
 import java.util.List;
 

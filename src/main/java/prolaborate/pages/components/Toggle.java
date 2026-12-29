@@ -4,6 +4,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public enum Toggle {
+    MDG_BASED_REPORT("MDG Based Report", "true"),
     CHART_LEGEND("Chart Legend", "chartLegend"),
     CHART_INFO_ON_HOVER("Chart Info On Hover", "chartInfoOnHover"),
     CHART_LEGEND_ELLIPSIS("Chart Legend Ellipsis", "chartLegendEllipsis"),

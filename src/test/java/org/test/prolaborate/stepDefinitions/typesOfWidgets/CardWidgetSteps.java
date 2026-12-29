@@ -356,15 +356,14 @@ public class CardWidgetSteps extends BaseSteps  {
         System.out.println("option radio button selected\n---> TestCase Pass");
     }
 
-    @Then("Validate card widget should render Properly {string} {string}")
-    public void validateCardWidgetShouldRenderProperly(String expected, String testCase) {
+    @Then("Card widget should render {string}")
+    public void validateCardWidgetShouldRender(String expected) {
         waitForAppReady();
         waitForCommonLoader();
-        System.out.println(testCase);
+
         WebElement cardWidgetResult = getDriver().findElement(By.xpath("//app-card-widget//div[contains(@class,'preview-content')]"));
         String actual = cardWidgetResult.getText().replaceAll("\\s+", "").trim();
         assertEquals(actual, expected, "Card widget not properly render\nTestCase Fail");
-        System.out.println("Card widget properly render\n---> TestCase Pass");
     }
 
     @Then("^The type field and search field should be (enable|disable) state \"([^\"]*)\"$")

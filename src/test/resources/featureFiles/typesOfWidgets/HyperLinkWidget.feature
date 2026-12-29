@@ -54,16 +54,19 @@ Feature: HyperLink Widget Scenarios
 		And  User click on "Hyperlinks" widget
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "Hyperlinks" from repository browser
-		Then Verify only the "Hyperlinks" artifact is selected
+		Then Only the following artifacts should be shown in the selected item section
+			| Hyperlinks |
 
 		And  User expand the "Hyperlinks"
 		And  User expand the "DiagramPackage"
 		And  User select "Diagram2" from repository browser
-		Then Verify only the "Diagram2" artifact is selected
+		Then Only the following artifacts should be shown in the selected item section
+			| Diagram2 |
 
 		And  User expand the "ElementPackage"
 		And  User select "element3" from repository browser
-		Then Verify only the "element3" artifact is selected
+		Then Only the following artifacts should be shown in the selected item section
+			| element3 |
 
 	@TC09 @TC10
 	Scenario: Check if the find in Browser option in selected item locates the item on browser and user can remove the selected item

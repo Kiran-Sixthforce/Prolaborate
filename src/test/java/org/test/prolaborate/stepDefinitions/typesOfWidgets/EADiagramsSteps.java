@@ -1,16 +1,16 @@
 package org.test.prolaborate.stepDefinitions.typesOfWidgets;
 
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import java.util.ArrayList;
 import java.util.List;
-import static prolaborate.utils.WaitUtils.*;
+
 import static org.testng.Assert.*;
-import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
+import static prolaborate.utils.WaitUtils.*;
 
 public class EADiagramsSteps {
 
@@ -71,17 +71,23 @@ public class EADiagramsSteps {
     }
 
 
-    @Then("Verify only the {string} artifact is selected")
-    public void verifyOnlyTheArtifactIsSelected(String artifactName) {
-        List<WebElement> selectedItems = getDriver().findElements(
-                By.xpath("//label[normalize-space()='Selected Item']/../following-sibling::div//label[contains(@class,'badge-tag')]")
-        );
+    @Then("Only the following artifacts should be shown in the selected item section")
+    public void verifyOnlyTheArtifactIsSelected(DataTable table) {
 
-        assertEquals(selectedItems.size(), 1,
-                "More than one artifact is selected");
+        List<String> expected = table.asList();
 
-        assertEquals(selectedItems.get(0).getText().trim(), artifactName,
-                "Expected artifact is not selected");
+        By selectedItems = By.xpath(
+                "//label[normalize-space()='Selected Source' or normalize-space()='Selected Item']" +
+                        "/following::*[contains(@class,'badge-tag')]");
+
+        List<String> actual = getDriver().findElements(selectedItems)
+                .stream()
+                .map(WebElement::getText)
+                .map(String::trim)
+                .toList();
+
+        assertEquals(actual, expected);
+
     }
 
 
@@ -92,7 +98,7 @@ public class EADiagramsSteps {
         sleep(3000);
         List<WebElement> diagramImages = getDriver().findElements(By.xpath("//app-dashboard-view-ea-widgets//div[contains(@class,'diagram-image-container')]//img"));
 
-        assertTrue(!diagramImages.isEmpty(), "No diagram image found on dashboard");
+        assertFalse(diagramImages.isEmpty(), "No diagram image found on dashboard");
         assertTrue(diagramImages.size()==1 && diagramImages.stream().anyMatch(WebElement::isDisplayed), "Diagram image is not displayed on dashboard");
 
     }

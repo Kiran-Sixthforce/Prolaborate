@@ -4,17 +4,15 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.test.prolaborate.base.BaseSteps;
 import prolaborate.utils.WaitUtils;
 
 import java.util.List;
 
-import static org.testng.Assert.assertEquals;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.ActionUtils.*;
+import static prolaborate.utils.ActionUtils.leftClick;
+import static prolaborate.utils.ActionUtils.mouseHover;
 import static prolaborate.utils.WaitUtils.*;
 
 public class DashboardOverviewSteps extends BaseSteps {

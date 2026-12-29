@@ -2,7 +2,9 @@ package org.test.prolaborate.stepDefinitions.userGroupManagement;
 
 import io.cucumber.java.en.Then;
 import org.jspecify.annotations.NonNull;
-import org.openqa.selenium.*;
+import org.openqa.selenium.By;
+import org.openqa.selenium.ElementClickInterceptedException;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.Color;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.test.prolaborate.base.BaseSteps;
@@ -1314,16 +1316,16 @@ public class UserGroupManagementSteps extends BaseSteps {
         String[] expectedRepositories = selectedRepositories.split(",");
         String[] expectedDashboards = selectedEntity.split(",");
         List<WebElement> repositoryNames = getDriver().findElements(By.xpath("//ngb-modal-window//div[contains(@class,'table-body')]//label"));
-        for (int i = 0; i < repositoryNames.size(); i++) {
-            if (Arrays.asList(expectedRepositories).contains(repositoryNames.get(i).getText())) {
-                boolean selected = repositoryNames.get(i).findElement(By.xpath("./preceding-sibling::input")).isSelected();
+        for (WebElement repositoryName : repositoryNames) {
+            if (Arrays.asList(expectedRepositories).contains(repositoryName.getText())) {
+                boolean selected = repositoryName.findElement(By.xpath("./preceding-sibling::input")).isSelected();
                 assertTrue(selected, "Associated Repository is not selected\n--->TestCase Fail<---");
-                List<WebElement> dropdownField = repositoryNames.get(i).findElements(By.xpath("./ancestor::div[contains(@class,'row')]//ng-select//span[contains(@class,'select-option-label')]"));
+                List<WebElement> dropdownField = repositoryName.findElements(By.xpath("./ancestor::div[contains(@class,'row')]//ng-select//span[contains(@class,'select-option-label')]"));
                 for (WebElement selectedLabel : dropdownField) {
                     assertTrue(Arrays.asList(expectedDashboards).contains(selectedLabel.getText().trim()), "Selected Entity not shown\n--->TestCase Fail<---");
                 }
             } else {
-                boolean selected = repositoryNames.get(i).findElement(By.xpath("./preceding-sibling::input")).isSelected();
+                boolean selected = repositoryName.findElement(By.xpath("./preceding-sibling::input")).isSelected();
                 assertFalse(selected, "Unassociated Repository is selected\n--->TestCase Fail<---");
             }
         }
@@ -1336,15 +1338,15 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println(TestCase);
         String[] expectedRepositories = selectedRepositories.split(",");
         List<WebElement> repositoryNames = getDriver().findElements(By.xpath("//ngb-modal-window//div[contains(@class,'table-body')]//label"));
-        for (int i = 0; i < repositoryNames.size(); i++) {
-            if (Arrays.asList(expectedRepositories).contains(repositoryNames.get(i).getText())) {
-                boolean selected = repositoryNames.get(i).findElement(By.xpath("./preceding-sibling::input")).isSelected();
+        for (WebElement repositoryName : repositoryNames) {
+            if (Arrays.asList(expectedRepositories).contains(repositoryName.getText())) {
+                boolean selected = repositoryName.findElement(By.xpath("./preceding-sibling::input")).isSelected();
                 assertTrue(selected, "Associated Repository is not selected\n--->TestCase Fail<---");
-                String DashboardDropdownField = repositoryNames.get(i).findElement(By.xpath("./../../../following-sibling::div//ng-select")).getText().trim();
+                String DashboardDropdownField = repositoryName.findElement(By.xpath("./../../../following-sibling::div//ng-select")).getText().trim();
                 assertEquals(DashboardDropdownField, "Select", "Dashboard is not removed\n--->TestCase Fail<---");
 
             } else {
-                boolean selected = repositoryNames.get(i).findElement(By.xpath("./preceding-sibling::input")).isSelected();
+                boolean selected = repositoryName.findElement(By.xpath("./preceding-sibling::input")).isSelected();
                 assertFalse(selected, "UnAssociated Repository is selected\n--->TestCase Fail<---");
             }
         }
@@ -1457,24 +1459,24 @@ public class UserGroupManagementSteps extends BaseSteps {
 
         List<WebElement> repositoryNames = getDriver().findElements(By.xpath("//ngb-modal-window//div[contains(@class,'table-body')]//label"));
 
-        for (int i = 0; i < repositoryNames.size(); i++) {
-            if (Arrays.asList(expectedRepositories).contains(repositoryNames.get(i).getText())) {
+        for (WebElement repositoryName : repositoryNames) {
+            if (Arrays.asList(expectedRepositories).contains(repositoryName.getText())) {
 
-                boolean selected = repositoryNames.get(i).findElement(By.xpath("./preceding-sibling::input")).isSelected();
+                boolean selected = repositoryName.findElement(By.xpath("./preceding-sibling::input")).isSelected();
                 assertTrue(selected, "Associated Repository is not selected\n--->TestCase Fail<---");
 
-                List<WebElement> assignedGroups = repositoryNames.get(i).findElements(By.xpath("./../../../following-sibling::div//ng-select//span/i/.."));
+                List<WebElement> assignedGroups = repositoryName.findElements(By.xpath("./../../../following-sibling::div//ng-select//span/i/.."));
 
                 for (WebElement assignedGroup : assignedGroups) {
                     String groupName = assignedGroup.getText().trim();
                     actualGroups.add(groupName);
                 }
-                sort(Arrays.asList(expectedGroups));
+                Arrays.sort(expectedGroups);
                 sort(actualGroups);
                 assertEquals(Arrays.asList(expectedGroups), actualGroups, "Associated Group not shown\n--->TestCase Fail<---");
 
             } else {
-                boolean selected = repositoryNames.get(i).findElement(By.xpath("./preceding-sibling::input")).isSelected();
+                boolean selected = repositoryName.findElement(By.xpath("./preceding-sibling::input")).isSelected();
                 assertFalse(selected, "UnAssociated Repository is selected\n--->TestCase Fail<---");
             }
         }
@@ -1795,8 +1797,8 @@ public class UserGroupManagementSteps extends BaseSteps {
         System.out.println("Filter applied properly\n--->TestCase Pass<---");
     }
 
-    @Then("Validate input field dialog window should be displayed {string}")
-    public void validateInputFieldDialogWindowShouldBeDisplayed(String testCase) {
+    @Then("Validate input field dialog window should be displayed")
+    public void validateInputFieldDialogWindowShouldBeDisplayed() {
         sleep();
 
         By xpath = By.xpath("//p-columnfilterformelement//input");

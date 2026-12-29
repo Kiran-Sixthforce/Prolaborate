@@ -1,5 +1,7 @@
 //Author :Saravanan
 package org.test.prolaborate.stepDefinitions.repositories;
+
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
@@ -7,12 +9,13 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
 import prolaborate.utils.TableUtil;
-import io.cucumber.datatable.DataTable;
+
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 
-import static org.testng.Assert.*;
+import static org.testng.Assert.assertEquals;
+import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;
 
@@ -67,7 +70,7 @@ public class RepositoriesSteps {
                         )
                 ).getText().trim();
 
-                Assert.assertEquals(
+                assertEquals(
                         actualValue,
                         expectedValue,
                         "Protocol was not retained after copying the repository"
@@ -91,7 +94,7 @@ public class RepositoriesSteps {
                         expectedValue.equalsIgnoreCase("Active") ||
                                 expectedValue.equalsIgnoreCase("Enabled");
 
-                Assert.assertEquals(
+                assertEquals(
                         field.isSelected(),
                         expectedState,
                         fieldName + " toggle state was not retained after copying the repository"
@@ -103,7 +106,7 @@ public class RepositoriesSteps {
             // 4. Validate normal text fields
             String actualValue = field.getAttribute("value");
 
-            Assert.assertEquals(
+            assertEquals(
                     actualValue == null ? "" : actualValue,
                     expectedValue,
                     fieldName + " was not retained after copying the repository"
@@ -168,7 +171,7 @@ public class RepositoriesSteps {
                 By.cssSelector(".repo-browser-header-name")
         ).getText().trim();
 
-        Assert.assertEquals(
+        assertEquals(
                 actualRepositoryName,
                 repositoryName,
                 "Expected default repository was not opened."
@@ -178,7 +181,7 @@ public class RepositoriesSteps {
     @Then("Repository created success message {string} should displayed")
     public void repositoryCreatedSuccessMessageShouldDisplayed(String message) {
         String mess = waitUntilVisible(By.xpath("//h4//span[1]")).getText().trim();
-        Assert.assertEquals(
+        assertEquals(
                 mess,
                 message,
                 "Message not displayed."
@@ -197,7 +200,7 @@ public class RepositoriesSteps {
         List<String> actualUsers = actualUserElements.stream()
                 .map(WebElement::getText)
                 .toList();
-        Assert.assertEquals(actualUsers, expectedUsers,"User names in the Users table do not match the expected users.");
+        assertEquals(actualUsers, expectedUsers,"User names in the Users table do not match the expected users.");
 
     }
 }

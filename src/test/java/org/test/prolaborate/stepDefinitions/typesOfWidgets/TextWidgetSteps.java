@@ -1,8 +1,8 @@
 package org.test.prolaborate.stepDefinitions.typesOfWidgets;
 
-import org.openqa.selenium.By;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 

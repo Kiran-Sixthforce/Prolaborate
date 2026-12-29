@@ -5,15 +5,15 @@ import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.Date;
 
 import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
@@ -45,7 +45,7 @@ public class ReviewListWidgetSteps {
             activeReviews.add(reviewName);
         }
         System.out.println("Review list in reviews list widget : " + activeReviews);
-        assertTrue(!activeReviews.contains(false),"Reviews are not listed in the Reviews list widget");
+        assertFalse(activeReviews.contains(false), "Reviews are not listed in the Reviews list widget");
 
     }
 
@@ -62,7 +62,7 @@ public class ReviewListWidgetSteps {
     public void widgetsShouldShownTheReviewsWhoIsPartOfTheReview(String review) {
         waitForCommonLoader();
         boolean mustShownReview = getDriver().findElement(By.xpath("//a[text()='"+review+"']")).isDisplayed();
-        boolean notShownReview = !getDriver().findElements(By.xpath("//a[text()='Test']")).stream().anyMatch(WebElement::isDisplayed);
+        boolean notShownReview = getDriver().findElements(By.xpath("//a[text()='Test']")).stream().noneMatch(WebElement::isDisplayed);
         assertTrue(mustShownReview,"Widget not show the review who is part of the review");
         assertTrue(notShownReview,"Widget show the review who is not part of the review");
     }

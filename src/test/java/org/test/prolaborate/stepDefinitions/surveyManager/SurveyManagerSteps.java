@@ -20,9 +20,7 @@ import java.time.temporal.ChronoUnit;
 import java.util.*;
 
 import static org.test.prolaborate.stepDefinitions.common.CommonUiSteps.resolveDate;
-import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertFalse;
-import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.TableUtil.getTableColumnValue;
 import static prolaborate.utils.WaitUtils.*;
