@@ -1,12 +1,13 @@
 package org.test.prolaborate.stepDefinitions.typesOfWidgets;
 
+import io.cucumber.datatable.DataTable;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Then;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebElement;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import static prolaborate.utils.WaitUtils.*;
 import static org.testng.Assert.*;
 import static org.testng.Assert.assertTrue;
@@ -74,7 +75,7 @@ public class EADiagramsSteps {
     @Then("Verify only the {string} artifact is selected")
     public void verifyOnlyTheArtifactIsSelected(String artifactName) {
         List<WebElement> selectedItems = getDriver().findElements(
-                By.xpath("//label[normalize-space()='Selected Item']/../following-sibling::div//label[contains(@class,'badge-tag')]")
+                By.xpath("//label[normalize-space()='Selected Item']//following::*[contains(@class,'badge-tag')]")
         );
 
         assertEquals(selectedItems.size(), 1,
@@ -133,8 +134,6 @@ public class EADiagramsSteps {
                 "Access restricted message does not match the expected text");
     }
 
-
-
     @Then("Diagram should shown in table {string}")
     public void diagramShouldShownInTableRow(String diagram) {
         waitForCommonLoader();
@@ -153,30 +152,6 @@ public class EADiagramsSteps {
                 "Expected diagram '" + diagram + "' is not displayed in the table");
     }
 
-
-    @Then("Diagram's field filter should be cleared")
-    public void diagramFieldFilterShouldBeClearedRow(){
-
-        boolean searchCleared = getDriver().findElement(
-                By.xpath("//label[contains(text(),'Search by Name')]//following::input[1]")
-        ).getAttribute("value").trim().isEmpty();
-
-        boolean typeCleared = getDriver().findElements(
-                By.xpath("//label[normalize-space()='Type']/following-sibling::app-select//span[contains(@class,'ng-value-label')]")
-        ).isEmpty();
-
-        boolean stereotypeCleared = getDriver().findElements(
-                By.xpath("//label[normalize-space()='Stereotype']/following-sibling::app-select//span[contains(@class,'ng-value-label')]")
-        ).isEmpty();
-
-        System.out.println("Search by Name Cleared: " + searchCleared);
-        System.out.println("Type Cleared: " + typeCleared);
-        System.out.println("Stereotype Cleared: " + stereotypeCleared);
-
-        assertTrue(searchCleared && typeCleared && stereotypeCleared,
-                "Filter clearing validation failed!");
-    }
-
     @Then("Table should shown proper message for no match result")
     public void tableShouldShownProperMessageForNoMatchResultRow(){
         waitForCommonLoader();
@@ -184,4 +159,42 @@ public class EADiagramsSteps {
         assertTrue(stereoType,"Message not showed");
     }
 
+    @Then("Following filter fields should be cleared")
+    public void followingFilterFieldsShouldBeCleared(DataTable dataTable) {
+
+        List<Map<String, String>> fields = dataTable.asMaps();
+
+        for (Map<String, String> fieldData : fields) {
+
+            String fieldType = fieldData.get("FieldType");
+            String[] fieldNames = fieldData.get("FieldName").split(",");
+
+            for (String filterName : fieldNames) {
+
+                filterName = filterName.trim();
+
+                String inputFieldLocator = "//label[normalize-space()='" + filterName + "']//following::input[1]";
+
+                String dropdownFieldLocator = "//label[normalize-space()='" + filterName + "']/following-sibling::app-select//span[contains(@class,'ng-value-label')]";
+
+                String fieldLocator = "input".equalsIgnoreCase(fieldType) ? inputFieldLocator : dropdownFieldLocator;
+
+                By field = By.xpath(fieldLocator);
+
+                boolean fieldValue;
+
+                if (fieldType.equalsIgnoreCase("input")) {
+                    fieldValue = getDriver().findElement(field).getAttribute("value").isEmpty();
+                } else {
+                    List<WebElement> fieldValues = getDriver().findElements(field);
+                    if ("Category".equalsIgnoreCase(filterName)) {
+                        fieldValue = fieldValues.size() == 1 && fieldValues.get(0).getText().trim().equals("All");
+                    } else {
+                        fieldValue = fieldValues.isEmpty();
+                    }
+                }
+                assertTrue(fieldValue, filterName + " filter is not cleared");
+            }
+        }
+    }
 }

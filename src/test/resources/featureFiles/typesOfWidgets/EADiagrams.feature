@@ -91,7 +91,6 @@ Feature: EADiagram Widget Scenarios
     Then User should be navigate to the "Artifacts - Diagram5 | Prolaborate" page
 
   @TC06 @TC11
-
   Scenario: Check if the Diagram on this dashboard is visible to the user who not even having access to this Diagram and the user without access is shown proper message when they click on that Diagram
 
     When User open repository
@@ -273,33 +272,71 @@ Feature: EADiagram Widget Scenarios
       |UML::Use Case             |
       |ZF Planner::PlannerPeople |
 
-  @TC17 @TC18 @TC19
-  Scenario: Check if the clear all apears when we enter any text in the search field and when we choose any of the filter types and filter get removed when we click on Clear All
+  @TC17 @TC18 @TC19 @TC20
+  Scenario: Validating ClearAll button and table shows all the items again once the filter is cleared
 
     When User open repository
+    And  User click on burger menu
+    And  User click on the "Sections" option under Repository Configuration
+    And  User click "Remove All" button
+    And  User click "Remove Anyway" in model window
+    And  User expand the "Enterprise Architecture Model"
+    And  User drag and drop the "Hyperlinks"
     And  User click on burger menu
     And  User click on the "Dashboards" option under Repository Configuration
     And  User click "Create Dashboard" button
     And  User click "Create New" button
-    And  User enter "testDashboard" into "Name *"
     And  User click "Add Widget" icon
     And  User click "Add New" button
-    And  Enter the widget title "Widget1"
     And  User click on "Diagrams" widget
     And  User enter "B" into "Search by Name / Alias"
     Then "Clear filters" button should be visible
     And  User click "Clear filters" button
+    Then Following filter fields should be cleared
+      | FieldType | FieldName              |
+      | Input     | Search by Name / Alias |
+
     And  User open Type dropdown
     And  User select from dropdown "Activity"
     Then "Clear filters" button should be visible
-    And  User enter "B" into "Search by Name / Alias"
+    And  User click "Clear filters" button
+    Then Following filter fields should be cleared
+      | FieldType | FieldName |
+      | DropDown  | Type      |
+
     And  User open Stereotype dropdown
     And  User select from dropdown "UML::Activity"
+    Then "Clear filters" button should be visible
     And  User click "Clear filters" button
-    Then Diagram's field filter should be cleared
+    Then Following filter fields should be cleared
+      | FieldType | FieldName  |
+      | DropDown  | Stereotype |
+
+    And  User enter "Diagram2" into "Search by Name / Alias"
+    And  User open Type dropdown
+    And  User select from dropdown "Activity"
+    And  User open Stereotype dropdown
+    And  User select from dropdown "UML::Activity"
+    And  User click "Search" button
+    Then User validates the "DataTable" table
+      | Name     |
+      | Diagram2 |
+
+    And  User click "Clear filters" button
+    Then Following filter fields should be cleared
+      | FieldType | FieldName                 |
+      | Input     | Search by Name / Alias    |
+      | DropDown  |    Type, Stereotype       |
+
+    And  User click "Search" button
+    Then User validates the "DataTable" table
+      | Name           |
+      | Diagram1       |
+      | Diagram2       |
+      | Diagram3       |
+      | element2       |
 
   @TC21 @TC22
-
   Scenario: Check if the table list Specific stereotyped Diagram when the stereotype is chose in filter and user can choose the Diagram from table
 
     When User open repository
@@ -321,7 +358,6 @@ Feature: EADiagram Widget Scenarios
     Then Verify only the "RuleFlow" artifact is selected
 
   @TC23 @TC27
-
   Scenario: Check if the user can locate the diagram in the browser using Find in Browser option from table and proper message is shown when there is no matched result for the filter
 
     When User open repository
@@ -335,7 +371,7 @@ Feature: EADiagram Widget Scenarios
     And  Enter the widget title "Widget1"
     And  User click on "Diagrams" widget
     And  User click "Search" button
-    And  User click Action Eye icon of "01 Common Components" Element
+    And  User click Action Eye icon of "01 Common Components" Artifact
     Then Artifact should be highlighted in browser "01 Common Components"
 
     And  User enter "BB" into "Search by Name / Alias"

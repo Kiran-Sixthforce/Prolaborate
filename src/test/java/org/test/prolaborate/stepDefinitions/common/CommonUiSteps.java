@@ -703,7 +703,7 @@ public class CommonUiSteps extends BaseSteps {
         getDriver().findElement(By.xpath("//th//span[text()='" + action + "']/following-sibling::div")).click();
     }
 
-    @And("^User click (AssociatedRepositories|RepositoryMembership|Action) (edit|view|Eye) icon of \"([^\"]*)\" (Group|User|Element)$")
+    @And("^User click (AssociatedRepositories|RepositoryMembership|Action) (edit|view|Eye) icon of \"([^\"]*)\" (Group|User|Artifact)$")
     public void userClickEditIconOf(String columnHeader, String buttonName, String entityName, String action2) {
         sleep();
         waitForCommonLoader();

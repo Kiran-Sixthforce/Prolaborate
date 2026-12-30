@@ -1567,5 +1567,5 @@ select name, author as hide_Owner, object_type, stereotype as series , ea_guid a
 		And  User click "Properties" button
 		And  User clicks the add button for "TestConnector" property in property window
 		And  User select checkbox of "BPMN Activity element" in table
-		And  User click Action Eye icon of "BPMN Activity element" Element
+		And  User click Action Eye icon of "BPMN Activity element" Artifact
 		Then Artifact should be highlighted in browser "BPMN Activity element"
