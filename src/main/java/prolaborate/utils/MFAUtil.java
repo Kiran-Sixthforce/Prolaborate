@@ -1,7 +1,6 @@
 package prolaborate.utils;
 
 import org.json.JSONObject;
-import prolaborate.utils.ConfigReader;
 
 import java.io.FileWriter;
 import java.nio.file.Files;

@@ -20,19 +20,15 @@ import static prolaborate.utils.WaitUtils.*;
 
 public class CreateSurveyPage extends BasePage {
 
-    // --- Locators ---
     private final By pageRoot        = By.cssSelector("app-create-survey-page");
     private final By descriptionArea = By.cssSelector("[data-test='survey-step1-description-textarea']");
 
-    // Step 2 — Design (id 'cdk-drop-list-N' is CDK-generated; use the class instead)
     private final By designRoot        = By.cssSelector("app-create-survey-step-two");
     private final By addQuestionLink   = By.cssSelector("[data-test='survey-step2-add-question-link']");
     private final By gatherElementLink = By.cssSelector("[data-test='survey-step2-gather-element-link']");
 
-    // Step 3 — Invite (ngb-nav-* ids are dynamic; target tabs by data-test / aria-label)
     private final By inviteMessage     = By.cssSelector("textarea[data-test='survey-step3-message-textarea']");
 
-    // --- Additions for testcase automation (N013, N016, N018-N022) ---
     private final By designQuestions      = By.cssSelector("app-create-survey-step-two .question-item");
     private final By designQuestionTitles = By.xpath("//input[contains(@data-test,'survey-step2-question-input-')]");
 
@@ -40,44 +36,26 @@ public class CreateSurveyPage extends BasePage {
         super(driver);
     }
 
-    // --- Wizard stepper ---
-
     public boolean isPageDisplayed() {
         return isElementDisplayed(pageRoot);
     }
 
-    // --- Step 1: Basic Details ---
-
-    /**
-     * Enters the survey description. The generic {@code User enter {string} into {string}}
-     * step cannot drive this field: it resolves {@code following::input[1]}, but Description
-     * is a {@code <textarea>}. Survey Name (an input) is reused via that generic step.
-     */
     public void enterDescription(String description) {
         WaitUtils.waitUntilVisible(descriptionArea).clear();
         driver.findElement(descriptionArea).sendKeys(description);
     }
 
-    /**
-     * Enters the custom invite message. The generic {@code User enter {string} into {string}}
-     * step cannot drive this field: it is a {@code <textarea>} with no companion {@code <input>}.
-     */
     public void enterInviteMessage(String message) {
         WaitUtils.waitUntilVisible(inviteMessage).clear();
         driver.findElement(inviteMessage).sendKeys(message);
     }
 
-    /** Types into the available-users search box (no {@code <label>}, so the generic input step can't target it). */
     public void searchInviteUser(String text,String type) {
         By userSearchInput = By.cssSelector("[data-test='survey-step3-"+type+"-search-input']");
         WaitUtils.waitUntilVisible(userSearchInput).clear();
         driver.findElement(userSearchInput).sendKeys(text);
     }
 
-    /**
-     * Clicks "Add" for a specific available user. The row-level {@code data-test} repeats per
-     * user, so the generic button step (which would match every "Add") can't target one row.
-     */
     public void clickAddForUser(String name) {
 
         WebElement user = getDriver().findElement(By.xpath("//div[normalize-space(text())='" + name + "']"));
@@ -86,13 +64,11 @@ public class CreateSurveyPage extends BasePage {
         waitForClickable(By.xpath("//div[normalize-space(text())='" + name + "']/following::span[1]")).click();// add user in review
     }
 
-    /** Number of question cards currently on the Design (Step 2) view. */
     public int getQuestionCount() {
         WaitUtils.waitUntilVisible(designRoot);
         return driver.findElements(designQuestions).size();
     }
 
-    /** Adds a question of the given type with the given text via the "+ Add Question" menu. */
     public void addQuestion(int questionNum, String type, String text) {
 
         ActionUtils.scroll(addQuestionLink);
@@ -108,7 +84,6 @@ public class CreateSurveyPage extends BasePage {
 
     }
 
-    /** Update a question of the given text */
     public void updateQuestion(int questionNum, String text) {
 
         WebElement input = WaitUtils.waitUntilVisible(
@@ -118,7 +93,6 @@ public class CreateSurveyPage extends BasePage {
 
     }
 
-    /** Adds a choice-based question and fills its options (adding option rows as needed). */
     public void addChoiceQuestion(int questionNum, String type, String text, List<String> options) {
 
         addQuestion(questionNum, type, text);
@@ -136,7 +110,6 @@ public class CreateSurveyPage extends BasePage {
         }
     }
 
-    /** Drag-reorders a question so {@code source} is dropped above {@code target}. */
     public void dragQuestionAbove(String source, String target) {
 
         WebElement sourceHandle = WaitUtils.waitUntilVisible(questionHandle(source));
@@ -160,14 +133,12 @@ public class CreateSurveyPage extends BasePage {
         sleep(2000);
     }
 
-    /** Question titles in current visual order on the Design step. */
     public List<String> getQuestionOrder() {
         return driver.findElements(designQuestionTitles).stream()
                 .map(e -> e.getAttribute("value").trim())
                 .collect(Collectors.toList());
     }
 
-    /** True when the "+ Add Question" control is enabled (Draft); false when locked (Active). */
     public boolean isAddQuestionEnabled() {
         try {
             WebElement link = WaitUtils.waitUntilVisible(By.xpath("//a[@data-test='survey-step2-add-question-link']/../.."));
@@ -186,9 +157,6 @@ public class CreateSurveyPage extends BasePage {
         );
     }
 
-    // --- Additions: Step-1 date & Step-3 participants/co-author validations (N023-N027, N029) ---
-
-    /** True when the question at the 1-based index exposes an editable control. */
     public boolean isQuestionEditable(int index) {
         By qInput = By.xpath("(//app-create-survey-step-two//div[contains(@class,'question-item')]"
                 + "//*[@contenteditable='true' or self::input or self::textarea])[" + index + "]");
@@ -199,7 +167,6 @@ public class CreateSurveyPage extends BasePage {
         }
     }
 
-    /** Switches to the User Groups tab and adds a group as a participant. */
     public void addParticipantGroup(String group) {
         By groupsTab = By.xpath("//app-create-survey-step-three//a[normalize-space()='User Groups']");
         WaitUtils.waitForClickable(groupsTab).click();
@@ -207,7 +174,6 @@ public class CreateSurveyPage extends BasePage {
         clickAddForUser(group);
     }
 
-    /** Names in the selected-participants (right) list. */
     public List<String> getParticipantNames() {
         return driver.findElements(By.cssSelector(
                         "app-create-survey-step-three "
@@ -219,16 +185,6 @@ public class CreateSurveyPage extends BasePage {
                 .collect(Collectors.toList());
     }
 
-    // --- Additions: Step-1 date validation, cancel prompt, locked controls,
-    //     question-type catalogue and the Step-2 element attribute modal
-    //     (N077, N078, N082, N083, N084, N088) ---
-
-    /**
-     * Validation text rendered under a Step-1 date field ("Start Date" / "End Date"). The name
-     * error is read inline by the {@code Survey name error should be} step; the date fields
-     * render their message in a sibling of the datepicker wrapper, which the generic step
-     * cannot resolve, so they need this scoped read.
-     */
     public String getDateValidationError(String field) {
         String dataTest = "Start Date".equalsIgnoreCase(field)
                 ? "startDate"
@@ -237,13 +193,6 @@ public class CreateSurveyPage extends BasePage {
         return WaitUtils.waitUntilVisible(err).getText().trim();
     }
 
-    /**
-     * True when a structural wizard control is locked. Once a survey is no longer a Draft the
-     * Template selector, Email notifications toggle, Add Question / Gather Input links, the
-     * question type selector and Delete question are all disabled. The controls sit at
-     * different wizard stages and carry different markup, so they are resolved by name here
-     * rather than by a generic step locator.
-     */
     public boolean isWizardControlDisabled(String control) {
         By locator = wizardControl(control);
         try {
@@ -261,7 +210,6 @@ public class CreateSurveyPage extends BasePage {
         }
     }
 
-    /** Tooltip text explaining why a structural wizard control is locked. */
     public String getWizardControlTooltip(String control) {
         WebElement element = WaitUtils.waitUntilVisible(wizardControl(control));
         ActionUtils.mouseHover(element);
@@ -273,7 +221,6 @@ public class CreateSurveyPage extends BasePage {
         return WaitUtils.waitUntilVisible(tooltip).getText().trim();
     }
 
-    /** Question type labels offered by the Step-2 question type selector. */
     public List<String> getQuestionTypeOptions() {
         WaitUtils.waitForClickable(addQuestionLink).click();
         By typeSelector = By.cssSelector(
@@ -288,16 +235,12 @@ public class CreateSurveyPage extends BasePage {
                 .collect(Collectors.toList());
     }
 
-    // --- Step 2: element attribute (Gather Input) modal ---
-
-    /** Opens the EA element attribute selection modal from the Step-2 Gather Input link. */
     public void openAttributeModal() {
         WaitUtils.waitForClickable(gatherElementLink).click();
         WaitUtils.waitForAppReady();
         WaitUtils.waitForCommonLoader();
     }
 
-    /** True when the attribute modal lists a row for the given tagged-value type at all. */
     public boolean isAttributeTypeListed(String type) {
         waitForAppReady();
         waitForCommonLoader();
@@ -325,27 +268,11 @@ public class CreateSurveyPage extends BasePage {
         };
     }
 
-    // --- Additions for testcase automation (N103, N116, N137, N139, N141, N142, N192, N193,
-    //     N197, N204, N231, N282-N287, N322-N324, N330, N339) ---
-    //
-    // Wizard-stage readers and option editing. Per the page-object rules a multi-stage wizard is
-    // exempt from the size guideline and may expose stage-scoped readers even for a single
-    // scenario: the locators below are scoped by wizard stage, question index or modal, so
-    // hoisting them into step definitions would leak the wizard's internal structure.
-
-    // --- Step 2: per-question structural edit rules (N282-N286) ---
-
-    /**
-     * True when the question at the given 1-based index offers its Type dropdown. Only custom
-     * questions in Add mode or in a Draft expose it; template-sourced, EA-sourced and any
-     * question on a non-Draft survey must not.
-     */
     public boolean isTypeSelectorVisible(int questionNum) {
         return !driver.findElements(By.cssSelector(
                 "ng-select[data-test='survey-step2-question-type-dropdown-" + questionNum + "']")).isEmpty();
     }
 
-    /** True when the option rows of a choice question are editable (Add Option link enabled). */
     public boolean areOptionsEditable(int questionNum) {
         List<WebElement> addLinks = driver.findElements(
                 By.cssSelector("[data-test='survey-step2-add-option-link-" + questionNum + "']"));
@@ -357,7 +284,6 @@ public class CreateSurveyPage extends BasePage {
         return link.isEnabled() && (cls == null || !cls.contains("disable"));
     }
 
-    /** True when the Required toggle of the given question can be changed. */
     public boolean isRequiredToggleEditable(int questionNum) {
 
         List<WebElement> toggles = driver.findElements(
@@ -369,7 +295,6 @@ public class CreateSurveyPage extends BasePage {
         return toggle.isEnabled() && toggle.getAttribute("disabled") == null;
     }
 
-    /** Toggles the Required switch of the given question. */
     public void setQuestionRequired(int questionNum, boolean required) {
 
         WebElement toggle = WaitUtils.waitForClickable(By.cssSelector(
@@ -380,12 +305,8 @@ public class CreateSurveyPage extends BasePage {
         }
     }
 
-    // --- Step 2: option add / remove on an existing question (N322-N324) ---
-
-    /** Appends a new option row to a choice question and fills it. */
     public void addOption(int questionNum, String value) {
-        // Count the existing rows BEFORE adding: the new row lands at existingRows + 1, and the
-        // option inputs are 1-indexed in their data-test attribute.
+
         int newRowIndex = optionInputs(questionNum).size() + 1;
 
         WebElement addOption = getDriver().findElement(
@@ -399,7 +320,6 @@ public class CreateSurveyPage extends BasePage {
         input.sendKeys(value);
     }
 
-    /** Removes the option row holding the given value from a choice question. */
     public void removeOption(int questionNum, String value) {
         List<WebElement> options = optionInputs(questionNum);
         for (int i = 0; i < options.size(); i++) {
@@ -415,7 +335,6 @@ public class CreateSurveyPage extends BasePage {
                 "Option '" + value + "' not found on question " + questionNum);
     }
 
-    /** Current option values of a choice question, in display order. */
     public List<String> getOptions(int questionNum) {
         return optionInputs(questionNum).stream()
                 .map(e -> e.getAttribute("value"))
@@ -429,12 +348,6 @@ public class CreateSurveyPage extends BasePage {
                 "input[data-test^='survey-step2-option-input-" + questionNum + "-']"));
     }
 
-    // --- Step 2: design preview interactivity (N116) ---
-
-    /**
-     * True when the Design-step preview control of a question accepts input. The author must not
-     * be able to answer their own survey from Step 2, so this must be false for every type.
-     */
     public boolean isDesignPreviewInputInteractive(String questionText) {
         WebElement card = driver.findElement(By.xpath(
                 "//app-create-survey-step-two//div[contains(@class,'question-item')]"
@@ -445,9 +358,6 @@ public class CreateSurveyPage extends BasePage {
                 .anyMatch(e -> e.isEnabled() && e.getAttribute("readonly") == null);
     }
 
-    // --- Step 4: preview & summary (N141, N142, N210, N330) ---
-
-    /** True when every Step-4 preview control renders read-only inside a disabled fieldset. */
     public boolean isPreviewReadOnly() {
         WaitUtils.waitForAppReady();
 
@@ -506,13 +416,11 @@ public class CreateSurveyPage extends BasePage {
         return true;
     }
 
-    /** Badge shown on the Step-4 preview header, e.g. "Preview (read-only)". */
     public String getPreviewBadgeText() {
         return WaitUtils.waitUntilVisible(
                 By.cssSelector("app-create-survey-step-four .badge")).getText().trim();
     }
 
-    /** Summary values rendered on Step 4, keyed by their label. */
     public Map<String, String> getSummaryValues() {
         WaitUtils.waitForAppReady();
         Map<String, String> summary = new LinkedHashMap<>();
@@ -526,7 +434,6 @@ public class CreateSurveyPage extends BasePage {
         return summary;
     }
 
-    /** True when the Step-4 preview header overflows its container (name too long to render). */
     public boolean isPreviewHeaderOverflowing() {
         WebElement header = WaitUtils.waitUntilVisible(By.cssSelector("app-create-survey-step-four .survey-header h5"));
 
@@ -539,9 +446,6 @@ public class CreateSurveyPage extends BasePage {
         return scrollWidth > clientWidth;
     }
 
-    // --- Step 1: field persistence, placeholders, template grouping (N197, N204, N231, N339) ---
-
-    /** Step-1 field values as currently rendered, keyed by field label. */
     public Map<String, String> getStep1Values() {
         WaitUtils.waitForAppReady();
         Map<String, String> values = new LinkedHashMap<>();
@@ -556,7 +460,6 @@ public class CreateSurveyPage extends BasePage {
         return values;
     }
 
-    /** Placeholder text of a named Step-1 control (co-author / participant selectors). */
     public String getControlPlaceholder(String control) {
 
         WebElement element = WaitUtils.waitUntilVisible(wizardControl(control));
@@ -575,7 +478,6 @@ public class CreateSurveyPage extends BasePage {
         return placeholder.trim();
     }
 
-    /** Optgroup heading a template sits under in the Step-1 template selector. */
     public String getTemplateGroupFor(String templateName) {
         waitForAppReady();
         WebElement option = WaitUtils.waitUntilVisible(By.xpath(
@@ -586,7 +488,6 @@ public class CreateSurveyPage extends BasePage {
         return group.getText().trim();
     }
 
-    /** True when the wizard opened against an existing survey rather than a blank Create. */
     public boolean isEditModeFor(String surveyName) {
         try {
             String value = WaitUtils.waitUntilVisible(
@@ -597,9 +498,6 @@ public class CreateSurveyPage extends BasePage {
         }
     }
 
-    // --- Step 3: participant picker (N137, N192, N193) ---
-
-    /** Names currently offered by the available-participants picker. */
     public List<String> getPickerNames() {
         WaitUtils.waitForAppReady();
         return driver.findElements(By.cssSelector(
@@ -609,7 +507,6 @@ public class CreateSurveyPage extends BasePage {
                 .collect(Collectors.toList());
     }
 
-    /** Section headings the picker groups its options under ("Users", "User Groups"). */
     public List<String> getPickerSectionNames() {
         WaitUtils.waitForAppReady();
         return driver.findElements(By.cssSelector(
@@ -619,7 +516,6 @@ public class CreateSurveyPage extends BasePage {
                 .collect(Collectors.toList());
     }
 
-    /** True when the picker shows its no-match empty state. */
     public boolean isPickerEmptyStateShown() {
         return isElementDisplayed(By.xpath(
                 "//app-create-survey-step-three"
@@ -628,7 +524,6 @@ public class CreateSurveyPage extends BasePage {
         ));
     }
 
-    /** Type ("User" / "User Group") recorded against a selected invitee. */
     public String getParticipantType(String name) {
         WebElement row = WaitUtils.waitUntilVisible(By.xpath(
                 "//div[@aria-label='Selected Participants']"
@@ -643,9 +538,6 @@ public class CreateSurveyPage extends BasePage {
         return badge.isEmpty() ? "User" : badge.get(0).getText().trim();
     }
 
-    // --- Step 2 element modal: search, badges, attribute metadata (N138, N139, N255-N258, N264) ---
-
-    /** Types a name/alias into the element search field of the attribute modal. */
     public void searchElements(String nameOrAlias) {
         WebElement box = WaitUtils.waitUntilVisible(
                 By.cssSelector("[data-test='survey-attr-element-search-input']"));
@@ -653,13 +545,11 @@ public class CreateSurveyPage extends BasePage {
         box.sendKeys(nameOrAlias);
     }
 
-    /** Selects a Type and a Stereotype in the element search filters. */
     public void filterElements(String type, String stereotype) {
         selectNgOption("[data-test='survey-attr-element-type-dropdown']", type);
         selectNgOption("[data-test='survey-attr-element-stereotype-dropdown']", stereotype);
     }
 
-    /** Element names currently listed by the modal's result datatable. */
     public List<String> getElementResults() {
         WaitUtils.waitForCommonLoader();
         return driver.findElements(By.cssSelector(
@@ -669,14 +559,12 @@ public class CreateSurveyPage extends BasePage {
                 .collect(Collectors.toList());
     }
 
-    /** Current text held by the element search field (empty after Clear Filters). */
     public String getElementSearchText() {
         String value = WaitUtils.waitUntilVisible(
                 By.cssSelector("[data-test='survey-attr-element-search-input']")).getAttribute("value");
         return value == null ? "" : value.trim();
     }
 
-    /** Attribute names offered for one element in the modal's Attributes step. */
     public List<String> getAttributeNamesForElement(String elementName) {
         expandElement(elementName);
         return driver.findElements(By.cssSelector(
@@ -686,7 +574,6 @@ public class CreateSurveyPage extends BasePage {
                 .collect(Collectors.toList());
     }
 
-    /** True when a tagged value with the given name is listed at all (MDG read access). */
     public boolean isAttributeListed(String attributeName) {
         waitForAppReady();
         waitForCommonLoader();
@@ -694,32 +581,12 @@ public class CreateSurveyPage extends BasePage {
                 "input[data-test-name='" + attributeName + "']")).isEmpty();
     }
 
-    /** Type badge text rendered beside a tagged value in the attribute modal. */
     public String getAttributeTypeBadge(String attributeName) {
         WebElement row = WaitUtils.waitUntilVisible(By.xpath(
                 "//input[@data-test-name='" + attributeName + "']/ancestor::*[self::div][2]"));
         return row.findElement(By.cssSelector("[aria-label^='type:'], .type-badge")).getText().trim();
     }
 
-    /** Attribute names grouped by element type on the modal's Summary step. */
-    public Map<String, List<String>> getAttributeSummaryByType() {
-        Map<String, List<String>> summary = new LinkedHashMap<>();
-        for (WebElement group : driver.findElements(By.cssSelector(
-                "[data-test='survey-attr-summary-group'], .summary-group"))) {
-            String type = group.findElement(By.cssSelector(".group-title, h6")).getText().trim();
-            List<String> attributes = group.findElements(By.cssSelector(".summary-attribute, li")).stream()
-                    .map(e -> e.getText().trim())
-                    .filter(t -> !t.isEmpty())
-                    .collect(Collectors.toList());
-            summary.put(type, attributes);
-        }
-        return summary;
-    }
-
-    /**
-     * True when the attribute modal rendered without an error banner. A single failing FQName
-     * tagged-value fetch must be treated as empty rather than aborting the whole modal.
-     */
     public boolean isAttributeModalHealthy() {
         waitForAppReady();
         return isElementDisplayed(By.cssSelector("ngb-modal-window"))
@@ -747,7 +614,6 @@ public class CreateSurveyPage extends BasePage {
         return found.isEmpty() ? "" : found.get(0).getText().trim();
     }
 
-    // --- Private Helper ---
     private boolean isElementDisplayed(By locator) {
         try {
             return WaitUtils.waitUntilVisible(locator).isDisplayed();
@@ -784,7 +650,6 @@ public class CreateSurveyPage extends BasePage {
     }
 
     private void selectAttribute(WebElement accordion, String attributeName) {
-
 
         WebElement checkbox = getDriver().findElement(By.xpath(".//input[@data-test-name='"
                 + attributeName + "' and @data-test='survey-attr-attribute-checkbox']"));

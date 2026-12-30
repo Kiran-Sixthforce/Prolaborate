@@ -18,7 +18,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  Enter the widget title "Widget1"
 		And  User click on "Charts" widget
 		And  User close the choose report window
-		Then User should see lifecycle roadmap in under the chart type "TC001 Check if the LifeCycle RoadMap chart type is available"
+		Then User should see lifecycle roadmap in under the chart type
 
 	@TC002 @TC003
 	Scenario: TC002 Check if the LifeCycle RoadMap chart type is Clickable AND TC003 Check if the chart designer configuration opened when the user clicks LifeCycle RoadMap
@@ -126,7 +126,8 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
-		Then Selected item should be shown in selected source field "LifeCycleRoadMap" "TC008 Check if the selected source is shown under selected source"
+		Then Only the following artifacts should be shown in the selected item section
+			| LifeCycleRoadMap |
 
 	@TC009
 	Scenario: TC009 Check if the Designer configuration field in disable state when repository browser is not choosed
@@ -142,7 +143,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click on "Charts" widget
 		And  User close the choose report window
 		And  User choose "Lifecycle Road Map" chart type
-		Then Designer Configuration field should be in disabled state "TC009 Check if the Designer configuration field in disable state when repository browser is not choosed"
+		Then Designer Configuration field should be in disabled state
 
 	@TC011
 	Scenario: TC011 Check if the Designer configuration status is Editable when the user select Repository browser
@@ -160,7 +161,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
-		Then Designer Configuration fields should be in enable state "TC011 Check if the Designer configuration status is Editable when the user select Repository browser"
+		Then Designer Configuration fields should be in enable state
 
 	@TC017
 	Scenario: TC017 Check if Fully Qualified Name Enable Disable option is available under Designer configuration
@@ -178,7 +179,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
-		Then Fully qualified name toggle button should be shown "TC017 Check if Fully Qualified Name Enable Disable option is available under Designer configuration"
+		Then "Fully Qualified Name" toggle should be OFF
 
 	@TC18 @TC20 @TC21 @TC22
 	Scenario: Validating Stereotype Dropdown
@@ -196,9 +197,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User choose "Lifecycle Road Map" chart type
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "LifeCycleRoadMap" from source selection
-		Then Stereotype dropdown filed should be shown "TC020 Check if the Specify Stereotype field available under designer configuration"
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		Then Stereotype dropdown should be open "TC021 Check if Specify Stereotype Dropdown is Clickable"
 		Then "Stereotype" dropdown should list
 			| ApplicationCollaboration |
 			| BusinessActor            |
@@ -272,10 +271,12 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "TEA_Application"
-		Then Selected stereotype should be shown in specify stereotype field "TEA_Application" "TC024 Check if able to select specify stereotype"
+		Then Designer Configuration Stereotype dropdown field should have selected items
+			| TEA_Application |
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "APM_Application"
-		Then Selected stereotype should be shown in specify stereotype field "APM_Application" "TC025 Check if able to select multiple stereotypes in Specify stereotype dropdown"
+		Then Designer Configuration Stereotype dropdown field should have selected items
+			| APM_Application |
 
 	@TC026 @TC027 @TC028
 	Scenario: Validating Filter By property Section
@@ -295,7 +296,6 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select "LifeCycleRoadMap" from source selection
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "APM_Application"
-		Then Filter by property dropdown filed should be shown "TC026 Check if the  Filter By property field available"
 		And  User open "Filter by Property" dropdown 1 in designer configuration level 0
 		Then Dropdown should shown "Basic Properties,Tagged Values"
 		And  User select from dropdown "Basic Properties"
@@ -360,7 +360,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 			| Technology Risk         |
 			| Total Cost of Ownership |
 			| Vendor                  |
-  #for closing purposes
+
 		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "APM_Application"
@@ -391,7 +391,6 @@ Feature: Add Life Cycle Road Map chart TestCase
 			| Go Live                 |
 			| Sunset                  |
 			| End of Life             |
-
 
 	@TC030
 	Scenario: TC030 Check if the tagged values are shows based on select that particular Artifact [without select stereotype ]
@@ -561,7 +560,6 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-#		Then Selected stereotype based lifecycle road map chart should displayed "TC037 Check if able to create LifeCycle RoadMap with select stereotype"
 		Then Chart should render based on following "testingElement1"
 
 	@TC043
@@ -618,7 +616,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Color of lifeCycle road map should shown based on lifeCycle configuration "TC048 Check if the LifeCycle RoadMap color Rendering based on LifeCycle Group"
+		Then Color of lifeCycle road map should shown based on lifeCycle configuration
 
 	@TC045
 	Scenario: TC045 Check if able to create LifeCycle RoadMap when the user use  date format  tag value stereotype only
@@ -784,7 +782,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
-		Then Query field should be disable state "TC064 Check if the Query is not editable"
+		Then Query entry field should be disabled state
 
 	@TC066 @TC067
 	Scenario: TC066 Check if the Legend Toggle is available and TC067 Check if the Legend is shown in rendering chart  when enable the Legend
@@ -806,12 +804,12 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
-		Then Legend toggle option should be shown in chart settings page "TC066 Check if the Legend Toggle is available"
+		Then "Chart Legend" toggle should be ON
 		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Legend should shown in rendering chart "TC067 Check if the Legend is shown in rendering chart  when enable the Legend"
+		Then Chart legend should be shown with values "Plan, Go Live, Active, Sunset, End of Life"
 
 	@TC068
 	Scenario: TC068 Check if the Legend is hidden in Rendering chart when disable the legend
@@ -838,7 +836,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Legend should not shown in rendering chart "TC068 Check if the Legend is hidden in Rendering chart when disable the legend"
+		Then Chart legend should be hidden with values ""
 
 	@TC072 @TC073
 	Scenario: TC072 Check if the Information on Hover Toggle is available and TC073 Check if the Information is shown hover over the chart when Information on Hover enable
@@ -860,7 +858,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "TEA_Application"
 		And  User click "Next" button
 		And  User click "Next" button
-		Then Information on Hover toggle option should be shown in chart settings page "TC072 Check if the Information on Hover Toggle is available"
+		Then "Chart Info On Hover" toggle should be ON
 		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
@@ -914,14 +912,14 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
 		And  User click "Next" button
-		Then Legend ellipsis toggle option should be shown in chart settings page "TC075 Check if the Legend Ellipsis Toggle is available and its should be enable state by default"
+		Then "Chart Legend Ellipsis" toggle should be ON
 		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Legend should shown legend ellipsis format in rendering chart when Legend ellipsis toggle is enable "TC076 Check if the Legend Ellipsis is shown in Rendering chart when enable Legend Ellipsis"
+		Then Chart legend should be shown with values "Active Legend Elli…, Go Live"
 
-	@TC083
+	@TC083 @TC084 @TC085
 	Scenario: TC083 Check if the Legends Position option is available
 
 		When User open repository
@@ -941,34 +939,13 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
 		And  User click "Next" button
-		Then Legends Position option should be shown in chart settings page "TC083 Check if the Legends Position option is available"
-
-	@TC084 @TC085
-	Scenario: TC084 check if able to select bottom option in Legend Position dropdown and TC085 check if able to select right option in Legend Position dropdown
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "BusinessRole"
-		And  User click "Next" button
-		And  User click "Next" button
+		Then "Legend Position" dropdown field should show chosen "Right"
 		And  User open Legend Position dropdown
 		And  User select from dropdown "Bottom"
-		Then Legends Position option field should be shown Bottom in chart settings page "TC084 check if able to select bottom option in Legend Position dropdown"
+		Then "Legend Position" dropdown field should show chosen "Bottom"
 		And  User open Legend Position dropdown
 		And  User select from dropdown "Right"
-		Then Legends Position option field should be shown Right in chart settings page "TC085 check if able to select right option in Legend Position dropdown"
+		Then "Legend Position" dropdown field should show chosen "Right"
 
 	@TC086
 	Scenario: TC086 Check if the Legends are shown in Bottom when the user select bottom option
@@ -996,7 +973,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Legends Position should be in bottom of the lifecycle road map chart "TC086 Check if the Legends are shown in Bottom when the user select bottom option"
+		Then Legends position should be "bottom" in the lifecycle road map chart
 
 	@TC087
 	Scenario: TC087 Check if the Legends are shown in Right when the user select right option
@@ -1018,38 +995,13 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
 		And  User click "Next" button
-#    And User open Legend Position dropdown
-#    And User select "Bottom" from opened dropdown
 		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Legends Position should be in right of the lifecycle road map chart "TC087 Check if the Legends are shown in Right when the user select right option"
+		Then Legends position should be "right" in the lifecycle road map chart
 
-	@TC088
-	Scenario: TC088 Check if Font Family dropdown is available
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "BusinessRole"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Lifecycle Road Map Settings" in chart settings
-		Then Font Family option field should be shown in Lifecycle Rod Map Settings "TC088 Check if Font Family dropdown is available"
-
-	@TC089
+	@TC088 @TC089
 	Scenario: TC089 Check if the fonts are changed in Rendering chart when the user change the font using font family dropdown
 
 		When User open repository
@@ -1078,30 +1030,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Font style should be "Sans serif" in chart
 
-	@TC090
-	Scenario: TC090 Check if Font Size dropdown is available
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "BusinessRole"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Lifecycle Road Map Settings" in chart settings
-		Then Font Size option field should be shown in Lifecycle Rod Map Settings "TC090 Check if Font Size field is available"
-
-	@TC091
+	@TC090 @TC091
 	Scenario: TC091 Check if the Font Size are changed in Rendering chart when the user change the Font Size using Font Size field
 
 		When User open repository
@@ -1127,32 +1056,9 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter "testDashboard" into "Name *"
 		And  User click "Save" button
 		And  User click "View" on the "Widget1" widget toolbar
-		Then Font size should be shown based on entered in font size field "14px" "TC091 Check if the Font Size are changed in Rendering chart when the user change the Font Size using Font Size field"
+		Then Font size should be shown based on entered in font size field "14px"
 
-	@TC092
-	Scenario: TC092 Check if Text color dropdown is available
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "BusinessRole"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Lifecycle Road Map Settings" in chart settings
-		Then Text color option field should be shown in Lifecycle Rod Map Settings "TC092 Check if Text color dropdown is available"
-
-	@TC093
+	@TC092 @TC093
 	Scenario: TC093 Check if the Text color are changed in Rendering chart  when the user change the Font color using Text color dropdown
 
 		When User open repository
@@ -1180,31 +1086,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Text color should be "#fff500" in chart
 
-	@TC094 @TC095
-	Scenario: TC094 Check if the height field is available and TC095 Check if the Tooltip message is shown when the user mouse hovering on height help icon
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "BusinessRole"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Lifecycle Road Map Settings" in chart settings
-		Then Height field should be shown in Lifecycle Rod Map Settings "TC094 Check if the height field is available"
-		Then Proper text should shown on the mouse hovering height help icon "TC095 Check if the Tooltip message is shown when the user mouse hovering on height help icon"
-
-	@TC096
+	@TC094 @TC095 @TC096
 	Scenario: TC096 Check if the Height is changed in Rendering chart when the user change the height
 
 		When User open repository
@@ -1225,6 +1107,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Lifecycle Road Map Settings" in chart settings
+		Then "Height" help icon should show tooltip "Height of Roadmap items. Range: 0-100 px"
 		And  User enter "30" into "Height"
 		And  User click "Save" in model window
 		And  User enter "testDashboard" into "Name *"
@@ -1253,32 +1136,8 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Lifecycle Road Map Settings" in chart settings
-		Then Space between items field should be shown in Lifecycle Rod Map Settings "TC097 Check if the Space between items field should be available"
-		Then Proper text should shown on the mouse hovering Space between items help icon "TC098 Check if the Tool tip is available in Space between items field"
-
-	@TC100 @TC101
-	Scenario: TC100 Check if the Click through-capability toggle button is available and TC101 Check if the Tool tip is available in Click through-capability field
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "BusinessRole"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Lifecycle Road Map Settings" in chart settings
-		Then Click through-capability toggle button should be shown in Lifecycle Rod Map Settings "TC100 Check if the Click through-capability toggle button is available"
-		Then Proper text should shown on the mouse hovering Click through-capability help icon "TC101 Check if the Tool tip is available in Click through-capability field"
+		Then Space between items field should be shown in Lifecycle Rod Map Settings
+		Then "Space between items" help icon should show tooltip "Space between each Roadmap item. Range: 0-100 px"
 
 	@TC102
 	Scenario: TC102 Check if the Property window is opened when enable the click through capability option
@@ -1336,7 +1195,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User clicks "BusinessRole1" in "lifecycle road map" chart
 		Then Properties panel should be closed "BusinessRole1"
 
-	@TC105 @TC106
+	@TC105 @TC106 @TC216
 	Scenario: TC105 Check if the TimeLine Option is available and TC106 Check if able to Enable disable the timeLine option
 
 		When User open repository
@@ -1357,8 +1216,11 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Timeline" in chart settings
-		Then TimeLine toggle button should be shown "TC105 Check if the TimeLine Option is available"
-		Then TimeLine toggle button should be able to enable and disable "TC106 Check if able to Enable disable the timeLine option"
+		Then "Chart Timeline" toggle should be ON
+		And  User disable the "Chart Timeline" toggle
+		Then "Chart Timeline" toggle should be OFF
+		And  User enable the "Chart Timeline" toggle
+		Then "Chart Timeline" toggle should be ON
 
 	@TC107
 	Scenario: TC107 Check if the TimeLine is shown in Rendering chart  when enable the timeline option
@@ -1489,8 +1351,9 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Timeline" in chart settings
-		Then Date format option should be shown in lifecycle road map time line chart settings "TC113 Check if the display Date Format option is available"
-		Then Date format field should be selectable in timeline chart settings "TC114 Check if able to select date format using date format dropdown"
+		And  User open Display Date Format dropdown
+		And  User select from dropdown "dd-MM-yy"
+		Then "Display Date Format" dropdown field should show chosen "dd-MM-yy"
 
 	@TC115
 	Scenario: TC115 Check if the selected date format is shown  in Rendering chart
@@ -1542,11 +1405,12 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Timeline" in chart settings
-		Then position option should be shown in lifecycle road map time line chart settings "TC116 Check if the position dropdown is available"
-		Then position dropdown should shown bottom and top in list "TC117 Check if Bottom and top lists are showing in position dropdown"
-		Then Validate the position should be selectable from dropdown "TC118 Check if able to select the position in dropdown"
+		And  User open Position dropdown
+		And  Dropdown should shown "Top,Bottom"
+		And  User select from dropdown "Bottom"
+		Then "Position" dropdown field should show chosen "Bottom"
 
-	@TC120 @TC121
+	@TC120 @TC121 @TC217
 	Scenario: TC120 Check if the Separators option is available && TC121 Check if able to enable and disable the separators option
 
 		When User open repository
@@ -1567,8 +1431,11 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Timeline" in chart settings
-		Then Separators option should be shown in lifecycle road map time line chart settings "TC120 Check if the Separators option is available"
-		Then Separators toggle button should be able to enable and disable "TC121 Check if able to enable and disable the separators option"
+		Then "Chart Separators" toggle should be ON
+		And  User disable the "Chart Separators" toggle
+		Then "Chart Separators" toggle should be OFF
+		And  User enable the "Chart Separators" toggle
+		Then "Chart Separators" toggle should be ON
 
 	@TC122
 	Scenario: TC122 Check if the separate timeline is shown in Rendering chart when enable the separator option
@@ -1646,7 +1513,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click on "Timeline" in chart settings
 		Then Width field should be shown in Lifecycle Rod Map timeline Settings "TC124 Check if the Width field is available"
-		Then Proper text should shown on the mouse hovering Width help icon "TC125 Check if the Width Tooltip is shown when the user hover over the width field"
+		Then "Width" help icon should show tooltip "Range: 0-1 px"
 
 	@TC126 @TC127
 	Scenario: TC126 Check if able to change the width && TC127 Check if the Width is changed in Rendering chart when the user change the Width
@@ -1795,9 +1662,9 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		Then Milestones option should be shown in chart settings "TC131 Check if the Milestone Option is available"
 		And  User click on "Milestones" in chart settings
-		Then Proper text should shown on the mouse hovering Milestones help icon "TC132 Check if the MileStones tooltip is shown when hover"
-		Then Add option should be shown in milestones  "TC133 Check if the Add milestone is available"
-		Then Add button should be in enabled state "TC134 Check if able to click add milestone option"
+		Then "Milestones" help icon should show tooltip "Add important milestones to your Roadmap"
+		Then "ADD" button should be visible
+		Then "ADD" button should be enable
 		And  User click "ADD" button
 		Then Enter data and date field should be displayed "TC135 Check if the Enter data and date field is shown when click add milestone option"
 		Then Validate enter data and date field should be writeable and chosen-able "TC137 Check if able add data and date in MileStone"
@@ -1881,7 +1748,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
 		And  User click "Next" button
-		Then Refresh chart preview button should be shown in chart settings "TC147 Check if the Refresh chart preview option shown in chart settings page"
+		Then "Refresh Chart Preview" button should be visible
 
 	@TC149 @TC150
 	Scenario: TC149 Check if the previous option is available
@@ -1902,9 +1769,9 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "BusinessRole"
 		And  User click "Next" button
-		Then Previous button should be appeared
+		Then "Prev" button should be visible
 		And  User click "Prev" button
-		Then Previous page should be navigated when click previous button "TC150 Check if the page is changed when click previous option"
+		Then Designer configuration section should be shown
 
 	@TC151
 	Scenario: TC151 check if the query placeHolderValue should not be editable
@@ -2016,10 +1883,10 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Refresh" on the "Widget1" widget toolbar
 		And  User click "Chart Settings" on the "Widget1" widget toolbar
 		And  User select from dropdown "Hide Legend"
-		Then Legend should be hidden from the chart in maximize widget window "TC161 Check if the Legend are hidden when click hide legend option"
+		Then Chart legend should be hidden with values ""
 		And  User click "Chart Settings" on the "Widget1" widget toolbar
 		And  User select from dropdown "Show Legend"
-		Then Legend should be shown in the chart in maximize widget window "TC160 Check if the Legend are shown when click Show legend option"
+		Then Chart legend should be shown with values "Plan, Go Live, Active, Sunset, End of Life"
 
 	@TC162
 	Scenario: TC162 Check if the Modify window opened when click modify View option
@@ -2077,11 +1944,11 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "Modify View"
 		And  User disable the "Chart Legend" toggle
 		And  User click "Refresh Chart Preview" button
-		Then Legend should not shown in chart preview "TC164 Check if the Chart Preview working properly when the user edit and Click Refresh Chart Preview option"
+		Then Chart legend should be hidden with values ""
 		And  User click "Apply" button
-		Then Legend should not shown in rendering chart "TC163 Check if the Chart is Render based on modify View"
+		Then Chart legend should be hidden with values ""
 		And  User click "Refresh" button
-		Then Changes are revoked in rendering chart "TC166 Check if changes are hidden in rendering chart when click Refresh option"
+		Then Chart legend should be shown with values "Plan, Go Live, Active, Sunset, End of Life"
 
 	@TC167 @TC168
 	Scenario: Validating Show more Option in chart
@@ -2262,7 +2129,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "BusinessActor"
 		And  User click "Next" button
 		And  User click "Set Placeholder Values" button
-		Then Stereotype field shown selected stereotype in Lifecycle Road Map designer configuration "BusinessActor" "TC176 Check if the selected Stereotype only showing in Placeholder fields when the user execute and view the placeholder values"
+		Then Stereotype field shown selected stereotype in Lifecycle Road Map designer configuration "BusinessActor"
 
 	@TC177
 	Scenario: TC177 Check if the RoadMap Rendering based on Ea Artifacts Orders
@@ -2346,7 +2213,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click on chart configure icon
 		And  User click "Next" button
 		And  User click "Next" button
-		Then Legend toggle button should be in off state "TC146 Check if the Edit settings are shown in chart settings page when the user edit the data and view the chart settings page"
+		Then "Chart Legend" toggle should be OFF
 
 	@TC185
 	Scenario: TC185 Check the designer configuration tab contains specify stereotype and filter by property fields only
@@ -2366,7 +2233,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select "LifeCycleRoadMap" from source selection
 		Then Designer configuration tab should contains specify stereotype and filter by property fields only "TC185 Check the designer configuration tab contains specify stereotype and filter by property fields only"
 
-	@tag186 @tag187 @tag188 @tag189
+	@TC186 @TC187 @TC188 @TC189
 	Scenario: Validating Reset Popup window in designer configuration
 
 		When User open repository
@@ -2386,10 +2253,14 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
 		And  User select from dropdown "TEA_Application"
 		And  User select "BusinessRole1" from source selection
-		Then Retained reset popup window should be displayed in the window "TC186 Check if the retained, reset popup window shown when user change the source selection after designer configuration done"
-		Then Description for retain and reset shown in the popup window "TC187 Check retained, reset description should shown in popup"
-		Then Retain and reset button should be in enabled state "TC188 Check Retain and reset button should be enable state"
-		Then Close button should be shown in retain and reset popup window "TC189 Check window close button should be shown in popup window"
+		Then Confirmation popup should be shown
+		Then Confirmation popup should contain text "Use Reset if the new selection has a different kind of data. The current configuration will be lost and data in dropdowns will be refreshed."
+		Then Confirmation popup should contain text "Use Retain if the data is the same. The configuration will stay the same but the data in dropdowns will not be refreshed."
+		Then Confirmation popup should contain close icon
+		Then "Retain" button should be visible
+		Then "Reset" button should be visible
+		Then "Retain" button should be enable
+		Then "Reset" button should be enable
 
 	@TC190
 	Scenario: TC190 Check the source selection should be undo when user click close in popup window
@@ -2440,7 +2311,11 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter filter value for filter by property level 1 "test"
 		And  User select "BusinessRole1" from source selection
 		And  User click "Retain" in model window
-		Then Source selection should be add new selected item and designer configuration should be retain the first selected values "TC191 Check if the designer configuration values are retained when click retain button in popup"
+		Then Following artifact should be checked "BusinessRole1"
+		Then Following artifact should be checked "BusinessActor2"
+		Then Designer Configuration Stereotype dropdown field should have selected items
+			| BusinessActor |
+		Then Designer Configuration values should be retained
 
 	@TC192
 	Scenario: TC192 Check all entered data get cleared in designer configuration when user click reset button in popup
@@ -2468,7 +2343,9 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User enter filter value for filter by property level 1 "test"
 		And  User select "BusinessRole1" from source selection
 		And  User click "Reset" in model window
-		Then Source selection should be add new selected item and designer configuration should be cleared "TC192 Check all entered data get cleared in designer configuration when user click reset button in popup"
+		Then Following artifact should be checked "BusinessRole1"
+		Then Following artifact should be checked "BusinessActor2"
+		Then Designer Configuration values should be cleared
 
 	@TC193
 	Scenario: TC193 Check that the default condition is displayed in filter by property condition drop-down
@@ -2495,32 +2372,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "Name"
 		Then Filter by property condition drop down should be displayed default value "TC193 Check that the default condition is displayed in filter by property condition drop-down"
 
-	@TC194
-	Scenario: TC194 Check if the condition drop-down is open by clicking on both the drop-down & the drop-down Arrow
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User expand the "LifeCycleRoadMap"
-		And  User select "BusinessActor2" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "BusinessActor"
-		And  User open "Filter by Property" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Basic Properties"
-		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
-		And  User select from dropdown "Name"
-		And  User open "Filter by Property" dropdown 3 in designer configuration level 0
-		Then Filter by property condition drop down should be open "TC194 Check if the condition drop-down is open by clicking on both the drop-down & the drop-down Arrow"
-
-	@TC195
+	@TC194 @TC195
 	Scenario: TC195 Check that when the user open the drop-down then shown all conditions should be displayed in list
 		When User open repository
 		And  User click on burger menu
@@ -2543,7 +2395,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
 		And  User select from dropdown "Name"
 		And  User open "Filter by Property" dropdown 3 in designer configuration level 0
-		Then Filter by property condition drop down should be shown all conditions "TC195 Check that when the user open the drop-down then shown all conditions should be displayed in list"
+		Then Dropdown should shown "IN,NOT IN"
 
 	@TC196
 	Scenario: TC196 Check if selected condition shown in drop-down field from the drop-down list
@@ -2571,57 +2423,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "NOT IN"
 		Then Selected condition should be shown in condition field "TC196 Check if selected condition shown in drop-down field from the drop-down list"
 
-	@TC197
-	Scenario: TC197 Check if filter value field accepts the input value
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User expand the "LifeCycleRoadMap"
-		And  User select "BusinessActor2" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "BusinessActor"
-		And  User open "Filter by Property" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Basic Properties"
-		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
-		And  User select from dropdown "Name"
-		Then Filter value field should be accepts input values "TC197 Check if filter value field accepts the input value"
-
-	@TC198
-	Scenario: TC198 Check  filter value field accepts the multiple input values
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User expand the "LifeCycleRoadMap"
-		And  User select "BusinessActor2" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "BusinessActor"
-		And  User open "Filter by Property" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "Basic Properties"
-		And  User open "Filter by Property" dropdown 2 in designer configuration level 0
-		And  User select from dropdown "Name"
-		Then Filter value field should be accepts multiple input values "TC198 Check filter value field accepts the multiple input values"
-
-	@TC199
+	@TC197 @TC199
 	Scenario: TC199 Check if the chart rendering based on 'IN' condition with single filter value
 
 		When User open repository
@@ -2653,7 +2455,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Chart should render based on following "testing1"
 
-	@TC200
+	@TC198 @TC200
 	Scenario: TC200 Check if the chart rendering based on 'IN' condition with multiple filter value
 
 		When User open repository
@@ -2757,8 +2559,8 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "View" on the "Widget1" widget toolbar
 		Then Chart should render based on following "testing3"
 
-	@TC203 @TC204
-	Scenario: TC203 Check if the legend toggle button default show state && TC204 Check if the Information on Hover toggle button default show state
+	@TC203 @TC204 @TC205
+	Scenario: Validating toggle button default state on chart settings
 
 		When User open repository
 		And  User click on burger menu
@@ -2777,33 +2579,12 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "ApplicationCollaboration"
 		And  User click "Next" button
 		And  User click "Next" button
-		Then Legend toggle default enabled state "TC203 Check if the legend toggle button default show state"
-		Then Information on Hover toggle default enabled state "TC204 Check if the Information on Hover toggle button default show state"
+		Then "Chart Legend" toggle should be ON
+		Then "Chart Info On Hover" toggle should be ON
+		Then "Chart Legend Ellipsis" toggle should be ON
 
-	@TC204
-	Scenario: TC204 Check if the Information on Hover toggle button default show state
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		Then Information on Hover toggle default enabled state "TC204 Check if the Information on Hover toggle button default show state"
-
-	@TC205
-	Scenario: TC205 Check if the Legend Ellipsis toggle button default show state
+	@TC206 @TC207 @TC208 @TC209
+	Scenario: Validating Legend Position Dropdown
 
 		When User open repository
 		And  User click on burger menu
@@ -2822,99 +2603,11 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User select from dropdown "ApplicationCollaboration"
 		And  User click "Next" button
 		And  User click "Next" button
-		Then Legend Ellipsis toggle default enabled state "TC205 Check if the Legend Ellipsis toggle button default show state"
-
-	@TC206
-	Scenario: TC206 Check that the default legend position is displayed in drop-down field
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		Then Legend position dropdown field shown default position "TC206 Check that the default legend position is displayed in drop-down field"
-
-	@TC207
-	Scenario: TC207 Check if the legend position drop-down is open by clicking on both the drop-down & the drop-down Arrow
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
+		Then "Legend Position" dropdown field should show chosen "Right"
 		And  User open Legend Position dropdown
-		Then Legend position dropdown should be open "TC207 Check if the legend position drop-down is open by clicking on both the drop-down & the drop-down Arrow"
-
-	@TC208
-	Scenario: TC208 Check that when the user open the drop-down then shown all legend position should be displayed in list
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User open Legend Position dropdown
-		Then Legend position dropdown should shown all positions option "TC208 Check that when the user open the drop-down then shown all legend position should be displayed in list"
-
-	@TC209
-	Scenario: TC209 Check if selected legend position shown in drop-down field from the drop-down list
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User open Legend Position dropdown
+		Then Dropdown should shown "Bottom,Right"
 		And  User select from dropdown "Bottom"
-		Then Selected legend position should be shown in legend position dropdown field "TC209 Check if selected legend position shown in drop-down field from the drop-down list"
+		Then "Legend Position" dropdown field should show chosen "Bottom"
 
 	@TC210
 	Scenario: TC210 Check if the font family input field shown default value
@@ -2937,30 +2630,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Lifecycle Road Map Settings" in chart settings
-		Then Font Family field should shown default font family "TC210 Check if the font family input field shown default value"
-
-	@TC211
-	Scenario: TC211 Check if the font size input field shown default value
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Lifecycle Road Map Settings" in chart settings
-		Then Font Size field should shown default font size "TC211 Check if the font size input field shown default value"
+		Then "Font Family" dropdown field should show chosen "Helvetica"
 
 	@TC212
 	Scenario: TC212 Check if the text color shown default color
@@ -2985,7 +2655,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click on "Lifecycle Road Map Settings" in chart settings
 		Then Default color of "Font text" in color picker field
 
-	@TC213
+	@TC211 @TC213 @TC214 @TC218
 	Scenario: TC213 Check if the height input field shown default value
 
 		When User open repository
@@ -3006,32 +2676,13 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Lifecycle Road Map Settings" in chart settings
-		Then Height input field shown default value of height of roadmap items "TC213 Check if the height input field shown default value"
+		Then Height input field shown default value
+		Then Space between items input field shown default value
+		Then Font Size input field shown default value
+		And  User click on "Timeline" in chart settings
+		Then Width input field shown default value
 
-	@TC214
-	Scenario: TC214 Check if the Space between items input field shown default value
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Lifecycle Road Map Settings" in chart settings
-		Then Space between items input field shown default value of Space between the roadmap items "TC214 Check if the Space between items input field shown default value"
-
-	@TC215
+	@TC100 @TC215
 	Scenario: TC215 Check if the Click through-capability toggle button default yes state
 
 		When User open repository
@@ -3052,76 +2703,8 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Lifecycle Road Map Settings" in chart settings
-		Then Click through-capability toggle button should be in yes state "TC215 Check if the Click through-capability toggle button default yes state"
-
-	@TC216
-	Scenario: TC216 Check if the timeline toggle button default yes state
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Timeline" in chart settings
-		Then Timeline toggle button should be in yes state "TC216 Check if the timeline toggle button default yes state"
-
-	@TC217
-	Scenario: TC217 Check if the separators toggle button default yes state
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Timeline" in chart settings
-		Then Separators toggle button should be in yes state "TC217 Check if the separators toggle button default yes state"
-
-	@TC218
-	Scenario: TC218 Check if the width input field shown default value
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Timeline" in chart settings
-		Then Width input field shown default value of width of separators "TC218 Check if the width input field shown default value"
+		Then "Chart Click Through Capability" toggle should be ON
+		Then "Click through-capability" help icon should show tooltip "If enabled, properties window is opened when clicked on a Roadmap item"
 
 	@TC219
 	Scenario: TC219 Check if the width color shown default color
@@ -3169,7 +2752,7 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click on "Timeline" in chart settings
 		Then Start date and end date field should be in empty "TC220 Check the start and end date field should be empty in default"
 
-	@TC221
+	@TC221 @TC222 @TC223 @TC224
 	Scenario: TC221 Check that the default Display Date Format is displayed in drop-down field
 
 		When User open repository
@@ -3190,82 +2773,13 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Timeline" in chart settings
-		Then Display date format drop down field should be shown default value "TC221 Check that the default Display Date Format is displayed in drop-down field"
-
-	@TC222
-	Scenario: TC222 Check if the Display Date Format drop-down is open by clicking on both the drop-down & the drop-down Arrow
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Timeline" in chart settings
+		Then "Display Date Format" dropdown field should show chosen "dd-MMM-yy"
 		And  User open Display Date Format dropdown
-		Then Display date format drop down should be open "TC222 Check if the Display Date Format drop-down is open by clicking on both the drop-down & the drop-down Arrow"
+		Then Dropdown should shown "dd-MM-yy,dd-MM-yyyy,dd-MMM-yy,yyyy-MM-dd,dd/MM/yy,dd/MM/yyyy,M/d/yyyy,M/d/yy,MM/dd/yy,MM/dd/yyyy,yy/MM/dd"
+		And  User select from dropdown "dd-MM-yy"
+		Then "Display Date Format" dropdown field should show chosen "dd-MM-yy"
 
-	@TC223
-	Scenario: TC223 Check that when the user open Display Date Format drop-down then shown all date format should be displayed in list
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Timeline" in chart settings
-		And  User open Display Date Format dropdown
-		Then Display date format drop down should be shown all date formats "TC223 Check that when the user open Display Date Format drop-down then shown all date formate should be displayed in list"
-
-	@TC224
-	Scenario: TC224 Check if selected Display Date Format shown in drop-down field from the drop-down list
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Timeline" in chart settings
-		And  User open Display Date Format dropdown
-		And  User select from dropdown "M/d/yyyy"
-		Then Display date format drop down field should shown selected (date format choosed "M/d/yyyy") "TC224 Check if selected Display Date Format shown in drop-down field from the drop-down list"
-
-	@TC225
+	@TC225 @TC226 @TC227 @TC228
 	Scenario: TC225 Check that the default Position is displayed in drop-down field
 
 		When User open repository
@@ -3286,79 +2800,8 @@ Feature: Add Life Cycle Road Map chart TestCase
 		And  User click "Next" button
 		And  User click "Next" button
 		And  User click on "Timeline" in chart settings
-		Then Display date Position field should be shown default value "TC225 Check that the default Position is displayed in drop-down field"
-
-	@TC226
-	Scenario: TC226 Check if the Position drop-down is open by clicking on both the drop-down & the drop-down Arrow
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Timeline" in chart settings
+		Then "Position" dropdown field should show chosen "Top"
 		And  User open Position dropdown
-		Then Display date position drop down should be open "TC226 Check if the Position drop-down is open by clicking on both the drop-down & the drop-down Arrow"
-
-	@TC227
-	Scenario: TC227 Check that when the user open Position the drop-down then shown all Position should be displayed in list
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Timeline" in chart settings
-		And  User open Position dropdown
-		Then Display date position drop down should be shown all date positions "TC227 Check that when the user open Position the drop-down then shown all Position should be displayed in list"
-
-	@TC228
-	Scenario: TC228 Check if selected Position shown in drop-down field from the drop-down list
-
-		When User open repository
-		And  User click on burger menu
-		And  User click on the "Dashboards" option under Repository Configuration
-		And  User click "Create Dashboard" button
-		And  User click "Create New" button
-		And  User click "Add Widget" icon
-		And  User click "Add New" button
-		And  Enter the widget title "Widget1"
-		And  User click on "Charts" widget
-		And  User close the choose report window
-		And  User choose "Lifecycle Road Map" chart type
-		And  User expand the "Enterprise Architecture Model"
-		And  User select "LifeCycleRoadMap" from source selection
-		And  User open "Stereotype*" dropdown 1 in designer configuration level 0
-		And  User select from dropdown "ApplicationCollaboration"
-		And  User click "Next" button
-		And  User click "Next" button
-		And  User click on "Timeline" in chart settings
-		And  User open Position dropdown
+		Then Dropdown should shown "Top,Bottom"
 		And  User select from dropdown "Bottom"
-		Then Position drop down field should shown chose one (date position chose "Bottom") "TC228 Check if selected Position shown in drop-down field from the drop-down list"
-
-
+		Then "Position" dropdown field should show chosen "Bottom"

@@ -54,16 +54,19 @@ Feature: HyperLink Widget Scenarios
 		And  User click on "Hyperlinks" widget
 		And  User expand the "Enterprise Architecture Model"
 		And  User select "Hyperlinks" from repository browser
-		Then Verify only the "Hyperlinks" artifact is selected
+		Then Only the following artifacts should be shown in the selected item section
+			| Hyperlinks |
 
 		And  User expand the "Hyperlinks"
 		And  User expand the "DiagramPackage"
 		And  User select "Diagram2" from repository browser
-		Then Verify only the "Diagram2" artifact is selected
+		Then Only the following artifacts should be shown in the selected item section
+			| Diagram2 |
 
 		And  User expand the "ElementPackage"
 		And  User select "element3" from repository browser
-		Then Verify only the "element3" artifact is selected
+		Then Only the following artifacts should be shown in the selected item section
+			| element3 |
 
 	@TC09 @TC10
 	Scenario: Check if the find in Browser option in selected item locates the item on browser and user can remove the selected item
@@ -414,7 +417,8 @@ Feature: HyperLink Widget Scenarios
 			| Name     |
 			| element3 |
 		And  User selects "element3" from the Hyperlinks selection popup
-		Then Verify only the "element3" artifact is selected
+		Then Only the following artifacts should be shown in the selected item section
+		  |element3|
 		And  User click "Clear filters" button
 
 		And  User open Stereotype dropdown
@@ -425,7 +429,8 @@ Feature: HyperLink Widget Scenarios
 			| Diagram2 |
 			| Diagram3 |
 		And  User selects "Diagram2" from the Hyperlinks selection popup
-		Then Verify only the "Diagram2" artifact is selected
+		Then Only the following artifacts should be shown in the selected item section
+			|Diagram2|
 		And  User click "Clear filters" button
 
 		And  User open Stereotype dropdown
@@ -437,7 +442,8 @@ Feature: HyperLink Widget Scenarios
 			| ElementPackage |
 			| Hyperlinks     |
 		And  User selects "DiagramPackage" from the Hyperlinks selection popup
-		Then Verify only the "DiagramPackage" artifact is selected
+		Then Only the following artifacts should be shown in the selected item section
+		  |DiagramPackage|
 
 	@TC47
 	Scenario: TC47 Check if the user can locate the Artifact in the browser using Find in Browser option from table

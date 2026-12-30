@@ -9,7 +9,7 @@ import java.util.List;
 
 import static org.testng.Assert.assertEquals;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.WaitUtils.*;
+import static prolaborate.utils.WaitUtils.waitForCommonLoader;
 
 public class HyperLinkWidgetSteps {
 

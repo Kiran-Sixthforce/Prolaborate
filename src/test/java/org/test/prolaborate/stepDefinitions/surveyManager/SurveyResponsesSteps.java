@@ -9,9 +9,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 
-import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertFalse;
-import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.*;
 import static prolaborate.utils.WaitUtils.waitForAppReady;
 import static prolaborate.utils.WaitUtils.waitForCommonLoader;
 

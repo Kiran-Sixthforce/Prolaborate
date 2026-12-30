@@ -9,19 +9,18 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.test.prolaborate.base.BaseSteps;
-import prolaborate.utils.*;
+import prolaborate.utils.ActionUtils;
+import prolaborate.utils.FileUtil;
+import prolaborate.utils.TableUtil;
+import prolaborate.utils.WaitUtils;
 
 import java.time.Duration;
 import java.util.*;
 import java.util.stream.Collectors;
 
-import static org.testng.Assert.assertEquals;
-import static org.testng.Assert.assertFalse;
-import static org.testng.Assert.assertTrue;
+import static org.testng.Assert.*;
 import static prolaborate.core.driver.DriverManager.getDriver;
-import static prolaborate.utils.WaitUtils.isDisplayed;
-import static prolaborate.utils.WaitUtils.waitForAppReady;
-import static prolaborate.utils.WaitUtils.waitForCommonLoader;
+import static prolaborate.utils.WaitUtils.*;
 
 /**
  * Create Survey wizard, Manage Surveys table and Survey Detail steps for TC-SURV-N044,

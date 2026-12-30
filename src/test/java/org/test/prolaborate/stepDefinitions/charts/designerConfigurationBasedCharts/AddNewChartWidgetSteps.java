@@ -8,7 +8,7 @@ import org.test.prolaborate.base.BaseSteps;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import static org.testng.Assert.*;
+import static org.testng.Assert.assertTrue;
 import static prolaborate.core.driver.DriverManager.getDriver;
 import static prolaborate.utils.WaitUtils.*;
 

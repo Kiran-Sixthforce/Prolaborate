@@ -1,7 +1,8 @@
 package org.test.prolaborate.stepDefinitions.dashboardFilters;
 
-import io.cucumber.java.PendingException;
-import io.cucumber.java.en.*;
+import io.cucumber.java.en.And;
+import io.cucumber.java.en.Then;
+import io.cucumber.java.en.When;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebElement;
@@ -432,13 +433,13 @@ public class MultiDashboardFilter extends BaseSteps {
     }
 
     @Then("Add Filter button should be contains {string}")
-    public void addFilterButtonShouldBeContains(String arg0) {
+    public void addFilterButtonShouldBeContains(String expected) {
 
         WebElement panel = waitUntilVisible(panelLocator);
 
         WebElement addFilterButton = panel.findElement(By.xpath(".//button[contains(normalize-space(),'Add Filter')]"));
 
-        assertTrue(addFilterButton.getText().contains("2/15"), "Add Filter count incorrect");
+        assertTrue(addFilterButton.getText().contains(expected), "Add Filter count incorrect");
     }
 
     @Then("Applied filter chip {int} should display {string}")

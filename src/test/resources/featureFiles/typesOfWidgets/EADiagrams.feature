@@ -46,26 +46,28 @@ Feature: EADiagram Widget Scenarios
   @TC03 @TC08
   Scenario: Check if the user allowed to choose only one Diagram and restricted to select only one Diagram from the table
 
-    When User open repository
-    And  User click on burger menu
-    And  User click on the "Dashboards" option under Repository Configuration
-    And  User click "Create Dashboard" button
-    And  User click "Create New" button
-    And  User enter "testDashboard" into "Name *"
-    And  User click "Add Widget" icon
-    And  User click "Add New" button
-    And  Enter the widget title "Widget1"
-    And  User click on "Diagrams" widget
-    And  User expand the "Enterprise Architecture Model"
-    And  User expand the "Charts1"
-    And  User select "Package1" from repository browser
-    And  User expand the "Charts5"
-    And  User select "Diagram5" from repository browser
-    Then Verify only the "Diagram5" artifact is selected
-    And  User click "Search" button
-    And  User click the "01 Brain Storming" Diagram in the Diagram Widget table
-    And  User click the "01 Common Components" Diagram in the Diagram Widget table
-    Then Verify only the "01 Common Components" artifact is selected
+		When User open repository
+		And  User click on burger menu
+		And  User click on the "Dashboards" option under Repository Configuration
+		And  User click "Create Dashboard" button
+		And  User click "Create New" button
+		And  User enter "testDashboard" into "Name *"
+		And  User click "Add Widget" icon
+		And  User click "Add New" button
+		And  Enter the widget title "Widget1"
+		And  User click on "Diagrams" widget
+		And  User expand the "Enterprise Architecture Model"
+		And  User expand the "Charts1"
+		And  User select "Package1" from repository browser
+		And  User expand the "Charts5"
+		And  User select "Diagram5" from repository browser
+		Then Only the following artifacts should be shown in the selected item section
+			| Diagram5 |
+		And  User click "Search" button
+		And  User click the "01 Brain Storming" Diagram in the Diagram Widget table
+		And  User click the "01 Common Components" Diagram in the Diagram Widget table
+		Then Only the following artifacts should be shown in the selected item section
+			| 01 Common Components |
 
   @TC04 @TC05 @TC07
   Scenario: Check if the user is able to save the widget with a Diagram and able to see the Diagram on dashboard and user is navigated to Diagram overview page when click on it
@@ -354,8 +356,9 @@ Feature: EADiagram Widget Scenarios
     And  User click "Search" button
     Then Diagram should shown in table "RuleFlow"
 
-    And  User click the "RuleFlow" Diagram in the Diagram Widget table
-    Then Verify only the "RuleFlow" artifact is selected
+		And  User click the "RuleFlow" Diagram in the Diagram Widget table
+		Then Only the following artifacts should be shown in the selected item section
+			| RuleFlow |
 
   @TC23 @TC27
   Scenario: Check if the user can locate the diagram in the browser using Find in Browser option from table and proper message is shown when there is no matched result for the filter

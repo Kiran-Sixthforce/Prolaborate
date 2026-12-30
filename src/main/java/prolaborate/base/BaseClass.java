@@ -1,7 +1,7 @@
 package prolaborate.base;
 
-import prolaborate.core.driver.DriverManager;
 import prolaborate.core.driver.DriverFactory;
+import prolaborate.core.driver.DriverManager;
 import prolaborate.utils.ConfigReader;
 
 public class BaseClass {
